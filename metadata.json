@@ -1,0 +1,6 @@
+{
+  "name": "Exploring Angles – Grade 5 Animated Lesson",
+  "description": "Interactive HyperFrames animated mathematics video lesson and protractor practice lab teaching Grade 5 students types of angles, measuring, drawing, and reflex angles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
