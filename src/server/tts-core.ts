@@ -44,6 +44,7 @@ const SPEECH_API_MODELS = new Set([
 const MAX_BODY_BYTES = 2048;
 const MAX_WAV_BYTES = 6 * 1024 * 1024;
 const PROVIDER_TIMEOUT_MS = 60_000;
+const MAX_TRANSCRIPT_GENERATION_ATTEMPTS = 2;
 const MAX_CONCURRENT_PROVIDER_CALLS = 3;
 const KV_TTL_SECONDS = 365 * 24 * 60 * 60;
 const MAX_MEM_ENTRIES = 16;
@@ -335,7 +336,7 @@ export function prepareSpeechText(text: string): string {
       /\bequivalent fractions and simplest form\b/gi,
       'equivalent fractions, AND simplest form',
     )
-    .replace(/\bhundredths\b/gi, 'HUN-dredths')
+    .replace(/\bhundredths\b/gi, 'hundred-ths')
     .replace(
       /\(\s*(\d[\d,]*(?:\.\d+)?)\s*[×*]\s*(\d[\d,]*(?:\.\d+)?)\s*\)\s*\/\s*(\d[\d,]*(?:\.\d+)?)/g,
       '$1 times $2 over $3',
@@ -889,6 +890,15 @@ function precisionInstructionForCue(text: string): string | null {
   if (/\bthink carefully\b/i.test(text)) {
     instructions.push(
       'Read the closing words “Think carefully” after the question fully and distinctly; do not omit either word.',
+    );
+  }
+  if (
+    /\bstandard\b[^.]*\b[IVXLCDM](?:\s*,\s*[IVXLCDM]){2,}[^.]*\btiles?\b/i.test(
+      text,
+    )
+  ) {
+    instructions.push(
+      'When reading the Roman numeral tile list, pronounce each letter separately with a clear pause; say X and L as separate tiles, never combine them into XL.',
     );
   }
   if (/\b(?:\d+\.\d+|decimals?)\b/i.test(text)) {
@@ -1868,55 +1878,84 @@ export async function handleTts(
         instructions,
         signal: controller.signal,
       };
-      const audio = isRealtimeModel
-        ? await requestRealtimeAudio(services, audioArgs)
-        : await requestSpeechApiAudio(services, audioArgs);
+      let verifiedAudio: { audioBase64: string; transcript: string } | null =
+        null;
+      let verifiedWavCheck: ReturnType<typeof validateWavBase64> | null = null;
+      let verifiedTranscript: string | null = null;
 
-      const wavCheck = validateWavBase64(audio.audioBase64);
-      if (!wavCheck.valid) {
-        return failureResponse(
-          502,
-          'UPSTREAM_FAILURE',
-          `Invalid WAV payload: ${wavCheck.reason}`,
-        );
-      }
-      const qualityCheck = analyzeWavQuality(audio.audioBase64);
-      if (!qualityCheck.valid) {
-        return failureResponse(
-          502,
-          'UPSTREAM_FAILURE',
-          `Narration audio failed quality checks: ${qualityCheck.reason}`,
-        );
-      }
-
-      if (
-        isRealtimeModel &&
-        (!audio.transcript.trim() ||
-          normalizeTranscript(audio.transcript) !==
-            normalizeTranscript(cue.text))
+      for (
+        let attempt = 1;
+        attempt <= MAX_TRANSCRIPT_GENERATION_ATTEMPTS;
+        attempt += 1
       ) {
+        const audio = isRealtimeModel
+          ? await requestRealtimeAudio(services, audioArgs)
+          : await requestSpeechApiAudio(services, audioArgs);
+
+        const wavCheck = validateWavBase64(audio.audioBase64);
+        if (!wavCheck.valid) {
+          return failureResponse(
+            502,
+            'UPSTREAM_FAILURE',
+            `Invalid WAV payload: ${wavCheck.reason}`,
+          );
+        }
+        const qualityCheck = analyzeWavQuality(audio.audioBase64);
+        if (!qualityCheck.valid) {
+          return failureResponse(
+            502,
+            'UPSTREAM_FAILURE',
+            `Narration audio failed quality checks: ${qualityCheck.reason}`,
+          );
+        }
+
+        if (
+          isRealtimeModel &&
+          (!audio.transcript.trim() ||
+            normalizeTranscript(audio.transcript) !==
+              normalizeTranscript(cue.text))
+        ) {
+          if (attempt < MAX_TRANSCRIPT_GENERATION_ATTEMPTS) continue;
+          throw new AudioTranscriptMismatchError(audio.transcript);
+        }
+
+        try {
+          verifiedTranscript = await verifyNarrationTranscript(services, {
+            apiKey,
+            audioBase64: audio.audioBase64,
+            authoredText: cue.text,
+            signal: controller.signal,
+          });
+          verifiedAudio = audio;
+          verifiedWavCheck = wavCheck;
+          break;
+        } catch (error) {
+          if (
+            error instanceof AudioTranscriptMismatchError &&
+            attempt < MAX_TRANSCRIPT_GENERATION_ATTEMPTS
+          ) {
+            continue;
+          }
+          throw error;
+        }
+      }
+
+      if (!verifiedAudio || !verifiedWavCheck || !verifiedTranscript) {
         return failureResponse(
           502,
           'UPSTREAM_FAILURE',
-          'Returned audio transcript did not match authored cue text.',
+          'Audio could not be verified against the authored cue.',
         );
       }
-
-      const verifiedTranscript = await verifyNarrationTranscript(services, {
-        apiKey,
-        audioBase64: audio.audioBase64,
-        authoredText: cue.text,
-        signal: controller.signal,
-      });
 
       const generated: CachedAudio = {
-        audioBase64: audio.audioBase64,
+        audioBase64: verifiedAudio.audioBase64,
         transcript: verifiedTranscript,
-        durationMs: Math.round((wavCheck.durationSeconds ?? 0) * 1000),
+        durationMs: Math.round((verifiedWavCheck.durationSeconds ?? 0) * 1000),
         voiceName: req.voice,
         model,
         contentHash,
-        byteLength: audio.audioBase64.length,
+        byteLength: verifiedAudio.audioBase64.length,
       };
       try {
         await services.bindings.TTS_AUDIO_CACHE.put(

@@ -207,7 +207,7 @@ function makeVerifiedFetcher(args: {
 }
 
 function makeSpeechApiFetcher(args: {
-  transcript: string;
+  transcript: string | (() => string);
   speechRequests: { url: string; payload: Record<string, unknown> }[];
 }): typeof fetch {
   const wav = Uint8Array.from(atob(buildValidWavBase64()), (char) =>
@@ -231,7 +231,12 @@ function makeSpeechApiFetcher(args: {
       const form = init?.body as FormData;
       assert.equal(form.get('model'), 'gpt-transcribe');
       assert.equal((form.get('file') as File).type, 'audio/wav');
-      return Response.json({ text: args.transcript });
+      return Response.json({
+        text:
+          typeof args.transcript === 'function'
+            ? args.transcript()
+            : args.transcript,
+      });
     }
     throw new Error('Unexpected provider request: ' + url);
   }) as typeof fetch;
@@ -865,7 +870,7 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
   );
   assert.equal(
     prepareSpeechText('Look at the hundredths column of 4.159.'),
-    'Look at the HUN-dredths column of four point one five nine.',
+    'Look at the hundred-ths column of four point one five nine.',
   );
   assert.notEqual(
     normalizeTranscript('equivalent fractions and simplest form'),
@@ -1109,4 +1114,37 @@ test('Speech API expands math notation and verifies audio before caching', async
   assert.equal(publicHit.status, 200);
   assert.equal(((await publicHit.json()) as { cached: boolean }).cached, true);
   assert.equal(speechRequests.length, 1);
+
+  resetServerTtsStateForTests();
+  const retryCache = new Map<string, string>();
+  const retrySpeechRequests: {
+    url: string;
+    payload: Record<string, unknown>;
+  }[] = [];
+  let transcriptionAttempt = 0;
+  const retryResponse = await handleTts(request(), {
+    ...services,
+    bindings: {
+      ...services.bindings,
+      TTS_AUDIO_CACHE: {
+        get: async (key) => retryCache.get(key) ?? null,
+        put: async (key, value) => {
+          retryCache.set(key, value);
+        },
+      },
+    },
+    fetcher: makeSpeechApiFetcher({
+      transcript: () => {
+        transcriptionAttempt += 1;
+        return transcriptionAttempt === 1
+          ? `${asrTranscript} and an extra word`
+          : asrTranscript;
+      },
+      speechRequests: retrySpeechRequests,
+    }),
+  });
+  assert.equal(retryResponse.status, 200, await retryResponse.clone().text());
+  assert.equal(transcriptionAttempt, 2);
+  assert.equal(retrySpeechRequests.length, 2);
+  assert.equal(retryCache.size, 1);
 });
