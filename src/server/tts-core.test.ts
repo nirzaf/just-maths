@@ -856,10 +856,18 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     'the mathematical rool',
   );
   assert.equal(
+    prepareSpeechText('Equivalent fractions and simplest form.'),
+    'equivalent fractions, AND simplest form.',
+  );
+  assert.notEqual(
+    normalizeTranscript('equivalent fractions and simplest form'),
+    normalizeTranscript('equivalent fractions in simplest form'),
+  );
+  assert.equal(
     prepareSpeechText(
       'By the end of this lesson, we will read and write roman numerals from 1 up to 1,000 (m).',
     ),
-    'By the end of this lesson, we will read and write roman numerals from one up to one thousand (M).',
+    'By the end of this lesson, we will read and write roman numerals from one up to one thousand em.',
   );
   assert.equal(
     normalizeTranscript('one centimeter equals ten millimeters'),

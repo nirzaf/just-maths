@@ -299,10 +299,10 @@ function expandContextualUnitAbbreviations(text: string): string {
 
 export function prepareSpeechText(text: string): string {
   const romanNotation = text
-    .replace(/(\broman numerals?\b[^.]*?)\(\s*m\s*\)/gi, '$1(M)')
+    .replace(/(\broman numerals?\b[^.]*?)\(\s*m\s*\)/gi, '$1 em')
     .replace(
       /(\broman numerals?\b[^.]*?\b(?:1,?000|one thousand)),?\s+m\b/gi,
-      '$1 (M)',
+      '$1 em',
     );
   const romanProtected = romanNotation
     .replace(
@@ -331,6 +331,10 @@ export function prepareSpeechText(text: string): string {
     .replace(/\b(\d+)d\b/gi, '$1-dimensional')
     .replace(/\bformal column addition\b/gi, 'formal column add-ition')
     .replace(/\bmathematical rule\b/gi, 'mathematical rool')
+    .replace(
+      /\bequivalent fractions and simplest form\b/gi,
+      'equivalent fractions, AND simplest form',
+    )
     .replace(/\bhundredths\b/gi, 'hundred-ths')
     .replace(
       /\(\s*(\d[\d,]*(?:\.\d+)?)\s*[×*]\s*(\d[\d,]*(?:\.\d+)?)\s*\)\s*\/\s*(\d[\d,]*(?:\.\d+)?)/g,
@@ -868,7 +872,7 @@ function precisionInstructionForCue(text: string): string | null {
     /\bsimplest form\b/i.test(text)
   ) {
     instructions.push(
-      'Say “equivalent fractions and simplest form” exactly, preserving the word “and”; do not replace it with “in”.',
+      'In “equivalent fractions and simplest form”, clearly articulate “and” with its final d sound; do not replace it with “in”.',
     );
   }
   if (/\bhundredths\b/i.test(text)) {
