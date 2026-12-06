@@ -335,7 +335,7 @@ export function prepareSpeechText(text: string): string {
       /\bequivalent fractions and simplest form\b/gi,
       'equivalent fractions, AND simplest form',
     )
-    .replace(/\bhundredths\b/gi, 'hundred-ths')
+    .replace(/\bhundredths\b/gi, 'HUN-dredths')
     .replace(
       /\(\s*(\d[\d,]*(?:\.\d+)?)\s*[×*]\s*(\d[\d,]*(?:\.\d+)?)\s*\)\s*\/\s*(\d[\d,]*(?:\.\d+)?)/g,
       '$1 times $2 over $3',
@@ -806,6 +806,7 @@ function canonicalizeMathSpeech(text: string): string {
     )
     .replace(/\bmathematical rool\b/g, 'mathematical rule')
     .replace(/\bhundred[-\s]+ths\b/g, 'hundredths')
+    .replace(/\bhun[-\s]+dredths\b/g, 'hundredths')
     .replace(/\broman numerals\b([^.]*)\bem\b/g, 'roman numerals$1 m')
     .replace(
       /\bopen (?:parenthesis|bracket),?\s+([a-z0-9]+),?\s+comma\s+([a-z0-9]+),?\s+close (?:parenthesis|bracket)\b/g,
@@ -883,6 +884,11 @@ function precisionInstructionForCue(text: string): string | null {
   if (/\bthousandths\b/i.test(text)) {
     instructions.push(
       'Clearly say “thousandths” as written; do not omit it or replace it with “hundreds”.',
+    );
+  }
+  if (/\bthink carefully\b/i.test(text)) {
+    instructions.push(
+      'Read the closing words “Think carefully” after the question fully and distinctly; do not omit either word.',
     );
   }
   if (/\b(?:\d+\.\d+|decimals?)\b/i.test(text)) {

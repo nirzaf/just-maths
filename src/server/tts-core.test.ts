@@ -821,6 +821,10 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     normalizeTranscript('hundred-ths column'),
     normalizeTranscript('hundredths column'),
   );
+  assert.equal(
+    normalizeTranscript('HUN-dredths column'),
+    normalizeTranscript('hundredths column'),
+  );
   assert.notEqual(
     normalizeTranscript('net folds into a cube'),
     normalizeTranscript('mat folds into a cube'),
@@ -858,6 +862,10 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
   assert.equal(
     prepareSpeechText('Equivalent fractions and simplest form.'),
     'equivalent fractions, AND simplest form.',
+  );
+  assert.equal(
+    prepareSpeechText('Look at the hundredths column of 4.159.'),
+    'Look at the HUN-dredths column of four point one five nine.',
   );
   assert.notEqual(
     normalizeTranscript('equivalent fractions and simplest form'),
