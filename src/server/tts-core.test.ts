@@ -668,12 +668,32 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     'The cost is 25 Qatari riyals, and the sequence is 2, 4, 6, and so on',
   );
   assert.equal(
+    prepareSpeechText('Right-align place-value columns.'),
+    'Right, align place value columns.',
+  );
+  assert.equal(
+    prepareSpeechText('Numbers increase (+) or decrease (−).'),
+    'Numbers increase ( plus ) or decrease ( minus ).',
+  );
+  assert.equal(
     normalizeTranscript('Let us connect this to what you know in Grade 5.'),
     normalizeTranscript("Let's connect this to what you know in Grade 5."),
   );
   assert.equal(
     normalizeTranscript('Writing four as IIII or ninety as LXXXX.'),
     normalizeTranscript('Writing four as I I I I or ninety as L X X X X.'),
+  );
+  assert.equal(
+    normalizeTranscript('Use IV (4), IX (9), XL (40), and CM (900).'),
+    normalizeTranscript('Use IV for IX, 9, XL, 40, and CM, 900.'),
+  );
+  assert.equal(
+    normalizeTranscript('Attach the matching unit zeroes.'),
+    normalizeTranscript('Attach the matching unit zeros.'),
+  );
+  assert.equal(
+    normalizeTranscript('The cost is in QAR.'),
+    normalizeTranscript('The cost is in Katari reals.'),
   );
   assert.equal(
     normalizeTranscript('On the number line, -3 is left of (<) -2.'),

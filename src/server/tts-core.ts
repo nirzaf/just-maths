@@ -270,6 +270,8 @@ export function prepareSpeechText(text: string): string {
   return romanProtected
     .replace(/\bQAR\b/gi, 'Qatari riyals')
     .replace(/\.{3,}|…/g, ' and so on ')
+    .replace(/\b(right)-align\b/gi, (_match, word: string) => `${word}, align`)
+    .replace(/\b(place)-value\b/gi, (_match, word: string) => `${word} value`)
     .replace(/→|->|=>/g, ' to ')
     .replace(
       /([0-9][0-9,]*(?:\.[0-9]+)?|[a-z])\s*<=\s*([0-9][0-9,]*(?:\.[0-9]+)?|[a-z])/gi,
@@ -302,6 +304,8 @@ export function prepareSpeechText(text: string): string {
     .replace(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*-\s*(?=[0-9])/g, '$1 minus ')
     .replace(/(^|[\s([{=,:;])−\s*(?=[0-9])/g, '$1 negative ')
     .replace(/(^|[\s([{=,:;])-\s*(?=[0-9])/g, '$1 negative ')
+    .replace(/\(\s*-\s*\)/g, '(minus)')
+    .replace(/−/g, ' minus ')
     .replace(/=/g, ' equals ')
     .replace(/%/g, ' per cent ')
     .replace(/\bcm\s*(?:²|2)\b/gi, 'square centimetres')
@@ -576,8 +580,14 @@ function canonicalizeMathSpeech(text: string): string {
     .replace(/\btravelers\b/g, 'travellers')
     .replace(/\blet['’]s\b/g, 'let us')
     .replace(/\btoo\s+few\s+on\s+top\b/g, 'two few on top')
+    .replace(/\b(?:qatari|katari)\s+reals?\b/g, 'qatari riyals')
+    .replace(/\bzeros\b/g, 'zeroes')
     .replace(/\b(?:[ivxlcdm]\s+){1,}[ivxlcdm]\b/gi, (letters) =>
       letters.replace(/\s+/g, ''),
+    )
+    .replace(
+      /\b(iv|ix|xl|xc|cd|cm)\s+for\s+(?=(?:iv|ix|xl|xc|cd|cm)\b)/g,
+      '$1 four ',
     )
     .replace(/\bcentimeters squared\b/g, 'square centimetres')
     .replace(/\bmeters squared\b/g, 'square metres')
