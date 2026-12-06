@@ -6,12 +6,13 @@ import {
   analyzeWavQuality,
   handleTts,
   normalizeTranscript,
+  prepareSpeechText,
   resetServerTtsStateForTests,
   validateWavBase64,
 } from './tts-core';
 
 export function buildValidWavBase64(durationSec = 1): string {
-  const sampleRate = 8000;
+  const sampleRate = 24_000;
   const channels = 1;
   const bits = 16;
   const byteRate = sampleRate * channels * (bits / 8);
@@ -33,6 +34,9 @@ export function buildValidWavBase64(durationSec = 1): string {
   view.setUint16(34, bits, true);
   bytes.set([0x64, 0x61, 0x74, 0x61], 36); // data
   view.setUint32(40, dataBytes, true);
+  for (let i = 0; i < dataBytes / 2; i += 1) {
+    view.setInt16(44 + i * 2, Math.round(Math.sin(i / 8) * 4000), true);
+  }
 
   let bin = '';
   for (let i = 0; i < bytes.length; i += 1) {
@@ -41,7 +45,9 @@ export function buildValidWavBase64(durationSec = 1): string {
   return btoa(bin);
 }
 
-function makeTestLesson(): LessonDefinition {
+function makeTestLesson(
+  cueText = 'Count three hundred and two thousand and fourteen books.',
+): LessonDefinition {
   return {
     id: 'L01',
     unitId: 'U01',
@@ -63,7 +69,7 @@ function makeTestLesson(): LessonDefinition {
         sceneId: 'L01-s1',
         startMs: 0,
         endMs: 10000,
-        text: 'Count three hundred and two thousand and fourteen books.',
+        text: cueText,
         style: 'warm',
         sfx: null,
         spokenTextHash: 'a'.repeat(64),
@@ -138,7 +144,14 @@ function makeRealtimeFetcher(args: {
   retryAfter?: string;
 }): typeof fetch {
   return (async (input: RequestInfo | URL, init?: RequestInit) => {
-    args.modelRequests?.push(String(input));
+    const url = String(input);
+    if (url.endsWith('/v1/audio/transcriptions')) {
+      const form = init?.body as FormData;
+      assert.equal(form.get('model'), 'gpt-transcribe');
+      assert.equal((form.get('file') as File).type, 'audio/wav');
+      return Response.json({ text: args.transcript });
+    }
+    args.modelRequests?.push(url);
     if (args.status === 429) {
       return new Response(null, {
         status: 429,
@@ -193,6 +206,37 @@ function makeVerifiedFetcher(args: {
   }) as typeof fetch;
 }
 
+function makeSpeechApiFetcher(args: {
+  transcript: string;
+  speechRequests: { url: string; payload: Record<string, unknown> }[];
+}): typeof fetch {
+  const wav = Uint8Array.from(atob(buildValidWavBase64()), (char) =>
+    char.charCodeAt(0),
+  );
+  return (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    if (url.endsWith('/v1/audio/speech')) {
+      const payload = JSON.parse(String(init?.body)) as Record<string, unknown>;
+      args.speechRequests.push({ url, payload });
+      assert.equal(
+        new Headers(init?.headers).get('Authorization'),
+        'Bearer sk-test',
+      );
+      return new Response(wav, {
+        status: 200,
+        headers: { 'Content-Type': 'audio/wav' },
+      });
+    }
+    if (url.endsWith('/v1/audio/transcriptions')) {
+      const form = init?.body as FormData;
+      assert.equal(form.get('model'), 'gpt-transcribe');
+      assert.equal((form.get('file') as File).type, 'audio/wav');
+      return Response.json({ text: args.transcript });
+    }
+    throw new Error('Unexpected provider request: ' + url);
+  }) as typeof fetch;
+}
+
 test('tts-core validates requests, enforces public no-spend guarantee, deduplicates, and validates WAV', async () => {
   resetServerTtsStateForTests();
   const kvStore = new Map<string, string>();
@@ -203,6 +247,7 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
   const services: TtsServices = {
     bindings: {
       OPENAI_API_KEY: 'sk-test',
+      OPENAI_AUDIO_MODEL: 'gpt-realtime-2.1-mini',
       TTS_PREWARM_KEY: 'prewarm-secret',
       TTS_AUDIO_CACHE: {
         get: async (k) => kvStore.get(k) ?? null,
@@ -359,8 +404,8 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     type: 'audio/pcm',
     rate: 24_000,
   });
-  assert.match(session.instructions, /British English pronunciation/);
-  assert.match(session.instructions, /Do not answer questions/);
+  assert.match(session.instructions, /British English/);
+  assert.match(session.instructions, /verbatim/);
 
   // Cached hit succeeds WITHOUT OPENAI_API_KEY
   const noKeyHit = await handleTts(
@@ -410,6 +455,21 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     },
   );
   assert.equal(kvFail.status, 503);
+
+  resetServerTtsStateForTests();
+  const kvWriteFail = await handleTts(makePrewarmReq(), {
+    ...services,
+    bindings: {
+      ...services.bindings,
+      TTS_AUDIO_CACHE: {
+        get: async () => null,
+        put: async () => {
+          throw new Error('KV write unavailable');
+        },
+      },
+    },
+  });
+  assert.equal(kvWriteFail.status, 503);
 
   // A configured model participates in both provider payload and cache identity.
   resetServerTtsStateForTests();
@@ -567,6 +627,23 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     normalizeTranscript('hundreds of thousands of travellers'),
     normalizeTranscript('hundreds of thousands of travelers'),
   );
+  assert.equal(
+    prepareSpeechText('Choose <, =, or >. A = length × width.'),
+    'Choose less than, equals, or greater than. A equals length times width.',
+  );
+  assert.equal(
+    normalizeTranscript('2 3/4 and 11/4'),
+    normalizeTranscript('two and three quarters and eleven quarters'),
+  );
+  assert.equal(
+    prepareSpeechText('√n + 1 − 2 = □'),
+    'the square root of n plus 1 minus 2 equals box',
+  );
+  assert.equal(prepareSpeechText('x => 3'), 'x to 3');
+  assert.equal(
+    normalizeTranscript('√n + 1 − 2 = □'),
+    normalizeTranscript('the square root of n plus one minus two equals box'),
+  );
 
   resetServerTtsStateForTests();
   const rateLimited = await handleTts(makePrewarmReq(), {
@@ -600,4 +677,115 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
   }
   const streamingResult = validateWavBase64(btoa(streamingWavBinary));
   assert.deepEqual(streamingResult, { valid: true, durationSeconds: 0.5 });
+});
+
+test('Speech API expands math notation and verifies audio before caching', async () => {
+  resetServerTtsStateForTests();
+  const lesson = makeTestLesson(
+    'Compare 24 < 30. Choose <, =, or >. The area is 12 cm2.',
+  );
+  const kvStore = new Map<string, string>();
+  const speechRequests: {
+    url: string;
+    payload: Record<string, unknown>;
+  }[] = [];
+  const asrTranscript =
+    'Compare 24 is less than 30. Choose less than, equals, or greater than. The area is 12 square centimetres.';
+  const services: TtsServices = {
+    bindings: {
+      OPENAI_API_KEY: 'sk-test',
+      TTS_PREWARM_KEY: 'prewarm-secret',
+      TTS_AUDIO_CACHE: {
+        get: async (key) => kvStore.get(key) ?? null,
+        put: async (key, value) => {
+          kvStore.set(key, value);
+        },
+      },
+    },
+    fetcher: makeSpeechApiFetcher({
+      transcript: asrTranscript,
+      speechRequests,
+    }),
+    getLesson: async () => lesson,
+    now: () => 1000,
+  };
+  const request = () =>
+    new Request('https://example.com/api/tts', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer prewarm-secret',
+        'X-TTS-Verify-Transcript': 'true',
+      },
+      body: JSON.stringify({
+        lessonId: 'L01',
+        contentVersion: '1.0.0',
+        cueId: 'L01-s1-c1',
+        voice: 'marin',
+      }),
+    });
+
+  const response = await handleTts(request(), services);
+  assert.equal(response.status, 200, await response.clone().text());
+  assert.equal(speechRequests.length, 1);
+  assert.equal(speechRequests[0].url, 'https://api.openai.com/v1/audio/speech');
+  assert.deepEqual(
+    {
+      model: speechRequests[0].payload.model,
+      voice: speechRequests[0].payload.voice,
+      input: speechRequests[0].payload.input,
+      response_format: speechRequests[0].payload.response_format,
+      speed: speechRequests[0].payload.speed,
+    },
+    {
+      model: 'gpt-4o-mini-tts',
+      voice: 'marin',
+      input: prepareSpeechText(lesson.cues[0].text),
+      response_format: 'wav',
+      speed: 1,
+    },
+  );
+  assert.match(
+    String(speechRequests[0].payload.instructions),
+    /British English/,
+  );
+  assert.match(String(speechRequests[0].payload.instructions), /verbatim/);
+  const result = (await response.json()) as {
+    model: string;
+    voiceName: string;
+    transcript: string;
+    durationMs: number;
+    cached: boolean;
+    audioBase64: string;
+  };
+  assert.equal(result.model, 'gpt-4o-mini-tts');
+  assert.equal(result.voiceName, 'marin');
+  assert.equal(result.transcript, asrTranscript);
+  assert.equal(result.durationMs, 1000);
+  assert.equal(result.cached, false);
+  assert.equal(analyzeWavQuality(result.audioBase64).valid, true);
+  assert.equal(kvStore.size, 1);
+
+  resetServerTtsStateForTests();
+  const publicHit = await handleTts(
+    new Request('https://example.com/api/tts', {
+      method: 'POST',
+      body: JSON.stringify({
+        lessonId: 'L01',
+        contentVersion: '1.0.0',
+        cueId: 'L01-s1-c1',
+        voice: 'marin',
+      }),
+    }),
+    {
+      ...services,
+      bindings: {
+        ...services.bindings,
+        OPENAI_API_KEY: undefined,
+        TTS_PREWARM_KEY: undefined,
+      },
+    },
+  );
+  assert.equal(publicHit.status, 200);
+  assert.equal(((await publicHit.json()) as { cached: boolean }).cached, true);
+  assert.equal(speechRequests.length, 1);
 });

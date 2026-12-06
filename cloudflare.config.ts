@@ -8,7 +8,7 @@ export default defineConfig({
     entrypoint: '@tanstack/react-start/server-entry',
     env: {
       OPENAI_API_KEY: bindings.secret(),
-      OPENAI_AUDIO_MODEL: bindings.text('gpt-realtime-2.1-mini'),
+      OPENAI_AUDIO_MODEL: bindings.text('gpt-4o-mini-tts'),
       TTS_PREWARM_KEY: bindings.secret(),
       TTS_AUDIO_CACHE: bindings.kv({}),
     },

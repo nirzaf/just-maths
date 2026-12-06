@@ -19,13 +19,15 @@ bun run curriculum:generate
 bun run dev
 ```
 
-Prepared narration uses OpenAI Realtime with `gpt-realtime-2.1-mini` and the `marin` voice in British English. Set `OPENAI_AUDIO_MODEL` to another compatible Realtime model when needed. The server checks the generated transcript against each authored cue; the full-curriculum prewarm command also independently transcribes every WAV before caching it. Cues are SHA-256 keyed in Cloudflare KV (`TTS_AUDIO_CACHE`). Keep `OPENAI_API_KEY` and `TTS_PREWARM_KEY` as Cloudflare Worker secrets. Public requests never call OpenAI on a cache miss and return structured HTTP 503 `NOT_PREPARED`, allowing the player to fall back to browser speech.
+Prepared narration defaults to OpenAI's Speech API model `gpt-4o-mini-tts` with the `marin` voice and British English teacher delivery. The server expands mathematical symbols and compact unit notation before synthesis, then checks every generated WAV with `gpt-transcribe` against the authored cue before caching it. Set `OPENAI_AUDIO_MODEL` to a supported OpenAI Speech API model, or to a compatible Realtime model if that model passes the same strict transcript check. The current Speech API model is scheduled to shut down on 6 January 2027; cached curriculum audio is retained in Cloudflare KV for 365 days while a replacement is validated. See the [OpenAI TTS guide](https://developers.openai.com/api/docs/guides/text-to-speech).
+
+Cues use SHA-256 keys in Cloudflare KV (`TTS_AUDIO_CACHE`). Keep `OPENAI_API_KEY` and `TTS_PREWARM_KEY` as Cloudflare Worker secrets. Public requests never call OpenAI on a cache miss and return structured HTTP 503 `NOT_PREPARED`, allowing the player to fall back to browser speech.
 
 To prepare and independently verify the complete curriculum, start the app and run:
 
 ```sh
 TTS_ENDPOINT_URL="https://<worker-host>/api/tts" \
-OPENAI_AUDIO_MODEL="gpt-realtime-2.1-mini" \
+OPENAI_AUDIO_MODEL="gpt-4o-mini-tts" \
 TTS_PREWARM_KEY="<operator-secret>" \
 bun run tts:prewarm --execute --max-cues 887 --concurrency 3
 ```

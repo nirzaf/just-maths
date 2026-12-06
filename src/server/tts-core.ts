@@ -10,6 +10,21 @@ import type {
   VoiceName,
 } from '../../lib/curriculum/types';
 
+const SPEECH_API_VOICES = new Set<VoiceName>([
+  'alloy',
+  'ash',
+  'ballad',
+  'coral',
+  'echo',
+  'fable',
+  'nova',
+  'onyx',
+  'sage',
+  'shimmer',
+  'marin',
+  'verse',
+  'cedar',
+]);
 const REALTIME_VOICES = new Set<VoiceName>([
   'alloy',
   'ash',
@@ -22,24 +37,26 @@ const REALTIME_VOICES = new Set<VoiceName>([
   'marin',
   'cedar',
 ]);
+const SPEECH_API_MODELS = new Set([
+  'gpt-4o-mini-tts',
+  'gpt-4o-mini-tts-2025-12-15',
+]);
 const MAX_BODY_BYTES = 2048;
 const MAX_WAV_BYTES = 6 * 1024 * 1024;
 const PROVIDER_TIMEOUT_MS = 60_000;
 const MAX_CONCURRENT_PROVIDER_CALLS = 3;
-const KV_TTL_SECONDS = 30 * 24 * 60 * 60;
+const KV_TTL_SECONDS = 365 * 24 * 60 * 60;
 const MAX_MEM_ENTRIES = 16;
 const MAX_MEM_BYTES = 32 * 1024 * 1024;
-const DEFAULT_AUDIO_MODEL = 'gpt-realtime-2.1-mini' as const;
+const DEFAULT_AUDIO_MODEL = 'gpt-4o-mini-tts' as const;
 const AUDIO_FORMAT = 'audio/pcm';
 const REALTIME_SAMPLE_RATE = 24_000;
 const AUDIO_LOCALE = 'en-GB';
 
 const STYLE_BY_TONE: Readonly<Record<TimelineCue['style'], string>> = {
-  warm: 'Warm, encouraging primary school mathematics teacher explaining clearly to Grade 5 students.',
-  precise:
-    'Calm, precise primary mathematics teacher articulating steps and numbers clearly.',
-  reflective:
-    'Thoughtful, supportive mathematics teacher summarising key ideas and highlighting common mistakes.',
+  warm: 'Warm, encouraging delivery.',
+  precise: 'Calm, precise delivery.',
+  reflective: 'Thoughtful, supportive delivery.',
 };
 
 interface CachedAudio {
@@ -217,7 +234,7 @@ function validateTtsRequestBody(raw: unknown): TtsRequest | null {
     typeof obj.cueId !== 'string' ||
     !obj.cueId.trim() ||
     typeof obj.voice !== 'string' ||
-    !REALTIME_VOICES.has(obj.voice as VoiceName)
+    !SPEECH_API_VOICES.has(obj.voice as VoiceName)
   ) {
     return null;
   }
@@ -240,6 +257,64 @@ function constantTimeEqual(a: string, b: string): boolean {
 
 export function normalizeTranscript(text: string): string {
   return canonicalizeMathSpeech(text);
+}
+
+export function prepareSpeechText(text: string): string {
+  return text
+    .replace(/→|->|=>/g, ' to ')
+    .replace(
+      /([0-9][0-9,]*(?:\.[0-9]+)?|[a-z])\s*<=\s*([0-9][0-9,]*(?:\.[0-9]+)?|[a-z])/gi,
+      '$1 is less than or equal to $2',
+    )
+    .replace(
+      /([0-9][0-9,]*(?:\.[0-9]+)?|[a-z])\s*>=\s*([0-9][0-9,]*(?:\.[0-9]+)?|[a-z])/gi,
+      '$1 is greater than or equal to $2',
+    )
+    .replace(
+      /([0-9][0-9,]*(?:\.[0-9]+)?|[a-z])\s*<\s*([0-9][0-9,]*(?:\.[0-9]+)?|[a-z])/gi,
+      '$1 is less than $2',
+    )
+    .replace(
+      /([0-9][0-9,]*(?:\.[0-9]+)?|[a-z])\s*>\s*([0-9][0-9,]*(?:\.[0-9]+)?|[a-z])/gi,
+      '$1 is greater than $2',
+    )
+    .replace(/≤|<=/g, ' less than or equal to ')
+    .replace(/≥|>=/g, ' greater than or equal to ')
+    .replace(/≠/g, ' not equal to ')
+    .replace(/≈/g, ' approximately equal to ')
+    .replace(/</g, ' less than ')
+    .replace(/>/g, ' greater than ')
+    .replace(/×|\*/g, ' times ')
+    .replace(/÷/g, ' divided by ')
+    .replace(/\+/g, ' plus ')
+    .replace(/√\s*([a-zA-Z0-9]+)/g, 'the square root of $1')
+    .replace(/□/g, ' box ')
+    .replace(/−/g, ' minus ')
+    .replace(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*-\s*(?=[0-9])/g, '$1 minus ')
+    .replace(/\(\s*-\s*(?=[0-9])/g, '(negative ')
+    .replace(/\(\s*-\s*\)/g, '(minus)')
+    .replace(/=/g, ' equals ')
+    .replace(/%/g, ' per cent ')
+    .replace(/\bcm\s*(?:²|2)\b/gi, 'square centimetres')
+    .replace(/\bm\s*(?:²|2)\b/gi, 'square metres')
+    .replace(/\bcm\s*(?:³|3)\b/gi, 'cubic centimetres')
+    .replace(/\bm\s*(?:³|3)\b/gi, 'cubic metres')
+    .replace(/\bkm\b/gi, 'kilometres')
+    .replace(/\bcm\b/gi, 'centimetres')
+    .replace(/\bmm\b/gi, 'millimetres')
+    .replace(/\bm\b/gi, 'metres')
+    .replace(/\bkg\b/gi, 'kilograms')
+    .replace(/\bml\b/gi, 'millilitres')
+    .replace(/\bg\b/gi, 'grams')
+    .replace(/\bl\b/gi, 'litres')
+    .replace(/\bmin\b/gi, 'minutes')
+    .replace(/\bhrs?\b/gi, 'hours')
+    .replace(/\bsecs?\b/gi, 'seconds')
+    .replace(/°\s*c\b/gi, ' degrees Celsius ')
+    .replace(/°/g, ' degrees ')
+    .replace(/\s+([,.!?;:])/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 const SMALL_NUMBER_WORDS = [
@@ -299,6 +374,14 @@ function integerToBritishWords(value: number): string {
     const joiner = remainder < 100 ? ' and ' : ' ';
     return `${head}${joiner}${integerToBritishWords(remainder)}`;
   }
+  if (value < 1_000_000_000) {
+    const millions = Math.floor(value / 1_000_000);
+    const remainder = value % 1_000_000;
+    const head = integerToBritishWords(millions) + ' million';
+    if (!remainder) return head;
+    const joiner = remainder < 100 ? ' and ' : ' ';
+    return head + joiner + integerToBritishWords(remainder);
+  }
   return String(value);
 }
 
@@ -308,7 +391,7 @@ function normalizeNumericTokens(text: string): string {
     if (ungrouped.includes('.')) {
       const [whole, decimal] = ungrouped.split('.');
       const wholeValue = Number(whole);
-      if (!Number.isSafeInteger(wholeValue) || wholeValue >= 1_000_000) {
+      if (!Number.isSafeInteger(wholeValue) || wholeValue >= 1_000_000_000) {
         return ungrouped;
       }
       return `${integerToBritishWords(wholeValue)} point ${[...decimal]
@@ -316,60 +399,181 @@ function normalizeNumericTokens(text: string): string {
         .join(' ')}`;
     }
     const value = Number(ungrouped);
-    return Number.isSafeInteger(value) && value < 1_000_000
+    return Number.isSafeInteger(value) && value < 1_000_000_000
       ? integerToBritishWords(value)
       : ungrouped;
   });
 }
 
+function fractionToBritishWords(
+  numerator: number,
+  denominator: number,
+): string {
+  return (
+    integerToBritishWords(numerator) +
+    ' over ' +
+    integerToBritishWords(denominator)
+  );
+}
+
+const FRACTION_WORD_DENOMINATORS: Readonly<Record<string, number>> = {
+  half: 2,
+  halves: 2,
+  third: 3,
+  thirds: 3,
+  quarter: 4,
+  quarters: 4,
+  fourth: 4,
+  fourths: 4,
+  fifth: 5,
+  fifths: 5,
+  sixth: 6,
+  sixths: 6,
+  seventh: 7,
+  sevenths: 7,
+  eighth: 8,
+  eighths: 8,
+  ninth: 9,
+  ninths: 9,
+  tenth: 10,
+  tenths: 10,
+  eleventh: 11,
+  elevenths: 11,
+  twelfth: 12,
+  twelfths: 12,
+  sixteenth: 16,
+  sixteenths: 16,
+  twentieth: 20,
+  twentieths: 20,
+  hundredth: 100,
+  hundredths: 100,
+};
+const NUMBER_WORD_VALUES = new Map<string, number>(
+  SMALL_NUMBER_WORDS.map((word, value) => [word, value]),
+);
+TENS_WORDS.forEach((word, index) => {
+  if (word) NUMBER_WORD_VALUES.set(word, index * 10);
+});
+const NUMBER_WORD_PATTERN = Array.from(NUMBER_WORD_VALUES.keys())
+  .sort((a, b) => b.length - a.length)
+  .join('|');
+
+function parseNumberWordPhrase(phrase: string): number | null {
+  let words = phrase.toLowerCase().replace(/-/g, ' ').split(/\s+/);
+  if (
+    words.includes('and') &&
+    !words.some((word) => ['hundred', 'thousand', 'million'].includes(word))
+  ) {
+    words = words.slice(words.lastIndexOf('and') + 1);
+  }
+  let total = 0;
+  let current = 0;
+  for (const word of words) {
+    if (word === 'and') continue;
+    if (word === 'a') {
+      current += 1;
+    } else if (NUMBER_WORD_VALUES.has(word)) {
+      current += NUMBER_WORD_VALUES.get(word) ?? 0;
+    } else if (word === 'hundred') {
+      current = Math.max(1, current) * 100;
+    } else if (word === 'thousand') {
+      total += Math.max(1, current) * 1_000;
+      current = 0;
+    } else if (word === 'million') {
+      total += Math.max(1, current) * 1_000_000;
+      current = 0;
+    } else {
+      return null;
+    }
+  }
+  return total + current;
+}
+
+function normalizeSpokenFractionWords(text: string): string {
+  const numberPhrase =
+    '(?:' +
+    NUMBER_WORD_PATTERN +
+    '|a|hundred|thousand|million)(?:[ -]+(?:' +
+    NUMBER_WORD_PATTERN +
+    '|a|and|hundred|thousand|million)){0,5}';
+  const fractionWords = Object.keys(FRACTION_WORD_DENOMINATORS)
+    .sort((a, b) => b.length - a.length)
+    .join('|');
+  const pattern = new RegExp(
+    '\\b(' + numberPhrase + ')\\s+(' + fractionWords + ')\\b',
+    'gi',
+  );
+  return text.replace(
+    pattern,
+    (match, numeratorPhrase: string, denominatorWord: string) => {
+      const denominator =
+        FRACTION_WORD_DENOMINATORS[denominatorWord.toLowerCase()];
+      const parts = numeratorPhrase.split(/\s+and\s+/);
+      if (
+        parts.length > 1 &&
+        !/\b(?:hundred|thousand|million)\b/.test(numeratorPhrase)
+      ) {
+        const whole = parseNumberWordPhrase(parts.slice(0, -1).join(' '));
+        const numerator = parseNumberWordPhrase(parts[parts.length - 1]);
+        if (whole !== null && numerator !== null) {
+          return (
+            integerToBritishWords(whole) +
+            ' and ' +
+            fractionToBritishWords(numerator, denominator)
+          );
+        }
+      }
+      const numerator = parseNumberWordPhrase(numeratorPhrase);
+      return numerator === null
+        ? match
+        : fractionToBritishWords(numerator, denominator);
+    },
+  );
+}
+
+function normalizeFractionTokens(text: string): string {
+  return text
+    .replace(
+      /\b(\d+)\s+(\d+)\s*[/⁄]\s*(\d+)\b/g,
+      (
+        _match,
+        wholeText: string,
+        numeratorText: string,
+        denominatorText: string,
+      ) =>
+        integerToBritishWords(Number(wholeText)) +
+        ' and ' +
+        fractionToBritishWords(Number(numeratorText), Number(denominatorText)),
+    )
+    .replace(
+      /\b(\d+)\s*[/⁄]\s*(\d+)\b/g,
+      (_match, numeratorText: string, denominatorText: string) =>
+        fractionToBritishWords(Number(numeratorText), Number(denominatorText)),
+    );
+}
+
 function canonicalizeMathSpeech(text: string): string {
+  const expanded = prepareSpeechText(text.normalize('NFKC').toLowerCase())
+    .replace(/\btravelers\b/g, 'travellers')
+    .replace(/\bcentimeters squared\b/g, 'square centimetres')
+    .replace(/\bmeters squared\b/g, 'square metres')
+    .replace(/\bcentimetres squared\b/g, 'square centimetres')
+    .replace(/\bmetres squared\b/g, 'square metres')
+    .replace(/\bkilometers?\b/g, 'kilometres')
+    .replace(/\bcentimeters?\b/g, 'centimetres')
+    .replace(/\bmillimeters?\b/g, 'millimetres')
+    .replace(/\bmeters?\b/g, 'metres')
+    .replace(/\bmilliliters?\b/g, 'millilitres')
+    .replace(/\bliters?\b/g, 'litres')
+    .replace(/\bpercents?\b/g, 'per cent')
+    .replace(/\bpercentages?\b/g, 'per cent')
+    .replace(/\bequal to\b/g, 'equals')
+    .replace(/[^\p{L}\p{N}\s,./⁄]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
   return normalizeNumericTokens(
-    text
-      .normalize('NFKC')
-      .toLowerCase()
-      .replace(/\btravelers\b/g, 'travellers')
-      .replace(/(\d[\d,]*)\s*[/⁄]\s*(\d[\d,]*)/g, '$1 over $2')
-      .replace(/\bcm\s*(?:²|2)\b/g, ' square centimetres ')
-      .replace(/\bm\s*(?:²|2)\b/g, ' square metres ')
-      .replace(/\bcm\s*(?:³|3)\b/g, ' cubic centimetres ')
-      .replace(/\bm\s*(?:³|3)\b/g, ' cubic metres ')
-      .replace(/°\s*c\b/g, ' degrees celsius ')
-      .replace(/°/g, ' degrees ')
-      .replace(/\bkm\b/g, ' kilometres ')
-      .replace(/\bcm\b/g, ' centimetres ')
-      .replace(/\bmm\b/g, ' millimetres ')
-      .replace(/\bm\b/g, ' metres ')
-      .replace(/\bkg\b/g, ' kilograms ')
-      .replace(/\bml\b/g, ' millilitres ')
-      .replace(/\bg\b/g, ' grams ')
-      .replace(/\bl\b/g, ' litres ')
-      .replace(/\bmin\b/g, ' minutes ')
-      .replace(/\bhrs?\b/g, ' hours ')
-      .replace(/\bsecs?\b/g, ' seconds ')
-      .replace(/\bkilometers?\b/g, ' kilometres ')
-      .replace(/\bcentimeters?\b/g, ' centimetres ')
-      .replace(/\bmillimeters?\b/g, ' millimetres ')
-      .replace(/\bmeters?\b/g, ' metres ')
-      .replace(/\bkilograms?\b/g, ' kilograms ')
-      .replace(/\bmilliliters?\b/g, ' millilitres ')
-      .replace(/\bliters?\b/g, ' litres ')
-      .replace(/%/g, ' per cent ')
-      .replace(/≥|>=/g, ' is greater than or equal to ')
-      .replace(/≤|<=/g, ' is less than or equal to ')
-      .replace(/≠/g, ' is not equal to ')
-      .replace(/≈/g, ' is approximately equal to ')
-      .replace(/×|\*/g, ' times ')
-      .replace(/÷/g, ' divided by ')
-      .replace(/=/g, ' equals ')
-      .replace(/→|->|=>/g, ' to ')
-      .replace(/[<>]/g, (symbol) =>
-        symbol === '<' ? ' is less than ' : ' is greater than ',
-      )
-      .replace(/[−–—]/g, ' minus ')
-      .replace(/\bminus\s+(?=\d)/g, 'minus ')
-      .replace(/[^\p{L}\p{N}\s,.]/gu, ' ')
-      .replace(/\s+/g, ' ')
-      .trim(),
+    normalizeSpokenFractionWords(normalizeFractionTokens(expanded)),
   )
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .replace(/\s+/g, ' ')
@@ -396,9 +600,9 @@ interface RealtimeEvent {
   error?: { code?: unknown; message?: unknown };
 }
 
-class RealtimeRateLimitError extends Error {
+class OpenAiRateLimitError extends Error {
   constructor(readonly retryAfterSeconds: number) {
-    super('Realtime API rate limit reached');
+    super('OpenAI audio API rate limit reached');
   }
 }
 
@@ -406,6 +610,67 @@ class AudioTranscriptMismatchError extends Error {
   constructor(readonly transcript: string) {
     super('Independent transcription did not match the authored cue.');
   }
+}
+
+function bytesToBase64(bytes: Uint8Array): string {
+  let binary = '';
+  const sliceSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += sliceSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + sliceSize));
+  }
+  return btoa(binary);
+}
+
+async function requestSpeechApiAudio(
+  services: TtsServices,
+  args: {
+    apiKey: string;
+    model: string;
+    voice: VoiceName;
+    text: string;
+    instructions: string;
+    signal: AbortSignal;
+  },
+): Promise<{ audioBase64: string; transcript: string }> {
+  const upstream = await services.fetcher(
+    'https://api.openai.com/v1/audio/speech',
+    {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + args.apiKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: args.model,
+        voice: args.voice,
+        input: args.text,
+        instructions: args.instructions,
+        response_format: 'wav',
+        speed: 1,
+      }),
+      signal: args.signal,
+    },
+  );
+
+  if (upstream.status === 429) {
+    throw new OpenAiRateLimitError(
+      parseRetryAfterSeconds(
+        upstream.headers.get('Retry-After'),
+        services.now(),
+      ),
+    );
+  }
+  if (!upstream.ok) {
+    throw new Error(
+      'OpenAI Speech API rejected narration (' + upstream.status + ').',
+    );
+  }
+
+  const bytes = new Uint8Array(await upstream.arrayBuffer());
+  if (bytes.length === 0 || bytes.length > MAX_WAV_BYTES) {
+    throw new Error('OpenAI Speech API returned an unsupported WAV size.');
+  }
+  return { audioBase64: bytesToBase64(bytes), transcript: '' };
 }
 
 function pcm16ToWavBase64(chunks: readonly Uint8Array[]): string {
@@ -472,7 +737,7 @@ async function requestRealtimeAudio(
   );
 
   if (upstream.status === 429) {
-    throw new RealtimeRateLimitError(
+    throw new OpenAiRateLimitError(
       parseRetryAfterSeconds(
         upstream.headers.get('Retry-After'),
         services.now(),
@@ -607,7 +872,7 @@ async function requestRealtimeAudio(
       if (event.type === 'error') {
         const code = String(event.error?.code ?? '');
         if (code.includes('rate_limit')) {
-          finish(new RealtimeRateLimitError(5));
+          finish(new OpenAiRateLimitError(5));
         } else {
           finish(
             new Error(
@@ -679,7 +944,7 @@ async function transcribeNarrationAudio(
     },
   );
   if (upstream.status === 429) {
-    throw new RealtimeRateLimitError(
+    throw new OpenAiRateLimitError(
       parseRetryAfterSeconds(
         upstream.headers.get('Retry-After'),
         services.now(),
@@ -704,7 +969,7 @@ async function verifyNarrationTranscript(
     authoredText: string;
     signal: AbortSignal;
   },
-): Promise<void> {
+): Promise<string> {
   const transcript = await transcribeNarrationAudio(
     services,
     args.apiKey,
@@ -716,6 +981,7 @@ async function verifyNarrationTranscript(
   ) {
     throw new AudioTranscriptMismatchError(transcript);
   }
+  return transcript;
 }
 
 async function verifyCachedNarrationOrRespond(
@@ -733,7 +999,7 @@ async function verifyCachedNarrationOrRespond(
     });
     return null;
   } catch (error) {
-    if (error instanceof RealtimeRateLimitError) {
+    if (error instanceof OpenAiRateLimitError) {
       return failureResponse(
         429,
         'RATE_LIMITED',
@@ -1089,29 +1355,42 @@ export async function handleTts(
 
   const model: string =
     services.bindings.OPENAI_AUDIO_MODEL?.trim() || DEFAULT_AUDIO_MODEL;
-  if (!/^gpt-realtime(?:-[a-zA-Z0-9][a-zA-Z0-9._-]{0,63})?$/.test(model)) {
+  const isRealtimeModel =
+    /^gpt-realtime(?:-[a-zA-Z0-9][a-zA-Z0-9._-]{0,63})?$/.test(model);
+  const isSpeechApiModel = SPEECH_API_MODELS.has(model);
+  if (!isRealtimeModel && !isSpeechApiModel) {
     return failureResponse(
       503,
       'UPSTREAM_FAILURE',
-      'OPENAI_AUDIO_MODEL must name a compatible OpenAI Realtime audio model.',
+      'OPENAI_AUDIO_MODEL must name a supported OpenAI Speech or Realtime audio model.',
+    );
+  }
+  if (isRealtimeModel && !REALTIME_VOICES.has(req.voice)) {
+    return failureResponse(
+      400,
+      'BAD_REQUEST',
+      'The selected voice is not supported by the configured Realtime model.',
     );
   }
   const styleInstruction = STYLE_BY_TONE[cue.style];
   const contentHash = await sha256HexAsync(
     JSON.stringify({
-      provider: 'openai-realtime-v1',
+      provider: isRealtimeModel
+        ? 'openai-realtime-v1'
+        : 'openai-audio-speech-v1',
       model,
       voice: req.voice,
       locale: AUDIO_LOCALE,
-      format: AUDIO_FORMAT,
+      format: isRealtimeModel ? AUDIO_FORMAT : 'audio/wav',
       lessonId: req.lessonId,
       contentVersion: req.contentVersion,
       cueId: req.cueId,
       text: cue.text,
+      speechText: prepareSpeechText(cue.text),
       style: styleInstruction,
     }),
   );
-  const cacheKey = `tts:v4:${contentHash}`;
+  const cacheKey = 'tts:v5:' + contentHash;
   const apiKey = services.bindings.OPENAI_API_KEY?.trim() ?? '';
   const verifyAudioTranscript =
     isPrewarm &&
@@ -1195,23 +1474,25 @@ export async function handleTts(
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), PROVIDER_TIMEOUT_MS);
     const instructions = [
-      'You are a professional, warm and clear primary mathematics teacher for children aged 10 to 11.',
-      'Speak with natural British English pronunciation at a measured teaching pace.',
-      'Read the supplied lesson script exactly once, word for word and in the same order.',
-      'Do not answer questions in the script. Do not paraphrase, add, remove, explain, greet, or comment.',
-      'Pronounce mathematical expressions, fractions, decimals, percentages, equations, and measurement units clearly and accurately.',
+      'Professional British English primary mathematics teacher for children aged 10 to 11.',
+      'Calm, warm, clear and measured delivery.',
+      'Read the input verbatim, once, with no added or omitted words.',
+      'Pronounce mathematical expressions, fractions, decimals, percentages, equations, and measurement units accurately.',
       styleInstruction,
     ].join(' ');
 
     try {
-      const audio = await requestRealtimeAudio(services, {
+      const audioArgs = {
         apiKey,
         model,
         voice: req.voice,
-        text: cue.text,
+        text: isRealtimeModel ? cue.text : prepareSpeechText(cue.text),
         instructions,
         signal: controller.signal,
-      });
+      };
+      const audio = isRealtimeModel
+        ? await requestRealtimeAudio(services, audioArgs)
+        : await requestSpeechApiAudio(services, audioArgs);
 
       const wavCheck = validateWavBase64(audio.audioBase64);
       if (!wavCheck.valid) {
@@ -1231,8 +1512,10 @@ export async function handleTts(
       }
 
       if (
-        !audio.transcript.trim() ||
-        normalizeTranscript(audio.transcript) !== normalizeTranscript(cue.text)
+        isRealtimeModel &&
+        (!audio.transcript.trim() ||
+          normalizeTranscript(audio.transcript) !==
+            normalizeTranscript(cue.text))
       ) {
         return failureResponse(
           502,
@@ -1241,25 +1524,22 @@ export async function handleTts(
         );
       }
 
-      if (verifyAudioTranscript) {
-        await verifyNarrationTranscript(services, {
-          apiKey,
-          audioBase64: audio.audioBase64,
-          authoredText: cue.text,
-          signal: controller.signal,
-        });
-      }
+      const verifiedTranscript = await verifyNarrationTranscript(services, {
+        apiKey,
+        audioBase64: audio.audioBase64,
+        authoredText: cue.text,
+        signal: controller.signal,
+      });
 
       const generated: CachedAudio = {
         audioBase64: audio.audioBase64,
-        transcript: audio.transcript,
+        transcript: verifiedTranscript,
         durationMs: Math.round((wavCheck.durationSeconds ?? 0) * 1000),
         voiceName: req.voice,
         model,
         contentHash,
         byteLength: audio.audioBase64.length,
       };
-      rememberInMemory(cacheKey, generated);
       try {
         await services.bindings.TTS_AUDIO_CACHE.put(
           cacheKey,
@@ -1269,8 +1549,13 @@ export async function handleTts(
           },
         );
       } catch {
-        // Memory cache retains valid audio even if KV write fails during prewarm
+        return failureResponse(
+          503,
+          'UPSTREAM_FAILURE',
+          'Prepared narration could not be stored in Cloudflare KV.',
+        );
       }
+      rememberInMemory(cacheKey, generated);
 
       return successResponse(generated, false);
     } catch (error) {
@@ -1284,7 +1569,7 @@ export async function handleTts(
           detail.slice(0, 200),
         );
       }
-      if (error instanceof RealtimeRateLimitError) {
+      if (error instanceof OpenAiRateLimitError) {
         return failureResponse(
           429,
           'RATE_LIMITED',

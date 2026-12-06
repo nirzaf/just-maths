@@ -51,19 +51,25 @@
 ## Audio model alignment note — 6 December 2026
 
 - The initial attachment requested `gpt-audio-1.5` through Chat Completions.
-  Official documentation was rechecked before release. The scripted
-  Text-to-speech guide now directs new integrations to `gpt-realtime-2.1-mini`
-  because the Speech API model `gpt-4o-mini-tts` is scheduled to shut down on
-  6 January 2027. The Realtime conversations guide documents the `marin` voice.
-- A live exact-script narration check with `gpt-audio-1.5` produced additional
-  explanatory speech, so it was rejected for cue-by-cue narration. The
-  implementation uses the GA Realtime WebSocket API with
-  `gpt-realtime-2.1-mini`, `marin`, British English teacher instructions, and
-  PCM audio wrapped as WAV. `OPENAI_AUDIO_MODEL` is configurable and accepts
-  compatible Realtime model IDs.
+  Official documentation confirms that the Speech API accepts `gpt-4o-mini-tts`
+  with `marin` and WAV output. It also schedules this TTS model to shut down on
+  6 January 2027 and recommends Realtime for new integrations.
+- Live exact-script checks of `gpt-audio-1.5` and `gpt-realtime-2.1-mini`
+  added explanatory speech or changed mathematical symbols, so neither was
+  accepted as the default for scripted curriculum narration. Live Speech API
+  checks with `gpt-4o-mini-tts` and `marin` passed after mathematical notation
+  was expanded deterministically and a concise verbatim-reading instruction
+  was used. Because Speech API audio is not self-transcribing, every generated
+  cue is independently checked with `gpt-transcribe` before caching.
+- `OPENAI_AUDIO_MODEL` is configurable for documented Speech API models or
+  compatible Realtime model IDs. Realtime audio remains subject to strict
+  transcript rejection. KV retains prepared audio for 365 days so the current
+  curriculum remains playable beyond the TTS model's shutdown; future cue
+  changes require a compatible replacement model or regenerate before shutdown.
 - References: [OpenAI Text-to-speech guide](https://developers.openai.com/api/docs/guides/text-to-speech),
-  [Realtime conversations](https://developers.openai.com/api/docs/guides/realtime-conversations),
-  and [gpt-realtime-2.1-mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini).
+  [OpenAI Speech API reference](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create),
+  [OpenAI Realtime conversations](https://developers.openai.com/api/docs/guides/realtime-conversations),
+  and [Cloudflare KV write API](https://developers.cloudflare.com/kv/api/write-key-value-pairs/).
 
 ## TASK-003 — Implement exact rationals and response parsing
 
@@ -80,16 +86,16 @@
 
 ## User-requested narration update — 6 December 2026
 
-- `OPENAI_AUDIO_MODEL` defaults to `gpt-realtime-2.1-mini`. Realtime audio
-  output supports `marin`; the server supplies `en-GB` pronunciation guidance,
-  a professional primary mathematics teacher style, and instructions to read
-  only the authored cue. Returned speech transcripts must match the authored
-  script after math-aware normalization. Prewarm verification additionally
-  checks every WAV with `gpt-transcribe` before it can enter KV.
+- `OPENAI_AUDIO_MODEL` defaults to `gpt-4o-mini-tts` and `marin`. The service
+  supplies British English primary mathematics teacher delivery and reads the
+  authored cue verbatim. Math operators and compact units are expanded before
+  synthesis; each generated WAV must pass an independent `gpt-transcribe`
+  check before it can enter KV.
 - Narration uses SHA-256 keys that include model, voice, locale, lesson version,
   cue, script and style. The service includes Cloudflare KV and isolate LRU
   caches, request deduplication, bounded concurrent provider calls, 429
-  `Retry-After` handling, WAV structure and signal-quality checks, and a
+  `Retry-After` handling, 365-day KV retention, WAV structure and signal-quality
+  checks, and a
   browser-speech fallback for unprepared cues.
 - Timeline splitting preserves one cue's measured audio duration across scene
   boundaries, and narrated exports schedule a split cue once. Playback supports

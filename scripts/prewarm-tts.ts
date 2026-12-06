@@ -11,13 +11,16 @@ import {
   validateWavBase64,
 } from '../src/server/tts-core';
 
-const DEFAULT_AUDIO_MODEL = 'gpt-realtime-2.1-mini';
-const REALTIME_VOICES = new Set<VoiceName>([
+const DEFAULT_AUDIO_MODEL = 'gpt-4o-mini-tts';
+const SPEECH_API_VOICES = new Set<VoiceName>([
   'alloy',
   'ash',
   'ballad',
   'coral',
   'echo',
+  'fable',
+  'nova',
+  'onyx',
   'sage',
   'shimmer',
   'verse',
@@ -204,9 +207,9 @@ async function main() {
   if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 3) {
     throw new Error('--concurrency must be an integer from 1 to 3');
   }
-  if (!REALTIME_VOICES.has(voice)) {
+  if (!SPEECH_API_VOICES.has(voice)) {
     throw new Error(
-      `Voice ${voice} is not supported by the OpenAI Realtime API.`,
+      `Voice ${voice} is not supported by the OpenAI Speech API.`,
     );
   }
 
@@ -251,7 +254,9 @@ async function main() {
         await prepareCue(cue, endpoint, secret, configuredModel);
         completed += 1;
       } catch (error) {
-        failures.push(error instanceof Error ? error.message : String(error));
+        const message = error instanceof Error ? error.message : String(error);
+        failures.push(message);
+        console.error(`Rejected ${cue.lessonId}/${cue.cueId}: ${message}`);
       }
       processed += 1;
       if (processed % 25 === 0) {
