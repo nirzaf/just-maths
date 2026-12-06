@@ -677,7 +677,10 @@ async function transcribeNarrationAudio(
   );
   if (upstream.status === 429) {
     throw new RealtimeRateLimitError(
-      parseRetryAfterSeconds(upstream.headers.get('Retry-After'), services.now()),
+      parseRetryAfterSeconds(
+        upstream.headers.get('Retry-After'),
+        services.now(),
+      ),
     );
   }
   if (!upstream.ok) {
@@ -705,7 +708,9 @@ async function verifyNarrationTranscript(
     args.audioBase64,
     args.signal,
   );
-  if (normalizeTranscript(transcript) !== normalizeTranscript(args.authoredText)) {
+  if (
+    normalizeTranscript(transcript) !== normalizeTranscript(args.authoredText)
+  ) {
     throw new AudioTranscriptMismatchError();
   }
 }
@@ -895,7 +900,10 @@ export function analyzeWavQuality(base64: string): {
     const payloadStart = offset + 8;
     if (chunkSize === 0xffffffff) {
       if (chunkId !== 'data' || formatCode === 0) {
-        return { valid: false, reason: `Invalid unknown-size ${chunkId} chunk` };
+        return {
+          valid: false,
+          reason: `Invalid unknown-size ${chunkId} chunk`,
+        };
       }
       dataOffset = payloadStart;
       dataBytes = bytes.length - payloadStart;

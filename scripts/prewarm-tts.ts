@@ -138,6 +138,7 @@ async function prepareCue(
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${secret}`,
+          'X-TTS-Verify-Transcript': 'true',
         },
         body: JSON.stringify({
           lessonId: cue.lessonId,

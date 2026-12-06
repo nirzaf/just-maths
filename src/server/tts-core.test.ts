@@ -169,6 +169,30 @@ function makeRealtimeFetcher(args: {
   }) as typeof fetch;
 }
 
+function makeVerifiedFetcher(args: {
+  audioTranscript: string;
+  asrTranscript: string;
+  transcriptionCalls: string[];
+}): typeof fetch {
+  const realtimeFetcher = makeRealtimeFetcher({
+    transcript: args.audioTranscript,
+  });
+  return (async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (String(input).endsWith('/v1/audio/transcriptions')) {
+      args.transcriptionCalls.push(String(input));
+      assert.equal(
+        new Headers(init?.headers).get('Authorization'),
+        'Bearer sk-test',
+      );
+      const form = init?.body as FormData;
+      assert.equal(form.get('model'), 'gpt-transcribe');
+      assert.equal((form.get('file') as File).type, 'audio/wav');
+      return Response.json({ text: args.asrTranscript });
+    }
+    return realtimeFetcher(input, init);
+  }) as typeof fetch;
+}
+
 test('tts-core validates requests, enforces public no-spend guarantee, deduplicates, and validates WAV', async () => {
   resetServerTtsStateForTests();
   const kvStore = new Map<string, string>();
@@ -270,10 +294,13 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
   assert.equal(modelRequests.length, 0);
 
   // Authorised concurrent prewarm deduplicates to 1 provider call
-  const makePrewarmReq = () =>
+  const makePrewarmReq = (verifyTranscript = false) =>
     new Request('https://example.com/api/tts', {
       method: 'POST',
-      headers: { Authorization: 'Bearer prewarm-secret' },
+      headers: {
+        Authorization: 'Bearer prewarm-secret',
+        ...(verifyTranscript ? { 'X-TTS-Verify-Transcript': 'true' } : {}),
+      },
       body: JSON.stringify({
         lessonId: 'L01',
         contentVersion: '1.0.0',
@@ -457,6 +484,73 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
   });
   assert.equal(silentResponse.status, 502);
   assert.equal(silentCache.size, 0);
+
+  resetServerTtsStateForTests();
+  const verifiedCache = new Map<string, string>();
+  const transcriptionCalls: string[] = [];
+  const verifiedResponse = await handleTts(makePrewarmReq(true), {
+    ...services,
+    bindings: {
+      ...services.bindings,
+      TTS_AUDIO_CACHE: {
+        get: async (k) => verifiedCache.get(k) ?? null,
+        put: async (k, v) => {
+          verifiedCache.set(k, v);
+        },
+      },
+    },
+    fetcher: makeVerifiedFetcher({
+      audioTranscript:
+        'Count three hundred and two thousand and fourteen books.',
+      asrTranscript: 'Count 302,014 books.',
+      transcriptionCalls,
+    }),
+  });
+  assert.equal(verifiedResponse.status, 200);
+  assert.equal(transcriptionCalls.length, 1);
+  assert.equal(verifiedCache.size, 1);
+  const verifiedCacheHit = await handleTts(makePrewarmReq(true), {
+    ...services,
+    bindings: {
+      ...services.bindings,
+      TTS_AUDIO_CACHE: {
+        get: async (k) => verifiedCache.get(k) ?? null,
+        put: async (k, v) => {
+          verifiedCache.set(k, v);
+        },
+      },
+    },
+    fetcher: makeVerifiedFetcher({
+      audioTranscript: '',
+      asrTranscript: 'Count 302,014 books.',
+      transcriptionCalls,
+    }),
+  });
+  assert.equal(verifiedCacheHit.status, 200);
+  assert.equal(transcriptionCalls.length, 2);
+
+  resetServerTtsStateForTests();
+  const mismatchCache = new Map<string, string>();
+  const mismatchCall = await handleTts(makePrewarmReq(true), {
+    ...services,
+    bindings: {
+      ...services.bindings,
+      TTS_AUDIO_CACHE: {
+        get: async (k) => mismatchCache.get(k) ?? null,
+        put: async (k, v) => {
+          mismatchCache.set(k, v);
+        },
+      },
+    },
+    fetcher: makeVerifiedFetcher({
+      audioTranscript:
+        'Count three hundred and two thousand and fourteen books.',
+      asrTranscript: 'Count 302,014 books, and say hello.',
+      transcriptionCalls,
+    }),
+  });
+  assert.equal(mismatchCall.status, 502);
+  assert.equal(mismatchCache.size, 0);
 
   // Math notation can be spoken naturally without being treated as paraphrase.
   assert.equal(
