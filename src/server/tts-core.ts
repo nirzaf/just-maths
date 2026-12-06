@@ -333,6 +333,10 @@ export function prepareSpeechText(text: string): string {
     .replace(/\bformal column addition\b/gi, 'formal column add-ition')
     .replace(/\bmathematical rule\b/gi, 'mathematical rool')
     .replace(
+      /\b(align) denominators\b/gi,
+      (_match, verb: string) => `${verb}, denominators`,
+    )
+    .replace(
       /\bequivalent fractions and simplest form\b/gi,
       'equivalent fractions, AND simplest form',
     )

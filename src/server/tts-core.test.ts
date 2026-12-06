@@ -872,6 +872,16 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     prepareSpeechText('Look at the hundredths column of 4.159.'),
     'Look at the hundred-ths column of four point one five nine.',
   );
+  assert.equal(
+    prepareSpeechText(
+      'Align denominators first — then larger numerators directly mean larger fractions.',
+    ),
+    'Align, denominators first — then larger numerators directly mean larger fractions.',
+  );
+  assert.equal(
+    normalizeTranscript('Align denominators first, then compare.'),
+    normalizeTranscript('Align, denominators first, then compare.'),
+  );
   assert.notEqual(
     normalizeTranscript('equivalent fractions and simplest form'),
     normalizeTranscript('equivalent fractions in simplest form'),
