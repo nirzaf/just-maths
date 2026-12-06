@@ -261,6 +261,10 @@ export function normalizeTranscript(text: string): string {
 
 export function prepareSpeechText(text: string): string {
   const romanProtected = text
+    .replace(
+      /\b([IVXLCDM]{1,10})(\d[\d,]*(?:\.\d+)?)\b/g,
+      '\uE000r$1r\uE001 $2',
+    )
     .replace(/\b([IVXLCDM]{2,10})\b/g, '\uE000r$1r\uE001')
     .replace(
       /\b([IVXLCDM](?:\s+[IVXLCDM]){1,9})\b/gi,
@@ -273,10 +277,13 @@ export function prepareSpeechText(text: string): string {
     .replace(/\.{3,}|…/g, ' and so on ')
     .replace(/\be\.g\.\s*/gi, 'for example ')
     .replace(/\bi\.e\.\s*/gi, 'that is ')
+    .replace(/\bvs\.?\s+/gi, 'versus ')
     .replace(
       /\bdecimal places?\s*\(\s*(thousandths?)\s*\)/gi,
       'decimal places, $1',
     )
+    .replace(/\b([A-Z]{1,3})(\d+)\b/g, '$1 $2')
+    .replace(/\b(\d+)d\b/gi, '$1-dimensional')
     .replace(/\b(\d{1,2}):00\b/g, "$1 o'clock")
     .replace(/\b(\d{1,2}):([0-5]\d)\b/g, '$1 $2')
     .replace(/\b(right)-align\b/gi, (_match, word: string) => `${word}, align`)
@@ -313,6 +320,7 @@ export function prepareSpeechText(text: string): string {
     .replace(/\+/g, ' plus ')
     .replace(/√\s*([a-zA-Z0-9]+)/g, 'the square root of $1')
     .replace(/□/g, ' box ')
+    .replace(/°\s*[−-]\s*(?=[0-9])/g, '° minus ')
     .replace(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*−\s*(?=[0-9])/g, '$1 minus ')
     .replace(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*-\s*(?=[0-9])/g, '$1 minus ')
     .replace(/(^|[\s([{=,:;])−\s*(?=[0-9])/g, '$1 negative ')
@@ -358,14 +366,14 @@ export function prepareSpeechText(text: string): string {
     .replace(/°/g, ' degrees ')
     .replace(/²/g, ' squared ')
     .replace(/³/g, ' cubed ')
-    .replace(/\uE000r([IVXLCDM]{2,10})r\uE001/g, (_match, token: string) =>
+    .replace(/\uE000r([IVXLCDM]{1,10})r\uE001/g, (_match, token: string) =>
       [...token].join(' '),
     )
     .replace(/\s+([,.!?;:])/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 
-  return normalizeFractionTokens(prepared);
+  return normalizeNumericTokens(normalizeFractionTokens(prepared));
 }
 
 const SMALL_NUMBER_WORDS = [
@@ -658,7 +666,9 @@ function normalizeFractionTokens(text: string): string {
 }
 
 function canonicalizeMathSpeech(text: string): string {
-  const expanded = prepareSpeechText(text.normalize('NFKC'))
+  const expanded = prepareSpeechText(
+    text.replace(/²/g, ' squared ').replace(/³/g, ' cubed ').normalize('NFKC'),
+  )
     .toLowerCase()
     .replace(/\btravelers\b/g, 'travellers')
     .replace(/\btraveling\b/g, 'travelling')
@@ -690,7 +700,6 @@ function canonicalizeMathSpeech(text: string): string {
       'check any units before submitting',
     )
     .replace(/\bpercentage equivalence\b/g, 'percentage equivalents')
-    .replace(/\bmathematical role\b/g, 'mathematical rule')
     .replace(
       /\bone twenty[- ]five equals four hundred equals four (?:percent|per cent)\b/g,
       'one over twenty five equals four over one hundred equals four per cent',
@@ -711,12 +720,24 @@ function canonicalizeMathSpeech(text: string): string {
     .replace(/\bmeters squared\b/g, 'square metres')
     .replace(/\bcentimetres squared\b/g, 'square centimetres')
     .replace(/\bmetres squared\b/g, 'square metres')
-    .replace(/\bkilometers?\b/g, 'kilometres')
-    .replace(/\bcentimeters?\b/g, 'centimetres')
-    .replace(/\bmillimeters?\b/g, 'millimetres')
-    .replace(/\bmeters?\b/g, 'metres')
-    .replace(/\bmilliliters?\b/g, 'millilitres')
-    .replace(/\bliters?\b/g, 'litres')
+    .replace(/\bkilometers?\b/g, (word) =>
+      word.endsWith('s') ? 'kilometres' : 'kilometre',
+    )
+    .replace(/\bcentimeters?\b/g, (word) =>
+      word.endsWith('s') ? 'centimetres' : 'centimetre',
+    )
+    .replace(/\bmillimeters?\b/g, (word) =>
+      word.endsWith('s') ? 'millimetres' : 'millimetre',
+    )
+    .replace(/\bmeters?\b/g, (word) =>
+      word.endsWith('s') ? 'metres' : 'metre',
+    )
+    .replace(/\bmilliliters?\b/g, (word) =>
+      word.endsWith('s') ? 'millilitres' : 'millilitre',
+    )
+    .replace(/\bliters?\b/g, (word) =>
+      word.endsWith('s') ? 'litres' : 'litre',
+    )
     .replace(/\bpercents?\b/g, 'per cent')
     .replace(/\bpercentages?\b/g, 'per cent')
     .replace(/\bequal to\b/g, 'equals')
@@ -724,6 +745,8 @@ function canonicalizeMathSpeech(text: string): string {
     .replace(/\b([ivxlcdm]{1,10})(\d[\d,]*(?:\.\d+)?)\b/gi, '$1 $2')
     .replace(/\bmulti\s+step\b/g, 'multistep')
     .replace(/\bre\s+read\b/g, 'reread')
+    .replace(/\bshorthand gives hour\b/g, 'short hand gives hour')
+    .replace(/\blonghand counts steps\b/g, 'long hand counts steps')
     .replace(/\bdegree\b/g, 'degrees')
     .replace(/\s+/g, ' ')
     .trim();
@@ -753,6 +776,16 @@ function precisionInstructionForCue(text: string): string | null {
       'Clearly articulate “hundredths” with its final ths; do not say “hundreds”.',
     );
   }
+  if (/\bthousandths\b/i.test(text)) {
+    instructions.push(
+      'Clearly say “thousandths” as written; do not omit it or replace it with “hundreds”.',
+    );
+  }
+  if (/\b(?:\d+\.\d+|decimals?)\b/i.test(text)) {
+    instructions.push(
+      'For every decimal, say each digit after the point in order, including every zero; preserve its place value.',
+    );
+  }
   if (/\bprizes\b/i.test(text)) {
     instructions.push(
       'Clearly pronounce “prizes” to rhyme with “rises”, not “prices”.',
@@ -765,7 +798,14 @@ function precisionInstructionForCue(text: string): string | null {
     instructions.push('Clearly say “joining”, not “showing”.');
   }
   if (/\bmathematical rule\b/i.test(text)) {
-    instructions.push('Clearly say “rule”, not “role”.');
+    instructions.push(
+      'Read “the mathematical rule” exactly as written; preserve “the” and say “rule”, not “role”.',
+    );
+  }
+  if (/\bformal column addition\b/i.test(text)) {
+    instructions.push(
+      'Clearly say “addition” in “formal column addition”; do not say “edition”.',
+    );
   }
   if (/\b(?:\d+\s*\/\s*\d+|fraction)\b/i.test(text)) {
     instructions.push(

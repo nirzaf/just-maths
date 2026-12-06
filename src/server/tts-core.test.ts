@@ -649,23 +649,23 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
   );
   assert.equal(
     prepareSpeechText('√n + 1 − 2 = □'),
-    'the square root of n plus 1 minus 2 equals box',
+    'the square root of n plus one minus two equals box',
   );
   assert.equal(
     prepareSpeechText('Each term changes by -7; evaluate -3 + 8.'),
-    'Each term changes by negative 7; evaluate negative 3 plus 8.',
+    'Each term changes by negative seven; evaluate negative three plus eight.',
   );
   assert.equal(
     prepareSpeechText('Use IV (4), IX (9), XL (40), and CM (900).'),
-    'Use I V (4), I X (9), X L (40), and C M (900).',
+    'Use I V (four), I X (nine), X L (forty), and C M (nine hundred).',
   );
   assert.equal(
     prepareSpeechText('Solve 3 − 2 and 3 - 2.'),
-    'Solve 3 minus 2 and 3 minus 2.',
+    'Solve three minus two and three minus two.',
   );
   assert.equal(
     prepareSpeechText('The cost is 25 QAR, and the sequence is 2, 4, 6, ...'),
-    'The cost is 25 Qatari riyals, and the sequence is 2, 4, 6, and so on',
+    'The cost is twenty five Qatari riyals, and the sequence is two, four, six, and so on',
   );
   assert.equal(
     prepareSpeechText('Right-align place-value columns.'),
@@ -755,9 +755,17 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     normalizeTranscript('Percentage equivalents'),
     normalizeTranscript('Percentage equivalence'),
   );
-  assert.equal(
+  assert.notEqual(
     normalizeTranscript('mathematical rule'),
     normalizeTranscript('mathematical role'),
+  );
+  assert.notEqual(
+    normalizeTranscript('formal column addition'),
+    normalizeTranscript('formal column edition'),
+  );
+  assert.notEqual(
+    normalizeTranscript('the mathematical rule'),
+    normalizeTranscript('a mathematical rule'),
   );
   assert.equal(
     prepareSpeechText(
@@ -781,10 +789,48 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     normalizeTranscript('graph joining ordered points'),
     normalizeTranscript('graph showing ordered points'),
   );
-  assert.equal(prepareSpeechText('x => 3'), 'x to 3');
+  assert.equal(prepareSpeechText('x => 3'), 'x to three');
   assert.equal(
     normalizeTranscript('√n + 1 − 2 = □'),
     normalizeTranscript('the square root of n plus one minus two equals box'),
+  );
+  assert.equal(
+    prepareSpeechText('0.05 and 0.005'),
+    'zero point zero five and zero point zero zero five',
+  );
+  assert.equal(
+    prepareSpeechText('90° − 67° = 23°'),
+    'ninety degrees minus sixty seven degrees equals twenty three degrees',
+  );
+  assert.equal(
+    normalizeTranscript('one centimeter equals ten millimeters'),
+    normalizeTranscript('one centimetre equals ten millimetres'),
+  );
+  assert.equal(
+    normalizeTranscript('one meter equals 100 centimeters'),
+    normalizeTranscript('one metre equals 100 centimetres'),
+  );
+  assert.equal(
+    normalizeTranscript('one liter equals 1,000 milliliters'),
+    normalizeTranscript('one litre equals 1,000 millilitres'),
+  );
+  assert.equal(
+    normalizeTranscript('units²'),
+    normalizeTranscript('units squared'),
+  );
+  assert.equal(
+    normalizeTranscript('Service S1 reaches Airport at 14:10.'),
+    normalizeTranscript('Service S one reaches Airport at fourteen ten.'),
+  );
+  assert.equal(
+    normalizeTranscript('3d solids from unfolded 2d net diagrams.'),
+    normalizeTranscript(
+      'Three-dimensional solids from unfolded two-dimensional net diagrams.',
+    ),
+  );
+  assert.equal(
+    normalizeTranscript('Short hand gives hour; long hand counts steps.'),
+    normalizeTranscript('Shorthand gives hour; longhand counts steps.'),
   );
 
   resetServerTtsStateForTests();
