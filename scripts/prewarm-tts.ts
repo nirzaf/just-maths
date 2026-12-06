@@ -139,6 +139,7 @@ async function prepareCue(
           'Content-Type': 'application/json',
           Authorization: `Bearer ${secret}`,
           'X-TTS-Verify-Transcript': 'true',
+          'User-Agent': 'StudytomyNarrationPrewarm/1.0',
         },
         body: JSON.stringify({
           lessonId: cue.lessonId,

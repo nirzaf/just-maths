@@ -609,7 +609,9 @@ async function requestRealtimeAudio(
           finish(new RealtimeRateLimitError(5));
         } else {
           finish(
-            new Error('Realtime provider rejected the narration request.'),
+            new Error(
+              `Realtime provider rejected the narration request (${code || 'unknown'}).`,
+            ),
           );
         }
         return;
@@ -1271,6 +1273,16 @@ export async function handleTts(
 
       return successResponse(generated, false);
     } catch (error) {
+      if (isPrewarm) {
+        const detail =
+          error instanceof Error
+            ? `${error.name}: ${error.message}`
+            : 'Unknown';
+        console.error(
+          'Narration prewarm provider failure',
+          detail.slice(0, 200),
+        );
+      }
       if (error instanceof RealtimeRateLimitError) {
         return failureResponse(
           429,
