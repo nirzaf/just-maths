@@ -50,7 +50,9 @@ export function VideoExportModal({
   const [fps, setFps] = useState<number>(15);
   const [includeNarration, setIncludeNarration] = useState<boolean>(true);
   const [exporting, setExporting] = useState(false);
-  const [phaseLabel, setPhaseLabel] = useState<string>('Rendering HyperFrames...');
+  const [phaseLabel, setPhaseLabel] = useState<string>(
+    'Rendering HyperFrames...',
+  );
   const [progressPct, setProgressPct] = useState(0);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -62,7 +64,7 @@ export function VideoExportModal({
   const endSec = scope === 'scene' ? activeScene.endSec : 18;
   const durationSec = Math.max(1, endSec - startSec);
   const rangeCues = NARRATION_CUES.filter(
-    (c) => c.endSec > startSec && c.startSec < endSec
+    (c) => c.endSec > startSec && c.startSec < endSec,
   );
 
   const pickMimeType = (withAudio: boolean): string => {
@@ -84,7 +86,7 @@ export function VideoExportModal({
 
     if (typeof window === 'undefined' || typeof MediaRecorder === 'undefined') {
       setErrorMsg(
-        'Video recording (MediaRecorder) is not supported in this browser.'
+        'Video recording (MediaRecorder) is not supported in this browser.',
       );
       return;
     }
@@ -137,7 +139,7 @@ export function VideoExportModal({
             if (cancelRef.current) break;
             const cue = rangeCues[i];
             setPhaseLabel(
-              `Synthesizing OpenAI TTS narration (${i + 1}/${rangeCues.length})...`
+              `Synthesizing OpenAI TTS narration (${i + 1}/${rangeCues.length})...`,
             );
             setProgressPct(Math.round(((i + 0.5) / rangeCues.length) * 28));
 
@@ -151,7 +153,7 @@ export function VideoExportModal({
                 cue.text,
                 cue.sceneId,
                 audioSettings,
-                cue.voiceStyle
+                cue.voiceStyle,
               );
               wavBuffer = res.wavBuffer;
               fetchErr = res.error;
@@ -162,12 +164,12 @@ export function VideoExportModal({
             if (!wavBuffer) {
               throw new Error(
                 fetchErr ||
-                  'Unable to synthesize OpenAI TTS audio for video export.'
+                  'Unable to synthesize OpenAI TTS audio for video export.',
               );
             }
 
             const audioBuffer = await exportAudioCtx.decodeAudioData(
-              wavBuffer.slice(0)
+              wavBuffer.slice(0),
             );
             const delaySec = Math.max(0, (cue.startSec - startSec) / speed);
             const offsetSec = Math.max(0, (startSec - cue.startSec) / speed);
@@ -217,7 +219,7 @@ export function VideoExportModal({
       const paintSvgToCanvas = async (targetTime: number) => {
         onSeekToTime(targetTime);
         await new Promise((r) =>
-          requestAnimationFrame(() => requestAnimationFrame(r))
+          requestAnimationFrame(() => requestAnimationFrame(r)),
         );
         const svgEl = svgRef.current;
         if (!svgEl) return;
@@ -247,7 +249,7 @@ export function VideoExportModal({
       setPhaseLabel(
         audioTrackAttached
           ? 'Recording HD video + OpenAI TTS narration...'
-          : 'Rendering HyperFrames video...'
+          : 'Rendering HyperFrames video...',
       );
       await paintSvgToCanvas(startSec);
 
@@ -264,7 +266,7 @@ export function VideoExportModal({
           src.connect(audioDest);
           const safeOffset = Math.min(
             clip.offsetSec,
-            Math.max(0, clip.buffer.duration - 0.05)
+            Math.max(0, clip.buffer.duration - 0.05),
           );
           src.start(baseAudioTime + clip.delaySec, safeOffset);
           scheduledSources.push(src);
@@ -325,12 +327,12 @@ export function VideoExportModal({
         setStatusMessage(
           audioTrackAttached
             ? `WebM video with OpenAI TTS (${audioSettings.openaiVoice}) narration exported successfully.`
-            : 'WebM video exported and downloaded successfully.'
+            : 'WebM video exported and downloaded successfully.',
         );
       }
     } catch (err: unknown) {
       setErrorMsg(
-        err instanceof Error ? err.message : 'Unable to export WebM video.'
+        err instanceof Error ? err.message : 'Unable to export WebM video.',
       );
     } finally {
       if (exportAudioCtx) {

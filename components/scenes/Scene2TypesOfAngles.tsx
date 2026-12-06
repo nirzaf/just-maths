@@ -9,7 +9,10 @@ import {
   segmentProgress,
 } from '@/lib/angles-math';
 import { ANGLE_TYPES_CATALOG } from '@/lib/lesson-timeline';
-import { AngleRaySVG, VertexDotSVG } from '@/components/geometry/DrawingToolsSVG';
+import {
+  AngleRaySVG,
+  VertexDotSVG,
+} from '@/components/geometry/DrawingToolsSVG';
 import { AngleTypeExampleVignette } from '@/components/geometry/RealWorldIconsSVG';
 
 interface SceneProps {
@@ -38,8 +41,11 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
   const seg = SEGMENTS[activeSegIdx];
   const prevDeg = activeSegIdx === 0 ? 0 : SEGMENTS[activeSegIdx - 1].targetDeg;
   // Smoothly sweep in first 2.2s of each segment, then hold clearly for reading
-  const sweepT = easeInOutCubic(segmentProgress(localTime, seg.start, seg.start + 2.2));
-  const currentDeg = activeSegIdx === 0 ? 0 : lerp(prevDeg, seg.targetDeg, sweepT);
+  const sweepT = easeInOutCubic(
+    segmentProgress(localTime, seg.start, seg.start + 2.2),
+  );
+  const currentDeg =
+    activeSegIdx === 0 ? 0 : lerp(prevDeg, seg.targetDeg, sweepT);
   const displayDeg = Math.round(currentDeg);
 
   const catalogItem = ANGLE_TYPES_CATALOG[activeSegIdx];
@@ -53,12 +59,43 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
   return (
     <g>
       {/* Left geometry stage */}
-      <rect x={68} y={108} width={654} height={476} rx={18} fill="#FFFFFF" stroke="#E2E8F0" strokeWidth={1.8} />
+      <rect
+        x={68}
+        y={108}
+        width={654}
+        height={476}
+        rx={18}
+        fill="#FFFFFF"
+        stroke="#E2E8F0"
+        strokeWidth={1.8}
+      />
 
       {/* Subtle reference circle & 90°/180° axes */}
-      <circle cx={cx} cy={cy} r={rayLen} fill="none" stroke="#E2E8F0" strokeWidth={1.5} strokeDasharray="6 6" />
-      <line x1={cx - rayLen - 16} y1={cy} x2={cx + rayLen + 16} y2={cy} stroke="#F1F5F9" strokeWidth={1.5} />
-      <line x1={cx} y1={cy - rayLen - 16} x2={cx} y2={cy + rayLen + 16} stroke="#F1F5F9" strokeWidth={1.5} />
+      <circle
+        cx={cx}
+        cy={cy}
+        r={rayLen}
+        fill="none"
+        stroke="#E2E8F0"
+        strokeWidth={1.5}
+        strokeDasharray="6 6"
+      />
+      <line
+        x1={cx - rayLen - 16}
+        y1={cy}
+        x2={cx + rayLen + 16}
+        y2={cy}
+        stroke="#F1F5F9"
+        strokeWidth={1.5}
+      />
+      <line
+        x1={cx}
+        y1={cy - rayLen - 16}
+        x2={cx}
+        y2={cy + rayLen + 16}
+        stroke="#F1F5F9"
+        strokeWidth={1.5}
+      />
 
       {/* Angle sector & arc */}
       {currentDeg > 0.5 && (
@@ -102,7 +139,14 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
       )}
 
       {/* Base arm (fixed at 0°) */}
-      <AngleRaySVG cx={cx} cy={cy} angleDeg={0} length={rayLen} color="#1E3A8A" strokeWidth={5.5} />
+      <AngleRaySVG
+        cx={cx}
+        cy={cy}
+        angleDeg={0}
+        length={rayLen}
+        color="#1E3A8A"
+        strokeWidth={5.5}
+      />
 
       {/* Rotating arm */}
       <AngleRaySVG
@@ -118,8 +162,24 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
       <VertexDotSVG cx={cx} cy={cy} radius={8} />
 
       {/* Live degree readout inside stage corner */}
-      <rect x={92} y={130} width={152} height={74} rx={12} fill="#F8FAFC" stroke="#CBD5E1" strokeWidth={1.5} />
-      <text x={110} y={154} fill="#64748B" fontSize={13} fontWeight={600} fontFamily="var(--font-jakarta), sans-serif">
+      <rect
+        x={92}
+        y={130}
+        width={152}
+        height={74}
+        rx={12}
+        fill="#F8FAFC"
+        stroke="#CBD5E1"
+        strokeWidth={1.5}
+      />
+      <text
+        x={110}
+        y={154}
+        fill="#64748B"
+        fontSize={13}
+        fontWeight={600}
+        fontFamily="var(--font-jakarta), sans-serif"
+      >
         Current Turn
       </text>
       <text
@@ -134,9 +194,25 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
       </text>
 
       {/* Right info card */}
-      <rect x={754} y={108} width={458} height={476} rx={18} fill="#FFFFFF" stroke="#CBD5E1" strokeWidth={1.8} />
+      <rect
+        x={754}
+        y={108}
+        width={458}
+        height={476}
+        rx={18}
+        fill="#FFFFFF"
+        stroke="#CBD5E1"
+        strokeWidth={1.8}
+      />
 
-      <text x={792} y={152} fill="#64748B" fontSize={14} fontWeight={600} fontFamily="var(--font-jakarta), sans-serif">
+      <text
+        x={792}
+        y={152}
+        fill="#64748B"
+        fontSize={14}
+        fontWeight={600}
+        fontFamily="var(--font-jakarta), sans-serif"
+      >
         Angle Type {activeSegIdx + 1} of 7
       </text>
       <text
@@ -161,11 +237,31 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
       </text>
 
       {/* Real-life example vignette box */}
-      <rect x={792} y={262} width={382} height={192} rx={14} fill="#F8FAFC" stroke="#E2E8F0" strokeWidth={1.5} />
-      <text x={814} y={292} fill="#64748B" fontSize={13.5} fontWeight={600} fontFamily="var(--font-jakarta), sans-serif">
+      <rect
+        x={792}
+        y={262}
+        width={382}
+        height={192}
+        rx={14}
+        fill="#F8FAFC"
+        stroke="#E2E8F0"
+        strokeWidth={1.5}
+      />
+      <text
+        x={814}
+        y={292}
+        fill="#64748B"
+        fontSize={13.5}
+        fontWeight={600}
+        fontFamily="var(--font-jakarta), sans-serif"
+      >
         Real-life example
       </text>
-      <AngleTypeExampleVignette kind={catalogItem.exampleIcon} cx={983} cy={366} />
+      <AngleTypeExampleVignette
+        kind={catalogItem.exampleIcon}
+        cx={983}
+        cy={366}
+      />
       <text
         x={983}
         y={438}

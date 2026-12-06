@@ -99,7 +99,7 @@ export function RulerSVG({
         y2={tickH * tickDir}
         stroke="#475569"
         strokeWidth={isCm ? 1.5 : 0.9}
-      />
+      />,
     );
     if (isCm) {
       const cmVal = mm / 10;
@@ -115,13 +115,16 @@ export function RulerSVG({
           fontFamily="var(--font-ibm-mono), monospace"
         >
           {cmVal}
-        </text>
+        </text>,
       );
     }
   }
 
   return (
-    <g transform={`translate(${x}, ${y}) rotate(${-angleDeg})`} opacity={opacity}>
+    <g
+      transform={`translate(${x}, ${y}) rotate(${-angleDeg})`}
+      opacity={opacity}
+    >
       <rect
         x={0}
         y={yStart}
@@ -155,21 +158,83 @@ export function PencilSVG({
   opacity = 1,
 }: PencilSVGProps) {
   return (
-    <g transform={`translate(${tipX}, ${tipY}) rotate(${tiltDeg})`} opacity={opacity}>
+    <g
+      transform={`translate(${tipX}, ${tipY}) rotate(${tiltDeg})`}
+      opacity={opacity}
+    >
       {/* Sharpened wood cone */}
-      <polygon points="0,0 24,-7 24,7" fill="#FDE68A" stroke="#92400E" strokeWidth={1.2} />
+      <polygon
+        points="0,0 24,-7 24,7"
+        fill="#FDE68A"
+        stroke="#92400E"
+        strokeWidth={1.2}
+      />
       {/* Graphite tip */}
       <polygon points="0,0 9,-2.7 9,2.7" fill="#1E293B" />
       {/* Hexagonal cedar body */}
-      <rect x={24} y={-7} width={118} height={14} fill="#F59E0B" stroke="#B45309" strokeWidth={1.3} />
-      <line x1={24} y1={-2.5} x2={142} y2={-2.5} stroke="#FBBF24" strokeWidth={2.2} />
-      <line x1={24} y1={2.8} x2={142} y2={2.8} stroke="#D97706" strokeWidth={2.2} />
+      <rect
+        x={24}
+        y={-7}
+        width={118}
+        height={14}
+        fill="#F59E0B"
+        stroke="#B45309"
+        strokeWidth={1.3}
+      />
+      <line
+        x1={24}
+        y1={-2.5}
+        x2={142}
+        y2={-2.5}
+        stroke="#FBBF24"
+        strokeWidth={2.2}
+      />
+      <line
+        x1={24}
+        y1={2.8}
+        x2={142}
+        y2={2.8}
+        stroke="#D97706"
+        strokeWidth={2.2}
+      />
       {/* Metallic ferrule */}
-      <rect x={142} y={-7.5} width={14} height={15} rx={1} fill="#CBD5E1" stroke="#64748B" strokeWidth={1.2} />
-      <line x1={146} y1={-7.5} x2={146} y2={7.5} stroke="#94A3B8" strokeWidth={1} />
-      <line x1={152} y1={-7.5} x2={152} y2={7.5} stroke="#94A3B8" strokeWidth={1} />
+      <rect
+        x={142}
+        y={-7.5}
+        width={14}
+        height={15}
+        rx={1}
+        fill="#CBD5E1"
+        stroke="#64748B"
+        strokeWidth={1.2}
+      />
+      <line
+        x1={146}
+        y1={-7.5}
+        x2={146}
+        y2={7.5}
+        stroke="#94A3B8"
+        strokeWidth={1}
+      />
+      <line
+        x1={152}
+        y1={-7.5}
+        x2={152}
+        y2={7.5}
+        stroke="#94A3B8"
+        strokeWidth={1}
+      />
       {/* Eraser */}
-      <rect x={156} y={-7} width={16} height={14} rx={3} fill="#FB7185" stroke="#BE123C" strokeWidth={1.2} />
+      <rect
+        x={156}
+        y={-7}
+        width={16}
+        height={14}
+        rx={3}
+        fill="#FB7185"
+        stroke="#BE123C"
+        strokeWidth={1.2}
+      />
     </g>
   );
 }

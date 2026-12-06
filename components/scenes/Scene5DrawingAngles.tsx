@@ -58,20 +58,20 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
     p < 0.14
       ? 0
       : p < 0.22
-      ? 1
-      : p < 0.34
-      ? 2
-      : p < 0.44
-      ? 3
-      : p < 0.56
-      ? 4
-      : p < 0.66
-      ? 5
-      : p < 0.74
-      ? 6
-      : p < 0.89
-      ? 7
-      : 8;
+        ? 1
+        : p < 0.34
+          ? 2
+          : p < 0.44
+            ? 3
+            : p < 0.56
+              ? 4
+              : p < 0.66
+                ? 5
+                : p < 0.74
+                  ? 6
+                  : p < 0.89
+                    ? 7
+                    : 8;
 
   // Base ray progress starts drawing immediately so t=0 shows active pencil + ray
   const baseRayProg = easeInOutCubic(segmentProgress(p, 0, 0.14));
@@ -79,9 +79,7 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
 
   // Ruler 1 (horizontal) enters immediately and leaves smoothly
   const ruler1Opacity =
-    p < 0.16
-      ? 1
-      : 1 - easeInOutCubic(segmentProgress(p, 0.16, 0.21));
+    p < 0.16 ? 1 : 1 - easeInOutCubic(segmentProgress(p, 0.16, 0.21));
 
   // Vertex dot appears clearly from step 1/2
   const showVertex = p >= 0.04;
@@ -91,8 +89,10 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
   const protAlign = easeInOutCubic(segmentProgress(p, 0.34, 0.42));
   const protExit = easeInOutCubic(segmentProgress(p, 0.66, 0.74));
   const showProtractor = p >= 0.22 && p < 0.75;
-  const protX = p < 0.66 ? lerp(vx - 80, vx, protEnter) : lerp(vx, vx - 120, protExit);
-  const protY = p < 0.66 ? lerp(vy - 60, vy, protEnter) : lerp(vy, vy - 90, protExit);
+  const protX =
+    p < 0.66 ? lerp(vx - 80, vx, protEnter) : lerp(vx, vx - 120, protExit);
+  const protY =
+    p < 0.66 ? lerp(vy - 60, vy, protEnter) : lerp(vy, vy - 90, protExit);
   const protRot = p < 0.66 ? lerp(10, 0, protAlign) : lerp(0, -8, protExit);
   const protOpacity = p < 0.66 ? Math.min(1, protEnter * 1.4) : 1 - protExit;
 
@@ -114,7 +114,11 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
   const arcProg = easeInOutCubic(segmentProgress(p, 0.89, 0.96));
 
   // Compute live pencil tip position across drawing steps
-  let pencilPos: { x: number; y: number; visible: boolean } = { x: vx, y: vy, visible: false };
+  let pencilPos: { x: number; y: number; visible: boolean } = {
+    x: vx,
+    y: vy,
+    visible: false,
+  };
   if (p < 0.14) {
     pencilPos = { x: vx + baseRayLen, y: vy, visible: true };
   } else if (p >= 0.14 && p < 0.21) {
@@ -136,10 +140,27 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
   return (
     <g>
       {/* Left drafting sheet */}
-      <rect x={64} y={108} width={772} height={476} rx={18} fill="#FFFFFF" stroke="#E2E8F0" strokeWidth={1.8} />
+      <rect
+        x={64}
+        y={108}
+        width={772}
+        height={476}
+        rx={18}
+        fill="#FFFFFF"
+        stroke="#E2E8F0"
+        strokeWidth={1.8}
+      />
 
-      <text x={92} y={145} fill="#64748B" fontSize={14} fontWeight={600} fontFamily="var(--font-jakarta), sans-serif">
-        Construction {isSecond ? '2 of 2 · Obtuse Angle' : '1 of 2 · Acute Angle'}
+      <text
+        x={92}
+        y={145}
+        fill="#64748B"
+        fontSize={14}
+        fontWeight={600}
+        fontFamily="var(--font-jakarta), sans-serif"
+      >
+        Construction{' '}
+        {isSecond ? '2 of 2 · Obtuse Angle' : '1 of 2 · Acute Angle'}
       </text>
 
       {/* Final angle sector & arc (Step 9) */}
@@ -147,7 +168,9 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
         <g opacity={arcProg}>
           <path
             d={describeAngleSector(vx, vy, 92, 0, targetDeg)}
-            fill={isSecond ? 'rgba(217, 119, 6, 0.18)' : 'rgba(2, 132, 199, 0.18)'}
+            fill={
+              isSecond ? 'rgba(217, 119, 6, 0.18)' : 'rgba(2, 132, 199, 0.18)'
+            }
           />
           <path
             d={describeAngleArc(vx, vy, 92, 0, targetDeg)}
@@ -172,15 +195,36 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
 
       {/* Horizontal ruler (Step 1) */}
       {ruler1Opacity > 0.02 && (
-        <RulerSVG x={vx - 14} y={vy + 2} angleDeg={0} length={330} opacity={ruler1Opacity} flipBelow />
+        <RulerSVG
+          x={vx - 14}
+          y={vy + 2}
+          angleDeg={0}
+          length={330}
+          opacity={ruler1Opacity}
+          flipBelow
+        />
       )}
 
       {/* Base ray */}
-      <AngleRaySVG cx={vx} cy={vy} angleDeg={0} length={baseRayLen} color="#1E3A8A" strokeWidth={5} />
+      <AngleRaySVG
+        cx={vx}
+        cy={vy}
+        angleDeg={0}
+        length={baseRayLen}
+        color="#1E3A8A"
+        strokeWidth={5}
+      />
 
       {/* Second ray (Step 8) */}
       {secondRayLen > 1 && (
-        <AngleRaySVG cx={vx} cy={vy} angleDeg={targetDeg} length={secondRayLen} color="#1E3A8A" strokeWidth={5} />
+        <AngleRaySVG
+          cx={vx}
+          cy={vy}
+          angleDeg={targetDeg}
+          length={secondRayLen}
+          color="#1E3A8A"
+          strokeWidth={5}
+        />
       )}
 
       {/* Angled ruler aligned to exact targetDeg (Step 8) */}
@@ -210,7 +254,14 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
       {/* Small pencil tick mark at targetDeg */}
       {showPencilMark && (
         <g>
-          <circle cx={markPt.x} cy={markPt.y} r={5.5} fill="#E11D48" stroke="#FFFFFF" strokeWidth={1.8} />
+          <circle
+            cx={markPt.x}
+            cy={markPt.y}
+            r={5.5}
+            fill="#E11D48"
+            stroke="#FFFFFF"
+            strokeWidth={1.8}
+          />
           <text
             x={markPt.x + (isSecond ? -44 : 16)}
             y={markPt.y - 10}
@@ -232,7 +283,13 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
           radius={protR}
           rotationDeg={protRot}
           opacity={protOpacity}
-          highlightPart={activeStepIdx === 2 ? 'centre' : activeStepIdx === 3 ? 'baseline' : null}
+          highlightPart={
+            activeStepIdx === 2
+              ? 'centre'
+              : activeStepIdx === 3
+                ? 'baseline'
+                : null
+          }
           highlightScale={activeStepIdx >= 4 ? 'inner' : null}
           highlightAngleDeg={activeStepIdx >= 4 ? targetDeg : null}
         />
@@ -242,11 +299,34 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
       {pencilPos.visible && <PencilSVG tipX={pencilPos.x} tipY={pencilPos.y} />}
 
       {/* Right 9-step construction list */}
-      <rect x={858} y={108} width={358} height={476} rx={18} fill="#FFFFFF" stroke="#CBD5E1" strokeWidth={1.8} />
-      <text x={882} y={142} fill="#64748B" fontSize={13} fontWeight={600} fontFamily="var(--font-jakarta), sans-serif">
+      <rect
+        x={858}
+        y={108}
+        width={358}
+        height={476}
+        rx={18}
+        fill="#FFFFFF"
+        stroke="#CBD5E1"
+        strokeWidth={1.8}
+      />
+      <text
+        x={882}
+        y={142}
+        fill="#64748B"
+        fontSize={13}
+        fontWeight={600}
+        fontFamily="var(--font-jakarta), sans-serif"
+      >
         Step-by-Step Drawing
       </text>
-      <text x={882} y={176} fill="#0F172A" fontSize={25} fontWeight={700} fontFamily="var(--font-outfit), sans-serif">
+      <text
+        x={882}
+        y={176}
+        fill="#0F172A"
+        fontSize={25}
+        fontWeight={700}
+        fontFamily="var(--font-outfit), sans-serif"
+      >
         Draw a {targetDeg}° Angle
       </text>
 

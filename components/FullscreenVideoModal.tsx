@@ -276,8 +276,8 @@ export function FullscreenVideoModal({
               {audioSettings.voiceEngine === 'openai'
                 ? `OpenAI · ${audioSettings.openaiVoice}`
                 : audioSettings.voiceEngine === 'browser'
-                ? 'Browser Voice'
-                : 'Voice Off'}
+                  ? 'Browser Voice'
+                  : 'Voice Off'}
             </button>
 
             <button
@@ -329,8 +329,8 @@ export function FullscreenVideoModal({
                       isCurr
                         ? 'bg-sky-500 text-slate-950 border-sky-400'
                         : answered
-                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                        : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
+                          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                          : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
                     }`}
                   >
                     Q{q.id}

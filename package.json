@@ -11,8 +11,9 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
+    "test:e2e": "playwright test",
     "lint": "eslint .",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" components/PracticeLab.tsx vite.config.ts cloudflare.config.ts eslint.config.mjs tsconfig.json package.json .prettierrc.json",
+    "format:check": "prettier --check \"{components,hooks,lib,scripts,tests,src}/**/*.{ts,tsx,css}\" \"*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml}\" \"docs/**/*.md\" .prettierrc.json",
     "clean": "rm -rf .output .tanstack .vite .next",
     "deploy": "cf deploy",
     "cf-typegen": "cf workers types"
@@ -35,8 +36,10 @@
     "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@cloudflare/vite-plugin": "^2.0.0-rc.0",
     "@eslint/js": "^9",
+    "@playwright/test": "1.62.1",
     "@tailwindcss/postcss": "4.1.11",
     "@tailwindcss/typography": "^0.5.19",
     "@tanstack/intent": "^0.5.7",

@@ -105,7 +105,7 @@ test('master timeline covers 9 contiguous scenes from 0 to 390s (6:30) without g
     assert.equal(
       SCENES[i].startSec,
       SCENES[i - 1].endSec,
-      `Scene ${i + 1} must start immediately where Scene ${i} ends`
+      `Scene ${i + 1} must start immediately where Scene ${i} ends`,
     );
   }
 
@@ -113,7 +113,10 @@ test('master timeline covers 9 contiguous scenes from 0 to 390s (6:30) without g
     const mid = (scene.startSec + scene.endSec) / 2;
     assert.equal(getSceneAtTime(mid).id, scene.id);
     const sceneCues = NARRATION_CUES.filter((c) => c.sceneId === scene.id);
-    assert.ok(sceneCues.length >= 2, `Scene ${scene.id} should have narration cues`);
+    assert.ok(
+      sceneCues.length >= 2,
+      `Scene ${scene.id} should have narration cues`,
+    );
   }
 
   assert.equal(getCueAtTime(2)?.id, 's1-1');
@@ -126,7 +129,10 @@ test('master timeline covers 9 contiguous scenes from 0 to 390s (6:30) without g
 test('Gemini TTS helpers return expressive scene styles and lookahead cues', () => {
   for (const scene of SCENES) {
     const style = getSceneVoiceStyle(scene.id);
-    assert.ok(style.length > 30, `Scene ${scene.id} should have rich vocal style direction`);
+    assert.ok(
+      style.length > 30,
+      `Scene ${scene.id} should have rich vocal style direction`,
+    );
   }
   const upcoming = getUpcomingCues(1, 2);
   assert.equal(upcoming.length, 3);

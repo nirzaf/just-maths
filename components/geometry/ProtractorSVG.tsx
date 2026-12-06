@@ -2,13 +2,7 @@ import React from 'react';
 import { polarToCartesian } from '@/lib/angles-math';
 
 export type ProtractorHighlightPart =
-  | 'centre'
-  | 'baseline'
-  | 'inner'
-  | 'outer'
-  | 'ticks'
-  | 'zeros'
-  | null;
+  'centre' | 'baseline' | 'inner' | 'outer' | 'ticks' | 'zeros' | null;
 
 interface ProtractorSVGProps {
   cx: number;
@@ -65,8 +59,10 @@ export function ProtractorSVG({
   const outerLabels: React.ReactNode[] = [];
   const innerLabels: React.ReactNode[] = [];
 
-  const outerEmphasized = highlightPart === 'outer' || highlightScale === 'outer';
-  const innerEmphasized = highlightPart === 'inner' || highlightScale === 'inner';
+  const outerEmphasized =
+    highlightPart === 'outer' || highlightScale === 'outer';
+  const innerEmphasized =
+    highlightPart === 'inner' || highlightScale === 'inner';
   const ticksEmphasized = highlightPart === 'ticks';
 
   for (let d = 0; d <= 180; d++) {
@@ -81,10 +77,10 @@ export function ProtractorSVG({
         ? '#0284C7'
         : '#0EA5E9'
       : isMajor
-      ? '#0F172A'
-      : isMid
-      ? '#334155'
-      : '#64748B';
+        ? '#0F172A'
+        : isMid
+          ? '#334155'
+          : '#64748B';
 
     ticks.push(
       <line
@@ -96,7 +92,7 @@ export function ProtractorSVG({
         stroke={strokeColor}
         strokeWidth={isMajor ? 1.8 : isMid ? 1.25 : 0.75}
         strokeLinecap="round"
-      />
+      />,
     );
 
     if (isMajor) {
@@ -113,7 +109,7 @@ export function ProtractorSVG({
           stroke={innerEmphasized ? '#0284C7' : '#0369A1'}
           strokeWidth={1.1}
           opacity={0.75}
-        />
+        />,
       );
 
       // Outer scale value: 0 on LEFT (d=180), 180 on RIGHT (d=0)
@@ -126,9 +122,19 @@ export function ProtractorSVG({
       const zeroHighlightOuter = highlightPart === 'zeros' && isOuterZero;
 
       outerLabels.push(
-        <g key={`ol-${d}`} transform={`translate(${oPos.x}, ${oPos.y}) rotate(${textRotation})`}>
+        <g
+          key={`ol-${d}`}
+          transform={`translate(${oPos.x}, ${oPos.y}) rotate(${textRotation})`}
+        >
           {zeroHighlightOuter && (
-            <circle cx={0} cy={0} r={14} fill="#FEF3C7" stroke="#D97706" strokeWidth={2.2} />
+            <circle
+              cx={0}
+              cy={0}
+              r={14}
+              fill="#FEF3C7"
+              stroke="#D97706"
+              strokeWidth={2.2}
+            />
           )}
           <text
             x={0}
@@ -139,16 +145,18 @@ export function ProtractorSVG({
               zeroHighlightOuter
                 ? '#B45309'
                 : outerEmphasized
-                ? '#B45309'
-                : '#0F172A'
+                  ? '#B45309'
+                  : '#0F172A'
             }
             fontSize={R * 0.056}
-            fontWeight={outerEmphasized || zeroHighlightOuter || d === 90 ? 700 : 600}
+            fontWeight={
+              outerEmphasized || zeroHighlightOuter || d === 90 ? 700 : 600
+            }
             fontFamily="var(--font-ibm-mono), monospace"
           >
             {outerVal}
           </text>
-        </g>
+        </g>,
       );
 
       // Inner scale value: 0 on RIGHT (d=0), 180 on LEFT (d=180)
@@ -158,9 +166,19 @@ export function ProtractorSVG({
       const zeroHighlightInner = highlightPart === 'zeros' && isInnerZero;
 
       innerLabels.push(
-        <g key={`il-${d}`} transform={`translate(${iPos.x}, ${iPos.y}) rotate(${textRotation})`}>
+        <g
+          key={`il-${d}`}
+          transform={`translate(${iPos.x}, ${iPos.y}) rotate(${textRotation})`}
+        >
           {zeroHighlightInner && (
-            <circle cx={0} cy={0} r={14} fill="#E0F2FE" stroke="#0284C7" strokeWidth={2.2} />
+            <circle
+              cx={0}
+              cy={0}
+              r={14}
+              fill="#E0F2FE"
+              stroke="#0284C7"
+              strokeWidth={2.2}
+            />
           )}
           <text
             x={0}
@@ -171,16 +189,18 @@ export function ProtractorSVG({
               zeroHighlightInner
                 ? '#0369A1'
                 : innerEmphasized
-                ? '#0284C7'
-                : '#0369A1'
+                  ? '#0284C7'
+                  : '#0369A1'
             }
             fontSize={R * 0.05}
-            fontWeight={innerEmphasized || zeroHighlightInner || d === 90 ? 700 : 500}
+            fontWeight={
+              innerEmphasized || zeroHighlightInner || d === 90 ? 700 : 500
+            }
             fontFamily="var(--font-ibm-mono), monospace"
           >
             {innerVal}
           </text>
-        </g>
+        </g>,
       );
     }
   }
@@ -213,7 +233,11 @@ export function ProtractorSVG({
           cx={pt.x}
           cy={pt.y}
           r={16}
-          fill={highlightScale === 'outer' ? 'rgba(254, 243, 199, 0.92)' : 'rgba(224, 242, 254, 0.92)'}
+          fill={
+            highlightScale === 'outer'
+              ? 'rgba(254, 243, 199, 0.92)'
+              : 'rgba(224, 242, 254, 0.92)'
+          }
           stroke={accent}
           strokeWidth={2.6}
         />
@@ -227,7 +251,12 @@ export function ProtractorSVG({
           fontWeight={700}
           fontFamily="var(--font-ibm-mono), monospace"
         >
-          {Math.round(highlightScale === 'outer' ? 180 - highlightAngleDeg : highlightAngleDeg)}°
+          {Math.round(
+            highlightScale === 'outer'
+              ? 180 - highlightAngleDeg
+              : highlightAngleDeg,
+          )}
+          °
         </text>
       </g>
     );
@@ -317,7 +346,11 @@ export function ProtractorSVG({
         cx={0}
         cy={0}
         r={highlightPart === 'centre' ? 14 : 6}
-        fill={highlightPart === 'centre' ? 'rgba(225, 29, 72, 0.22)' : 'rgba(255, 255, 255, 0.8)'}
+        fill={
+          highlightPart === 'centre'
+            ? 'rgba(225, 29, 72, 0.22)'
+            : 'rgba(255, 255, 255, 0.8)'
+        }
         stroke="#E11D48"
         strokeWidth={highlightPart === 'centre' ? 3 : 2}
       />

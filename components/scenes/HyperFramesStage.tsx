@@ -58,7 +58,12 @@ export function HyperFramesStage({
         aria-label={`Scene ${scene.number}: ${scene.title}`}
       >
         <defs>
-          <pattern id="hf-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+          <pattern
+            id="hf-grid"
+            width="32"
+            height="32"
+            patternUnits="userSpaceOnUse"
+          >
             <circle cx="2" cy="2" r="1.2" fill="#CBD5E1" opacity="0.55" />
           </pattern>
         </defs>
@@ -69,7 +74,14 @@ export function HyperFramesStage({
 
         {/* Clean Top Scene Header Bar inside 16:9 video frame */}
         <rect x={0} y={0} width={1280} height={76} fill="#FFFFFF" />
-        <line x1={0} y1={76} x2={1280} y2={76} stroke="#E2E8F0" strokeWidth={1.5} />
+        <line
+          x1={0}
+          y1={76}
+          x2={1280}
+          y2={76}
+          stroke="#E2E8F0"
+          strokeWidth={1.5}
+        />
 
         <text
           x={40}
@@ -106,12 +118,22 @@ export function HyperFramesStage({
 
         {/* Active Scene Renderer */}
         {scene.id === 'scene-1' && <Scene1WhatIsAngle localTime={localTime} />}
-        {scene.id === 'scene-2' && <Scene2TypesOfAngles localTime={localTime} />}
-        {scene.id === 'scene-3' && <Scene3ProtractorAnatomy localTime={localTime} />}
-        {scene.id === 'scene-4' && <Scene4MeasuringAngles localTime={localTime} />}
-        {scene.id === 'scene-5' && <Scene5DrawingAngles localTime={localTime} />}
+        {scene.id === 'scene-2' && (
+          <Scene2TypesOfAngles localTime={localTime} />
+        )}
+        {scene.id === 'scene-3' && (
+          <Scene3ProtractorAnatomy localTime={localTime} />
+        )}
+        {scene.id === 'scene-4' && (
+          <Scene4MeasuringAngles localTime={localTime} />
+        )}
+        {scene.id === 'scene-5' && (
+          <Scene5DrawingAngles localTime={localTime} />
+        )}
         {scene.id === 'scene-6' && <Scene6ReflexAngles localTime={localTime} />}
-        {scene.id === 'scene-7' && <Scene7CommonMistakes localTime={localTime} />}
+        {scene.id === 'scene-7' && (
+          <Scene7CommonMistakes localTime={localTime} />
+        )}
         {scene.id === 'scene-8' && (
           <Scene8KnowledgeCheck
             globalTime={currentTime}

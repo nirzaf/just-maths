@@ -18,7 +18,8 @@ export type OpenAIVoiceName =
   | 'sage'
   | 'shimmer'
   | 'verse';
-export type MusicMood = 'classroom-lofi' | 'acoustic-chimes' | 'calm-piano' | 'off';
+export type MusicMood =
+  'classroom-lofi' | 'acoustic-chimes' | 'calm-piano' | 'off';
 
 export interface AudioStudioSettings {
   voiceEngine: VoiceEngine;
@@ -290,14 +291,14 @@ export class LessonAudioEngine {
 
   private getCacheKey(
     cueId: string,
-    settings: Pick<AudioStudioSettings, 'openaiVoice'>
+    settings: Pick<AudioStudioSettings, 'openaiVoice'>,
   ): string {
     return 'gpt-audio-1.5:' + settings.openaiVoice + ':' + cueId;
   }
 
   public hasCachedCue(
     cueId: string,
-    settings: Pick<AudioStudioSettings, 'openaiVoice'>
+    settings: Pick<AudioStudioSettings, 'openaiVoice'>,
   ): boolean {
     return this.wavCache.has(this.getCacheKey(cueId, settings));
   }
@@ -307,7 +308,7 @@ export class LessonAudioEngine {
     text: string,
     sceneId: string,
     settings: Pick<AudioStudioSettings, 'openaiVoice'>,
-    customStyle?: string
+    customStyle?: string,
   ): Promise<FetchWavResult> {
     const key = this.getCacheKey(cueId, settings);
     const existing = this.wavCache.get(key);
@@ -374,7 +375,7 @@ export class LessonAudioEngine {
    */
   public prefetchCues(
     cues: NarrationCue[],
-    settings: AudioStudioSettings
+    settings: AudioStudioSettings,
   ): void {
     if (settings.voiceEngine !== 'openai') return;
     if (Date.now() < this.rateLimitUntilMs) return;
@@ -387,7 +388,7 @@ export class LessonAudioEngine {
           cue.text,
           cue.sceneId,
           settings,
-          cue.voiceStyle
+          cue.voiceStyle,
         );
       }
     }
@@ -397,7 +398,7 @@ export class LessonAudioEngine {
     text: string,
     speed: number,
     token: number,
-    onStatus?: (status: SpeechStatus) => void
+    onStatus?: (status: SpeechStatus) => void,
   ): void {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
       return;
@@ -412,7 +413,7 @@ export class LessonAudioEngine {
       voices.find(
         (v) =>
           /en-(GB|US)/i.test(v.lang) &&
-          /natural|google|samantha|daniel|female/i.test(v.name)
+          /natural|google|samantha|daniel|female/i.test(v.name),
       ) || voices.find((v) => /^en/i.test(v.lang));
     if (preferred) utter.voice = preferred;
     utter.onend = () => {
@@ -430,7 +431,7 @@ export class LessonAudioEngine {
     sceneId: string,
     settings: AudioStudioSettings,
     onStatus?: (status: SpeechStatus) => void,
-    customStyle?: string
+    customStyle?: string,
   ): Promise<boolean> {
     this.stopSpeech();
     if (settings.voiceEngine === 'off') {
@@ -470,7 +471,7 @@ export class LessonAudioEngine {
       text,
       sceneId,
       settings,
-      customStyle
+      customStyle,
     );
 
     if (this.activeRequestToken !== token) return false;

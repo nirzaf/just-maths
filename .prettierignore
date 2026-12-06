@@ -1,6 +1,11 @@
 .next/
 .output/
 .playwright-cli/
+.cloudflare/
+src/routeTree.gen.ts
+lib/curriculum/index.generated.ts
+GRADE5_EDEXCEL_SPEC.md
+AGENTS.md
 .tanstack/
 node_modules/
 src/routeTree.gen.ts

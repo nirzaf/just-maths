@@ -1,11 +1,5 @@
 export type AngleCategory =
-  | 'zero'
-  | 'acute'
-  | 'right'
-  | 'obtuse'
-  | 'straight'
-  | 'reflex'
-  | 'full';
+  'zero' | 'acute' | 'right' | 'obtuse' | 'straight' | 'reflex' | 'full';
 
 export interface AngleClassification {
   category: AngleCategory;
@@ -47,7 +41,7 @@ export function easeOutCubic(t: number): number {
 export function segmentProgress(
   localTime: number,
   startSec: number,
-  endSec: number
+  endSec: number,
 ): number {
   if (endSec <= startSec) return localTime >= startSec ? 1 : 0;
   return clamp01((localTime - startSec) / (endSec - startSec));
@@ -145,7 +139,7 @@ export function polarToCartesian(
   cx: number,
   cy: number,
   radius: number,
-  angleDeg: number
+  angleDeg: number,
 ): Point2D {
   const rad = (angleDeg * Math.PI) / 180;
   return {
@@ -164,7 +158,7 @@ export function describeAngleArc(
   cy: number,
   radius: number,
   startDeg: number,
-  sweepDeg: number
+  sweepDeg: number,
 ): string {
   const absSweep = Math.abs(sweepDeg);
   if (absSweep < 0.01) return '';
@@ -197,7 +191,7 @@ export function describeAngleSector(
   cy: number,
   radius: number,
   startDeg: number,
-  sweepDeg: number
+  sweepDeg: number,
 ): string {
   const absSweep = Math.abs(sweepDeg);
   if (absSweep < 0.01) return '';
@@ -231,7 +225,7 @@ export function describeRightAngleSquare(
   cy: number,
   size: number,
   startDeg: number = 0,
-  direction: 1 | -1 = 1
+  direction: 1 | -1 = 1,
 ): string {
   const p1 = polarToCartesian(cx, cy, size, startDeg);
   const p3 = polarToCartesian(cx, cy, size, startDeg + 90 * direction);
@@ -264,7 +258,7 @@ export interface ProtractorScaleGuide {
  * - Starting arm pointing left  -> Outer scale (0° on the left, reading clockwise).
  */
 export function determineProtractorScale(
-  startingArmDirection: 'right' | 'left'
+  startingArmDirection: 'right' | 'left',
 ): ProtractorScaleGuide {
   if (startingArmDirection === 'right') {
     return {
@@ -281,7 +275,7 @@ export function determineProtractorScale(
     directionLabel: 'Outer scale (0° on the left)',
     explanation:
       'Because the starting arm points left, follow the outer scale beginning at 0° on the left and count clockwise.',
-    };
+  };
 }
 
 export interface DrawingEvaluation {
@@ -296,7 +290,7 @@ export interface DrawingEvaluation {
 export function evaluateDrawnAngle(
   targetDeg: number,
   drawnDeg: number,
-  toleranceDeg: number = 3
+  toleranceDeg: number = 3,
 ): DrawingEvaluation {
   const errorDeg = Math.abs(Math.round(drawnDeg) - Math.round(targetDeg));
   if (errorDeg === 0) {
@@ -313,7 +307,8 @@ export function evaluateDrawnAngle(
       feedback: `Great precision! ${Math.round(drawnDeg)}° is within ${errorDeg}° of the ${Math.round(targetDeg)}° target.`,
     };
   }
-  const directionHint = drawnDeg < targetDeg ? 'wider (larger)' : 'narrower (smaller)';
+  const directionHint =
+    drawnDeg < targetDeg ? 'wider (larger)' : 'narrower (smaller)';
   return {
     isAccurate: false,
     errorDeg,

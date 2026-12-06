@@ -8,7 +8,10 @@ import {
   segmentProgress,
 } from '@/lib/angles-math';
 import { ProtractorSVG } from '@/components/geometry/ProtractorSVG';
-import { AngleRaySVG, VertexDotSVG } from '@/components/geometry/DrawingToolsSVG';
+import {
+  AngleRaySVG,
+  VertexDotSVG,
+} from '@/components/geometry/DrawingToolsSVG';
 
 interface SceneProps {
   localTime: number; // 0 .. 58s
@@ -66,7 +69,7 @@ const DEMOS: MeasureDemo[] = [
 export function Scene4MeasuringAngles({ localTime }: SceneProps) {
   const demoIdx = Math.max(
     0,
-    DEMOS.findIndex((d) => localTime >= d.start && localTime < d.end)
+    DEMOS.findIndex((d) => localTime >= d.start && localTime < d.end),
   );
   const demo = DEMOS[demoIdx] ?? DEMOS[DEMOS.length - 1];
   const dTime = localTime - demo.start;
@@ -98,10 +101,10 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
       ? 1
       : 2
     : !readReady
-    ? 3
-    : !recordReady
-    ? 4
-    : 5;
+      ? 3
+      : !recordReady
+        ? 4
+        : 5;
 
   const steps = [
     '1. Place centre point on the vertex',
@@ -120,13 +123,28 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
       </defs>
 
       {/* Main measuring canvas */}
-      <rect x={64} y={108} width={772} height={476} rx={18} fill="#FFFFFF" stroke="#E2E8F0" strokeWidth={1.8} />
+      <rect
+        x={64}
+        y={108}
+        width={772}
+        height={476}
+        rx={18}
+        fill="#FFFFFF"
+        stroke="#E2E8F0"
+        strokeWidth={1.8}
+      />
 
       <g clipPath="url(#scene4-canvas-clip)">
         {/* Angle wedge */}
         <path
           d={describeAngleSector(vx, vy, 102, baseAngle, sweepDeg)}
-          fill={demo.angleDeg === 90 ? 'rgba(5, 150, 105, 0.16)' : demo.scale === 'outer' ? 'rgba(217, 119, 6, 0.16)' : 'rgba(2, 132, 199, 0.16)'}
+          fill={
+            demo.angleDeg === 90
+              ? 'rgba(5, 150, 105, 0.16)'
+              : demo.scale === 'outer'
+                ? 'rgba(217, 119, 6, 0.16)'
+                : 'rgba(2, 132, 199, 0.16)'
+          }
         />
         {demo.angleDeg === 90 ? (
           <path
@@ -145,9 +163,28 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
         )}
 
         {/* Angle rays (long enough to cross the protractor scale clearly!) */}
-        <AngleRaySVG cx={vx} cy={vy} angleDeg={baseAngle} length={285} color="#1E3A8A" strokeWidth={5} />
-        <AngleRaySVG cx={vx} cy={vy} angleDeg={secondRayMathDeg} length={285} color="#1E3A8A" strokeWidth={5} />
-        <VertexDotSVG cx={vx} cy={vy} radius={7.5} highlight={activeStepNum === 1} />
+        <AngleRaySVG
+          cx={vx}
+          cy={vy}
+          angleDeg={baseAngle}
+          length={285}
+          color="#1E3A8A"
+          strokeWidth={5}
+        />
+        <AngleRaySVG
+          cx={vx}
+          cy={vy}
+          angleDeg={secondRayMathDeg}
+          length={285}
+          color="#1E3A8A"
+          strokeWidth={5}
+        />
+        <VertexDotSVG
+          cx={vx}
+          cy={vy}
+          radius={7.5}
+          highlight={activeStepNum === 1}
+        />
 
         {/* Animated transparent protractor */}
         <ProtractorSVG
@@ -160,8 +197,8 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
             activeStepNum === 1
               ? 'centre'
               : activeStepNum === 2
-              ? 'baseline'
-              : null
+                ? 'baseline'
+                : null
           }
           highlightScale={scaleReady ? demo.scale : null}
           highlightAngleDeg={readReady ? secondRayMathDeg : null}
@@ -169,8 +206,16 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
       </g>
 
       {/* Example selector ribbon sits cleanly above geometry */}
-      <text x={92} y={142} fill="#64748B" fontSize={14} fontWeight={600} fontFamily="var(--font-jakarta), sans-serif">
-        Example {demoIdx + 1} of 4 · Starting arm points {demo.baseDirection.toUpperCase()}
+      <text
+        x={92}
+        y={142}
+        fill="#64748B"
+        fontSize={14}
+        fontWeight={600}
+        fontFamily="var(--font-jakarta), sans-serif"
+      >
+        Example {demoIdx + 1} of 4 · Starting arm points{' '}
+        {demo.baseDirection.toUpperCase()}
       </text>
 
       {/* Recorded measurement callout */}
@@ -201,25 +246,77 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
       )}
 
       {/* Right step-by-step measurement panel */}
-      <rect x={858} y={108} width={358} height={476} rx={18} fill="#FFFFFF" stroke="#CBD5E1" strokeWidth={1.8} />
+      <rect
+        x={858}
+        y={108}
+        width={358}
+        height={476}
+        rx={18}
+        fill="#FFFFFF"
+        stroke="#CBD5E1"
+        strokeWidth={1.8}
+      />
 
-      <text x={884} y={146} fill="#64748B" fontSize={13.5} fontWeight={600} fontFamily="var(--font-jakarta), sans-serif">
+      <text
+        x={884}
+        y={146}
+        fill="#64748B"
+        fontSize={13.5}
+        fontWeight={600}
+        fontFamily="var(--font-jakarta), sans-serif"
+      >
         Measuring Checklist
       </text>
-      <text x={884} y={182} fill="#0F172A" fontSize={26} fontWeight={700} fontFamily="var(--font-outfit), sans-serif">
+      <text
+        x={884}
+        y={182}
+        fill="#0F172A"
+        fontSize={26}
+        fontWeight={700}
+        fontFamily="var(--font-outfit), sans-serif"
+      >
         Target: {recordReady ? `${demo.angleDeg}°` : 'Measure Angle'}
       </text>
 
       {/* Estimation sanity check card */}
-      <rect x={884} y={200} width={306} height={74} rx={12} fill="#FFFBEB" stroke="#FDE68A" strokeWidth={1.6} />
-      <text x={900} y={226} fill="#92400E" fontSize={13} fontWeight={700} fontFamily="var(--font-outfit), sans-serif">
+      <rect
+        x={884}
+        y={200}
+        width={306}
+        height={74}
+        rx={12}
+        fill="#FFFBEB"
+        stroke="#FDE68A"
+        strokeWidth={1.6}
+      />
+      <text
+        x={900}
+        y={226}
+        fill="#92400E"
+        fontSize={13}
+        fontWeight={700}
+        fontFamily="var(--font-outfit), sans-serif"
+      >
         Estimate First Check
       </text>
-      <text x={900} y={248} fill="#78350F" fontSize={14.5} fontWeight={600} fontFamily="var(--font-jakarta), sans-serif">
+      <text
+        x={900}
+        y={248}
+        fill="#78350F"
+        fontSize={14.5}
+        fontWeight={600}
+        fontFamily="var(--font-jakarta), sans-serif"
+      >
         {demo.estimateLabel}
       </text>
       {demo.angleDeg !== 90 && (
-        <text x={900} y={266} fill="#B45309" fontSize={12} fontFamily="var(--font-jakarta), sans-serif">
+        <text
+          x={900}
+          y={266}
+          fill="#B45309"
+          fontSize={12}
+          fontFamily="var(--font-jakarta), sans-serif"
+        >
           Avoids misreading {demo.wrongScaleReadout}° on the wrong scale
         </text>
       )}

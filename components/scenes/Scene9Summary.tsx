@@ -7,7 +7,10 @@ import {
   segmentProgress,
 } from '@/lib/angles-math';
 import { ANGLE_TYPES_CATALOG } from '@/lib/lesson-timeline';
-import { AngleRaySVG, VertexDotSVG } from '@/components/geometry/DrawingToolsSVG';
+import {
+  AngleRaySVG,
+  VertexDotSVG,
+} from '@/components/geometry/DrawingToolsSVG';
 
 interface SceneProps {
   localTime: number; // 0 .. 22s
@@ -33,7 +36,8 @@ const GOLDEN_RULES = [
   {
     num: '3',
     title: 'Read from zero',
-    detail: 'Follow the scale that begins at 0° on that arm — and estimate first!',
+    detail:
+      'Follow the scale that begins at 0° on that arm — and estimate first!',
     accent: '#059669',
     bg: '#ECFDF5',
     border: '#6EE7B7',
@@ -60,7 +64,9 @@ export function Scene9Summary({ localTime }: SceneProps) {
       {/* Top Strip: All 7 Angle Types */}
       <g transform="translate(64, 160)">
         {ANGLE_TYPES_CATALOG.map((item, idx) => {
-          const cardAppear = easeInOutCubic(segmentProgress(localTime, idx * 0.7, idx * 0.7 + 1.2));
+          const cardAppear = easeInOutCubic(
+            segmentProgress(localTime, idx * 0.7, idx * 0.7 + 1.2),
+          );
           const cardW = 156;
           const gap = 10;
           const x = idx * (cardW + gap);
@@ -103,21 +109,56 @@ export function Scene9Summary({ localTime }: SceneProps) {
                   />
                 )
               )}
-              <AngleRaySVG cx={cx} cy={cy} angleDeg={0} length={r} color="#1E3A8A" strokeWidth={3} showArrow={false} />
-              <AngleRaySVG cx={cx} cy={cy} angleDeg={item.sampleDeg} length={r} color={item.color} strokeWidth={3} showArrow={false} />
+              <AngleRaySVG
+                cx={cx}
+                cy={cy}
+                angleDeg={0}
+                length={r}
+                color="#1E3A8A"
+                strokeWidth={3}
+                showArrow={false}
+              />
+              <AngleRaySVG
+                cx={cx}
+                cy={cy}
+                angleDeg={item.sampleDeg}
+                length={r}
+                color={item.color}
+                strokeWidth={3}
+                showArrow={false}
+              />
               <VertexDotSVG cx={cx} cy={cy} radius={4} />
 
-              <text x={cx} y={146} textAnchor="middle" fill="#0F172A" fontSize={14.5} fontWeight={700} fontFamily="var(--font-outfit), sans-serif">
+              <text
+                x={cx}
+                y={146}
+                textAnchor="middle"
+                fill="#0F172A"
+                fontSize={14.5}
+                fontWeight={700}
+                fontFamily="var(--font-outfit), sans-serif"
+              >
                 {item.name}
               </text>
-              <text x={cx} y={166} textAnchor="middle" fill={item.color} fontSize={12.5} fontWeight={700} fontFamily="var(--font-ibm-mono), monospace">
-                {item.sampleDeg === 0 || item.sampleDeg === 90 || item.sampleDeg === 180 || item.sampleDeg === 360
+              <text
+                x={cx}
+                y={166}
+                textAnchor="middle"
+                fill={item.color}
+                fontSize={12.5}
+                fontWeight={700}
+                fontFamily="var(--font-ibm-mono), monospace"
+              >
+                {item.sampleDeg === 0 ||
+                item.sampleDeg === 90 ||
+                item.sampleDeg === 180 ||
+                item.sampleDeg === 360
                   ? `${item.sampleDeg}°`
                   : item.id === 'acute'
-                  ? '0°–90°'
-                  : item.id === 'obtuse'
-                  ? '90°–180°'
-                  : '180°–360°'}
+                    ? '0°–90°'
+                    : item.id === 'obtuse'
+                      ? '90°–180°'
+                      : '180°–360°'}
               </text>
             </g>
           );
@@ -126,21 +167,63 @@ export function Scene9Summary({ localTime }: SceneProps) {
 
       {/* Bottom Hero Banner: The Three Golden Rules */}
       <g opacity={Math.max(0.25, rulesAppear)} transform="translate(64, 368)">
-        <rect x={0} y={0} width={1152} height={214} rx={18} fill="#FFFFFF" stroke="#CBD5E1" strokeWidth={1.8} />
-        <text x={576} y={38} textAnchor="middle" fill="#0F172A" fontSize={22} fontWeight={700} fontFamily="var(--font-outfit), sans-serif">
-          The Three Golden Rules of Using a Protractor: Centre → Align → Read from zero
+        <rect
+          x={0}
+          y={0}
+          width={1152}
+          height={214}
+          rx={18}
+          fill="#FFFFFF"
+          stroke="#CBD5E1"
+          strokeWidth={1.8}
+        />
+        <text
+          x={576}
+          y={38}
+          textAnchor="middle"
+          fill="#0F172A"
+          fontSize={22}
+          fontWeight={700}
+          fontFamily="var(--font-outfit), sans-serif"
+        >
+          The Three Golden Rules of Using a Protractor: Centre → Align → Read
+          from zero
         </text>
 
         {GOLDEN_RULES.map((rule, idx) => {
           const cardX = 28 + idx * 372;
           return (
             <g key={rule.title} transform={`translate(${cardX}, 58)`}>
-              <rect x={0} y={0} width={352} height={132} rx={14} fill={rule.bg} stroke={rule.border} strokeWidth={1.8} />
+              <rect
+                x={0}
+                y={0}
+                width={352}
+                height={132}
+                rx={14}
+                fill={rule.bg}
+                stroke={rule.border}
+                strokeWidth={1.8}
+              />
               <circle cx={34} cy={38} r={18} fill={rule.accent} />
-              <text x={34} y={44} textAnchor="middle" fill="#FFFFFF" fontSize={16} fontWeight={700} fontFamily="var(--font-ibm-mono), monospace">
+              <text
+                x={34}
+                y={44}
+                textAnchor="middle"
+                fill="#FFFFFF"
+                fontSize={16}
+                fontWeight={700}
+                fontFamily="var(--font-ibm-mono), monospace"
+              >
                 {rule.num}
               </text>
-              <text x={64} y={45} fill="#0F172A" fontSize={23} fontWeight={700} fontFamily="var(--font-outfit), sans-serif">
+              <text
+                x={64}
+                y={45}
+                fill="#0F172A"
+                fontSize={23}
+                fontWeight={700}
+                fontFamily="var(--font-outfit), sans-serif"
+              >
                 {rule.title}
               </text>
               <foreignObject x={22} y={66} width={310} height={58}>

@@ -1,11 +1,5 @@
 export type SfxEvent =
-  | 'chime'
-  | 'pencil'
-  | 'ruler'
-  | 'protractor'
-  | 'error'
-  | 'tick'
-  | 'complete';
+  'chime' | 'pencil' | 'ruler' | 'protractor' | 'error' | 'tick' | 'complete';
 
 export interface NarrationCue {
   id: string;
@@ -33,7 +27,14 @@ export interface AngleTypeItem {
   sampleDeg: number;
   range: string;
   example: string;
-  exampleIcon: 'scissors-closed' | 'pizza' | 'book' | 'laptop' | 'ruler' | 'pie-reflex' | 'clock-full';
+  exampleIcon:
+    | 'scissors-closed'
+    | 'pizza'
+    | 'book'
+    | 'laptop'
+    | 'ruler'
+    | 'pie-reflex'
+    | 'clock-full';
   color: string;
 }
 
@@ -78,7 +79,8 @@ export const SCENES: LessonScene[] = [
     shortTitle: 'What is an angle?',
     startSec: 0,
     endSec: 42,
-    objective: 'Recognise angles in everyday objects and understand vertex, arms, and rotation.',
+    objective:
+      'Recognise angles in everyday objects and understand vertex, arms, and rotation.',
   },
   {
     id: 'scene-2',
@@ -87,7 +89,8 @@ export const SCENES: LessonScene[] = [
     shortTitle: 'Types of angles',
     startSec: 42,
     endSec: 94,
-    objective: 'Classify zero, acute, right, obtuse, straight, reflex, and full turn angles.',
+    objective:
+      'Classify zero, acute, right, obtuse, straight, reflex, and full turn angles.',
   },
   {
     id: 'scene-3',
@@ -96,7 +99,8 @@ export const SCENES: LessonScene[] = [
     shortTitle: 'Protractor anatomy',
     startSec: 94,
     endSec: 130,
-    objective: 'Identify the centre point, baseline, degree markings, and inner vs. outer scales.',
+    objective:
+      'Identify the centre point, baseline, degree markings, and inner vs. outer scales.',
   },
   {
     id: 'scene-4',
@@ -105,7 +109,8 @@ export const SCENES: LessonScene[] = [
     shortTitle: 'Measuring angles',
     startSec: 130,
     endSec: 188,
-    objective: 'Measure 60°, 90°, 120°, and 145° angles accurately using both protractor scales.',
+    objective:
+      'Measure 60°, 90°, 120°, and 145° angles accurately using both protractor scales.',
   },
   {
     id: 'scene-5',
@@ -114,7 +119,8 @@ export const SCENES: LessonScene[] = [
     shortTitle: 'Drawing angles',
     startSec: 188,
     endSec: 242,
-    objective: 'Construct 65° and 125° angles step by step with a ruler, pencil, and protractor.',
+    objective:
+      'Construct 65° and 125° angles step by step with a ruler, pencil, and protractor.',
   },
   {
     id: 'scene-6',
@@ -123,7 +129,8 @@ export const SCENES: LessonScene[] = [
     shortTitle: 'Reflex angles',
     startSec: 242,
     endSec: 272,
-    objective: 'Measure the smaller angle and subtract from 360° to find any reflex angle.',
+    objective:
+      'Measure the smaller angle and subtract from 360° to find any reflex angle.',
   },
   {
     id: 'scene-7',
@@ -132,7 +139,8 @@ export const SCENES: LessonScene[] = [
     shortTitle: 'Common mistakes',
     startSec: 272,
     endSec: 314,
-    objective: 'Spot and fix the six most frequent protractor and angle misconceptions.',
+    objective:
+      'Spot and fix the six most frequent protractor and angle misconceptions.',
   },
   {
     id: 'scene-8',
@@ -141,7 +149,8 @@ export const SCENES: LessonScene[] = [
     shortTitle: 'Knowledge check',
     startSec: 314,
     endSec: 368,
-    objective: 'Test your angle identification, measurement, drawing, and reflex skills.',
+    objective:
+      'Test your angle identification, measurement, drawing, and reflex skills.',
   },
   {
     id: 'scene-9',
@@ -150,7 +159,8 @@ export const SCENES: LessonScene[] = [
     shortTitle: 'Lesson summary',
     startSec: 368,
     endSec: 390,
-    objective: 'Review all angle types and remember: Centre, Align, Read from zero.',
+    objective:
+      'Review all angle types and remember: Centre, Align, Read from zero.',
   },
 ];
 
@@ -228,7 +238,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     options: ['Acute angle', 'Right angle', 'Obtuse angle', 'Reflex angle'],
     correctAnswer: 'Acute angle',
     targetDeg: 45,
-    explanation: '45° is greater than 0° and less than 90°, so it is an acute angle.',
+    explanation:
+      '45° is greater than 0° and less than 90°, so it is an acute angle.',
     startSec: 314,
     revealSec: 319,
     endSec: 322,
@@ -240,7 +251,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     options: ['Acute angle', 'Right angle', 'Obtuse angle', 'Straight angle'],
     correctAnswer: 'Obtuse angle',
     targetDeg: 135,
-    explanation: '135° is greater than 90° and less than 180°, making it an obtuse angle.',
+    explanation:
+      '135° is greater than 90° and less than 180°, making it an obtuse angle.',
     startSec: 322,
     revealSec: 327,
     endSec: 330,
@@ -309,7 +321,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctAnswer: '280°',
     targetDeg: 280,
     smallerAngleDeg: 80,
-    explanation: 'Subtract the smaller angle from a full turn: 360° − 80° = 280°.',
+    explanation:
+      'Subtract the smaller angle from a full turn: 360° − 80° = 280°.',
     startSec: 361,
     revealSec: 365,
     endSec: 368,
@@ -629,7 +642,10 @@ export function getCueAtTime(timeSec: number): NarrationCue | null {
 }
 
 export function getSceneLocalTime(timeSec: number, scene: LessonScene): number {
-  return Math.max(0, Math.min(scene.endSec - scene.startSec, timeSec - scene.startSec));
+  return Math.max(
+    0,
+    Math.min(scene.endSec - scene.startSec, timeSec - scene.startSec),
+  );
 }
 
 export function formatTimecode(seconds: number): string {
@@ -672,13 +688,12 @@ export function getSceneVoiceStyle(sceneId: string): string {
  */
 export function getUpcomingCues(
   timeSec: number,
-  lookaheadCount: number = 2
+  lookaheadCount: number = 2,
 ): NarrationCue[] {
   const clamped = Math.max(0, Math.min(TOTAL_DURATION_SEC - 0.001, timeSec));
   const idx = NARRATION_CUES.findIndex(
-    (cue) => clamped >= cue.startSec && clamped < cue.endSec
+    (cue) => clamped >= cue.startSec && clamped < cue.endSec,
   );
   if (idx === -1) return [];
   return NARRATION_CUES.slice(idx, idx + 1 + Math.max(0, lookaheadCount));
 }
-

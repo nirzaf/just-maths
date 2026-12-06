@@ -83,7 +83,7 @@ export function LessonStudio({
   const [isPlaying, setIsPlaying] = useState<boolean>(initialAutoStart);
   const [deckTab, setDeckTab] = useState<DeckTab>('chapters');
   const [audioSettings, setAudioSettings] = useState<AudioStudioSettings>(
-    DEFAULT_AUDIO_SETTINGS
+    DEFAULT_AUDIO_SETTINGS,
   );
   const [ttsLoading, setTtsLoading] = useState<boolean>(false);
   const [ttsError, setTtsError] = useState<string | null>(null);
@@ -200,7 +200,7 @@ export function LessonStudio({
           }
           if (st.error !== undefined) setTtsError(st.error);
         },
-        activeCue.voiceStyle
+        activeCue.voiceStyle,
       )
       .then((succeeded) => {
         if (
@@ -213,7 +213,9 @@ export function LessonStudio({
         // Politely prefetch the next 1 cue after active narration begins so we never burst RPM
         prefetchTimer = setTimeout(() => {
           if (cancelled) return;
-          const upcoming = getUpcomingCues(activeCue.startSec + 0.1, 1).slice(1);
+          const upcoming = getUpcomingCues(activeCue.startSec + 0.1, 1).slice(
+            1,
+          );
           engine.prefetchCues(upcoming, settingsRef.current);
         }, 1500);
       });
@@ -338,7 +340,7 @@ export function LessonStudio({
     if (q) {
       audioEngineRef.current?.playSfx(
         option === q.correctAnswer ? 'chime' : 'error',
-        audioSettings.sfxEnabled
+        audioSettings.sfxEnabled,
       );
     }
   };
@@ -357,7 +359,7 @@ export function LessonStudio({
         if (st.loading !== undefined) setTtsLoading(st.loading);
         if (st.error !== undefined) setTtsError(st.error);
       },
-      activeCue?.voiceStyle
+      activeCue?.voiceStyle,
     );
   };
 
@@ -449,7 +451,9 @@ export function LessonStudio({
               <span aria-hidden="true">·</span>
               <span>9 Animated Scenes</span>
               <span aria-hidden="true">·</span>
-              <span className="font-mono tabular-nums">{LESSON_META.durationLabel}</span>
+              <span className="font-mono tabular-nums">
+                {LESSON_META.durationLabel}
+              </span>
             </div>
             <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-slate-900 leading-tight">
               {LESSON_META.title}
@@ -627,8 +631,8 @@ export function LessonStudio({
                       {audioSettings.voiceEngine === 'openai'
                         ? `OpenAI · ${audioSettings.openaiVoice}`
                         : audioSettings.voiceEngine === 'browser'
-                        ? 'Browser Voice'
-                        : 'Voice Off'}
+                          ? 'Browser Voice'
+                          : 'Voice Off'}
                     </button>
 
                     <button
@@ -706,8 +710,8 @@ export function LessonStudio({
                               isCurr
                                 ? 'bg-sky-600 text-white border-sky-600'
                                 : answered
-                                ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                                  ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                             }`}
                           >
                             Q{q.id}
@@ -733,8 +737,7 @@ export function LessonStudio({
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  <ListVideo className="w-3.5 h-3.5" />
-                  9 Scenes
+                  <ListVideo className="w-3.5 h-3.5" />9 Scenes
                 </button>
                 <button
                   type="button"
@@ -831,7 +834,9 @@ export function LessonStudio({
                       className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800"
                     >
                       <option value="openai">OpenAI Voice (Recommended)</option>
-                      <option value="browser">Browser Voice (Offline Fallback)</option>
+                      <option value="browser">
+                        Browser Voice (Offline Fallback)
+                      </option>
                       <option value="off">No Voice (Subtitles Only)</option>
                     </select>
                   </div>
@@ -922,8 +927,12 @@ export function LessonStudio({
                       }
                       className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800"
                     >
-                      <option value="classroom-lofi">Gentle Classroom Lo-Fi</option>
-                      <option value="acoustic-chimes">Bright Acoustic Chimes</option>
+                      <option value="classroom-lofi">
+                        Gentle Classroom Lo-Fi
+                      </option>
+                      <option value="acoustic-chimes">
+                        Bright Acoustic Chimes
+                      </option>
                       <option value="calm-piano">Calm Piano Pulse</option>
                       <option value="off">Music Off</option>
                     </select>
@@ -1000,7 +1009,8 @@ export function LessonStudio({
               {deckTab === 'script' && (
                 <div className="p-4 space-y-3 max-h-[540px] overflow-y-auto">
                   <div className="text-xs font-semibold text-slate-500 px-1">
-                    Scene {activeScene.number} Narration Cues ({sceneCues.length})
+                    Scene {activeScene.number} Narration Cues (
+                    {sceneCues.length})
                   </div>
                   {sceneCues.map((cue) => {
                     const isActive = cue.id === activeCue?.id;
@@ -1017,7 +1027,8 @@ export function LessonStudio({
                       >
                         <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 mb-1">
                           <span>
-                            {formatTimecode(cue.startSec)} – {formatTimecode(cue.endSec)}
+                            {formatTimecode(cue.startSec)} –{' '}
+                            {formatTimecode(cue.endSec)}
                           </span>
                           {cue.sfx && <span>SFX: {cue.sfx}</span>}
                         </div>
@@ -1063,7 +1074,8 @@ export function LessonStudio({
                 Three Golden Protractor Rules
               </h2>
               <p className="text-sm text-slate-600 mb-5">
-                Follow these three steps every time you measure or draw an angle:
+                Follow these three steps every time you measure or draw an
+                angle:
               </p>
               <ol className="space-y-3">
                 <li className="flex items-center gap-3 text-sm">
@@ -1071,7 +1083,8 @@ export function LessonStudio({
                     1
                   </span>
                   <span className="text-slate-800">
-                    <strong>Centre</strong> — Place the centre crosshair right on the vertex.
+                    <strong>Centre</strong> — Place the centre crosshair right
+                    on the vertex.
                   </span>
                 </li>
                 <li className="flex items-center gap-3 text-sm">
@@ -1079,7 +1092,8 @@ export function LessonStudio({
                     2
                   </span>
                   <span className="text-slate-800">
-                    <strong>Align</strong> — Match the 0° baseline flush with one arm.
+                    <strong>Align</strong> — Match the 0° baseline flush with
+                    one arm.
                   </span>
                 </li>
                 <li className="flex items-center gap-3 text-sm">
@@ -1087,7 +1101,8 @@ export function LessonStudio({
                     3
                   </span>
                   <span className="text-slate-800">
-                    <strong>Read from zero</strong> — Count from 0° on the matching scale.
+                    <strong>Read from zero</strong> — Count from 0° on the
+                    matching scale.
                   </span>
                 </li>
               </ol>
@@ -1121,7 +1136,8 @@ export function LessonStudio({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {SCENES.map((scene) => {
-              const isActive = mainView === 'video' && scene.id === activeScene.id;
+              const isActive =
+                mainView === 'video' && scene.id === activeScene.id;
               return (
                 <button
                   key={scene.id}
@@ -1140,7 +1156,8 @@ export function LessonStudio({
                   <div className="flex items-center justify-between text-xs font-mono text-slate-500 mb-1.5">
                     <span>Scene {scene.number}</span>
                     <span>
-                      {formatTimecode(scene.startSec)} – {formatTimecode(scene.endSec)}
+                      {formatTimecode(scene.startSec)} –{' '}
+                      {formatTimecode(scene.endSec)}
                     </span>
                   </div>
                   <h3 className="text-base font-bold text-slate-900">
