@@ -563,6 +563,10 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
       'two thousand three hundred and four square centimetres',
     ),
   );
+  assert.equal(
+    normalizeTranscript('hundreds of thousands of travellers'),
+    normalizeTranscript('hundreds of thousands of travelers'),
+  );
 
   resetServerTtsStateForTests();
   const rateLimited = await handleTts(makePrewarmReq(), {
