@@ -1299,12 +1299,16 @@ export async function handleTts(
           'Independent audio transcription did not match authored cue text.',
         );
       }
+      const providerMessage =
+        error instanceof Error ? ` ${error.message.slice(0, 160)}` : '';
       return failureResponse(
         502,
         'UPSTREAM_FAILURE',
-        verifyAudioTranscript
-          ? 'Narration generation or independent transcription failed or timed out.'
-          : 'TTS provider request failed or timed out.',
+        isPrewarm
+          ? `TTS provider request failed or timed out.${providerMessage}`
+          : verifyAudioTranscript
+            ? 'Narration generation or independent transcription failed or timed out.'
+            : 'TTS provider request failed or timed out.',
       );
     } finally {
       clearTimeout(timer);

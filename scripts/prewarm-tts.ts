@@ -159,7 +159,15 @@ async function prepareCue(
         return;
       }
 
-      lastError = `HTTP ${res.status}`;
+      const responseBody = (await res
+        .clone()
+        .json()
+        .catch(() => null)) as { error?: { message?: unknown } } | null;
+      const responseMessage =
+        typeof responseBody?.error?.message === 'string'
+          ? `: ${responseBody.error.message}`
+          : '';
+      lastError = `HTTP ${res.status}${responseMessage}`;
       if (attempt < 3 && (res.status === 429 || res.status === 502)) {
         await new Promise((resolve) =>
           setTimeout(
