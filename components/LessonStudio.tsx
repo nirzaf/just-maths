@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
+import { Link } from '@tanstack/react-router';
 import {
   Play,
   Pause,
@@ -368,18 +369,24 @@ export function LessonStudio({
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Single-element brand wordmark */}
-          <a
-            href="#lesson-stage"
+          <Link
+            to="/"
             className="text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 font-display"
           >
             Studytomy
-          </a>
+          </Link>
 
-          {/* Zone 2: 4 concise single-line nav links */}
+          {/* Zone 2: concise single-line nav links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+            className="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600"
           >
+            <Link
+              to="/"
+              className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            >
+              All lessons
+            </Link>
             <a
               href="#lesson-stage"
               onClick={() => setMainView('video')}

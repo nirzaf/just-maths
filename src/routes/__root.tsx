@@ -12,9 +12,9 @@ import {
   Scripts,
 } from '@tanstack/react-router';
 
-const pageTitle = 'Exploring Angles – Types, Measuring and Drawing | Studytomy';
+const pageTitle = 'Grade 5 Edexcel Maths Lessons | Studytomy Portal';
 const pageDescription =
-  'Interactive HyperFrames animated mathematics lesson and protractor lab for Grade 5 students aged 10–11.';
+  'Explore Grade 5 Pearson Edexcel iPrimary maths lessons, animated videos and interactive practice labs.';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -60,17 +60,17 @@ function NotFound() {
           404 · Page Not Found
         </p>
         <h1 className="mt-2 text-2xl font-bold font-display text-slate-900">
-          Angle off the protractor
+          Let’s find another lesson
         </h1>
         <p className="mt-2 text-sm text-slate-600">
-          The page you are looking for does not exist in this Grade 5 Angles
-          lesson.
+          The page you are looking for is not in the Studytomy Portal lesson
+          library.
         </p>
         <Link
           to="/"
           className="mt-6 inline-flex items-center justify-center rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition-colors"
         >
-          Return to Lesson Studio
+          Browse Grade 5 lessons
         </Link>
       </div>
     </main>
