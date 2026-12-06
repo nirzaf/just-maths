@@ -3,17 +3,26 @@
 import type { NarrationCue, SfxEvent } from './lesson-timeline';
 import { getSceneVoiceStyle } from './lesson-timeline';
 
-export type VoiceEngine = 'gemini' | 'browser' | 'off';
-export type GeminiTtsModel =
-  | 'gemini-3.8-flash-lite-tts'
-  | 'gemini-3.8-flash-tts';
-export type GeminiVoiceName = 'Kore' | 'Zephyr' | 'Puck' | 'Charon' | 'Fenrir';
+export type VoiceEngine = 'openai' | 'browser' | 'off';
+export type OpenAIVoiceName =
+  | 'alloy'
+  | 'ash'
+  | 'ballad'
+  | 'coral'
+  | 'cedar'
+  | 'echo'
+  | 'fable'
+  | 'marin'
+  | 'nova'
+  | 'onyx'
+  | 'sage'
+  | 'shimmer'
+  | 'verse';
 export type MusicMood = 'classroom-lofi' | 'acoustic-chimes' | 'calm-piano' | 'off';
 
 export interface AudioStudioSettings {
   voiceEngine: VoiceEngine;
-  geminiModel: GeminiTtsModel;
-  geminiVoice: GeminiVoiceName;
+  openaiVoice: OpenAIVoiceName;
   voiceSpeed: number; // 0.85, 0.95, 1.0, 1.15
   musicMood: MusicMood;
   sfxEnabled: boolean;
@@ -21,9 +30,8 @@ export interface AudioStudioSettings {
 }
 
 export const DEFAULT_AUDIO_SETTINGS: AudioStudioSettings = {
-  voiceEngine: 'gemini',
-  geminiModel: 'gemini-3.8-flash-lite-tts',
-  geminiVoice: 'Kore',
+  voiceEngine: 'openai',
+  openaiVoice: 'marin',
   voiceSpeed: 0.95,
   musicMood: 'classroom-lofi',
   sfxEnabled: true,
@@ -52,10 +60,10 @@ function base64ToArrayBuffer(base64: string): ArrayBuffer {
 }
 
 /**
- * Self-contained Web Audio API + Gemini 3.8 TTS studio manager:
+ * Self-contained Web Audio API + OpenAI TTS studio manager:
  * - Synthesizes crisp educational SFX (pencil, ruler, protractor snap, chimes, error buzz)
  * - Synthesizes soft classroom background chords that automatically duck under teacher narration
- * - Orchestrates Gemini 3.8 Flash Lite TTS / Flash TTS via /api/tts using unlocked Web Audio playback
+ * - Orchestrates OpenAI audio generation via /api/tts using unlocked Web Audio playback
  *   (immune to async HTMLAudioElement autoplay blocks) and shares cached WAV buffers with WebM export
  */
 export class LessonAudioEngine {
@@ -97,7 +105,7 @@ export class LessonAudioEngine {
   }
 
   /**
-   * Call synchronously inside click/keydown handlers to unlock Web Audio before async Gemini TTS fetches.
+   * Call synchronously inside click/keydown handlers to unlock Web Audio before async OpenAI TTS fetches.
    */
   public unlockAudio(): void {
     const ctx = this.ensureContext();
@@ -282,23 +290,23 @@ export class LessonAudioEngine {
 
   private getCacheKey(
     cueId: string,
-    settings: Pick<AudioStudioSettings, 'geminiModel' | 'geminiVoice'>
+    settings: Pick<AudioStudioSettings, 'openaiVoice'>
   ): string {
-    return `${settings.geminiModel}:${settings.geminiVoice}:${cueId}`;
+    return 'gpt-audio-1.5:' + settings.openaiVoice + ':' + cueId;
   }
 
   public hasCachedCue(
     cueId: string,
-    settings: Pick<AudioStudioSettings, 'geminiModel' | 'geminiVoice'>
+    settings: Pick<AudioStudioSettings, 'openaiVoice'>
   ): boolean {
     return this.wavCache.has(this.getCacheKey(cueId, settings));
   }
 
-  public async fetchGeminiWavBuffer(
+  public async fetchOpenAIWavBuffer(
     cueId: string,
     text: string,
     sceneId: string,
-    settings: Pick<AudioStudioSettings, 'geminiModel' | 'geminiVoice'>,
+    settings: Pick<AudioStudioSettings, 'openaiVoice'>,
     customStyle?: string
   ): Promise<FetchWavResult> {
     const key = this.getCacheKey(cueId, settings);
@@ -319,8 +327,7 @@ export class LessonAudioEngine {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             text,
-            voiceName: settings.geminiVoice,
-            model: settings.geminiModel,
+            voiceName: settings.openaiVoice,
             style: customStyle ?? getSceneVoiceStyle(sceneId),
           }),
         });
@@ -339,7 +346,7 @@ export class LessonAudioEngine {
             wavBuffer: null,
             error:
               data.error ||
-              'Gemini TTS unavailable — try switching to Browser Voice.',
+              'OpenAI voice unavailable — try switching to Browser Voice.',
             rateLimited: isRateLimit,
           };
         }
@@ -351,7 +358,7 @@ export class LessonAudioEngine {
         return {
           wavBuffer: null,
           error:
-            'Network error reaching Gemini TTS — check connection or switch to Browser Voice.',
+            'Network error reaching OpenAI voice — check connection or switch to Browser Voice.',
         };
       } finally {
         this.inflight.delete(key);
@@ -363,19 +370,19 @@ export class LessonAudioEngine {
   }
 
   /**
-   * Politely pre-generates the next upcoming Gemini TTS cue so transitions have zero latency.
+   * Politely pre-generates the next upcoming OpenAI TTS cue so transitions have zero latency.
    */
   public prefetchCues(
     cues: NarrationCue[],
     settings: AudioStudioSettings
   ): void {
-    if (settings.voiceEngine !== 'gemini') return;
+    if (settings.voiceEngine !== 'openai') return;
     if (Date.now() < this.rateLimitUntilMs) return;
 
     for (const cue of cues) {
       const key = this.getCacheKey(cue.id, settings);
       if (!this.wavCache.has(key) && !this.inflight.has(key)) {
-        void this.fetchGeminiWavBuffer(
+        void this.fetchOpenAIWavBuffer(
           cue.id,
           cue.text,
           cue.sceneId,
@@ -448,7 +455,7 @@ export class LessonAudioEngine {
         loading: false,
         playing: true,
         error:
-          'Gemini TTS rate limit cooling down — using backup voice for this line.',
+          'OpenAI voice rate limit cooling down — using backup voice for this line.',
       });
       this.speakWithBrowser(text, settings.voiceSpeed, token, onStatus);
       return false;
@@ -458,7 +465,7 @@ export class LessonAudioEngine {
       onStatus?.({ loading: true, playing: false, error: null });
     }
 
-    const { wavBuffer, error, rateLimited } = await this.fetchGeminiWavBuffer(
+    const { wavBuffer, error, rateLimited } = await this.fetchOpenAIWavBuffer(
       cueId,
       text,
       sceneId,
@@ -474,20 +481,20 @@ export class LessonAudioEngine {
           loading: false,
           playing: true,
           error:
-            'Gemini TTS rate limit reached briefly — using backup voice while quota resets.',
+            'OpenAI voice rate limit reached briefly — using backup voice while quota resets.',
         });
         this.speakWithBrowser(text, settings.voiceSpeed, token, onStatus);
       } else {
         onStatus?.({
           loading: false,
           playing: false,
-          error: error || 'Gemini TTS unavailable.',
+          error: error || 'OpenAI voice unavailable.',
         });
       }
       return false;
     }
 
-    // Play decoded Gemini WAV via unlocked Web Audio API (avoids async HTMLAudioElement autoplay blocks)
+    // Play decoded WAV via unlocked Web Audio API (avoids async HTMLAudioElement autoplay blocks)
     const ctx = this.ensureContext();
     if (ctx && this.voiceGain) {
       try {

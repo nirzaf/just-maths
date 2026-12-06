@@ -1,12 +1,20 @@
+import { createFileRoute } from '@tanstack/react-router';
 import { LessonStudio } from '@/components/LessonStudio';
 import { SCENES } from '@/lib/lesson-timeline';
 
-export default async function HomePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ scene?: string; view?: string; autostart?: string }>;
-}) {
-  const params = await searchParams;
+export const Route = createFileRoute('/')({
+  validateSearch: (search) => ({
+    ...(typeof search.scene === 'string' ? { scene: search.scene } : {}),
+    ...(typeof search.view === 'string' ? { view: search.view } : {}),
+    ...(typeof search.autostart === 'string'
+      ? { autostart: search.autostart }
+      : {}),
+  }),
+  component: HomePage,
+});
+
+function HomePage() {
+  const params = Route.useSearch();
   const sceneNum = Number(params.scene);
   const initialTime =
     sceneNum >= 1 && sceneNum <= SCENES.length

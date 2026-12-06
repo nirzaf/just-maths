@@ -133,7 +133,7 @@ export function FullscreenVideoModal({
           {ttsLoading && (
             <span className="inline-flex items-center gap-1.5 text-xs text-sky-300">
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              Preparing Gemini voice
+              Preparing OpenAI voice
             </span>
           )}
         </div>
@@ -273,8 +273,8 @@ export function FullscreenVideoModal({
               ) : (
                 <Volume2 className="w-4 h-4" />
               )}
-              {audioSettings.voiceEngine === 'gemini'
-                ? `Gemini · ${audioSettings.geminiVoice}`
+              {audioSettings.voiceEngine === 'openai'
+                ? `OpenAI · ${audioSettings.openaiVoice}`
                 : audioSettings.voiceEngine === 'browser'
                 ? 'Browser Voice'
                 : 'Voice Off'}

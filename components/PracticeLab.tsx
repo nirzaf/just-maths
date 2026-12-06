@@ -17,7 +17,13 @@ import {
   PencilSVG,
   VertexDotSVG,
 } from '@/components/geometry/DrawingToolsSVG';
-import { CheckCircle2, Compass, Pencil, RotateCcw, XCircle } from 'lucide-react';
+import {
+  CheckCircle2,
+  Compass,
+  Pencil,
+  RotateCcw,
+  XCircle,
+} from 'lucide-react';
 
 type LabMode = 'explore' | 'draw';
 
@@ -60,8 +66,7 @@ export function PracticeLab() {
     effectiveBaseDir === 'right'
       ? activeAngle
       : (180 - activeAngle + 360) % 360;
-  const sweepDeg =
-    effectiveBaseDir === 'right' ? activeAngle : -activeAngle;
+  const sweepDeg = effectiveBaseDir === 'right' ? activeAngle : -activeAngle;
 
   const isRightAngle = activeAngle === 90;
   const protMathAngle =
@@ -94,7 +99,8 @@ export function PracticeLab() {
             Interactive Protractor Practice Lab
           </h2>
           <p className="text-sm text-slate-600 mt-1">
-            Explore all angle types, switch between inner and outer protractor scales, or practise drawing exact angles.
+            Explore all angle types, switch between inner and outer protractor
+            scales, or practise drawing exact angles.
           </p>
         </div>
 
@@ -106,7 +112,7 @@ export function PracticeLab() {
               setMode('explore');
               setCheckResult(null);
             }}
-            className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer sm:gap-2 sm:px-4 sm:text-sm ${
               mode === 'explore'
                 ? 'bg-white text-slate-900 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -121,7 +127,7 @@ export function PracticeLab() {
               setMode('draw');
               setCheckResult(null);
             }}
-            className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer sm:gap-2 sm:px-4 sm:text-sm ${
               mode === 'draw'
                 ? 'bg-white text-slate-900 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -144,8 +150,24 @@ export function PracticeLab() {
             aria-label={`Interactive angle diagram showing ${activeAngle} degrees`}
           >
             {/* Reference axes */}
-            <line x1={vx - 260} y1={vy} x2={vx + 260} y2={vy} stroke="#E2E8F0" strokeWidth={1.2} strokeDasharray="5 5" />
-            <line x1={vx} y1={vy - 240} x2={vx} y2={vy + 160} stroke="#E2E8F0" strokeWidth={1.2} strokeDasharray="5 5" />
+            <line
+              x1={vx - 260}
+              y1={vy}
+              x2={vx + 260}
+              y2={vy}
+              stroke="#E2E8F0"
+              strokeWidth={1.2}
+              strokeDasharray="5 5"
+            />
+            <line
+              x1={vx}
+              y1={vy - 240}
+              x2={vx}
+              y2={vy + 160}
+              stroke="#E2E8F0"
+              strokeWidth={1.2}
+              strokeDasharray="5 5"
+            />
 
             {/* Angle sector & arc */}
             {activeAngle > 0 && (
@@ -162,7 +184,7 @@ export function PracticeLab() {
                   vy,
                   32,
                   baseMathAngle,
-                  effectiveBaseDir === 'right' ? 1 : -1
+                  effectiveBaseDir === 'right' ? 1 : -1,
                 )}
                 fill="rgba(5, 150, 105, 0.25)"
                 stroke="#059669"
@@ -180,8 +202,22 @@ export function PracticeLab() {
             )}
 
             {/* Angle Rays */}
-            <AngleRaySVG cx={vx} cy={vy} angleDeg={baseMathAngle} length={260} color="#1E3A8A" strokeWidth={4.8} />
-            <AngleRaySVG cx={vx} cy={vy} angleDeg={secondRayMathAngle} length={260} color={classification.color} strokeWidth={4.8} />
+            <AngleRaySVG
+              cx={vx}
+              cy={vy}
+              angleDeg={baseMathAngle}
+              length={260}
+              color="#1E3A8A"
+              strokeWidth={4.8}
+            />
+            <AngleRaySVG
+              cx={vx}
+              cy={vy}
+              angleDeg={secondRayMathAngle}
+              length={260}
+              color={classification.color}
+              strokeWidth={4.8}
+            />
             <VertexDotSVG cx={vx} cy={vy} radius={7} />
 
             {/* Transparent 180° Protractor (shown when toggled on and angle <= 180°, or on interior reflex angle) */}
@@ -205,8 +241,24 @@ export function PracticeLab() {
             )}
 
             {/* Live angle badge in top-left of SVG */}
-            <rect x={20} y={18} width={168} height={66} rx={12} fill="#FFFFFF" stroke="#CBD5E1" strokeWidth={1.4} />
-            <text x={36} y={40} fill="#64748B" fontSize={12} fontWeight={600} fontFamily="var(--font-jakarta), sans-serif">
+            <rect
+              x={20}
+              y={18}
+              width={168}
+              height={66}
+              rx={12}
+              fill="#FFFFFF"
+              stroke="#CBD5E1"
+              strokeWidth={1.4}
+            />
+            <text
+              x={36}
+              y={40}
+              fill="#64748B"
+              fontSize={12}
+              fontWeight={600}
+              fontFamily="var(--font-jakarta), sans-serif"
+            >
               {mode === 'draw' ? 'Your Drawn Angle' : 'Measured Angle'}
             </text>
             <text
@@ -228,7 +280,10 @@ export function PracticeLab() {
             <>
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <label htmlFor="angle-slider" className="text-sm font-semibold text-slate-900">
+                  <label
+                    htmlFor="angle-slider"
+                    className="text-sm font-semibold text-slate-900"
+                  >
                     Rotate Angle Arm
                   </label>
                   <span className="font-mono tabular-nums text-base font-bold text-sky-700">
@@ -325,21 +380,27 @@ export function PracticeLab() {
               {/* Live Mathematical Classification Card */}
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <div>
-                  <h3 className="text-lg font-bold leading-snug" style={{ color: classification.color }}>
+                  <h3
+                    className="text-lg font-bold leading-snug"
+                    style={{ color: classification.color }}
+                  >
                     {classification.name}
                   </h3>
                   <p className="text-xs font-mono text-slate-500 mt-0.5">
                     {classification.rangeLabel}
                   </p>
                 </div>
-                <p className="text-sm text-slate-700">{classification.shortRule}</p>
+                <p className="text-sm text-slate-700">
+                  {classification.shortRule}
+                </p>
                 <p className="text-xs text-slate-500">
                   Real-life example: {classification.realLifeExample}
                 </p>
 
                 {isReflex ? (
                   <div className="mt-2 pt-2 border-t border-slate-200 text-xs font-mono text-rose-700">
-                    Reflex shortcut: 360° − {smallerInterior}° = {calculateReflexAngle(smallerInterior)}°
+                    Reflex shortcut: 360° − {smallerInterior}° ={' '}
+                    {calculateReflexAngle(smallerInterior)}°
                   </div>
                 ) : (
                   <div className="mt-2 pt-2 border-t border-slate-200 text-xs text-slate-600">
@@ -375,7 +436,10 @@ export function PracticeLab() {
 
               <div className="space-y-2 pt-2 border-t border-slate-200">
                 <div className="flex items-center justify-between">
-                  <label htmlFor="draw-slider" className="text-sm font-semibold text-slate-900">
+                  <label
+                    htmlFor="draw-slider"
+                    className="text-sm font-semibold text-slate-900"
+                  >
                     Position pencil ray
                   </label>
                   <span className="font-mono tabular-nums text-base font-bold text-slate-900">

@@ -1,0 +1,6 @@
+.next/
+.output/
+.playwright-cli/
+.tanstack/
+node_modules/
+src/routeTree.gen.ts
