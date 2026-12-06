@@ -636,6 +636,18 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     normalizeTranscript('two and three quarters and eleven quarters'),
   );
   assert.equal(
+    normalizeTranscript(
+      'Round to 1,000,000 to the nearest 10, 100, 1,000, 10,000, or 100,000.',
+    ),
+    normalizeTranscript(
+      'Round to one million to the nearest ten, hundred, one thousand, ten thousand, or one hundred thousand.',
+    ),
+  );
+  assert.equal(
+    normalizeTranscript('304'),
+    normalizeTranscript('three hundred four'),
+  );
+  assert.equal(
     prepareSpeechText('√n + 1 − 2 = □'),
     'the square root of n plus 1 minus 2 equals box',
   );

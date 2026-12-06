@@ -457,6 +457,12 @@ TENS_WORDS.forEach((word, index) => {
 const NUMBER_WORD_PATTERN = Array.from(NUMBER_WORD_VALUES.keys())
   .sort((a, b) => b.length - a.length)
   .join('|');
+const OPTIONAL_BRITISH_NUMBER_AND = new RegExp(
+  '\\b(hundred|thousand|million)\\s+and\\s+(?=(?:' +
+    NUMBER_WORD_PATTERN +
+    '|\\d)\\b)',
+  'g',
+);
 
 function parseNumberWordPhrase(phrase: string): number | null {
   let words = phrase.toLowerCase().replace(/-/g, ' ').split(/\s+/);
@@ -575,6 +581,9 @@ function canonicalizeMathSpeech(text: string): string {
   return normalizeNumericTokens(
     normalizeSpokenFractionWords(normalizeFractionTokens(expanded)),
   )
+    .replace(/\bnearest\s+hundred\b/g, 'nearest one hundred')
+    .replace(/([,;]\s*)hundred(?=\s*(?:[,;]|or\b|and\b|$))/g, '$1one hundred')
+    .replace(OPTIONAL_BRITISH_NUMBER_AND, '$1 ')
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
