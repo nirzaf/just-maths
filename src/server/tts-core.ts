@@ -402,7 +402,7 @@ class RealtimeRateLimitError extends Error {
 }
 
 class AudioTranscriptMismatchError extends Error {
-  constructor() {
+  constructor(readonly transcript: string) {
     super('Independent transcription did not match the authored cue.');
   }
 }
@@ -713,7 +713,7 @@ async function verifyNarrationTranscript(
   if (
     normalizeTranscript(transcript) !== normalizeTranscript(args.authoredText)
   ) {
-    throw new AudioTranscriptMismatchError();
+    throw new AudioTranscriptMismatchError(transcript);
   }
 }
 
@@ -745,7 +745,7 @@ async function verifyCachedNarrationOrRespond(
       502,
       'UPSTREAM_FAILURE',
       error instanceof AudioTranscriptMismatchError
-        ? error.message
+        ? `${error.message} Observed: ${error.transcript.slice(0, 180)}`
         : 'Independent narration verification failed.',
     );
   } finally {
@@ -1296,7 +1296,9 @@ export async function handleTts(
         return failureResponse(
           502,
           'UPSTREAM_FAILURE',
-          'Independent audio transcription did not match authored cue text.',
+          isPrewarm
+            ? `${error.message} Observed: ${error.transcript.slice(0, 180)}`
+            : 'Independent audio transcription did not match authored cue text.',
         );
       }
       const providerMessage =

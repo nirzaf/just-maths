@@ -168,7 +168,13 @@ async function prepareCue(
           ? `: ${responseBody.error.message}`
           : '';
       lastError = `HTTP ${res.status}${responseMessage}`;
-      if (attempt < 3 && (res.status === 429 || res.status === 502)) {
+      const scriptMismatch = /did not match the authored cue/i.test(
+        responseMessage,
+      );
+      if (
+        attempt < 3 &&
+        (res.status === 429 || (res.status === 502 && !scriptMismatch))
+      ) {
         await new Promise((resolve) =>
           setTimeout(
             resolve,
