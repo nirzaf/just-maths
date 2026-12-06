@@ -6,7 +6,7 @@ import { handleTts } from './tts-core';
 export async function handleTtsRequest(req: Request): Promise<Response> {
   return handleTts(req, {
     bindings: env as unknown as TtsRuntimeBindings,
-    fetcher: fetch,
+    fetcher: (input, init) => globalThis.fetch(input, init),
     getLesson,
     now: () => Date.now(),
   });
