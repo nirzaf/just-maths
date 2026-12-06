@@ -327,7 +327,7 @@ function canonicalizeMathSpeech(text: string): string {
     text
       .normalize('NFKC')
       .toLowerCase()
-      .replace(/(\d[\d,]*)\s*[\/⁄]\s*(\d[\d,]*)/g, '$1 over $2')
+      .replace(/(\d[\d,]*)\s*[/⁄]\s*(\d[\d,]*)/g, '$1 over $2')
       .replace(/\bcm\s*(?:²|2)\b/g, ' square centimetres ')
       .replace(/\bm\s*(?:²|2)\b/g, ' square metres ')
       .replace(/\bcm\s*(?:³|3)\b/g, ' cubic centimetres ')

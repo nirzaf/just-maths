@@ -19,7 +19,16 @@ bun run curriculum:generate
 bun run dev
 ```
 
-Prepared narration uses `POST /api/tts` with `OPENAI_API_KEY`, `TTS_PREWARM_KEY`, and Cloudflare KV (`TTS_AUDIO_CACHE`). Public client requests never call OpenAI on cache miss and return structured HTTP 503 `NOT_PREPARED`, falling back cleanly in the player. Use `scripts/prewarm-tts.ts` to populate `TTS_AUDIO_CACHE` ahead of deployment.
+Prepared narration uses OpenAI Realtime with `gpt-realtime-2.1-mini` and the `marin` voice in British English. Set `OPENAI_AUDIO_MODEL` to another compatible Realtime model when needed. The server checks the generated transcript against each authored cue; the full-curriculum prewarm command also independently transcribes every WAV before caching it. Cues are SHA-256 keyed in Cloudflare KV (`TTS_AUDIO_CACHE`). Keep `OPENAI_API_KEY` and `TTS_PREWARM_KEY` as Cloudflare Worker secrets. Public requests never call OpenAI on a cache miss and return structured HTTP 503 `NOT_PREPARED`, allowing the player to fall back to browser speech.
+
+To prepare and independently verify the complete curriculum, start the app and run:
+
+```sh
+TTS_ENDPOINT_URL="https://<worker-host>/api/tts" \
+OPENAI_AUDIO_MODEL="gpt-realtime-2.1-mini" \
+TTS_PREWARM_KEY="<operator-secret>" \
+bun run tts:prewarm --execute --max-cues 887 --concurrency 3
+```
 
 ## Build and Verify
 

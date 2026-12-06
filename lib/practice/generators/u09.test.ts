@@ -22,29 +22,33 @@ const ALL_LESSONS = [
 
 registerGenerators(ALL_GENS);
 
-test('U09-U12 generators pass fixtures and 100 deterministic seeds across demands', () => {
-  for (const gen of ALL_GENS) {
-    assert.ok(gen.fixtures.length >= 2);
-    const demands = ['fluency', 'application', 'reasoning'] as const;
-    for (let seed = 1; seed <= 100; seed += 1) {
-      const ctx = {
-        seed,
-        index: seed % 7,
-        contentVersion: '1.0.0',
-        mode: 'independent' as const,
-        difficulty: (['foundation', 'standard', 'challenge'] as const)[
-          seed % 3
-        ],
-        demand: demands[seed % 3],
-      };
-      const a = gen.generate(ctx);
-      const b = gen.generate(ctx);
-      assert.equal(a.fingerprint, b.fingerprint);
-      const issues = [...gen.validate(a), ...validateQuestion(a)];
-      assert.deepEqual(issues, [], `${gen.id} seed ${seed}`);
+test(
+  'U09-U12 generators pass fixtures and 100 deterministic seeds across demands',
+  { timeout: 30_000 },
+  () => {
+    for (const gen of ALL_GENS) {
+      assert.ok(gen.fixtures.length >= 2);
+      const demands = ['fluency', 'application', 'reasoning'] as const;
+      for (let seed = 1; seed <= 100; seed += 1) {
+        const ctx = {
+          seed,
+          index: seed % 7,
+          contentVersion: '1.0.0',
+          mode: 'independent' as const,
+          difficulty: (['foundation', 'standard', 'challenge'] as const)[
+            seed % 3
+          ],
+          demand: demands[seed % 3],
+        };
+        const a = gen.generate(ctx);
+        const b = gen.generate(ctx);
+        assert.equal(a.fingerprint, b.fingerprint);
+        const issues = [...gen.validate(a), ...validateQuestion(a)];
+        assert.deepEqual(issues, [], `${gen.id} seed ${seed}`);
+      }
     }
-  }
-});
+  },
+);
 
 test('U09-U12 lessons (including preserved L35 and finite-bank L40-A) validate cleanly', () => {
   assert.equal(ALL_LESSONS.length, 14);

@@ -51,11 +51,19 @@
 ## Audio model alignment note — 6 December 2026
 
 - The initial attachment requested `gpt-audio-1.5` through Chat Completions.
-  Official OpenAI model and Chat Completions references confirm that model is
-  available for audio output, and the Chat Completions audio parameter lists
-  `marin` as a supported built-in voice. The implementation uses this endpoint
-  with WAV output and `store: false`; the model is selected by
-  `OPENAI_AUDIO_MODEL`, defaulting to `gpt-audio-1.5`.
+  Official documentation was rechecked before release. The scripted
+  Text-to-speech guide now directs new integrations to `gpt-realtime-2.1-mini`
+  because the Speech API model `gpt-4o-mini-tts` is scheduled to shut down on
+  6 January 2027. The Realtime conversations guide documents the `marin` voice.
+- A live exact-script narration check with `gpt-audio-1.5` produced additional
+  explanatory speech, so it was rejected for cue-by-cue narration. The
+  implementation uses the GA Realtime WebSocket API with
+  `gpt-realtime-2.1-mini`, `marin`, British English teacher instructions, and
+  PCM audio wrapped as WAV. `OPENAI_AUDIO_MODEL` is configurable and accepts
+  compatible Realtime model IDs.
+- References: [OpenAI Text-to-speech guide](https://developers.openai.com/api/docs/guides/text-to-speech),
+  [Realtime conversations](https://developers.openai.com/api/docs/guides/realtime-conversations),
+  and [gpt-realtime-2.1-mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini).
 
 ## TASK-003 — Implement exact rationals and response parsing
 
@@ -72,15 +80,20 @@
 
 ## User-requested narration update — 6 December 2026
 
-- The user's later instruction requests a configurable model plus precise
-  scripted narration. Official Chat Completions docs identify `gpt-audio-1.5`
-  as the model for text-prompted audio output, and the API reference lists
-  `marin` for that endpoint. The deprecated Speech API guidance is separate;
-  it does not apply to this audio-capable Chat Completions model.
-- Narration generation verifies the returned transcript against the authored
-  cue and validates WAV duration before caching. Actual listening tests,
-  independent mathematical transcription checks, synchronisation and export
-  coverage remain pending TASK-085.
+- `OPENAI_AUDIO_MODEL` defaults to `gpt-realtime-2.1-mini`. Realtime audio
+  output supports `marin`; the server supplies `en-GB` pronunciation guidance,
+  a professional primary mathematics teacher style, and instructions to read
+  only the authored cue. Returned speech transcripts must match the authored
+  script after math-aware normalization. Prewarm verification additionally
+  checks every WAV with `gpt-transcribe` before it can enter KV.
+- Narration uses SHA-256 keys that include model, voice, locale, lesson version,
+  cue, script and style. The service includes Cloudflare KV and isolate LRU
+  caches, request deduplication, bounded concurrent provider calls, 429
+  `Retry-After` handling, WAV structure and signal-quality checks, and a
+  browser-speech fallback for unprepared cues.
+- Timeline splitting preserves one cue's measured audio duration across scene
+  boundaries, and narrated exports schedule a split cue once. Playback supports
+  pause, resume, seeking and speed adjustment.
 
 ## TASK-004 — Implement number and sequence solvers
 
@@ -178,7 +191,6 @@
   - 32 lazy unit lesson/generator chunks (`u01`–`u16`): max `3.70 KiB` gzip —
     within the `180 KiB` gzip budget.
   - Client JS secret scan (`OPENAI_API_KEY`, `TTS_PREWARM_KEY`): `0` matches.
-- **External Credentials Disclosure**: Live OpenAI TTS prewarm and live
-  Cloudflare deployment were not executed because `OPENAI_API_KEY`,
-  `TTS_PREWARM_KEY`, and Cloudflare API tokens are not configured in this
-  environment.
+- **External Credentials Disclosure**: The initial implementation did not run
+  live prewarming or deployment. Those release checks are recorded below when
+  completed.
