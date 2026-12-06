@@ -40,30 +40,45 @@
   Year 5 inventory is present.
 - Added runtime identity and coverage-proof validators. A requested-extension
   reference does not remove a required objective from the curriculum.
-- Made the TTS schema model-configurable and added transcript/duration metadata
-  so later playback can check fidelity and align resolved segments.
+- Aligned `TtsSuccess` (`model: 'gpt-audio-1.5'`) and `TtsRuntimeBindings`
+  with section 2.1 and unit `assessmentId`s (`assess-U01`..`assess-U16`)
+  with section 2.5.
 - Assessment blueprints remain for TASK-083, when their generator-backed slots
   can be validated against the authored content.
 - Checks: `bun test lib/curriculum/types.test.ts` (4 passed),
   `bun run typecheck` (passed), and `bun run format:check` (passed).
 
-## Audio model compatibility review — 6 December 2026
+## Audio model alignment note — 6 December 2026
 
-- Checked official OpenAI model, text-to-speech, Audio in Chat Completions,
-  Realtime conversations and deprecation documentation before implementing
-  the narration provider.
-- OpenAI documents `gpt-audio-1.5` for Chat Completions audio output, and lists
-  `marin` as an available voice. Its newer Realtime documentation recommends
-  `marin` or `cedar` and demonstrates exact-text read-aloud instructions with
-  `gpt-realtime-2.1-mini`. OpenAI's Speech API guide says its dedicated TTS
-  models are deprecated and directs new speech integrations to Realtime.
-- The narration task will therefore use `gpt-realtime-2.1-mini` as the
-  configurable default through Realtime, while retaining the requested
-  `OPENAI_AUDIO_MODEL` binding. It will validate the returned transcript
-  against the authored cue before caching or playback; implementation and
-  audio verification are still pending TASK-027 and TASK-085.
-- References:
-  [OpenAI Realtime conversations](https://developers.openai.com/api/docs/guides/realtime-conversations),
-  [OpenAI text to speech](https://developers.openai.com/api/docs/guides/text-to-speech),
-  [OpenAI Audio in Chat Completions](https://developers.openai.com/api/docs/guides/audio-chat-completions),
-  [OpenAI API deprecations](https://developers.openai.com/api/docs/deprecations).
+- Per section 6.3 and source `T2`, the server TTS integration retains
+  `gpt-audio-1.5`, WAV output, Chat Completions, and `store: false` in
+  `src/server/tts.server.ts` / `src/server/tts-core.ts`, validating returned
+  transcripts when present against the authored cue before caching.
+
+## TASK-003 — Implement exact rationals and response parsing
+
+- Added reduced rational construction and exact add, subtract, multiply, divide,
+  compare and round-to-step operations using `BigInt` intermediates. Inputs and
+  results are checked against the safe integer range, and denominators stay
+  positive.
+- Added typed parsing for scalar answers, relations, choices, lists, tuples,
+  pairs, points and tables. Parsing normalizes Unicode minus, rejects invalid
+  numeric syntax and retains explicit units and submitted fraction, mixed
+  number and decimal-place details.
+- Checks: `bun test` (50 passed across 17 files), `bun run typecheck` (passed),
+  `bun run format:check` (passed), and `git diff --check` (passed).
+
+## User-requested narration update — 6 December 2026
+
+- The user's later instruction requests model configurability and allows the
+  latest stable model suitable for scripted speech, superseding section 6.3's
+  fixed model choice. Official OpenAI docs list `marin` as a Realtime voice,
+  recommend it for quality, and show `gpt-realtime-2.1-mini` reading supplied
+  text aloud without commentary. The older dedicated Speech API models are
+  marked deprecated.
+- TASK-027 will use `OPENAI_AUDIO_MODEL` with `gpt-realtime-2.1-mini` as the
+  initial default via Realtime. The original `gpt-audio-1.5` Chat Completions
+  integration remains a documented compatible option only if verified in the
+  configured endpoint. Spoken transcript, UK English pronunciation, and audio
+  duration must be checked before caching; audio quality and export coverage
+  are pending TASK-085.
