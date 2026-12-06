@@ -803,6 +803,25 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     'ninety degrees minus sixty seven degrees equals twenty three degrees',
   );
   assert.equal(
+    prepareSpeechText('2(l + w)'),
+    'two times open bracket l plus w close bracket',
+  );
+  assert.equal(prepareSpeechText('(5 × 2)/10'), 'five times two over ten');
+  assert.equal(
+    prepareSpeechText('Formal column addition'),
+    'formal column add-ition',
+  );
+  assert.equal(
+    prepareSpeechText('the mathematical rule'),
+    'the mathematical rool',
+  );
+  assert.equal(
+    prepareSpeechText(
+      'By the end of this lesson, we will read and write roman numerals from 1 up to 1,000 (m).',
+    ),
+    'By the end of this lesson, we will read and write roman numerals from one up to one thousand (M).',
+  );
+  assert.equal(
     normalizeTranscript('one centimeter equals ten millimeters'),
     normalizeTranscript('one centimetre equals ten millimetres'),
   );
@@ -831,6 +850,34 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
   assert.equal(
     normalizeTranscript('Short hand gives hour; long hand counts steps.'),
     normalizeTranscript('Shorthand gives hour; longhand counts steps.'),
+  );
+  assert.equal(
+    normalizeTranscript('By the end, we read roman numerals up to 1,000 (m).'),
+    normalizeTranscript(
+      'By the end, we read roman numerals up to one thousand em.',
+    ),
+  );
+  assert.equal(
+    normalizeTranscript('Qatari riyals 518.'),
+    normalizeTranscript('Katari rials 518.'),
+  );
+  assert.equal(
+    normalizeTranscript('Straight join edges.'),
+    normalizeTranscript('Straight joint edges.'),
+  );
+  assert.equal(
+    normalizeTranscript('An angle measures the amount of turn.'),
+    normalizeTranscript('And angle measures the amount of turn.'),
+  );
+  assert.equal(
+    normalizeTranscript('P(4, 4) by one right.'),
+    normalizeTranscript(
+      'P, open parenthesis four, comma four, close parenthesis, by one right.',
+    ),
+  );
+  assert.notEqual(
+    normalizeTranscript('Remainders in context.'),
+    normalizeTranscript('Reminders in context.'),
   );
 
   resetServerTtsStateForTests();

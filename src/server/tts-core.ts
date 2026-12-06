@@ -260,7 +260,11 @@ export function normalizeTranscript(text: string): string {
 }
 
 export function prepareSpeechText(text: string): string {
-  const romanProtected = text
+  const romanNotation = text.replace(
+    /(\broman numerals?\b[^.]*?)\(\s*m\s*\)/gi,
+    '$1(M)',
+  );
+  const romanProtected = romanNotation
     .replace(
       /\b([IVXLCDM]{1,10})(\d[\d,]*(?:\.\d+)?)\b/g,
       '\uE000r$1r\uE001 $2',
@@ -284,6 +288,20 @@ export function prepareSpeechText(text: string): string {
     )
     .replace(/\b([A-Z]{1,3})(\d+)\b/g, '$1 $2')
     .replace(/\b(\d+)d\b/gi, '$1-dimensional')
+    .replace(/\bformal column addition\b/gi, 'formal column add-ition')
+    .replace(/\bmathematical rule\b/gi, 'mathematical rool')
+    .replace(
+      /\(\s*(\d[\d,]*(?:\.\d+)?)\s*[×*]\s*(\d[\d,]*(?:\.\d+)?)\s*\)\s*\/\s*(\d[\d,]*(?:\.\d+)?)/g,
+      '$1 times $2 over $3',
+    )
+    .replace(
+      /(\d[\d,]*(?:\.\d+)?)\s*\((?=[^()]*[+\-×*÷])([^()]+)\)/g,
+      '$1 times open bracket $2 close bracket',
+    )
+    .replace(
+      /\((?=[^()]*[+\-×*÷])([^()]*[a-z0-9][^()]*)\)/gi,
+      'open bracket $1 close bracket',
+    )
     .replace(/\b(\d{1,2}):00\b/g, "$1 o'clock")
     .replace(/\b(\d{1,2}):([0-5]\d)\b/g, '$1 $2')
     .replace(/\b(right)-align\b/gi, (_match, word: string) => `${word}, align`)
@@ -344,6 +362,9 @@ export function prepareSpeechText(text: string): string {
     .replace(/\b1\s*min\b/gi, 'one minute')
     .replace(/\b1\s*hrs?\b/gi, 'one hour')
     .replace(/\b1\s*secs?\b/gi, 'one second')
+    .replace(/(\d[\d,]*(?:\.\d+)?)\s+g\b/gi, '$1 grams')
+    .replace(/(\d[\d,]*(?:\.\d+)?)\s+l\b/gi, '$1 litres')
+    .replace(/(\d[\d,]*(?:\.\d+)?)\s+m\b/gi, '$1 metres')
     .replace(/\bcm\s*(?:²|2)\b/gi, 'square centimetres')
     .replace(/\bm\s*(?:²|2)\b/gi, 'square metres')
     .replace(/\bcm\s*(?:³|3)\b/gi, 'cubic centimetres')
@@ -351,11 +372,8 @@ export function prepareSpeechText(text: string): string {
     .replace(/\bkm\b/gi, 'kilometres')
     .replace(/\bcm\b/gi, 'centimetres')
     .replace(/\bmm\b/gi, 'millimetres')
-    .replace(/\bm\b/gi, 'metres')
     .replace(/\bkg\b/gi, 'kilograms')
     .replace(/\bml\b/gi, 'millilitres')
-    .replace(/\bg\b/gi, 'grams')
-    .replace(/\bl\b/gi, 'litres')
     .replace(/\bmin\b/gi, 'minutes')
     .replace(/\bhrs?\b/gi, 'hours')
     .replace(/\bsecs?\b/gi, 'seconds')
@@ -700,13 +718,19 @@ function canonicalizeMathSpeech(text: string): string {
       'check any units before submitting',
     )
     .replace(/\bpercentage equivalence\b/g, 'percentage equivalents')
+    .replace(/\bwork example one\b/g, 'worked example one')
+    .replace(
+      /\band angle measures the amount of turn\b/g,
+      'an angle measures the amount of turn',
+    )
+    .replace(/\bstraight joint edges\b/g, 'straight join edges')
     .replace(
       /\bone twenty[- ]five equals four hundred equals four (?:percent|per cent)\b/g,
       'one over twenty five equals four over one hundred equals four per cent',
     )
     .replace(/\bequals one one\b/g, 'equals one over one')
     .replace(/\btoo\s+few\s+on\s+top\b/g, 'two few on top')
-    .replace(/\b(?:qatari|katari)\s+r(?:eal|eel)s?\b/g, 'qatari riyals')
+    .replace(/\b(?:qatari|katari)\s+r(?:eal|eel|ial)s?\b/g, 'qatari riyals')
     .replace(/\bkatari\b/g, 'qatari')
     .replace(/\bzeros\b/g, 'zeroes')
     .replace(/\b(?:[ivxlcdm]\s+){1,}[ivxlcdm]\b/gi, (letters) =>
@@ -715,6 +739,12 @@ function canonicalizeMathSpeech(text: string): string {
     .replace(
       /\b(iv|ix|xl|xc|cd|cm)\s+for\s+(?=(?:iv|ix|xl|xc|cd|cm)\b)/g,
       '$1 four ',
+    )
+    .replace(/\bmathematical rool\b/g, 'mathematical rule')
+    .replace(/\broman numerals\b([^.]*)\bem\b/g, 'roman numerals$1 m')
+    .replace(
+      /\bopen (?:parenthesis|bracket),?\s+([a-z0-9]+),?\s+comma\s+([a-z0-9]+),?\s+close (?:parenthesis|bracket)\b/g,
+      '$1 $2',
     )
     .replace(/\bcentimeters squared\b/g, 'square centimetres')
     .replace(/\bmeters squared\b/g, 'square metres')
@@ -742,6 +772,7 @@ function canonicalizeMathSpeech(text: string): string {
     .replace(/\bpercentages?\b/g, 'per cent')
     .replace(/\bequal to\b/g, 'equals')
     .replace(/[^\p{L}\p{N}\s,./⁄]/gu, ' ')
+    .replace(/\badd ition\b/g, 'addition')
     .replace(/\b([ivxlcdm]{1,10})(\d[\d,]*(?:\.\d+)?)\b/gi, '$1 $2')
     .replace(/\bmulti\s+step\b/g, 'multistep')
     .replace(/\bre\s+read\b/g, 'reread')
@@ -773,7 +804,7 @@ function precisionInstructionForCue(text: string): string | null {
   }
   if (/\bhundredths\b/i.test(text)) {
     instructions.push(
-      'Clearly articulate “hundredths” with its final ths; do not say “hundreds”.',
+      'Pronounce “hundredths” with an unvoiced th as in “three”, followed by s; never say “hundreds”.',
     );
   }
   if (/\bthousandths\b/i.test(text)) {
@@ -799,17 +830,45 @@ function precisionInstructionForCue(text: string): string | null {
   }
   if (/\bmathematical rule\b/i.test(text)) {
     instructions.push(
-      'Read “the mathematical rule” exactly as written; preserve “the” and say “rule”, not “role”.',
+      'Read “the mathematical rule” exactly as written; preserve “the” and pronounce “rule” to rhyme with “school”, not “role”.',
     );
   }
   if (/\bformal column addition\b/i.test(text)) {
     instructions.push(
-      'Clearly say “addition” in “formal column addition”; do not say “edition”.',
+      'In “formal column addition”, clearly start “addition” with the sound “add”, not the sound in “edition”.',
     );
   }
   if (/\b(?:\d+\s*\/\s*\d+|fraction)\b/i.test(text)) {
     instructions.push(
       'For each fraction, clearly say the word “over” between its numerator and denominator.',
+    );
+  }
+  if (/\bremainders?\b/i.test(text)) {
+    instructions.push(
+      'Clearly pronounce “remainder” as the division term; do not say “reminder”.',
+    );
+  }
+  if (/\b\d[\d,]{3,}\b/.test(text)) {
+    instructions.push(
+      'Read every number exactly once. Preserve every digit and place value; do not substitute a digit or repeat the answer.',
+    );
+  }
+  if (/\bwrite\s+\d[\d,]*\s+in words\b/i.test(text)) {
+    instructions.push(
+      'This is a prompt; read it without solving it, adding an answer, or repeating the number.',
+    );
+  }
+  if (/\broman numerals?\b/i.test(text) && /\(\s*m\s*\)/i.test(text)) {
+    instructions.push(
+      'Read the parenthetical M as the Roman numeral letter name, not as a measurement unit.',
+    );
+  }
+  if (
+    /\b(?:image point|new coordinates|missing fourth corner)\b/i.test(text) &&
+    /\(\s*x\s*,\s*y\s*\)/i.test(text)
+  ) {
+    instructions.push(
+      'Say both coordinate labels x and y in the parenthetical pair, including at the end of the cue.',
     );
   }
   return instructions.length ? instructions.join(' ') : null;
