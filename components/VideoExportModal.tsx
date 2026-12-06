@@ -32,8 +32,8 @@ interface VideoExportModalProps {
 }
 
 /**
- * Deterministic client-side HyperFrames WebM video exporter with synchronized Gemini TTS narration.
- * Synthesizes & decodes Gemini TTS WAV clips for the export range, routes them through a Web Audio
+ * Deterministic client-side HyperFrames WebM video exporter with synchronized OpenAI TTS narration.
+ * Synthesizes & decodes OpenAI TTS WAV clips for the export range, routes them through a Web Audio
  * MediaStreamDestination, and records real-time 1280×720 HD video + Opus audio into a single `.webm` file.
  */
 export function VideoExportModal({
@@ -110,7 +110,7 @@ export function VideoExportModal({
       const speed = audioSettings.voiceSpeed || 1;
       const realDurationSec = durationSec / speed;
 
-      // Step 1: Synthesize & decode Gemini TTS audio clips for the selected range
+      // Step 1: Synthesize & decode OpenAI TTS audio clips for the selected range
       const decodedClips: {
         buffer: AudioBuffer;
         delaySec: number;
@@ -137,7 +137,7 @@ export function VideoExportModal({
             if (cancelRef.current) break;
             const cue = rangeCues[i];
             setPhaseLabel(
-              `Synthesizing Gemini TTS narration (${i + 1}/${rangeCues.length})...`
+              `Synthesizing OpenAI TTS narration (${i + 1}/${rangeCues.length})...`
             );
             setProgressPct(Math.round(((i + 0.5) / rangeCues.length) * 28));
 
@@ -146,7 +146,7 @@ export function VideoExportModal({
             let fetchErr: string | null = null;
 
             if (engine) {
-              const res = await engine.fetchGeminiWavBuffer(
+              const res = await engine.fetchOpenAIWavBuffer(
                 cue.id,
                 cue.text,
                 cue.sceneId,
@@ -162,7 +162,7 @@ export function VideoExportModal({
             if (!wavBuffer) {
               throw new Error(
                 fetchErr ||
-                  'Unable to synthesize Gemini TTS audio for video export.'
+                  'Unable to synthesize OpenAI TTS audio for video export.'
               );
             }
 
@@ -187,7 +187,7 @@ export function VideoExportModal({
 
       if (cancelRef.current) return;
 
-      // Step 2: Combine HD Canvas video stream + Gemini TTS Web Audio stream
+      // Step 2: Combine HD Canvas video stream + OpenAI TTS Web Audio stream
       const canvasStream = canvas.captureStream(fps);
       const combinedTracks: MediaStreamTrack[] = [
         ...canvasStream.getVideoTracks(),
@@ -246,7 +246,7 @@ export function VideoExportModal({
       // Paint opening frame before starting recorder & audio clock
       setPhaseLabel(
         audioTrackAttached
-          ? 'Recording HD video + Gemini TTS narration...'
+          ? 'Recording HD video + OpenAI TTS narration...'
           : 'Rendering HyperFrames video...'
       );
       await paintSvgToCanvas(startSec);
@@ -254,7 +254,7 @@ export function VideoExportModal({
       recorder.start(250);
       const startWallMs = performance.now();
 
-      // Schedule every Gemini TTS clip cleanly onto the recorded audio track
+      // Schedule every OpenAI TTS clip cleanly onto the recorded audio track
       if (audioTrackAttached && exportAudioCtx && audioDest) {
         const baseAudioTime = exportAudioCtx.currentTime + 0.05;
         for (const clip of decodedClips) {
@@ -324,7 +324,7 @@ export function VideoExportModal({
         setTimeout(() => URL.revokeObjectURL(downloadUrl), 4000);
         setStatusMessage(
           audioTrackAttached
-            ? `WebM video with Gemini TTS (${audioSettings.geminiVoice}) narration exported successfully.`
+            ? `WebM video with OpenAI TTS (${audioSettings.openaiVoice}) narration exported successfully.`
             : 'WebM video exported and downloaded successfully.'
         );
       }
@@ -361,7 +361,7 @@ export function VideoExportModal({
                 Export HyperFrames Video (WebM)
               </h2>
               <p className="text-xs text-slate-500">
-                1280×720 HD · Synchronized Gemini TTS narration track
+                1280×720 HD · Synchronized OpenAI TTS narration track
               </p>
             </div>
           </div>
@@ -423,10 +423,10 @@ export function VideoExportModal({
               <Volume2 className="w-4 h-4 text-sky-600 mt-0.5 shrink-0" />
               <div>
                 <div className="text-sm font-semibold text-slate-800">
-                  Include Gemini TTS Narration Audio
+                  Include OpenAI TTS Narration Audio
                 </div>
                 <div className="text-xs text-slate-500 mt-0.5">
-                  Voice: {audioSettings.geminiVoice} · {audioSettings.geminiModel} ·{' '}
+                  Voice: {audioSettings.openaiVoice} · GPT Audio 1.5 ·{' '}
                   {rangeCues.length} narration{' '}
                   {rangeCues.length === 1 ? 'cue' : 'cues'}
                 </div>

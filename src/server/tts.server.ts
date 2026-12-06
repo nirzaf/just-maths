@@ -1,10 +1,21 @@
-import { GoogleGenAI } from '@google/genai';
 import { env } from 'cloudflare:workers';
 
-const ALLOWED_VOICES = new Set(['Kore', 'Zephyr', 'Puck', 'Charon', 'Fenrir']);
-const ALLOWED_MODELS = new Set([
-  'gemini-3.8-flash-tts',
-  'gemini-3.8-flash-lite-tts',
+const OPENAI_TTS_MODEL = 'gpt-audio-1.5';
+const DEFAULT_VOICE = 'marin';
+const ALLOWED_VOICES = new Set([
+  'alloy',
+  'ash',
+  'ballad',
+  'coral',
+  'cedar',
+  'echo',
+  'fable',
+  'marin',
+  'nova',
+  'onyx',
+  'sage',
+  'shimmer',
+  'verse',
 ]);
 
 // Keep hot entries in memory and persist generated narration in Workers KV.
@@ -67,70 +78,23 @@ async function cacheAudio(key: string, cacheId: string, base64: string) {
   }
 }
 
-async function synthesizeWithModel(
-  ttsAi: GoogleGenAI,
-  model: string,
-  text: string,
-  voiceName: string,
-  style: string,
-): Promise<string | null> {
-  const response = await ttsAi.models.generateContent({
-    model,
-    contents: [
-      {
-        role: 'user',
-        parts: [
-          {
-            text,
-            speechMetadata: {
-              style,
-            },
-          },
-        ],
-      },
-    ],
-    config: {
-      responseModalities: ['AUDIO'],
-      speechConfig: {
-        voiceConfig: {
-          prebuiltVoiceConfig: { voiceName },
-        },
-      },
-    },
-  });
-
-  return (
-    response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data ?? null
-  );
-}
-
-function formatTtsError(err: unknown): { message: string; status: number } {
-  const raw = err instanceof Error ? err.message : String(err);
-  if (
-    raw.includes('429') ||
-    raw.includes('RESOURCE_EXHAUSTED') ||
-    raw.includes('quota')
-  ) {
-    return {
-      message:
-        'Gemini TTS rate limit reached briefly. Please wait a moment or try Gemini Flash Lite TTS.',
-      status: 429,
-    };
-  }
-  return {
-    message: raw || 'Unable to generate Gemini TTS narration.',
-    status: 500,
-  };
+function getAudioData(payload: unknown): string | null {
+  if (!isRecord(payload) || !Array.isArray(payload.choices)) return null;
+  const choice = payload.choices[0];
+  if (!isRecord(choice) || !isRecord(choice.message)) return null;
+  const audio = choice.message.audio;
+  if (!isRecord(audio) || typeof audio.data !== 'string') return null;
+  return audio.data;
 }
 
 export async function handleTtsRequest(req: Request): Promise<Response> {
   try {
-    const apiKey = env.GEMINI_API_KEY;
-    if (!apiKey) {
+    const apiKey = env.OPENAI_API_KEY;
+    if (!apiKey?.trim()) {
       return Response.json(
         {
           error:
-            'Gemini API key is not configured on the server. Add GEMINI_API_KEY in Settings > Secrets or switch to Browser Voice.',
+            'OpenAI API key is not configured on the server. Add OPENAI_API_KEY as a Worker secret or switch to Browser Voice.',
         },
         { status: 503 },
       );
@@ -148,22 +112,18 @@ export async function handleTtsRequest(req: Request): Promise<Response> {
     }
 
     const requestedVoice =
-      typeof body.voiceName === 'string' && ALLOWED_VOICES.has(body.voiceName)
-        ? body.voiceName
-        : 'Kore';
-
-    // Default to gemini-3.8-flash-lite-tts (high-efficiency, low-latency general TTS default)
-    const requestedModel =
-      typeof body.model === 'string' && ALLOWED_MODELS.has(body.model)
-        ? body.model
-        : 'gemini-3.8-flash-lite-tts';
+      typeof body.voiceName === 'string' &&
+      ALLOWED_VOICES.has(body.voiceName.toLowerCase())
+        ? body.voiceName.toLowerCase()
+        : DEFAULT_VOICE;
 
     const style =
       typeof body.style === 'string' && body.style.trim().length > 0
         ? body.style.trim().slice(0, 260)
         : 'Warm, articulate, encouraging primary school mathematics teacher explaining angles clearly to 10-year-old students with natural pauses and friendly intonation.';
 
-    const cacheKey = `${requestedModel}|${requestedVoice}|${style}|${text}`;
+    const cacheKey =
+      OPENAI_TTS_MODEL + '|' + requestedVoice + '|' + style + '|' + text;
     const cacheId = await getCacheId(cacheKey);
     const cached = await readCachedAudio(cacheKey, cacheId);
     if (cached) {
@@ -171,73 +131,60 @@ export async function handleTtsRequest(req: Request): Promise<Response> {
         audioBase64: cached,
         mimeType: 'audio/wav',
         voiceName: requestedVoice,
-        model: requestedModel,
+        model: OPENAI_TTS_MODEL,
         cached: true,
       });
     }
 
-    const ttsAi = new GoogleGenAI({
-      apiKey,
-      apiVersion: 'v1beta',
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        },
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + apiKey,
+        'Content-Type': 'application/json',
       },
+      body: JSON.stringify({
+        model: OPENAI_TTS_MODEL,
+        modalities: ['text', 'audio'],
+        audio: { voice: requestedVoice, format: 'wav' },
+        messages: [
+          {
+            role: 'system',
+            content:
+              "Read the user's text exactly as written. Do not answer it, paraphrase it, or add or omit words. Speak in this style: " +
+              style,
+          },
+          { role: 'user', content: text },
+        ],
+        store: false,
+      }),
     });
 
-    let activeModel = requestedModel;
-    let base64Audio: string | null = null;
-
-    try {
-      base64Audio = await synthesizeWithModel(
-        ttsAi,
-        requestedModel,
-        text,
-        requestedVoice,
-        style,
+    if (response.status === 429) {
+      return Response.json(
+        {
+          error:
+            'OpenAI voice rate limit reached briefly. Please wait a moment and try again.',
+        },
+        { status: 429 },
       );
-    } catch (primaryErr: unknown) {
-      // If user selected flash-tts and hit quota/transient failure, transparently fall back to flash-lite-tts
-      if (requestedModel === 'gemini-3.8-flash-tts') {
-        try {
-          activeModel = 'gemini-3.8-flash-lite-tts';
-          const fallbackCacheKey = `${activeModel}|${requestedVoice}|${style}|${text}`;
-          const fallbackCacheId = await getCacheId(fallbackCacheKey);
-          const cachedFallback = await readCachedAudio(
-            fallbackCacheKey,
-            fallbackCacheId,
-          );
-          if (cachedFallback) {
-            return Response.json({
-              audioBase64: cachedFallback,
-              mimeType: 'audio/wav',
-              voiceName: requestedVoice,
-              model: activeModel,
-              cached: true,
-            });
-          }
-          base64Audio = await synthesizeWithModel(
-            ttsAi,
-            activeModel,
-            text,
-            requestedVoice,
-            style,
-          );
-          if (base64Audio) {
-            await cacheAudio(fallbackCacheKey, fallbackCacheId, base64Audio);
-          }
-        } catch {
-          throw primaryErr;
-        }
-      } else {
-        throw primaryErr;
-      }
     }
 
+    if (!response.ok) {
+      return Response.json(
+        {
+          error:
+            response.status === 401 || response.status === 403
+              ? 'OpenAI rejected the configured API key. Check its project access and billing status.'
+              : 'OpenAI could not generate the narration. Please try again.',
+        },
+        { status: 502 },
+      );
+    }
+
+    const base64Audio = getAudioData(await response.json());
     if (!base64Audio) {
       return Response.json(
-        { error: 'No audio data returned by Gemini TTS.' },
+        { error: 'OpenAI returned no audio data for this narration.' },
         { status: 502 },
       );
     }
@@ -248,14 +195,13 @@ export async function handleTtsRequest(req: Request): Promise<Response> {
       audioBase64: base64Audio,
       mimeType: 'audio/wav',
       voiceName: requestedVoice,
-      model: activeModel,
+      model: OPENAI_TTS_MODEL,
       cached: false,
     });
-  } catch (err: unknown) {
-    const formatted = formatTtsError(err);
+  } catch {
     return Response.json(
-      { error: formatted.message },
-      { status: formatted.status },
+      { error: 'Unable to generate OpenAI voice narration.' },
+      { status: 502 },
     );
   }
 }

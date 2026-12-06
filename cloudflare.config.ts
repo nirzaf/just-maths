@@ -7,7 +7,7 @@ export default defineConfig({
     observability: { enabled: true },
     entrypoint: '@tanstack/react-start/server-entry',
     env: {
-      GEMINI_API_KEY: bindings.secret(),
+      OPENAI_API_KEY: bindings.secret(),
       TTS_AUDIO_CACHE: bindings.kv({}),
     },
   },

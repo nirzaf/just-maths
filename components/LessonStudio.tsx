@@ -37,8 +37,7 @@ import {
   DEFAULT_AUDIO_SETTINGS,
   LessonAudioEngine,
   type AudioStudioSettings,
-  type GeminiTtsModel,
-  type GeminiVoiceName,
+  type OpenAIVoiceName,
   type MusicMood,
   type VoiceEngine,
 } from '@/lib/audio-engine';
@@ -51,12 +50,20 @@ type DeckTab = 'chapters' | 'audio' | 'script';
 type MainView = 'video' | 'lab';
 
 const VOICE_SPEEDS = [0.85, 0.95, 1.0, 1.15];
-const GEMINI_VOICES: { id: GeminiVoiceName; label: string }[] = [
-  { id: 'Kore', label: 'Kore (Warm teacher)' },
-  { id: 'Zephyr', label: 'Zephyr (Bright & clear)' },
-  { id: 'Puck', label: 'Puck (Upbeat friendly)' },
-  { id: 'Charon', label: 'Charon (Calm steady)' },
-  { id: 'Fenrir', label: 'Fenrir (Deep narrator)' },
+const OPENAI_VOICES: { id: OpenAIVoiceName; label: string }[] = [
+  { id: 'marin', label: 'Marin (Warm, natural)' },
+  { id: 'cedar', label: 'Cedar (Clear, steady)' },
+  { id: 'coral', label: 'Coral (Friendly)' },
+  { id: 'alloy', label: 'Alloy (Balanced)' },
+  { id: 'ash', label: 'Ash (Direct)' },
+  { id: 'ballad', label: 'Ballad (Expressive)' },
+  { id: 'echo', label: 'Echo (Bright)' },
+  { id: 'fable', label: 'Fable (Storyteller)' },
+  { id: 'nova', label: 'Nova (Upbeat)' },
+  { id: 'onyx', label: 'Onyx (Low, grounded)' },
+  { id: 'sage', label: 'Sage (Measured)' },
+  { id: 'shimmer', label: 'Shimmer (Light)' },
+  { id: 'verse', label: 'Verse (Lively)' },
 ];
 
 interface LessonStudioProps {
@@ -126,7 +133,7 @@ export function LessonStudio({
       const dtSec = Math.min(0.1, (now - lastFrameTsRef.current) / 1000);
       lastFrameTsRef.current = now;
 
-      // Hold timeline briefly while uncached Gemini TTS audio prepares so narration stays in sync
+      // Hold timeline briefly while uncached OpenAI TTS audio prepares so narration stays in sync
       if (!ttsLoadingRef.current) {
         setCurrentTime((prev) => {
           const next = prev + dtSec * settingsRef.current.voiceSpeed;
@@ -153,7 +160,7 @@ export function LessonStudio({
     audioEngineRef.current?.startMusic(audioSettings.musicMood);
   }, [audioSettings.musicMood, isPlaying]);
 
-  // Trigger synchronized narration cue + SFX + polite lookahead Gemini TTS prefetching
+  // Trigger synchronized narration cue + SFX + polite lookahead OpenAI TTS prefetching
   const activeScene = getSceneAtTime(currentTime);
   const activeCue = getCueAtTime(currentTime);
   const activeCueId = activeCue?.id ?? null;
@@ -198,7 +205,7 @@ export function LessonStudio({
         if (
           cancelled ||
           !succeeded ||
-          settingsRef.current.voiceEngine !== 'gemini'
+          settingsRef.current.voiceEngine !== 'openai'
         ) {
           return;
         }
@@ -254,7 +261,7 @@ export function LessonStudio({
     setTtsError(null);
     setAudioSettings((s) => ({
       ...s,
-      voiceEngine: s.voiceEngine === 'off' ? 'gemini' : 'off',
+      voiceEngine: s.voiceEngine === 'off' ? 'openai' : 'off',
     }));
   };
 
@@ -315,7 +322,7 @@ export function LessonStudio({
         e.preventDefault();
         setAudioSettings((s) => ({
           ...s,
-          voiceEngine: s.voiceEngine === 'off' ? 'gemini' : 'off',
+          voiceEngine: s.voiceEngine === 'off' ? 'openai' : 'off',
         }));
       }
     };
@@ -490,7 +497,7 @@ export function LessonStudio({
                 {ttsLoading && isPlaying && (
                   <div className="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900/85 text-white text-xs font-medium pointer-events-none">
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-300" />
-                    Preparing Gemini narration
+                    Preparing OpenAI narration
                   </div>
                 )}
               </div>
@@ -610,8 +617,8 @@ export function LessonStudio({
                       ) : (
                         <Volume2 className="w-3.5 h-3.5" />
                       )}
-                      {audioSettings.voiceEngine === 'gemini'
-                        ? `Gemini · ${audioSettings.geminiVoice}`
+                      {audioSettings.voiceEngine === 'openai'
+                        ? `OpenAI · ${audioSettings.openaiVoice}`
                         : audioSettings.voiceEngine === 'browser'
                         ? 'Browser Voice'
                         : 'Voice Off'}
@@ -816,61 +823,42 @@ export function LessonStudio({
                       }}
                       className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800"
                     >
-                      <option value="gemini">Gemini Studio Voice (Recommended)</option>
+                      <option value="openai">OpenAI Voice (Recommended)</option>
                       <option value="browser">Browser Voice (Offline Fallback)</option>
                       <option value="off">No Voice (Subtitles Only)</option>
                     </select>
                   </div>
 
-                  {audioSettings.voiceEngine === 'gemini' && (
+                  {audioSettings.voiceEngine === 'openai' && (
                     <div className="space-y-3">
                       <div className="space-y-1.5">
-                        <label
-                          htmlFor="gemini-model-select"
-                          className="block text-xs font-semibold text-slate-600"
-                        >
-                          Gemini TTS Model
-                        </label>
-                        <select
-                          id="gemini-model-select"
-                          value={audioSettings.geminiModel}
-                          onChange={(e) => {
-                            setTtsError(null);
-                            setAudioSettings((s) => ({
-                              ...s,
-                              geminiModel: e.target.value as GeminiTtsModel,
-                            }));
-                          }}
-                          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800"
-                        >
-                          <option value="gemini-3.8-flash-lite-tts">
-                            Gemini Flash Lite TTS · Recommended
-                          </option>
-                          <option value="gemini-3.8-flash-tts">
-                            Gemini Flash TTS · Studio Expressive
-                          </option>
-                        </select>
+                        <p className="text-xs font-semibold text-slate-600">
+                          OpenAI GPT Audio 1.5
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          AI-generated narration powered by OpenAI.
+                        </p>
                       </div>
 
                       <div className="space-y-1.5">
                         <label
-                          htmlFor="gemini-voice-select"
+                          htmlFor="openai-voice-select"
                           className="block text-xs font-semibold text-slate-600"
                         >
                           Teacher Voice Persona
                         </label>
                         <select
-                          id="gemini-voice-select"
-                          value={audioSettings.geminiVoice}
+                          id="openai-voice-select"
+                          value={audioSettings.openaiVoice}
                           onChange={(e) =>
                             setAudioSettings((s) => ({
                               ...s,
-                              geminiVoice: e.target.value as GeminiVoiceName,
+                              openaiVoice: e.target.value as OpenAIVoiceName,
                             }))
                           }
                           className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800"
                         >
-                          {GEMINI_VOICES.map((v) => (
+                          {OPENAI_VOICES.map((v) => (
                             <option key={v.id} value={v.id}>
                               {v.label}
                             </option>
@@ -979,7 +967,7 @@ export function LessonStudio({
                     {ttsLoading ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        Generating Gemini Voice...
+                        Generating OpenAI Voice...
                       </>
                     ) : (
                       <>

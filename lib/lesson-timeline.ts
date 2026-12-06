@@ -668,7 +668,7 @@ export function getSceneVoiceStyle(sceneId: string): string {
 }
 
 /**
- * Returns the active cue plus up to `lookaheadCount` upcoming cues for seamless Gemini TTS prefetching.
+ * Returns the active cue plus up to `lookaheadCount` upcoming cues for seamless OpenAI TTS prefetching.
  */
 export function getUpcomingCues(
   timeSec: number,
