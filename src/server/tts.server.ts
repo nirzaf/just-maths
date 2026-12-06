@@ -1,8 +1,5 @@
 import { GoogleGenAI } from '@google/genai';
-import { NextRequest, NextResponse } from 'next/server';
-import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { env } from 'cloudflare:workers';
 
 const ALLOWED_VOICES = new Set(['Kore', 'Zephyr', 'Puck', 'Charon', 'Fenrir']);
 const ALLOWED_MODELS = new Set([
@@ -10,68 +7,72 @@ const ALLOWED_MODELS = new Set([
   'gemini-3.8-flash-lite-tts',
 ]);
 
-// Server-side LRU + /tmp disk audio cache so replays, exports, and restarts never re-spend TTS quota
+// Keep hot entries in memory and persist generated narration in Workers KV.
 const MAX_CACHE_ENTRIES = 120;
 const serverAudioCache = new Map<string, string>();
-const DISK_CACHE_DIR = '/tmp/studytomy-tts-cache';
 
-function getDiskCachePath(key: string): string {
-  const hash = createHash('sha256').update(key).digest('hex').slice(0, 32);
-  return join(DISK_CACHE_DIR, `${hash}.wav.b64`);
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function readCachedAudio(key: string): string | null {
-  const mem = serverAudioCache.get(key);
-  if (mem) return mem;
-  try {
-    const filePath = getDiskCachePath(key);
-    if (existsSync(filePath)) {
-      const b64 = readFileSync(filePath, 'utf8');
-      if (b64.length > 0) {
-        serverAudioCache.set(key, b64);
-        return b64;
-      }
-    }
-  } catch {
-    // ignore disk cache read errors
-  }
-  return null;
+async function getCacheId(key: string): Promise<string> {
+  const digest = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(key),
+  );
+  return Array.from(new Uint8Array(digest), (byte) =>
+    byte.toString(16).padStart(2, '0'),
+  ).join('');
 }
 
-function cacheAudio(key: string, base64: string) {
+function rememberAudio(key: string, audio: string) {
   if (serverAudioCache.has(key)) {
     serverAudioCache.delete(key);
   } else if (serverAudioCache.size >= MAX_CACHE_ENTRIES) {
     const oldestKey = serverAudioCache.keys().next().value;
     if (oldestKey) serverAudioCache.delete(oldestKey);
   }
-  serverAudioCache.set(key, base64);
+  serverAudioCache.set(key, audio);
+}
+
+async function readCachedAudio(
+  key: string,
+  cacheId: string,
+): Promise<string | null> {
+  const mem = serverAudioCache.get(key);
+  if (mem) {
+    rememberAudio(key, mem);
+    return mem;
+  }
+
   try {
-    if (!existsSync(DISK_CACHE_DIR)) {
-      mkdirSync(DISK_CACHE_DIR, { recursive: true });
+    const audio = await env.TTS_AUDIO_CACHE.get(cacheId);
+    if (audio) {
+      rememberAudio(key, audio);
+      return audio;
     }
-    writeFileSync(getDiskCachePath(key), base64, 'utf8');
   } catch {
-    // ignore disk cache write errors
+    // Ignore cache read failures and continue with narration generation.
+  }
+
+  return null;
+}
+
+async function cacheAudio(key: string, cacheId: string, base64: string) {
+  rememberAudio(key, base64);
+  try {
+    await env.TTS_AUDIO_CACHE.put(cacheId, base64);
+  } catch {
+    // Keep the generated audio even if cache persistence is unavailable.
   }
 }
 
-// Module-scope v1beta client required for Gemini 3.8 TTS speechMetadata / speechConfig
-const ttsAi = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-  apiVersion: 'v1beta',
-  httpOptions: {
-    headers: {
-      'User-Agent': 'aistudio-build',
-    },
-  },
-});
-
 async function synthesizeWithModel(
+  ttsAi: GoogleGenAI,
   model: string,
   text: string,
   voiceName: string,
-  style: string
+  style: string,
 ): Promise<string | null> {
   const response = await ttsAi.models.generateContent({
     model,
@@ -105,7 +106,11 @@ async function synthesizeWithModel(
 
 function formatTtsError(err: unknown): { message: string; status: number } {
   const raw = err instanceof Error ? err.message : String(err);
-  if (raw.includes('429') || raw.includes('RESOURCE_EXHAUSTED') || raw.includes('quota')) {
+  if (
+    raw.includes('429') ||
+    raw.includes('RESOURCE_EXHAUSTED') ||
+    raw.includes('quota')
+  ) {
     return {
       message:
         'Gemini TTS rate limit reached briefly. Please wait a moment or try Gemini Flash Lite TTS.',
@@ -118,30 +123,27 @@ function formatTtsError(err: unknown): { message: string; status: number } {
   };
 }
 
-export async function POST(req: NextRequest) {
+export async function handleTtsRequest(req: Request): Promise<Response> {
   try {
-    if (!process.env.GEMINI_API_KEY) {
-      return NextResponse.json(
+    const apiKey = env.GEMINI_API_KEY;
+    if (!apiKey) {
+      return Response.json(
         {
           error:
             'Gemini API key is not configured on the server. Add GEMINI_API_KEY in Settings > Secrets or switch to Browser Voice.',
         },
-        { status: 503 }
+        { status: 503 },
       );
     }
 
-    const body = (await req.json()) as {
-      text?: unknown;
-      voiceName?: unknown;
-      model?: unknown;
-      style?: unknown;
-    };
+    const payload: unknown = await req.json();
+    const body = isRecord(payload) ? payload : {};
 
     const text = typeof body.text === 'string' ? body.text.trim() : '';
     if (!text || text.length > 1200) {
-      return NextResponse.json(
+      return Response.json(
         { error: 'Invalid narration text provided.' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -162,9 +164,10 @@ export async function POST(req: NextRequest) {
         : 'Warm, articulate, encouraging primary school mathematics teacher explaining angles clearly to 10-year-old students with natural pauses and friendly intonation.';
 
     const cacheKey = `${requestedModel}|${requestedVoice}|${style}|${text}`;
-    const cached = readCachedAudio(cacheKey);
+    const cacheId = await getCacheId(cacheKey);
+    const cached = await readCachedAudio(cacheKey, cacheId);
     if (cached) {
-      return NextResponse.json({
+      return Response.json({
         audioBase64: cached,
         mimeType: 'audio/wav',
         voiceName: requestedVoice,
@@ -173,15 +176,26 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    const ttsAi = new GoogleGenAI({
+      apiKey,
+      apiVersion: 'v1beta',
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
+      },
+    });
+
     let activeModel = requestedModel;
     let base64Audio: string | null = null;
 
     try {
       base64Audio = await synthesizeWithModel(
+        ttsAi,
         requestedModel,
         text,
         requestedVoice,
-        style
+        style,
       );
     } catch (primaryErr: unknown) {
       // If user selected flash-tts and hit quota/transient failure, transparently fall back to flash-lite-tts
@@ -189,9 +203,13 @@ export async function POST(req: NextRequest) {
         try {
           activeModel = 'gemini-3.8-flash-lite-tts';
           const fallbackCacheKey = `${activeModel}|${requestedVoice}|${style}|${text}`;
-          const cachedFallback = readCachedAudio(fallbackCacheKey);
+          const fallbackCacheId = await getCacheId(fallbackCacheKey);
+          const cachedFallback = await readCachedAudio(
+            fallbackCacheKey,
+            fallbackCacheId,
+          );
           if (cachedFallback) {
-            return NextResponse.json({
+            return Response.json({
               audioBase64: cachedFallback,
               mimeType: 'audio/wav',
               voiceName: requestedVoice,
@@ -200,13 +218,14 @@ export async function POST(req: NextRequest) {
             });
           }
           base64Audio = await synthesizeWithModel(
+            ttsAi,
             activeModel,
             text,
             requestedVoice,
-            style
+            style,
           );
           if (base64Audio) {
-            cacheAudio(fallbackCacheKey, base64Audio);
+            await cacheAudio(fallbackCacheKey, fallbackCacheId, base64Audio);
           }
         } catch {
           throw primaryErr;
@@ -217,15 +236,15 @@ export async function POST(req: NextRequest) {
     }
 
     if (!base64Audio) {
-      return NextResponse.json(
+      return Response.json(
         { error: 'No audio data returned by Gemini TTS.' },
-        { status: 502 }
+        { status: 502 },
       );
     }
 
-    cacheAudio(cacheKey, base64Audio);
+    await cacheAudio(cacheKey, cacheId, base64Audio);
 
-    return NextResponse.json({
+    return Response.json({
       audioBase64: base64Audio,
       mimeType: 'audio/wav',
       voiceName: requestedVoice,
@@ -234,9 +253,9 @@ export async function POST(req: NextRequest) {
     });
   } catch (err: unknown) {
     const formatted = formatTtsError(err);
-    return NextResponse.json(
+    return Response.json(
       { error: formatted.message },
-      { status: formatted.status }
+      { status: formatted.status },
     );
   }
 }
