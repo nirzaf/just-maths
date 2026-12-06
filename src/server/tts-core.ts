@@ -579,8 +579,9 @@ function canonicalizeMathSpeech(text: string): string {
     .toLowerCase()
     .replace(/\btravelers\b/g, 'travellers')
     .replace(/\blet['’]s\b/g, 'let us')
+    .replace(/\b(?:write|wright),?\s+align\b/g, 'right align')
     .replace(/\btoo\s+few\s+on\s+top\b/g, 'two few on top')
-    .replace(/\b(?:qatari|katari)\s+reals?\b/g, 'qatari riyals')
+    .replace(/\b(?:qatari|katari)\s+r(?:eal|eel)s?\b/g, 'qatari riyals')
     .replace(/\bzeros\b/g, 'zeroes')
     .replace(/\b(?:[ivxlcdm]\s+){1,}[ivxlcdm]\b/gi, (letters) =>
       letters.replace(/\s+/g, ''),
@@ -603,6 +604,7 @@ function canonicalizeMathSpeech(text: string): string {
     .replace(/\bpercentages?\b/g, 'per cent')
     .replace(/\bequal to\b/g, 'equals')
     .replace(/[^\p{L}\p{N}\s,./⁄]/gu, ' ')
+    .replace(/\b([ivxlcdm]{1,10})(\d[\d,]*(?:\.\d+)?)\b/gi, '$1 $2')
     .replace(/\bmulti\s+step\b/g, 'multistep')
     .replace(/\bre\s+read\b/g, 'reread')
     .replace(/\s+/g, ' ')

@@ -688,12 +688,20 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     normalizeTranscript('Use IV for IX, 9, XL, 40, and CM, 900.'),
   );
   assert.equal(
+    normalizeTranscript('Use IV (4), IX (9), XL (40), and CM (900).'),
+    normalizeTranscript('Use IV4, IX9, XL40, and CM900.'),
+  );
+  assert.equal(
     normalizeTranscript('Attach the matching unit zeroes.'),
     normalizeTranscript('Attach the matching unit zeros.'),
   );
   assert.equal(
     normalizeTranscript('The cost is in QAR.'),
-    normalizeTranscript('The cost is in Katari reals.'),
+    normalizeTranscript('The cost is in Katari reels.'),
+  );
+  assert.equal(
+    normalizeTranscript('Right-align the ones digits before adding.'),
+    normalizeTranscript('Write, align the ones digits before adding.'),
   );
   assert.equal(
     normalizeTranscript('On the number line, -3 is left of (<) -2.'),
