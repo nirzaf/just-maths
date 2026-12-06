@@ -301,7 +301,7 @@ export function prepareSpeechText(text: string): string {
   const romanNotation = text
     .replace(/(\broman numerals?\b[^.]*?)\(\s*m\s*\)/gi, '$1(M)')
     .replace(
-      /(\broman numerals?\b[^.]*?\b(?:1,000|one thousand)),?\s+m\b/gi,
+      /(\broman numerals?\b[^.]*?\b(?:1,?000|one thousand)),?\s+m\b/gi,
       '$1 (M)',
     );
   const romanProtected = romanNotation
@@ -769,7 +769,7 @@ function canonicalizeMathSpeech(text: string): string {
     .replace(/\bpercentage equivalence\b/g, 'percentage equivalents')
     .replace(/\bwork example one\b/g, 'worked example one')
     .replace(
-      /\bexchanging where necessary give\b/g,
+      /\bexchanging where necessary,?\s+give\b/g,
       'exchanging where necessary gives',
     )
     .replace(

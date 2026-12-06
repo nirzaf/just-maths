@@ -906,12 +906,18 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     ),
   );
   assert.equal(
+    normalizeTranscript('Roman numerals from 1 up to 1,000 (M).'),
+    normalizeTranscript('Roman numerals from one up to 1000 M.'),
+  );
+  assert.equal(
     normalizeTranscript('Wholes equals numerator divided by denominator.'),
     normalizeTranscript('Holes equals numerator divided by denominator.'),
   );
   assert.equal(
     normalizeTranscript('Exchanging where necessary gives 764,525.'),
-    normalizeTranscript('Exchanging where necessary give 764,525.'),
+    normalizeTranscript(
+      'Exchanging where necessary, give seven hundred and sixty-four thousand five hundred and twenty-five.',
+    ),
   );
   assert.equal(
     normalizeTranscript('Reflect point P(2, 2) across the line.'),
