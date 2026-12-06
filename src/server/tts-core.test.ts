@@ -651,6 +651,44 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     prepareSpeechText('√n + 1 − 2 = □'),
     'the square root of n plus 1 minus 2 equals box',
   );
+  assert.equal(
+    prepareSpeechText('Each term changes by -7; evaluate -3 + 8.'),
+    'Each term changes by negative 7; evaluate negative 3 plus 8.',
+  );
+  assert.equal(
+    prepareSpeechText('Use IV (4), IX (9), XL (40), and CM (900).'),
+    'Use I V (4), I X (9), X L (40), and C M (900).',
+  );
+  assert.equal(
+    prepareSpeechText('Solve 3 − 2 and 3 - 2.'),
+    'Solve 3 minus 2 and 3 minus 2.',
+  );
+  assert.equal(
+    prepareSpeechText('The cost is 25 QAR, and the sequence is 2, 4, 6, ...'),
+    'The cost is 25 Qatari riyals, and the sequence is 2, 4, 6, and so on',
+  );
+  assert.equal(
+    normalizeTranscript('Let us connect this to what you know in Grade 5.'),
+    normalizeTranscript("Let's connect this to what you know in Grade 5."),
+  );
+  assert.equal(
+    normalizeTranscript('Writing four as IIII or ninety as LXXXX.'),
+    normalizeTranscript('Writing four as I I I I or ninety as L X X X X.'),
+  );
+  assert.equal(
+    normalizeTranscript('On the number line, -3 is left of (<) -2.'),
+    normalizeTranscript(
+      'On the number line, negative three is left of less than negative two.',
+    ),
+  );
+  assert.equal(
+    normalizeTranscript('When a column has too few on top.'),
+    normalizeTranscript('When a column has two few on top.'),
+  );
+  assert.equal(
+    normalizeTranscript('Multi-step money problems; re-read each step.'),
+    normalizeTranscript('Multistep money problems; reread each step.'),
+  );
   assert.equal(prepareSpeechText('x => 3'), 'x to 3');
   assert.equal(
     normalizeTranscript('√n + 1 − 2 = □'),

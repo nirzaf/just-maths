@@ -260,7 +260,16 @@ export function normalizeTranscript(text: string): string {
 }
 
 export function prepareSpeechText(text: string): string {
-  return text
+  const romanProtected = text
+    .replace(/\b([IVXLCDM]{2,10})\b/g, '\uE000r$1r\uE001')
+    .replace(
+      /\b([IVXLCDM](?:\s+[IVXLCDM]){1,9})\b/gi,
+      (sequence) => `\uE000r${sequence.replace(/\s+/g, '')}r\uE001`,
+    );
+
+  return romanProtected
+    .replace(/\bQAR\b/gi, 'Qatari riyals')
+    .replace(/\.{3,}|…/g, ' and so on ')
     .replace(/→|->|=>/g, ' to ')
     .replace(
       /([0-9][0-9,]*(?:\.[0-9]+)?|[a-z])\s*<=\s*([0-9][0-9,]*(?:\.[0-9]+)?|[a-z])/gi,
@@ -289,10 +298,10 @@ export function prepareSpeechText(text: string): string {
     .replace(/\+/g, ' plus ')
     .replace(/√\s*([a-zA-Z0-9]+)/g, 'the square root of $1')
     .replace(/□/g, ' box ')
-    .replace(/−/g, ' minus ')
+    .replace(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*−\s*(?=[0-9])/g, '$1 minus ')
     .replace(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*-\s*(?=[0-9])/g, '$1 minus ')
-    .replace(/\(\s*-\s*(?=[0-9])/g, '(negative ')
-    .replace(/\(\s*-\s*\)/g, '(minus)')
+    .replace(/(^|[\s([{=,:;])−\s*(?=[0-9])/g, '$1 negative ')
+    .replace(/(^|[\s([{=,:;])-\s*(?=[0-9])/g, '$1 negative ')
     .replace(/=/g, ' equals ')
     .replace(/%/g, ' per cent ')
     .replace(/\bcm\s*(?:²|2)\b/gi, 'square centimetres')
@@ -312,6 +321,9 @@ export function prepareSpeechText(text: string): string {
     .replace(/\bsecs?\b/gi, 'seconds')
     .replace(/°\s*c\b/gi, ' degrees Celsius ')
     .replace(/°/g, ' degrees ')
+    .replace(/\uE000r([IVXLCDM]{2,10})r\uE001/g, (_match, token: string) =>
+      [...token].join(' '),
+    )
     .replace(/\s+([,.!?;:])/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
@@ -559,8 +571,14 @@ function normalizeFractionTokens(text: string): string {
 }
 
 function canonicalizeMathSpeech(text: string): string {
-  const expanded = prepareSpeechText(text.normalize('NFKC').toLowerCase())
+  const expanded = prepareSpeechText(text.normalize('NFKC'))
+    .toLowerCase()
     .replace(/\btravelers\b/g, 'travellers')
+    .replace(/\blet['’]s\b/g, 'let us')
+    .replace(/\btoo\s+few\s+on\s+top\b/g, 'two few on top')
+    .replace(/\b(?:[ivxlcdm]\s+){1,}[ivxlcdm]\b/gi, (letters) =>
+      letters.replace(/\s+/g, ''),
+    )
     .replace(/\bcentimeters squared\b/g, 'square centimetres')
     .replace(/\bmeters squared\b/g, 'square metres')
     .replace(/\bcentimetres squared\b/g, 'square centimetres')
@@ -575,6 +593,8 @@ function canonicalizeMathSpeech(text: string): string {
     .replace(/\bpercentages?\b/g, 'per cent')
     .replace(/\bequal to\b/g, 'equals')
     .replace(/[^\p{L}\p{N}\s,./⁄]/gu, ' ')
+    .replace(/\bmulti\s+step\b/g, 'multistep')
+    .replace(/\bre\s+read\b/g, 'reread')
     .replace(/\s+/g, ' ')
     .trim();
 
@@ -1021,7 +1041,7 @@ async function verifyCachedNarrationOrRespond(
       502,
       'UPSTREAM_FAILURE',
       error instanceof AudioTranscriptMismatchError
-        ? `${error.message} Observed: ${error.transcript.slice(0, 180)}`
+        ? `${error.message} Observed: ${error.transcript.slice(0, 400)}`
         : 'Independent narration verification failed.',
     );
   } finally {
@@ -1487,6 +1507,8 @@ export async function handleTts(
       'Calm, warm, clear and measured delivery.',
       'Read the input verbatim, once, with no added or omitted words.',
       'Pronounce mathematical expressions, fractions, decimals, percentages, equations, and measurement units accurately.',
+      'Read Roman numeral symbols as their letter names, one symbol at a time; read a separate parenthesized value as a number.',
+      'Enunciate the mathematics words addition and subtraction clearly.',
       styleInstruction,
     ].join(' ');
 
@@ -1592,7 +1614,7 @@ export async function handleTts(
           502,
           'UPSTREAM_FAILURE',
           isPrewarm
-            ? `${error.message} Observed: ${error.transcript.slice(0, 180)}`
+            ? `${error.message} Observed: ${error.transcript.slice(0, 400)}`
             : 'Independent audio transcription did not match authored cue text.',
         );
       }
