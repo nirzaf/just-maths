@@ -259,23 +259,64 @@ export function normalizeTranscript(text: string): string {
   return canonicalizeMathSpeech(text);
 }
 
-export function prepareSpeechText(text: string): string {
-  const romanNotation = text.replace(
-    /(\broman numerals?\b[^.]*?)\(\s*m\s*\)/gi,
-    '$1(M)',
+const UNIT_ABBREVIATIONS: Readonly<Record<string, string>> = {
+  cm: 'centimetres',
+  g: 'grams',
+  kg: 'kilograms',
+  km: 'kilometres',
+  l: 'litres',
+  m: 'metres',
+  ml: 'millilitres',
+  mm: 'millimetres',
+};
+
+function expandContextualUnitAbbreviations(text: string): string {
+  const conversionContext =
+    /\b(?:convert|conversion|metric|mass|weight|measurement)\b/i.test(text);
+  const unitListContext =
+    /\b(?:cm|mm|km|kg|ml)\b/i.test(text) && /\b(?:m|g|l)\b/i.test(text);
+  if (!conversionContext && !unitListContext) return text;
+  const singularUnits: Readonly<Record<string, string>> = {
+    cm: 'centimetre',
+    g: 'gram',
+    kg: 'kilogram',
+    km: 'kilometre',
+    l: 'litre',
+    m: 'metre',
+    ml: 'millilitre',
+    mm: 'millimetre',
+  };
+  return text.replace(
+    /\b(cm|g|kg|km|l|m|ml|mm)\b/gi,
+    (unit, _capture, offset: number) => {
+      const key = unit.toLowerCase();
+      return /\b(?:1|one)\s+$/i.test(text.slice(0, offset))
+        ? singularUnits[key]
+        : UNIT_ABBREVIATIONS[key];
+    },
   );
+}
+
+export function prepareSpeechText(text: string): string {
+  const romanNotation = text
+    .replace(/(\broman numerals?\b[^.]*?)\(\s*m\s*\)/gi, '$1(M)')
+    .replace(
+      /(\broman numerals?\b[^.]*?\b(?:1,000|one thousand)),?\s+m\b/gi,
+      '$1 (M)',
+    );
   const romanProtected = romanNotation
     .replace(
       /\b([IVXLCDM]{1,10})(\d[\d,]*(?:\.\d+)?)\b/g,
       '\uE000r$1r\uE001 $2',
     )
+    .replace(/\(M\)/g, '(\uE000rMr\uE001)')
     .replace(/\b([IVXLCDM]{2,10})\b/g, '\uE000r$1r\uE001')
     .replace(
       /\b([IVXLCDM](?:\s+[IVXLCDM]){1,9})\b/gi,
       (sequence) => `\uE000r${sequence.replace(/\s+/g, '')}r\uE001`,
     );
 
-  const prepared = romanProtected
+  const prepared = expandContextualUnitAbbreviations(romanProtected)
     .replace(/\b(?:1|one)\s*QAR\b/gi, 'one Qatari riyal')
     .replace(/\bQAR\b/gi, 'Qatari riyals')
     .replace(/\.{3,}|…/g, ' and so on ')
@@ -290,6 +331,7 @@ export function prepareSpeechText(text: string): string {
     .replace(/\b(\d+)d\b/gi, '$1-dimensional')
     .replace(/\bformal column addition\b/gi, 'formal column add-ition')
     .replace(/\bmathematical rule\b/gi, 'mathematical rool')
+    .replace(/\bhundredths\b/gi, 'hundred-ths')
     .replace(
       /\(\s*(\d[\d,]*(?:\.\d+)?)\s*[×*]\s*(\d[\d,]*(?:\.\d+)?)\s*\)\s*\/\s*(\d[\d,]*(?:\.\d+)?)/g,
       '$1 times $2 over $3',
@@ -299,7 +341,7 @@ export function prepareSpeechText(text: string): string {
       '$1 times open bracket $2 close bracket',
     )
     .replace(
-      /\((?=[^()]*[+\-×*÷])([^()]*[a-z0-9][^()]*)\)/gi,
+      /\((?!\s*÷)(?=[^()]*[+×*÷])([^()]*[a-z0-9][^()]*)\)/gi,
       'open bracket $1 close bracket',
     )
     .replace(/\b(\d{1,2}):00\b/g, "$1 o'clock")
@@ -434,7 +476,7 @@ function integerToBritishWords(value: number): string {
   if (value < 100) {
     const tens = TENS_WORDS[Math.floor(value / 10)];
     const remainder = value % 10;
-    return remainder ? `${tens} ${SMALL_NUMBER_WORDS[remainder]}` : tens;
+    return remainder ? `${tens}-${SMALL_NUMBER_WORDS[remainder]}` : tens;
   }
   if (value < 1_000) {
     const hundreds = `${SMALL_NUMBER_WORDS[Math.floor(value / 100)]} hundred`;
@@ -685,7 +727,14 @@ function normalizeFractionTokens(text: string): string {
 
 function canonicalizeMathSpeech(text: string): string {
   const expanded = prepareSpeechText(
-    text.replace(/²/g, ' squared ').replace(/³/g, ' cubed ').normalize('NFKC'),
+    text
+      .replace(/²/g, ' squared ')
+      .replace(/³/g, ' cubed ')
+      .replace(
+        /\bpoint\s+P(\d{2})\b/gi,
+        (_match, digits: string) => `point P ${digits[0]} ${digits[1]}`,
+      )
+      .normalize('NFKC'),
   )
     .toLowerCase()
     .replace(/\btravelers\b/g, 'travellers')
@@ -720,6 +769,10 @@ function canonicalizeMathSpeech(text: string): string {
     .replace(/\bpercentage equivalence\b/g, 'percentage equivalents')
     .replace(/\bwork example one\b/g, 'worked example one')
     .replace(
+      /\bexchanging where necessary give\b/g,
+      'exchanging where necessary gives',
+    )
+    .replace(
       /\band angle measures the amount of turn\b/g,
       'an angle measures the amount of turn',
     )
@@ -730,7 +783,14 @@ function canonicalizeMathSpeech(text: string): string {
     )
     .replace(/\bequals one one\b/g, 'equals one over one')
     .replace(/\btoo\s+few\s+on\s+top\b/g, 'two few on top')
-    .replace(/\b(?:qatari|katari)\s+r(?:eal|eel|ial)s?\b/g, 'qatari riyals')
+    .replace(
+      /\bholes equals numerator divided by denominator\b/g,
+      'wholes equals numerator divided by denominator',
+    )
+    .replace(
+      /\b(?:qatari|katari)\s+r(?:iyal|ial|eal|eel|ile)s?\b/g,
+      'qatari riyals',
+    )
     .replace(/\bkatari\b/g, 'qatari')
     .replace(/\bzeros\b/g, 'zeroes')
     .replace(/\b(?:[ivxlcdm]\s+){1,}[ivxlcdm]\b/gi, (letters) =>
@@ -741,6 +801,7 @@ function canonicalizeMathSpeech(text: string): string {
       '$1 four ',
     )
     .replace(/\bmathematical rool\b/g, 'mathematical rule')
+    .replace(/\bhundred[-\s]+ths\b/g, 'hundredths')
     .replace(/\broman numerals\b([^.]*)\bem\b/g, 'roman numerals$1 m')
     .replace(
       /\bopen (?:parenthesis|bracket),?\s+([a-z0-9]+),?\s+comma\s+([a-z0-9]+),?\s+close (?:parenthesis|bracket)\b/g,
@@ -800,6 +861,14 @@ function precisionInstructionForCue(text: string): string | null {
   if (/\bproper fractions?\b/i.test(text)) {
     instructions.push(
       'Clearly say “proper” exactly as written; do not change it to “improper”.',
+    );
+  }
+  if (
+    /\bequivalent fractions?\b/i.test(text) &&
+    /\bsimplest form\b/i.test(text)
+  ) {
+    instructions.push(
+      'Say “equivalent fractions and simplest form” exactly, preserving the word “and”; do not replace it with “in”.',
     );
   }
   if (/\bhundredths\b/i.test(text)) {

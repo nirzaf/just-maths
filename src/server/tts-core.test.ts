@@ -665,7 +665,43 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
   );
   assert.equal(
     prepareSpeechText('The cost is 25 QAR, and the sequence is 2, 4, 6, ...'),
-    'The cost is twenty five Qatari riyals, and the sequence is two, four, six, and so on',
+    'The cost is twenty-five Qatari riyals, and the sequence is two, four, six, and so on',
+  );
+  assert.equal(
+    prepareSpeechText('41,062 − 14,623'),
+    'forty-one thousand and sixty-two minus fourteen thousand six hundred and twenty-three',
+  );
+  assert.equal(
+    prepareSpeechText(
+      'convert between mm, cm, m, and km whole-number metric lengths.',
+    ),
+    'convert between millimetres, centimetres, metres, and kilometres whole-number metric lengths.',
+  );
+  assert.equal(
+    prepareSpeechText(
+      'convert between kg and g, and between l and ml, including decimal fractions.',
+    ),
+    'convert between kilograms and grams, and between litres and millilitres, including decimal fractions.',
+  );
+  assert.equal(
+    prepareSpeechText('Convert 1.75 kg into g.'),
+    'Convert one point seven five kilograms into grams.',
+  );
+  assert.equal(
+    prepareSpeechText('Convert 1 m and 1 kg.'),
+    'Convert one metre and one kilogram.',
+  );
+  assert.equal(
+    prepareSpeechText(
+      'Find 10% (÷10), 25% (÷4), or 50% (÷2) and scale smoothly.',
+    ),
+    'Find ten per cent ( divided by ten), twenty-five per cent ( divided by four), or fifty per cent ( divided by two) and scale smoothly.',
+  );
+  assert.equal(
+    prepareSpeechText(
+      'Confusing factors (divisors inside the number) with multiples (larger skip-counts).',
+    ),
+    'Confusing factors (divisors inside the number) with multiples (larger skip-counts).',
   );
   assert.equal(
     prepareSpeechText('Right-align place-value columns.'),
@@ -781,6 +817,10 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     normalizeTranscript('hundredths column'),
     normalizeTranscript('hundreds column'),
   );
+  assert.equal(
+    normalizeTranscript('hundred-ths column'),
+    normalizeTranscript('hundredths column'),
+  );
   assert.notEqual(
     normalizeTranscript('net folds into a cube'),
     normalizeTranscript('mat folds into a cube'),
@@ -800,7 +840,7 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
   );
   assert.equal(
     prepareSpeechText('90° − 67° = 23°'),
-    'ninety degrees minus sixty seven degrees equals twenty three degrees',
+    'ninety degrees minus sixty-seven degrees equals twenty-three degrees',
   );
   assert.equal(
     prepareSpeechText('2(l + w)'),
@@ -858,8 +898,32 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     ),
   );
   assert.equal(
+    normalizeTranscript(
+      'By the end, we read roman numerals up to one thousand (M).',
+    ),
+    normalizeTranscript(
+      'By the end, we read roman numerals up to one thousand, M.',
+    ),
+  );
+  assert.equal(
+    normalizeTranscript('Wholes equals numerator divided by denominator.'),
+    normalizeTranscript('Holes equals numerator divided by denominator.'),
+  );
+  assert.equal(
+    normalizeTranscript('Exchanging where necessary gives 764,525.'),
+    normalizeTranscript('Exchanging where necessary give 764,525.'),
+  );
+  assert.equal(
+    normalizeTranscript('Reflect point P(2, 2) across the line.'),
+    normalizeTranscript('Reflect point P22 across the line.'),
+  );
+  assert.equal(
     normalizeTranscript('Qatari riyals 518.'),
     normalizeTranscript('Katari rials 518.'),
+  );
+  assert.equal(
+    normalizeTranscript('Qatari riyals 518.'),
+    normalizeTranscript('Katari riles 518.'),
   );
   assert.equal(
     normalizeTranscript('Straight join edges.'),
