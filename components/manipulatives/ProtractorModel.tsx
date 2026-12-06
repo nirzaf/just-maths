@@ -1,0 +1,140 @@
+import React from 'react';
+import {
+  classifyAngle,
+  describeAngleArc,
+  describeAngleSector,
+  describeRightAngleSquare,
+} from '../../lib/math/angles';
+import { AngleRaySVG } from '../geometry/DrawingToolsSVG';
+import { ProtractorSVG } from '../geometry/ProtractorSVG';
+import type { ManipulativeProps } from './types';
+
+export function ProtractorModel({
+  spec,
+  response,
+  idPrefix,
+  viewport,
+}: ManipulativeProps<'protractor'>) {
+  if (
+    !Number.isFinite(spec.vertex.x) ||
+    !Number.isFinite(spec.vertex.y) ||
+    !Number.isFinite(spec.baseDeg) ||
+    !Number.isFinite(spec.sweepDeg) ||
+    spec.sweepDeg < 0 ||
+    spec.sweepDeg > 360 ||
+    !Number.isFinite(spec.radius) ||
+    spec.radius <= 0
+  ) {
+    throw new RangeError(
+      'ProtractorModel geometry must be finite and in [0, 360]',
+    );
+  }
+
+  // Never reveal target sweep for unanswered draw questions
+  const displayedSweep =
+    spec.purpose === 'draw' && spec.mode !== 'explore'
+      ? response?.kind === 'angle'
+        ? Math.max(0, Math.min(360, response.degrees))
+        : 0
+      : spec.sweepDeg;
+
+  const cx = Math.max(
+    viewport.x + 120,
+    Math.min(viewport.x + viewport.width - 120, spec.vertex.x),
+  );
+  const cy = Math.max(
+    viewport.y + 120,
+    Math.min(viewport.y + viewport.height - 90, spec.vertex.y),
+  );
+  const rayLen = Math.min(spec.radius + 36, 260);
+  const cls = classifyAngle(displayedSweep);
+
+  return (
+    <g data-manipulative="protractor">
+      <title id={`${idPrefix}-prot-title`}>{spec.label}</title>
+      <desc id={`${idPrefix}-prot-desc`}>{spec.instructions}</desc>
+      <text
+        x={viewport.x + 24}
+        y={viewport.y + 34}
+        fill="#0F172A"
+        fontSize={22}
+        fontWeight={700}
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+      >
+        {spec.label}
+      </text>
+      {displayedSweep > 0 && (
+        <path
+          d={describeAngleSector(
+            cx,
+            cy,
+            Math.min(90, spec.radius * 0.45),
+            spec.baseDeg,
+            displayedSweep,
+          )}
+          fill={cls.fill}
+        />
+      )}
+      {displayedSweep > 0 && (
+        <path
+          d={describeAngleArc(
+            cx,
+            cy,
+            Math.min(90, spec.radius * 0.45),
+            spec.baseDeg,
+            displayedSweep,
+          )}
+          fill="none"
+          stroke={cls.color}
+          strokeWidth={3}
+        />
+      )}
+      {Math.abs(displayedSweep - 90) < 1e-6 && (
+        <path
+          d={describeRightAngleSquare(cx, cy, 24, spec.baseDeg, 1)}
+          fill="none"
+          stroke="#059669"
+          strokeWidth={2.5}
+        />
+      )}
+      <AngleRaySVG
+        cx={cx}
+        cy={cy}
+        angleDeg={spec.baseDeg}
+        length={rayLen}
+        color="#1E3A8A"
+      />
+      <AngleRaySVG
+        cx={cx}
+        cy={cy}
+        angleDeg={spec.baseDeg + displayedSweep}
+        length={rayLen}
+        color={cls.color}
+      />
+      <circle cx={cx} cy={cy} r={6} fill="#0F172A" />
+      {spec.showInstrument && (
+        <ProtractorSVG
+          cx={cx}
+          cy={cy}
+          radius={spec.radius}
+          rotationDeg={spec.baseDeg}
+          opacity={0.92}
+        />
+      )}
+      {spec.showNumericAngle &&
+        spec.showAnswer &&
+        !(spec.purpose === 'draw' && spec.mode !== 'explore' && !response) && (
+          <text
+            x={viewport.x + 24}
+            y={viewport.y + viewport.height - 20}
+            fill={cls.color}
+            fontSize={20}
+            fontWeight={800}
+            fontFamily="'IBM Plex Mono', monospace"
+          >
+            {displayedSweep}° ({cls.name})
+          </text>
+        )}
+    </g>
+  );
+}

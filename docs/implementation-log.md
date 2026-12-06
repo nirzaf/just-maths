@@ -50,10 +50,12 @@
 
 ## Audio model alignment note — 6 December 2026
 
-- Per section 6.3 and source `T2`, the server TTS integration retains
-  `gpt-audio-1.5`, WAV output, Chat Completions, and `store: false` in
-  `src/server/tts.server.ts` / `src/server/tts-core.ts`, validating returned
-  transcripts when present against the authored cue before caching.
+- The initial attachment requested `gpt-audio-1.5` through Chat Completions.
+  Official OpenAI model and Chat Completions references confirm that model is
+  available for audio output, and the Chat Completions audio parameter lists
+  `marin` as a supported built-in voice. The implementation uses this endpoint
+  with WAV output and `store: false`; the model is selected by
+  `OPENAI_AUDIO_MODEL`, defaulting to `gpt-audio-1.5`.
 
 ## TASK-003 — Implement exact rationals and response parsing
 
@@ -70,15 +72,113 @@
 
 ## User-requested narration update — 6 December 2026
 
-- The user's later instruction requests model configurability and allows the
-  latest stable model suitable for scripted speech, superseding section 6.3's
-  fixed model choice. Official OpenAI docs list `marin` as a Realtime voice,
-  recommend it for quality, and show `gpt-realtime-2.1-mini` reading supplied
-  text aloud without commentary. The older dedicated Speech API models are
-  marked deprecated.
-- TASK-027 will use `OPENAI_AUDIO_MODEL` with `gpt-realtime-2.1-mini` as the
-  initial default via Realtime. The original `gpt-audio-1.5` Chat Completions
-  integration remains a documented compatible option only if verified in the
-  configured endpoint. Spoken transcript, UK English pronunciation, and audio
-  duration must be checked before caching; audio quality and export coverage
-  are pending TASK-085.
+- The user's later instruction requests a configurable model plus precise
+  scripted narration. Official Chat Completions docs identify `gpt-audio-1.5`
+  as the model for text-prompted audio output, and the API reference lists
+  `marin` for that endpoint. The deprecated Speech API guidance is separate;
+  it does not apply to this audio-capable Chat Completions model.
+- Narration generation verifies the returned transcript against the authored
+  cue and validates WAV duration before caching. Actual listening tests,
+  independent mathematical transcription checks, synchronisation and export
+  coverage remain pending TASK-085.
+
+## TASK-004 — Implement number and sequence solvers
+
+- Added British-English number words, place value, comparison/order, rounding
+  bounds, digit inequalities, signed shifts, canonical Roman numerals and
+  linear sequence solving.
+- Checks: `lib/math/number.test.ts` passed in the 27-test solver/registry run;
+  the full suite also passed.
+
+## TASK-005 — Implement arithmetic and number properties
+
+- Added exact arithmetic, inverse operations, estimates, subtraction checks,
+  group comparisons, factors/multiples, primes, powers, division and operator
+  precedence, with calculation trace helpers.
+- Checks: `lib/math/arithmetic.test.ts` passed in the 27-test solver/registry
+  run; the full suite also passed.
+
+## TASK-006 — Implement fraction and percentage solvers
+
+- Added equivalent and mixed fractions, fraction quantities, decimal forms,
+  percent equivalents and percent-of-quantity operations.
+- Checks: `lib/math/fractions.test.ts` passed in the 27-test solver/registry
+  run; the full suite also passed.
+
+## TASK-007 — Implement measurement, money and time
+
+- Added exact and supplied-factor unit conversions, QAR minor-unit arithmetic,
+  elapsed time, clock-hand angles, estimated area and volume calculations.
+- Checks: `lib/math/measurement.test.ts` passed in the 27-test solver/registry
+  run; the full suite also passed.
+
+## TASK-008 — Correct angles and implement geometry
+
+- Added strict angle validation and tolerance handling, polygon/coordinate/
+  solid/perimeter/area solvers, and moved legacy angle helpers behind a
+  compatibility facade.
+- Checks: angle, geometry and legacy angle suites passed in the 27-test
+  solver/registry run; the full suite also passed.
+
+## TASK-009 — Implement validated nets
+
+- Added dimensioned net templates, hinge and mesh checks, cube-fold validation,
+  and opposite-face lookup.
+- Checks: `lib/math/nets.test.ts` passed in the 27-test solver/registry run;
+  the full suite also passed.
+
+## TASK-010 — Implement data solvers
+
+- Added two-way table totals and missing cells, timetable feasibility and
+  skipped-stop handling, and chart queries without interpolation.
+- Checks: `lib/math/statistics.test.ts` passed in the 27-test solver/registry
+  run; the full suite also passed.
+
+## TASK-011 — Implement independent solving and grading
+
+- Added exhaustive math-problem dispatch, validation issues, response grading,
+  representation rules, choice resolution and unrounded angle tolerance.
+- Checks: `lib/math/solve.test.ts` and `lib/practice/grade.test.ts` passed in
+  the 27-test solver/registry run; the full suite also passed.
+
+## TASK-012 — Implement seeded generator infrastructure
+
+- Added deterministic xorshift seeding, stable question IDs and canonical
+  fingerprints, plus validation for questions and manipulative stimuli.
+- Checks: `lib/practice/seed.test.ts` and `lib/practice/validate.test.ts`
+  passed in the 27-test solver/registry run; the full suite also passed.
+
+## TASK-013 — Implement curriculum loading and validation
+
+- Added literal lazy unit loaders, summary-only lookups, prerequisite-DAG and
+  lesson validators, the generated summary index, 16 typed unit modules, and
+  `curriculum:generate` / `curriculum:check` scripts.
+- Checks: `lib/curriculum/registry.test.ts` passed; `bun run curriculum:generate`
+  generated 48 summaries; typecheck, format check and the full 50-test suite
+  passed. All unit lesson arrays are intentionally empty until TASK-035 through
+  TASK-082 author their lesson content, so full release validation is pending.
+
+## Final Implementation & Release Verification (TASK-014 through TASK-089)
+
+- **Curriculum & Generators**: Authored all 16 units (`U01`–`U16`), 48 lessons
+  (`L01`–`L48`, preserving `L35` Angles 390s timeline and finite solid bank on
+  `L40-A`), 432 scenes, 147 deterministic objective generators (`u01`–`u16`),
+  and 21 assessments (`A-DIAG`, `A-U01`..`A-U16`, `A-Q1`..`A-Q4`), retaining
+  `officialCoverage: 'unverified'` (`coverageProof: null`).
+- **UI, Routes & Hardening**: Built portable SVG manipulatives (`ManipulativeSvg`
+  inside `viewBox="0 0 1280 720"`), `LessonStudio` with pause gates,
+  `FullscreenVideoModal`, isolated silent WebM export (`VideoExportModal` /
+  `lib/player/export.ts`), `PracticeLab`, `AssessmentPlayer`, `ProgressDashboard`,
+  `ExploreLibrary`, `UnitOverview`, TanStack Start routes, and 301 legacy route
+  redirects (`/` query params and `/lessons/$slug`). Fixed `useLessonPlayer`
+  progress-callback effect loop and numeric search parameter handling.
+- **Bundle & Secret Audit** (`.cloudflare/output/v1/workers/default/assets/assets`):
+  - Client entry chunk `index-d49gOPQ0.js`: `147.43 KiB` gzip (`LessonStudio`
+    shared chunk: `104.91 KiB` gzip) — within the `350 KiB` gzip budget.
+  - 32 lazy unit lesson/generator chunks (`u01`–`u16`): max `3.70 KiB` gzip —
+    within the `180 KiB` gzip budget.
+  - Client JS secret scan (`OPENAI_API_KEY`, `TTS_PREWARM_KEY`): `0` matches.
+- **External Credentials Disclosure**: Live OpenAI TTS prewarm and live
+  Cloudflare deployment were not executed because `OPENAI_API_KEY`,
+  `TTS_PREWARM_KEY`, and Cloudflare API tokens are not configured in this
+  environment.

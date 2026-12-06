@@ -1,38 +1,45 @@
-# Studytomy Portal
+# Studytomy Grade 5 Edexcel Mathematics
 
-Interactive Grade 5 mathematics lessons built with React, TanStack Start, TanStack Router, Vite, and Tailwind CSS. The current lesson teaches angle types, measuring, and drawing with an animated video and a practice lab.
+Interactive Grade 5 mathematics curriculum platform covering 8 strands, 16 units, 48 animated HyperFrames SVG lessons, 147 deterministic objective generators, 21 structured assessments, 21 portable SVG manipulatives, and isolated WebM video export.
+
+## Coverage Honesty
+
+- `officialCoverage` is set to `'unverified'` and `coverageProof` to `null` until an authorised Pearson Edexcel Year 5 inventory is attached and mapped.
+- Default learner locale is `en-GB` with `QAR` (Qatari riyal) currency.
+
+## Requirements
+
+- Bun (`>= 1.4`) and Node.js (`>= 22.18.0`, required by `@cloudflare/vite-plugin` and `cf` CLI)
 
 ## Development
 
-Requirements: Bun and Node.js 22.18 or newer.
-
 ```sh
 bun install
+bun run curriculum:generate
 bun run dev
 ```
 
-The homepage reads `scene`, `view`, and `autostart` from the URL query string. OpenAI narration is served by `POST /api/tts`; it needs the server-side `OPENAI_API_KEY`.
+Prepared narration uses `POST /api/tts` with `OPENAI_API_KEY`, `TTS_PREWARM_KEY`, and Cloudflare KV (`TTS_AUDIO_CACHE`). Public client requests never call OpenAI on cache miss and return structured HTTP 503 `NOT_PREPARED`, falling back cleanly in the player. Use `scripts/prewarm-tts.ts` to populate `TTS_AUDIO_CACHE` ahead of deployment.
 
-## Build and verify
+## Build and Verify
 
 ```sh
+bun run curriculum:generate
+bun run curriculum:check
+bun test
 bun run typecheck
 bun run lint
 bun run format:check
-bun test
 bun run build
+bun run test:e2e
 ```
 
-## Cloudflare deployment
+## Main Routes
 
-This project deploys as a Cloudflare Worker with Static Assets through the Cloudflare Vite plugin and `cf` CLI. Run `bun run deploy` to build and deploy it. `bun run dev` runs the Vite development server with the Workers runtime integration.
-
-The deployment provisions a KV namespace for `TTS_AUDIO_CACHE`. Set `OPENAI_API_KEY` as a Worker secret in Cloudflare for OpenAI narration; without it, `POST /api/tts` returns 503. Put the same variable in a local `.dev.vars` file when testing narration locally.
-
-## Application structure
-
-- `src/routes/index.tsx` renders the lesson and validates its URL query parameters.
-- `src/routes/api/tts.ts` exposes the narration endpoint.
-- `src/server/tts.server.ts` validates narration input and keeps OpenAI credentials, audio caching, and provider calls on the server.
-- `src/routes/__root.tsx` provides the HTML shell, document metadata, and not-found page.
-- `components/` and `lib/` contain the shared interactive lesson UI and domain logic.
+- `/` — 8-strand / 16-unit dashboard, search, and mastery overview
+- `/unit/$unitId` — Unit overview and 3-lesson progression (`U01`–`U16`)
+- `/lesson/$lessonId` — Interactive 9-scene Lesson Studio (`L01`–`L48`, preserving `L35` Angles), gates, fullscreen modal, and isolated WebM export
+- `/practice/$lessonId` — Deterministic Practice Lab (`guided`, `independent`, `mastery`) with interactive SVG manipulatives
+- `/assessment/$unitId` — Unit assessments (`U01`–`U16`), `diagnostic`, `term-1`, `term-2`, `term-3`, and `year`
+- `/progress` — 147-objective mastery dashboard, JSON export/import, and local reset
+- `/lessons/$slug` — 301-equivalent replace redirects for legacy topic URLs

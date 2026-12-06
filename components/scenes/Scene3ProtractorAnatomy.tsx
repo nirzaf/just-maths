@@ -3,6 +3,7 @@ import {
   ProtractorSVG,
   type ProtractorHighlightPart,
 } from '@/components/geometry/ProtractorSVG';
+import { wrapSvgLines } from './svg-text';
 import {
   AngleRaySVG,
   VertexDotSVG,
@@ -150,7 +151,7 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
         fill="#64748B"
         fontSize={14}
         fontWeight={600}
-        fontFamily="var(--font-jakarta), sans-serif"
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
       >
         180° Semicircular Protractor
       </text>
@@ -160,16 +161,25 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
         fill="#0F172A"
         fontSize={26}
         fontWeight={700}
-        fontFamily="var(--font-outfit), sans-serif"
+        fontFamily="'Outfit', system-ui, sans-serif"
       >
         {step.title}
       </text>
 
-      <foreignObject x={888} y={208} width={300} height={120}>
-        <div className="text-[16px] leading-relaxed text-slate-700 font-sans">
-          {step.body}
-        </div>
-      </foreignObject>
+      <text
+        x={888}
+        y={224}
+        fill="#334155"
+        fontSize={16}
+        fontWeight={500}
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+      >
+        {wrapSvgLines(step.body, 34).map((line, i) => (
+          <tspan key={i} x={888} dy={i === 0 ? 0 : 24}>
+            {line}
+          </tspan>
+        ))}
+      </text>
 
       {/* Practical Tip Box */}
       <rect
@@ -182,11 +192,20 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
         stroke="#BAE6FD"
         strokeWidth={1.5}
       />
-      <foreignObject x={902} y={348} width={270} height={62}>
-        <div className="text-[14px] leading-snug font-semibold text-sky-900 font-sans">
-          Rule: {step.tip}
-        </div>
-      </foreignObject>
+      <text
+        x={902}
+        y={366}
+        fill="#0C4A6E"
+        fontSize={14}
+        fontWeight={600}
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+      >
+        {wrapSvgLines(`Rule: ${step.tip}`, 34).map((line, i) => (
+          <tspan key={i} x={902} dy={i === 0 ? 0 : 20}>
+            {line}
+          </tspan>
+        ))}
+      </text>
 
       {/* Mini dual-scale visual key */}
       <g transform="translate(888, 434)">
@@ -211,7 +230,7 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
           fill="#0369A1"
           fontSize={13}
           fontWeight={700}
-          fontFamily="var(--font-outfit), sans-serif"
+          fontFamily="'Outfit', system-ui, sans-serif"
         >
           Arm points right
         </text>
@@ -239,7 +258,7 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
           fill="#0284C7"
           fontSize={12.5}
           fontWeight={700}
-          fontFamily="var(--font-ibm-mono), monospace"
+          fontFamily="'IBM Plex Mono', ui-monospace, monospace"
         >
           Inner Scale
         </text>
@@ -265,7 +284,7 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
           fill="#B45309"
           fontSize={13}
           fontWeight={700}
-          fontFamily="var(--font-outfit), sans-serif"
+          fontFamily="'Outfit', system-ui, sans-serif"
         >
           Arm points left
         </text>
@@ -293,7 +312,7 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
           fill="#B45309"
           fontSize={12.5}
           fontWeight={700}
-          fontFamily="var(--font-ibm-mono), monospace"
+          fontFamily="'IBM Plex Mono', ui-monospace, monospace"
         >
           Outer Scale
         </text>

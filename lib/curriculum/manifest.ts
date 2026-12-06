@@ -1,3 +1,4 @@
+import { buildAssessmentSpecsFor } from './assessments-data';
 import type { CurriculumManifest, LessonId, ObjectiveId } from './types';
 
 const strandRecords = [
@@ -58,7 +59,7 @@ const unitRecords = [
     title: 'Whole numbers',
     lessonIds: ['L01', 'L02', 'L03'],
     prerequisiteUnitIds: [],
-    assessmentId: 'unit-u01',
+    assessmentId: 'assess-U01',
   },
   {
     id: 'U02',
@@ -66,7 +67,7 @@ const unitRecords = [
     title: 'Number patterns',
     lessonIds: ['L04', 'L05', 'L06'],
     prerequisiteUnitIds: ['U01'],
-    assessmentId: 'unit-u02',
+    assessmentId: 'assess-U02',
   },
   {
     id: 'U03',
@@ -74,7 +75,7 @@ const unitRecords = [
     title: 'Mental strategies and addition',
     lessonIds: ['L07', 'L08'],
     prerequisiteUnitIds: ['U01', 'U02'],
-    assessmentId: 'unit-u03',
+    assessmentId: 'assess-U03',
   },
   {
     id: 'U04',
@@ -82,7 +83,7 @@ const unitRecords = [
     title: 'Subtraction and problems',
     lessonIds: ['L09', 'L10'],
     prerequisiteUnitIds: ['U03'],
-    assessmentId: 'unit-u04',
+    assessmentId: 'assess-U04',
   },
   {
     id: 'U05',
@@ -90,7 +91,7 @@ const unitRecords = [
     title: 'Number properties',
     lessonIds: ['L11', 'L12'],
     prerequisiteUnitIds: ['U04'],
-    assessmentId: 'unit-u05',
+    assessmentId: 'assess-U05',
   },
   {
     id: 'U06',
@@ -98,7 +99,7 @@ const unitRecords = [
     title: 'Calculation methods',
     lessonIds: ['L13', 'L14', 'L15', 'L16'],
     prerequisiteUnitIds: ['U05'],
-    assessmentId: 'unit-u06',
+    assessmentId: 'assess-U06',
   },
   {
     id: 'U07',
@@ -106,7 +107,7 @@ const unitRecords = [
     title: 'Fractions',
     lessonIds: ['L17', 'L18', 'L19', 'L20', 'L21', 'L22'],
     prerequisiteUnitIds: ['U05', 'U06'],
-    assessmentId: 'unit-u07',
+    assessmentId: 'assess-U07',
   },
   {
     id: 'U08',
@@ -114,7 +115,7 @@ const unitRecords = [
     title: 'Decimals and percentages',
     lessonIds: ['L23', 'L24', 'L25', 'L26'],
     prerequisiteUnitIds: ['U06', 'U07'],
-    assessmentId: 'unit-u08',
+    assessmentId: 'assess-U08',
   },
   {
     id: 'U09',
@@ -122,7 +123,7 @@ const unitRecords = [
     title: 'Units and money',
     lessonIds: ['L27', 'L28', 'L29', 'L30'],
     prerequisiteUnitIds: ['U06', 'U08'],
-    assessmentId: 'unit-u09',
+    assessmentId: 'assess-U09',
   },
   {
     id: 'U10',
@@ -130,7 +131,7 @@ const unitRecords = [
     title: 'Space and time',
     lessonIds: ['L31', 'L32', 'L33', 'L34'],
     prerequisiteUnitIds: ['U09'],
-    assessmentId: 'unit-u10',
+    assessmentId: 'assess-U10',
   },
   {
     id: 'U11',
@@ -138,7 +139,7 @@ const unitRecords = [
     title: 'Angles',
     lessonIds: ['L35', 'L36'],
     prerequisiteUnitIds: ['U01', 'U04', 'U10'],
-    assessmentId: 'unit-u11',
+    assessmentId: 'assess-U11',
   },
   {
     id: 'U12',
@@ -146,7 +147,7 @@ const unitRecords = [
     title: 'Shapes and solids',
     lessonIds: ['L37', 'L38', 'L39', 'L40'],
     prerequisiteUnitIds: ['U11'],
-    assessmentId: 'unit-u12',
+    assessmentId: 'assess-U12',
   },
   {
     id: 'U13',
@@ -154,7 +155,7 @@ const unitRecords = [
     title: 'Coordinates',
     lessonIds: ['L41', 'L42'],
     prerequisiteUnitIds: ['U01', 'U12'],
-    assessmentId: 'unit-u13',
+    assessmentId: 'assess-U13',
   },
   {
     id: 'U14',
@@ -162,7 +163,7 @@ const unitRecords = [
     title: 'Transformations',
     lessonIds: ['L43', 'L44'],
     prerequisiteUnitIds: ['U13'],
-    assessmentId: 'unit-u14',
+    assessmentId: 'assess-U14',
   },
   {
     id: 'U15',
@@ -170,7 +171,7 @@ const unitRecords = [
     title: 'Tables',
     lessonIds: ['L45', 'L46'],
     prerequisiteUnitIds: ['U04', 'U10', 'U13'],
-    assessmentId: 'unit-u15',
+    assessmentId: 'assess-U15',
   },
   {
     id: 'U16',
@@ -178,7 +179,7 @@ const unitRecords = [
     title: 'Graphs',
     lessonIds: ['L47', 'L48'],
     prerequisiteUnitIds: ['U13', 'U15'],
-    assessmentId: 'unit-u16',
+    assessmentId: 'assess-U16',
   },
 ] as const;
 
@@ -1266,7 +1267,7 @@ export const curriculumManifest: CurriculumManifest = {
   strands: strandRecords,
   units: unitRecords,
   lessons: lessonRecords,
-  assessments: [],
+  assessments: buildAssessmentSpecsFor(unitRecords, lessonRecords),
   legacyAliases,
 };
 

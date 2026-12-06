@@ -157,7 +157,7 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
         fill="#64748B"
         fontSize={14}
         fontWeight={600}
-        fontFamily="var(--font-jakarta), sans-serif"
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
       >
         Construction{' '}
         {isSecond ? '2 of 2 · Obtuse Angle' : '1 of 2 · Acute Angle'}
@@ -186,7 +186,7 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
             fill={isSecond ? '#B45309' : '#0369A1'}
             fontSize={26}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             {targetDeg}°
           </text>
@@ -268,7 +268,7 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
             fill="#BE123C"
             fontSize={15}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             {targetDeg}° mark
           </text>
@@ -315,7 +315,7 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
         fill="#64748B"
         fontSize={13}
         fontWeight={600}
-        fontFamily="var(--font-jakarta), sans-serif"
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
       >
         Step-by-Step Drawing
       </text>
@@ -325,7 +325,7 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
         fill="#0F172A"
         fontSize={25}
         fontWeight={700}
-        fontFamily="var(--font-outfit), sans-serif"
+        fontFamily="'Outfit', system-ui, sans-serif"
       >
         Draw a {targetDeg}° Angle
       </text>
@@ -352,7 +352,7 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
                 fill={isCurrent ? '#0369A1' : isDone ? '#166534' : '#475569'}
                 fontSize={13}
                 fontWeight={isCurrent ? 700 : 500}
-                fontFamily="var(--font-jakarta), sans-serif"
+                fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
               >
                 {isDone ? '✓ ' : ''}
                 {label}

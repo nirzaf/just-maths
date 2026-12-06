@@ -112,7 +112,7 @@ export function RulerSVG({
           fill="#334155"
           fontSize={10}
           fontWeight={600}
-          fontFamily="var(--font-ibm-mono), monospace"
+          fontFamily="'IBM Plex Mono', ui-monospace, monospace"
         >
           {cmVal}
         </text>,
@@ -284,7 +284,7 @@ export function VertexDotSVG({
           fill="#BE123C"
           fontSize={16}
           fontWeight={700}
-          fontFamily="var(--font-outfit), sans-serif"
+          fontFamily="'Outfit', system-ui, sans-serif"
         >
           {label}
         </text>

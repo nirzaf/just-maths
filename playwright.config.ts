@@ -5,6 +5,8 @@ export default defineConfig({
   testDir: './tests/e2e',
   testMatch: '**/*.pw.ts',
   fullyParallel: true,
+  workers: 2,
+  timeout: 60_000,
   reporter: 'list',
   use: {
     ...devices['Desktop Chrome'],

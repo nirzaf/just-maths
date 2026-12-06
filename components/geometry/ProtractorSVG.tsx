@@ -152,7 +152,7 @@ export function ProtractorSVG({
             fontWeight={
               outerEmphasized || zeroHighlightOuter || d === 90 ? 700 : 600
             }
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             {outerVal}
           </text>
@@ -196,7 +196,7 @@ export function ProtractorSVG({
             fontWeight={
               innerEmphasized || zeroHighlightInner || d === 90 ? 700 : 500
             }
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             {innerVal}
           </text>
@@ -249,7 +249,7 @@ export function ProtractorSVG({
           fill={accent}
           fontSize={12}
           fontWeight={700}
-          fontFamily="var(--font-ibm-mono), monospace"
+          fontFamily="'IBM Plex Mono', ui-monospace, monospace"
         >
           {Math.round(
             highlightScale === 'outer'

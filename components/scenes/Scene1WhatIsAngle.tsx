@@ -46,7 +46,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
           fill="#0F172A"
           fontSize={30}
           fontWeight={700}
-          fontFamily="var(--font-outfit), sans-serif"
+          fontFamily="'Outfit', system-ui, sans-serif"
         >
           Angles are all around us in everyday life
         </text>
@@ -56,7 +56,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
           textAnchor="middle"
           fill="#475569"
           fontSize={18}
-          fontFamily="var(--font-jakarta), sans-serif"
+          fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
         >
           Whenever two straight lines meet and turn away from each other, they
           form an angle.
@@ -96,7 +96,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
                 fill="#0F172A"
                 fontSize={21}
                 fontWeight={700}
-                fontFamily="var(--font-outfit), sans-serif"
+                fontFamily="'Outfit', system-ui, sans-serif"
               >
                 {card.title}
               </text>
@@ -106,7 +106,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
                 textAnchor="middle"
                 fill="#64748B"
                 fontSize={15}
-                fontFamily="var(--font-jakarta), sans-serif"
+                fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
               >
                 {card.subtitle}
               </text>
@@ -142,7 +142,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
           fill="#0F172A"
           fontSize={30}
           fontWeight={700}
-          fontFamily="var(--font-outfit), sans-serif"
+          fontFamily="'Outfit', system-ui, sans-serif"
         >
           Anatomy of an Angle
         </text>
@@ -216,7 +216,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             fill="#BE123C"
             fontSize={20}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             Vertex
           </text>
@@ -226,7 +226,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             textAnchor="middle"
             fill="#881337"
             fontSize={13.5}
-            fontFamily="var(--font-jakarta), sans-serif"
+            fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
           >
             Common meeting point
           </text>
@@ -259,7 +259,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             fill="#1E3A8A"
             fontSize={20}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             Arms (Rays)
           </text>
@@ -269,7 +269,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             textAnchor="middle"
             fill="#1E40AF"
             fontSize={13.5}
-            fontFamily="var(--font-jakarta), sans-serif"
+            fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
           >
             Two straight sides
           </text>
@@ -281,7 +281,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             fill="#1E3A8A"
             fontSize={18}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             Arm
           </text>
@@ -295,7 +295,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             fill="#0284C7"
             fontSize={24}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             48°
           </text>
@@ -305,7 +305,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             fill="#0369A1"
             fontSize={16}
             fontWeight={600}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             Angle (turn)
           </text>
@@ -338,7 +338,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             fill="#0369A1"
             fontSize={52}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             °
           </text>
@@ -349,7 +349,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             fill="#0F172A"
             fontSize={24}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             The Degree Symbol (°)
           </text>
@@ -359,7 +359,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             textAnchor="middle"
             fill="#475569"
             fontSize={16.5}
-            fontFamily="var(--font-jakarta), sans-serif"
+            fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
           >
             Angles are measured in degrees.
           </text>
@@ -369,7 +369,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             textAnchor="middle"
             fill="#475569"
             fontSize={16.5}
-            fontFamily="var(--font-jakarta), sans-serif"
+            fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
           >
             We write 48 degrees as 48°.
           </text>
@@ -380,7 +380,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             fill="#0284C7"
             fontSize={15}
             fontWeight={600}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             1 full circle = 360°
           </text>
@@ -404,7 +404,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         fill="#0F172A"
         fontSize={30}
         fontWeight={700}
-        fontFamily="var(--font-outfit), sans-serif"
+        fontFamily="'Outfit', system-ui, sans-serif"
       >
         Key Idea: Rotation Matters — Not Arm Length!
       </text>
@@ -414,7 +414,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         textAnchor="middle"
         fill="#475569"
         fontSize={18}
-        fontFamily="var(--font-jakarta), sans-serif"
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
       >
         Making the arms longer or shorter does not change the size of the angle.
       </text>
@@ -437,7 +437,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         fill="#334155"
         fontSize={19}
         fontWeight={700}
-        fontFamily="var(--font-outfit), sans-serif"
+        fontFamily="'Outfit', system-ui, sans-serif"
       >
         Short Arms
       </text>
@@ -474,7 +474,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         fill="#0284C7"
         fontSize={26}
         fontWeight={700}
-        fontFamily="var(--font-ibm-mono), monospace"
+        fontFamily="'IBM Plex Mono', ui-monospace, monospace"
       >
         45°
       </text>
@@ -495,7 +495,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         fill="#059669"
         fontSize={36}
         fontWeight={700}
-        fontFamily="var(--font-ibm-mono), monospace"
+        fontFamily="'IBM Plex Mono', ui-monospace, monospace"
       >
         =
       </text>
@@ -506,7 +506,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         fill="#047857"
         fontSize={15}
         fontWeight={700}
-        fontFamily="var(--font-outfit), sans-serif"
+        fontFamily="'Outfit', system-ui, sans-serif"
       >
         Same Angle!
       </text>
@@ -529,7 +529,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         fill="#0369A1"
         fontSize={19}
         fontWeight={700}
-        fontFamily="var(--font-outfit), sans-serif"
+        fontFamily="'Outfit', system-ui, sans-serif"
       >
         Changing Arm Length ({Math.round(dynamicLen / 20)} cm)
       </text>
@@ -566,7 +566,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         fill="#0284C7"
         fontSize={26}
         fontWeight={700}
-        fontFamily="var(--font-ibm-mono), monospace"
+        fontFamily="'IBM Plex Mono', ui-monospace, monospace"
       >
         45°
       </text>

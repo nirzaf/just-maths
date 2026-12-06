@@ -131,7 +131,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
             fill="#047857"
             fontSize={14}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             Right-angle square
           </text>
@@ -178,7 +178,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
         fill="#64748B"
         fontSize={13}
         fontWeight={600}
-        fontFamily="var(--font-jakarta), sans-serif"
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
       >
         Current Turn
       </text>
@@ -188,7 +188,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
         fill={classified.color}
         fontSize={34}
         fontWeight={700}
-        fontFamily="var(--font-ibm-mono), monospace"
+        fontFamily="'IBM Plex Mono', ui-monospace, monospace"
       >
         {displayDeg}°
       </text>
@@ -211,7 +211,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
         fill="#64748B"
         fontSize={14}
         fontWeight={600}
-        fontFamily="var(--font-jakarta), sans-serif"
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
       >
         Angle Type {activeSegIdx + 1} of 7
       </text>
@@ -221,7 +221,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
         fill={catalogItem.color}
         fontSize={36}
         fontWeight={700}
-        fontFamily="var(--font-outfit), sans-serif"
+        fontFamily="'Outfit', system-ui, sans-serif"
       >
         {catalogItem.name}
       </text>
@@ -231,7 +231,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
         fill="#0F172A"
         fontSize={20}
         fontWeight={600}
-        fontFamily="var(--font-ibm-mono), monospace"
+        fontFamily="'IBM Plex Mono', ui-monospace, monospace"
       >
         {catalogItem.range}
       </text>
@@ -253,7 +253,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
         fill="#64748B"
         fontSize={13.5}
         fontWeight={600}
-        fontFamily="var(--font-jakarta), sans-serif"
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
       >
         Real-life example
       </text>
@@ -269,7 +269,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
         fill="#1E293B"
         fontSize={16}
         fontWeight={600}
-        fontFamily="var(--font-jakarta), sans-serif"
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
       >
         {catalogItem.example}
       </text>
@@ -299,7 +299,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
                 fill={isActive ? '#FFFFFF' : '#334155'}
                 fontSize={13}
                 fontWeight={700}
-                fontFamily="var(--font-ibm-mono), monospace"
+                fontFamily="'IBM Plex Mono', ui-monospace, monospace"
               >
                 {item.sampleDeg}°
               </text>
@@ -310,7 +310,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
                 fill={isActive ? '#FFFFFF' : '#64748B'}
                 fontSize={9.5}
                 fontWeight={600}
-                fontFamily="var(--font-jakarta), sans-serif"
+                fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
               >
                 {item.name.split(' ')[0]}
               </text>

@@ -1,1216 +1,1018 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
-import { Link } from '@tanstack/react-router';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Play,
+  AlertTriangle,
+  BookOpen,
+  CheckCircle2,
+  ChevronRight,
+  Eye,
+  Film,
+  FlaskConical,
+  HelpCircle,
+  Maximize2,
   Pause,
+  Play,
+  RotateCcw,
   SkipBack,
   SkipForward,
-  RotateCcw,
+  Sparkles,
+  Subtitles,
   Volume2,
   VolumeX,
-  Subtitles,
-  Download,
-  BookOpen,
-  Headphones,
-  ListVideo,
-  Compass,
-  CheckCircle2,
-  Loader2,
-  AlertCircle,
-  Maximize2,
 } from 'lucide-react';
+import type {
+  AnswerValue,
+  AttemptRecord,
+  LearnerPreferences,
+  LessonBlock,
+  LessonDefinition,
+  PauseGate,
+  QuestionItem,
+  Rational,
+} from '@/lib/curriculum/types';
+import { useLessonPlayer } from '@/hooks/use-lesson-player';
+import { useProgress } from '@/hooks/use-progress';
 import {
-  formatTimecode,
-  getCueAtTime,
-  getSceneAtTime,
-  getUpcomingCues,
-  LEARNING_OBJECTIVES,
-  LESSON_META,
-  NARRATION_CUES,
-  QUIZ_QUESTIONS,
-  SCENES,
-  TOTAL_DURATION_SEC,
-} from '@/lib/lesson-timeline';
+  formatTimecodeMs,
+  getSceneAtBaseTime,
+  getSceneByNumber,
+} from '@/lib/player/timeline';
 import {
-  DEFAULT_AUDIO_SETTINGS,
-  LessonAudioEngine,
-  type AudioStudioSettings,
-  type OpenAIVoiceName,
-  type MusicMood,
-  type VoiceEngine,
-} from '@/lib/audio-engine';
+  ensureUnitGenerators,
+  generateQuestion,
+} from '@/lib/practice/registry';
+import { parseResponse } from '@/lib/practice/parse-response';
+import { grade } from '@/lib/practice/grade';
 import { HyperFramesStage } from '@/components/scenes/HyperFramesStage';
-import { PracticeLab } from '@/components/PracticeLab';
-import { VideoExportModal } from '@/components/VideoExportModal';
 import { FullscreenVideoModal } from '@/components/FullscreenVideoModal';
+import { VideoExportModal } from '@/components/VideoExportModal';
+import { ManipulativeSvg } from '@/components/manipulatives/registry';
 
-type DeckTab = 'chapters' | 'audio' | 'script';
-type MainView = 'video' | 'lab';
-
-const VOICE_SPEEDS = [0.85, 0.95, 1.0, 1.15];
-const OPENAI_VOICES: { id: OpenAIVoiceName; label: string }[] = [
-  { id: 'marin', label: 'Marin (Warm, natural)' },
-  { id: 'cedar', label: 'Cedar (Clear, steady)' },
-  { id: 'coral', label: 'Coral (Friendly)' },
-  { id: 'alloy', label: 'Alloy (Balanced)' },
-  { id: 'ash', label: 'Ash (Direct)' },
-  { id: 'ballad', label: 'Ballad (Expressive)' },
-  { id: 'echo', label: 'Echo (Bright)' },
-  { id: 'fable', label: 'Fable (Storyteller)' },
-  { id: 'nova', label: 'Nova (Upbeat)' },
-  { id: 'onyx', label: 'Onyx (Low, grounded)' },
-  { id: 'sage', label: 'Sage (Measured)' },
-  { id: 'shimmer', label: 'Shimmer (Light)' },
-  { id: 'verse', label: 'Verse (Lively)' },
+const SPEEDS: readonly LearnerPreferences['speed'][] = [0.85, 0.95, 1, 1.15];
+const VOICES: readonly { id: LearnerPreferences['voice']; label: string }[] = [
+  { id: 'cedar', label: 'Cedar' },
+  { id: 'marin', label: 'Marin' },
 ];
 
-interface LessonStudioProps {
-  initialTime?: number;
-  initialView?: MainView;
-  initialAutoStart?: boolean;
+export interface LessonStudioProps {
+  lesson: LessonDefinition;
+  initialBaseTimeMs?: number;
+  autoStart?: boolean;
+}
+
+function formatRationalBrief(r: Rational): string {
+  return r.d === 1 ? `${r.n}` : `${r.n}/${r.d}`;
+}
+
+export function formatAnswerBrief(e: AnswerValue): string {
+  switch (e.kind) {
+    case 'rational':
+      return `${formatRationalBrief(e.value)}${e.unit !== 'none' ? ` ${e.unit}` : ''}`;
+    case 'text':
+      return e.value;
+    case 'relation':
+      return e.value;
+    case 'boolean':
+      return e.value ? 'True' : 'False';
+    case 'angle':
+      return `${e.degrees}°`;
+    case 'list':
+      return e.values.map(formatRationalBrief).join(', ');
+    case 'pairs':
+      return e.values
+        .map(
+          ([a, b]) => `(${formatRationalBrief(a)}, ${formatRationalBrief(b)})`,
+        )
+        .join(', ');
+    case 'tuple':
+      return e.values.map(formatAnswerBrief).join(', ');
+    case 'points':
+      return e.values.map((pt) => `(${pt.x}, ${pt.y})`).join(', ');
+    case 'choice':
+      return e.ids.join(', ');
+    case 'table':
+      return e.cells
+        .map((row) => row.map(formatRationalBrief).join(' '))
+        .join('; ');
+  }
+}
+
+function renderLessonBlocks(blocks: readonly LessonBlock[], keyPrefix: string) {
+  return blocks.map((block, idx) => {
+    const key = `${keyPrefix}-${idx}`;
+    if (block.kind === 'paragraph') {
+      return (
+        <p key={key} className="text-sm text-slate-700 leading-relaxed">
+          {block.text}
+        </p>
+      );
+    }
+    if (block.kind === 'equation') {
+      return (
+        <div
+          key={key}
+          className="rounded-lg bg-slate-900 text-sky-100 font-mono text-sm px-3.5 py-2 overflow-x-auto"
+        >
+          {block.text}
+        </div>
+      );
+    }
+    if (block.kind === 'list') {
+      return (
+        <ul
+          key={key}
+          className="list-disc pl-5 space-y-1 text-sm text-slate-700"
+        >
+          {block.items.map((item, j) => (
+            <li key={`${key}-${j}`}>{item}</li>
+          ))}
+        </ul>
+      );
+    }
+    return (
+      <div
+        key={key}
+        className="overflow-x-auto rounded-lg border border-slate-200"
+      >
+        <table className="w-full text-xs text-left">
+          <thead className="bg-slate-100 text-slate-700">
+            <tr>
+              <th className="px-3 py-2 font-semibold" />
+              {block.data.columnLabels.map((col, ci) => (
+                <th key={ci} className="px-3 py-2 font-semibold">
+                  {col}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {block.data.rowLabels.map((rowLabel, ri) => (
+              <tr key={ri} className="border-t border-slate-100">
+                <th className="px-3 py-1.5 font-medium text-slate-700">
+                  {rowLabel}
+                </th>
+                {(block.data.cells[ri] ?? []).map((cell, ci) => (
+                  <td key={ci} className="px-3 py-1.5 text-slate-800">
+                    {cell === null ? '?' : formatRationalBrief(cell)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  });
 }
 
 export function LessonStudio({
-  initialTime = 0,
-  initialView = 'video',
-  initialAutoStart = false,
+  lesson,
+  initialBaseTimeMs,
+  autoStart = false,
 }: LessonStudioProps) {
-  const [mainView, setMainView] = useState<MainView>(initialView);
-  const [currentTime, setCurrentTime] = useState<number>(initialTime);
-  const [isPlaying, setIsPlaying] = useState<boolean>(initialAutoStart);
-  const [deckTab, setDeckTab] = useState<DeckTab>('chapters');
-  const [audioSettings, setAudioSettings] = useState<AudioStudioSettings>(
-    DEFAULT_AUDIO_SETTINGS,
+  const {
+    hydrated,
+    state: progressState,
+    addAttempt,
+    markLessonVisit,
+    setPreferences,
+  } = useProgress();
+
+  const savedVisit = hydrated ? progressState.lessons[lesson.id] : undefined;
+  const resumeMs =
+    initialBaseTimeMs !== undefined
+      ? initialBaseTimeMs
+      : savedVisit && savedVisit.contentVersion === lesson.contentVersion
+        ? savedVisit.lastBaseTimeMs
+        : 0;
+
+  const [captionsEnabled, setCaptionsEnabled] = useState(
+    progressState.preferences.captions,
   );
-  const [ttsLoading, setTtsLoading] = useState<boolean>(false);
-  const [ttsError, setTtsError] = useState<string | null>(null);
+  const [reducedMotion, setReducedMotion] = useState(
+    progressState.preferences.reducedMotion === 'on',
+  );
+  const [fullscreenOpen, setFullscreenOpen] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<
+    'examples' | 'vocabulary' | 'transcript' | 'misconceptions'
+  >('examples');
+  const [gateAnswers, setGateAnswers] = useState<Record<string, string>>({});
+  const [gateFeedback, setGateFeedback] = useState<
+    Record<string, { correct: boolean; message: string }>
+  >({});
+  const [gateAttemptIds, setGateAttemptIds] = useState<string[]>([]);
   const [selectedQuizAnswers, setSelectedQuizAnswers] = useState<
     Record<number, string>
   >({});
-  const [exportOpen, setExportOpen] = useState<boolean>(false);
-  const [fullscreenOpen, setFullscreenOpen] = useState<boolean>(false);
 
-  const svgRef = useRef<SVGSVGElement | null>(null);
-  const audioEngineRef = useRef<LessonAudioEngine | null>(null);
-  const lastCueIdRef = useRef<string | null>(null);
-  const lastFrameTsRef = useRef<number | null>(null);
-  const settingsRef = useRef<AudioStudioSettings>(audioSettings);
-  const ttsLoadingRef = useRef<boolean>(false);
+  const fullscreenBtnRef = useRef<HTMLButtonElement | null>(null);
+  const autoStartAppliedRef = useRef(false);
+
+  const controller = useLessonPlayer(lesson, progressState.preferences, {
+    resumeBaseTimeMs: resumeMs,
+    completedGateIds: savedVisit?.completedGateIds,
+    onProgressChange: (baseTimeMs, completedGateIds, sceneId) => {
+      if (!hydrated) return;
+      markLessonVisit({
+        lessonId: lesson.id,
+        contentVersion: lesson.contentVersion,
+        lastBaseTimeMs: baseTimeMs,
+        visitedSceneId: sceneId,
+        completedGateIds,
+      });
+    },
+  });
 
   useEffect(() => {
-    settingsRef.current = audioSettings;
-  }, [audioSettings]);
+    void ensureUnitGenerators(lesson.unitId);
+  }, [lesson.unitId]);
 
-  // Initialize Audio Engine once
   useEffect(() => {
-    const engine = new LessonAudioEngine();
-    audioEngineRef.current = engine;
-    return () => {
-      engine.dispose();
-      audioEngineRef.current = null;
-    };
-  }, []);
+    setCaptionsEnabled(progressState.preferences.captions);
+    setReducedMotion(progressState.preferences.reducedMotion === 'on');
+  }, [
+    progressState.preferences.captions,
+    progressState.preferences.reducedMotion,
+  ]);
 
-  // Smooth deterministic HyperFrames RAF playback loop
   useEffect(() => {
-    if (!isPlaying) {
-      lastFrameTsRef.current = null;
-      ttsLoadingRef.current = false;
-      audioEngineRef.current?.stopMusic();
-      audioEngineRef.current?.stopSpeech();
-      return;
+    if (
+      autoStart &&
+      hydrated &&
+      !autoStartAppliedRef.current &&
+      progressState.preferences.voiceEngine === 'off'
+    ) {
+      autoStartAppliedRef.current = true;
+      controller.play();
     }
+  }, [autoStart, hydrated, progressState.preferences.voiceEngine, controller]);
 
-    audioEngineRef.current?.startMusic(settingsRef.current.musicMood);
+  const { state: playerState } = controller;
+  const activeScene = getSceneAtBaseTime(lesson, playerState.baseTimeMs);
 
-    let rafId = 0;
-    const tick = (now: number) => {
-      if (lastFrameTsRef.current === null) {
-        lastFrameTsRef.current = now;
-      }
-      const dtSec = Math.min(0.1, (now - lastFrameTsRef.current) / 1000);
-      lastFrameTsRef.current = now;
+  const activeGate: PauseGate | null = useMemo(() => {
+    if (playerState.phase !== 'awaiting-input' || !playerState.activeGateId) {
+      return null;
+    }
+    return lesson.gates.find((g) => g.id === playerState.activeGateId) ?? null;
+  }, [lesson.gates, playerState.activeGateId, playerState.phase]);
 
-      // Hold timeline briefly while uncached OpenAI TTS audio prepares so narration stays in sync
-      if (!ttsLoadingRef.current) {
-        setCurrentTime((prev) => {
-          const next = prev + dtSec * settingsRef.current.voiceSpeed;
-          if (next >= TOTAL_DURATION_SEC) {
-            setIsPlaying(false);
-            return TOTAL_DURATION_SEC;
-          }
-          return next;
+  const activeGateQuestions = useMemo(() => {
+    if (!activeGate) return [];
+    const out: {
+      specIndex: number;
+      question: QuestionItem | null;
+      error?: string;
+    }[] = [];
+    activeGate.questions.forEach((qSpec, idx) => {
+      try {
+        const question = generateQuestion(qSpec.generatorId, {
+          seed: qSpec.seed,
+          index: qSpec.index,
+          difficulty: 'standard',
+          demand: 'fluency',
+          mode: 'guided',
+          contentVersion: lesson.contentVersion,
+        });
+        out.push({ specIndex: idx, question });
+      } catch (err) {
+        out.push({
+          specIndex: idx,
+          question: null,
+          error: err instanceof Error ? err.message : 'Question unavailable',
         });
       }
-
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(rafId);
-    };
-  }, [isPlaying]);
-
-  // Keep music mood synced while playing
-  useEffect(() => {
-    if (!isPlaying) return;
-    audioEngineRef.current?.startMusic(audioSettings.musicMood);
-  }, [audioSettings.musicMood, isPlaying]);
-
-  // Trigger synchronized narration cue + SFX + polite lookahead OpenAI TTS prefetching
-  const activeScene = getSceneAtTime(currentTime);
-  const activeCue = getCueAtTime(currentTime);
-  const activeCueId = activeCue?.id ?? null;
+    });
+    return out;
+  }, [activeGate, lesson.contentVersion]);
 
   useEffect(() => {
-    if (!isPlaying || !activeCueId || !activeCue) {
-      if (!isPlaying) {
-        lastCueIdRef.current = null;
-      }
-      return;
-    }
+    setGateAnswers({});
+    setGateFeedback({});
+    setGateAttemptIds([]);
+  }, [playerState.activeGateId]);
 
-    if (lastCueIdRef.current === activeCueId) return;
-    lastCueIdRef.current = activeCueId;
+  const handleSubmitGateQuestion = (q: QuestionItem) => {
+    const raw = gateAnswers[q.id] ?? '';
+    const parsed = parseResponse(raw, q);
+    const result = grade(q, parsed);
+    const attemptId = `gate-${lesson.id}-${activeGate?.id ?? 'g'}-${q.id}-${Date.now()}`;
+    const isCorrect = result.outcome === 'correct';
 
-    const engine = audioEngineRef.current;
-    if (!engine) return;
-
-    if (activeCue.sfx) {
-      engine.playSfx(activeCue.sfx, settingsRef.current.sfxEnabled);
-    }
-
-    let prefetchTimer: ReturnType<typeof setTimeout> | null = null;
-    let cancelled = false;
-
-    void engine
-      .speakCue(
-        activeCue.id,
-        activeCue.text,
-        activeCue.sceneId,
-        settingsRef.current,
-        (st) => {
-          if (st.loading !== undefined) {
-            ttsLoadingRef.current = st.loading;
-            setTtsLoading(st.loading);
-          }
-          if (st.error !== undefined) setTtsError(st.error);
-        },
-        activeCue.voiceStyle,
-      )
-      .then((succeeded) => {
-        if (
-          cancelled ||
-          !succeeded ||
-          settingsRef.current.voiceEngine !== 'openai'
-        ) {
-          return;
-        }
-        // Politely prefetch the next 1 cue after active narration begins so we never burst RPM
-        prefetchTimer = setTimeout(() => {
-          if (cancelled) return;
-          const upcoming = getUpcomingCues(activeCue.startSec + 0.1, 1).slice(
-            1,
-          );
-          engine.prefetchCues(upcoming, settingsRef.current);
-        }, 1500);
-      });
-
-    return () => {
-      cancelled = true;
-      if (prefetchTimer) clearTimeout(prefetchTimer);
+    const attempt: AttemptRecord = {
+      id: attemptId,
+      sessionId: `gate-session-${lesson.id}`,
+      recordedAt: new Date().toISOString(),
+      question: q,
+      response: result.normalized,
+      rawResponse: raw,
+      outcome: result.outcome,
+      earnedMarks: result.earnedMarks,
+      hintsUsed: 0,
+      solutionViewed: false,
+      firstSubmission: !gateFeedback[q.id],
     };
-  }, [isPlaying, activeCueId, activeCue]);
-
-  const handleSeek = (nextSec: number) => {
-    const clamped = Math.max(0, Math.min(TOTAL_DURATION_SEC, nextSec));
-    lastCueIdRef.current = null;
-    ttsLoadingRef.current = false;
-    setTtsLoading(false);
-    setCurrentTime(clamped);
-    audioEngineRef.current?.stopSpeech();
-  };
-
-  const handleTogglePlay = () => {
-    audioEngineRef.current?.unlockAudio();
-    if (isPlaying) {
-      ttsLoadingRef.current = false;
-      setTtsLoading(false);
-    }
-    if (currentTime >= TOTAL_DURATION_SEC - 0.5) {
-      setCurrentTime(0);
-      lastCueIdRef.current = null;
-    }
-    setIsPlaying((prev) => !prev);
-  };
-
-  const handlePrevScene = () => {
-    const idx = activeScene.number - 1;
-    const prevIdx = Math.max(0, idx - 1);
-    handleSeek(SCENES[prevIdx].startSec);
-  };
-
-  const handleNextScene = () => {
-    const idx = activeScene.number - 1;
-    const nextIdx = Math.min(SCENES.length - 1, idx + 1);
-    handleSeek(SCENES[nextIdx].startSec);
-  };
-
-  const handleToggleVoiceMute = () => {
-    setTtsError(null);
-    setAudioSettings((s) => ({
-      ...s,
-      voiceEngine: s.voiceEngine === 'off' ? 'openai' : 'off',
-    }));
-  };
-
-  const handleToggleSubtitles = () => {
-    setAudioSettings((s) => ({
-      ...s,
-      subtitlesEnabled: !s.subtitlesEnabled,
-    }));
-  };
-
-  // Keyboard shortcuts for smooth video & fullscreen playback
-  useEffect(() => {
-    if (mainView !== 'video' || exportOpen) return;
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
-
-      if (e.key === 'Escape' && fullscreenOpen) {
-        e.preventDefault();
-        setFullscreenOpen(false);
-        return;
-      }
-      if (e.key === ' ' || e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        audioEngineRef.current?.unlockAudio();
-        setIsPlaying((prev) => !prev);
-        return;
-      }
-      if (e.key.toLowerCase() === 'f') {
-        e.preventDefault();
-        setFullscreenOpen((prev) => !prev);
-        return;
-      }
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        lastCueIdRef.current = null;
-        audioEngineRef.current?.stopSpeech();
-        setCurrentTime((prev) => Math.min(TOTAL_DURATION_SEC, prev + 5));
-        return;
-      }
-      if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        lastCueIdRef.current = null;
-        audioEngineRef.current?.stopSpeech();
-        setCurrentTime((prev) => Math.max(0, prev - 5));
-        return;
-      }
-      if (e.key.toLowerCase() === 'c') {
-        e.preventDefault();
-        setAudioSettings((s) => ({
-          ...s,
-          subtitlesEnabled: !s.subtitlesEnabled,
-        }));
-        return;
-      }
-      if (e.key.toLowerCase() === 'm') {
-        e.preventDefault();
-        setAudioSettings((s) => ({
-          ...s,
-          voiceEngine: s.voiceEngine === 'off' ? 'openai' : 'off',
-        }));
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mainView, exportOpen, fullscreenOpen]);
-
-  const handleSelectQuizAnswer = (questionId: number, option: string) => {
-    setSelectedQuizAnswers((prev) => ({ ...prev, [questionId]: option }));
-    const q = QUIZ_QUESTIONS.find((item) => item.id === questionId);
-    if (q) {
-      audioEngineRef.current?.playSfx(
-        option === q.correctAnswer ? 'chime' : 'error',
-        audioSettings.sfxEnabled,
-      );
-    }
-  };
-
-  const handlePreviewVoice = () => {
-    audioEngineRef.current?.unlockAudio();
-    const sampleText =
-      activeCue?.text ??
-      'Welcome to Exploring Angles! Remember our three golden rules: Centre, Align, and Read from zero.';
-    audioEngineRef.current?.speakCue(
-      activeCue?.id ?? 'preview-intro',
-      sampleText,
-      activeCue?.sceneId ?? activeScene.id,
-      audioSettings,
-      (st) => {
-        if (st.loading !== undefined) setTtsLoading(st.loading);
-        if (st.error !== undefined) setTtsError(st.error);
+    addAttempt(attempt);
+    setGateAttemptIds((prev) => [...prev, attemptId]);
+    setGateFeedback((prev) => ({
+      ...prev,
+      [q.id]: {
+        correct: isCorrect,
+        message: isCorrect ? 'Correct! Ready to continue.' : result.feedback,
       },
-      activeCue?.voiceStyle,
-    );
+    }));
   };
 
-  const sceneCues = NARRATION_CUES.filter((c) => c.sceneId === activeScene.id);
+  const handleRevealGateQuestion = (q: QuestionItem) => {
+    const attemptId = `gate-rev-${lesson.id}-${activeGate?.id ?? 'g'}-${q.id}-${Date.now()}`;
+    addAttempt({
+      id: attemptId,
+      sessionId: `gate-session-${lesson.id}`,
+      recordedAt: new Date().toISOString(),
+      question: q,
+      response: null,
+      rawResponse: gateAnswers[q.id] ?? '',
+      outcome: 'incorrect',
+      earnedMarks: 0,
+      hintsUsed: q.hints.length,
+      solutionViewed: true,
+      firstSubmission: true,
+    });
+    setGateAttemptIds((prev) => [...prev, attemptId]);
+    const finalStep = q.solution[q.solution.length - 1]?.text ?? '';
+    setGateFeedback((prev) => ({
+      ...prev,
+      [q.id]: {
+        correct: true,
+        message: `Answer revealed: ${formatAnswerBrief(q.expected)}. ${finalStep}`,
+      },
+    }));
+  };
+
+  const canCompleteGate =
+    activeGate !== null &&
+    (activeGateQuestions.every((item) => item.question === null) ||
+      activeGateQuestions.every(
+        (item) =>
+          item.question === null || gateFeedback[item.question.id]?.correct,
+      ));
+
+  const toggleCaptions = () => {
+    const next = !captionsEnabled;
+    setCaptionsEnabled(next);
+    setPreferences({ captions: next });
+  };
+
+  const handleSpeedChange = (sp: LearnerPreferences['speed']) => {
+    controller.setSpeed(sp);
+    setPreferences({ speed: sp });
+  };
+
+  const handleVoiceEngine = (engine: LearnerPreferences['voiceEngine']) => {
+    controller.setAudio(engine, playerState.voice);
+    setPreferences({ voiceEngine: engine });
+  };
+
+  const handleVoice = (voice: LearnerPreferences['voice']) => {
+    controller.setAudio(playerState.requestedEngine, voice);
+    setPreferences({ voice });
+  };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
-      {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-element brand wordmark */}
-          <Link
-            to="/"
-            className="text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 font-display"
-          >
-            Studytomy
-          </Link>
+    <div className="space-y-6">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600">
+              <a
+                href={`/unit/${lesson.unitId}`}
+                className="inline-flex items-center gap-1 text-sky-700 hover:underline font-semibold"
+              >
+                {lesson.unitId}
+              </a>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+              <span className="font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-800">
+                {lesson.id}
+              </span>
+              <span>· {formatTimecodeMs(lesson.instructionalMs)} video</span>
+              <span>· {lesson.practiceMinutes} min practice</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-950 font-display">
+              {lesson.title}
+            </h1>
+            <p className="text-sm text-slate-600 max-w-3xl">
+              {lesson.shortDescription}
+            </p>
+          </div>
 
-          {/* Zone 2: concise single-line nav links */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600"
-          >
-            <Link
-              to="/"
-              className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-            >
-              All lessons
-            </Link>
+          <div className="flex flex-wrap items-center gap-2">
             <a
-              href="#lesson-stage"
-              onClick={() => setMainView('video')}
-              className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              href={`/practice/${lesson.id}`}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold shadow-xs"
             >
-              Lesson Video
-            </a>
-            <a
-              href="#scene-guide"
-              className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-            >
-              Scene Guide
-            </a>
-            <a
-              href="#practice-lab-anchor"
-              onClick={() => setMainView('lab')}
-              className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-            >
+              <FlaskConical className="w-4 h-4" />
               Practice Lab
             </a>
-            <a
-              href="#objectives"
-              className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
-            >
-              Objectives
-            </a>
-          </nav>
-
-          {/* Zone 3: Single Primary Action */}
-          <div className="shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                setMainView('video');
-                setExportOpen(true);
-              }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Download className="w-4 h-4" />
-              Export WebM
-            </button>
           </div>
         </div>
-      </header>
+      </div>
 
-      <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-8">
-        {/* Clean Hero Header + Workspace Mode Switcher */}
-        <motion.section
-          id="lesson-stage"
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-4"
-        >
-          <div className="space-y-1.5 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
-              <span>{LESSON_META.grade}</span>
-              <span aria-hidden="true">·</span>
-              <span>{LESSON_META.ageRange}</span>
-              <span aria-hidden="true">·</span>
-              <span>9 Animated Scenes</span>
-              <span aria-hidden="true">·</span>
-              <span className="font-mono tabular-nums">
-                {LESSON_META.durationLabel}
-              </span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-slate-900 leading-tight">
-              {LESSON_META.title}
-            </h1>
-          </div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-8 space-y-4">
+          <HyperFramesStage
+            lesson={lesson}
+            baseTimeMs={playerState.baseTimeMs}
+            mode="interactive"
+            idPrefix={`inline-${lesson.id}`}
+            captionsEnabled={captionsEnabled}
+            narrationDisclosure={playerState.effectiveEngine === 'openai'}
+            reducedMotion={reducedMotion}
+            selectedQuizAnswers={selectedQuizAnswers}
+            onSelectQuizAnswer={(qid, opt) =>
+              setSelectedQuizAnswers((prev) => ({ ...prev, [qid]: opt }))
+            }
+          />
 
-          {/* Workspace Mode Switcher (placed in workspace toolbar, never in top header) */}
-          <div className="inline-flex items-center p-1 bg-slate-200/75 rounded-xl shrink-0 self-start lg:self-auto">
-            <button
-              type="button"
-              onClick={() => setMainView('video')}
-              className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer sm:px-4 sm:text-sm ${
-                mainView === 'video'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+          {playerState.error && (
+            <div
+              role="status"
+              className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs text-amber-900 flex items-center gap-2"
             >
-              <ListVideo className="w-4 h-4" />
-              Animated Video
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setIsPlaying(false);
-                setMainView('lab');
-              }}
-              className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer sm:px-4 sm:text-sm ${
-                mainView === 'lab'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Compass className="w-4 h-4" />
-              Practice Lab
-            </button>
-          </div>
-        </motion.section>
-
-        {/* Primary View: HyperFrames Video Lesson Studio OR Interactive Practice Lab */}
-        {mainView === 'video' ? (
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-            {/* Left Dominant Stage (8 cols on XL) */}
-            <div className="xl:col-span-8 space-y-4">
-              <div className="relative group">
-                <HyperFramesStage
-                  currentTime={currentTime}
-                  subtitlesEnabled={audioSettings.subtitlesEnabled}
-                  svgRef={svgRef}
-                  selectedQuizAnswers={selectedQuizAnswers}
-                  onSelectQuizAnswer={handleSelectQuizAnswer}
-                />
-                {ttsLoading && isPlaying && (
-                  <div className="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900/85 text-white text-xs font-medium pointer-events-none">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-300" />
-                    Preparing OpenAI narration
-                  </div>
-                )}
-              </div>
-
-              {/* Transport & HyperFrames Timeline Scrubber */}
-              <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
-                {/* Timeline Scrubber Bar with 9 Scene Markers */}
-                <div className="space-y-1.5">
-                  <div className="relative flex items-center">
-                    <input
-                      type="range"
-                      aria-label="Lesson video timeline scrubber"
-                      min={0}
-                      max={TOTAL_DURATION_SEC}
-                      step={0.1}
-                      value={currentTime}
-                      onChange={(e) => handleSeek(Number(e.target.value))}
-                      className="w-full accent-sky-600 cursor-pointer h-2"
-                    />
-                  </div>
-                  {/* Scene jump strip */}
-                  <div className="grid grid-cols-9 gap-1">
-                    {SCENES.map((s) => {
-                      const isActive = s.id === activeScene.id;
-                      return (
-                        <button
-                          key={s.id}
-                          type="button"
-                          onClick={() => handleSeek(s.startSec)}
-                          title={`Scene ${s.number}: ${s.title}`}
-                          aria-label={`Jump to Scene ${s.number}: ${s.title}`}
-                          className={`py-1 px-1 rounded-md text-[11px] font-mono font-semibold transition-colors cursor-pointer truncate ${
-                            isActive
-                              ? 'bg-sky-600 text-white'
-                              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                          }`}
-                        >
-                          S{s.number}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Controls Row */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={handleTogglePlay}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      {isPlaying ? (
-                        <>
-                          <Pause className="w-4 h-4" />
-                          Pause
-                        </>
-                      ) : (
-                        <>
-                          <Play className="w-4 h-4" />
-                          Play Lesson
-                        </>
-                      )}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handlePrevScene}
-                      aria-label="Previous scene"
-                      className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer"
-                    >
-                      <SkipBack className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleNextScene}
-                      aria-label="Next scene"
-                      className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer"
-                    >
-                      <SkipForward className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleSeek(activeScene.startSec)}
-                      aria-label="Replay current scene"
-                      className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer"
-                    >
-                      <RotateCcw className="w-4 h-4" />
-                    </button>
-
-                    <span className="ml-1.5 text-xs sm:text-sm font-mono tabular-nums text-slate-700 font-semibold whitespace-nowrap">
-                      {formatTimecode(currentTime)}{' '}
-                      <span className="text-slate-400">
-                        / {formatTimecode(TOTAL_DURATION_SEC)}
-                      </span>
-                    </span>
-                  </div>
-
-                  {/* Quick Audio / Captions / Speed / Full Screen Toggles */}
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={handleToggleVoiceMute}
-                      aria-label={
-                        audioSettings.voiceEngine === 'off'
-                          ? 'Unmute voice narration'
-                          : 'Mute voice narration'
-                      }
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        audioSettings.voiceEngine === 'off'
-                          ? 'bg-slate-100 border-slate-200 text-slate-500'
-                          : 'bg-sky-50 border-sky-200 text-sky-900'
-                      }`}
-                    >
-                      {audioSettings.voiceEngine === 'off' ? (
-                        <VolumeX className="w-3.5 h-3.5" />
-                      ) : (
-                        <Volume2 className="w-3.5 h-3.5" />
-                      )}
-                      {audioSettings.voiceEngine === 'openai'
-                        ? `OpenAI · ${audioSettings.openaiVoice}`
-                        : audioSettings.voiceEngine === 'browser'
-                          ? 'Browser Voice'
-                          : 'Voice Off'}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleToggleSubtitles}
-                      aria-label="Toggle subtitles"
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        audioSettings.subtitlesEnabled
-                          ? 'bg-slate-900 border-slate-900 text-white'
-                          : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
-                      }`}
-                    >
-                      <Subtitles className="w-3.5 h-3.5" />
-                      Captions
-                    </button>
-
-                    <select
-                      aria-label="Narration speed"
-                      value={audioSettings.voiceSpeed}
-                      onChange={(e) =>
-                        setAudioSettings((s) => ({
-                          ...s,
-                          voiceSpeed: Number(e.target.value),
-                        }))
-                      }
-                      className="rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs font-mono font-semibold text-slate-700 cursor-pointer"
-                    >
-                      {VOICE_SPEEDS.map((sp) => (
-                        <option key={sp} value={sp}>
-                          {sp.toFixed(2).replace(/\.00$/, '.0')}×
-                        </option>
-                      ))}
-                    </select>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setFullscreenOpen(true);
-                        if (
-                          typeof document !== 'undefined' &&
-                          document.fullscreenEnabled &&
-                          !document.fullscreenElement
-                        ) {
-                          document.documentElement
-                            .requestFullscreen()
-                            .catch(() => {});
-                        }
-                      }}
-                      aria-label="Enter full screen video"
-                      className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <Maximize2 className="w-3.5 h-3.5" />
-                      Full Screen
-                    </button>
-                  </div>
-                </div>
-
-                {/* Scene 8 Quick Question Selector Bar when inside Knowledge Check */}
-                {activeScene.id === 'scene-8' && (
-                  <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-slate-600">
-                      Jump to Knowledge Check Question:
-                    </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {QUIZ_QUESTIONS.map((q) => {
-                        const isCurr =
-                          currentTime >= q.startSec && currentTime < q.endSec;
-                        const answered = Boolean(selectedQuizAnswers[q.id]);
-                        return (
-                          <button
-                            key={q.id}
-                            type="button"
-                            onClick={() => handleSeek(q.startSec + 0.2)}
-                            className={`px-3 py-1 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
-                              isCurr
-                                ? 'bg-sky-600 text-white border-sky-600'
-                                : answered
-                                  ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                            }`}
-                          >
-                            Q{q.id}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-              </div>
+              <AlertTriangle className="w-4 h-4 shrink-0 text-amber-700" />
+              <span>{playerState.error}</span>
             </div>
+          )}
 
-            {/* Right Control & Concept Deck (4 cols on XL) */}
-            <aside className="xl:col-span-4 bg-white border border-slate-200 rounded-2xl overflow-hidden">
-              {/* Deck Tabs */}
-              <div className="grid grid-cols-3 border-b border-slate-200 bg-slate-50 p-1.5 gap-1">
-                <button
-                  type="button"
-                  onClick={() => setDeckTab('chapters')}
-                  className={`inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                    deckTab === 'chapters'
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <ListVideo className="w-3.5 h-3.5" />9 Scenes
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDeckTab('audio')}
-                  className={`inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                    deckTab === 'audio'
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <Headphones className="w-3.5 h-3.5" />
-                  Audio/Voice
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDeckTab('script')}
-                  className={`inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                    deckTab === 'script'
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  Script
-                </button>
-              </div>
-
-              {/* Tab 1: 9-Scene Chapter Navigator */}
-              {deckTab === 'chapters' && (
-                <div className="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
-                  {SCENES.map((scene) => {
-                    const isActive = scene.id === activeScene.id;
-                    return (
-                      <button
-                        key={scene.id}
-                        type="button"
-                        onClick={() => handleSeek(scene.startSec)}
-                        className={`w-full text-left px-4 py-3.5 transition-colors cursor-pointer flex items-start gap-3 ${
-                          isActive ? 'bg-sky-50/80' : 'hover:bg-slate-50'
-                        }`}
-                      >
-                        <span
-                          className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-mono font-bold shrink-0 mt-0.5 ${
-                            isActive
-                              ? 'bg-sky-600 text-white'
-                              : 'bg-slate-100 text-slate-600'
-                          }`}
-                        >
-                          {scene.number}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <span
-                              className={`text-sm font-semibold truncate ${
-                                isActive ? 'text-sky-950' : 'text-slate-900'
-                              }`}
-                            >
-                              {scene.title}
-                            </span>
-                            <span className="text-xs font-mono tabular-nums text-slate-400 shrink-0">
-                              {formatTimecode(scene.startSec)}
-                            </span>
-                          </div>
-                          <p className="text-xs text-slate-500 mt-0.5 line-clamp-2">
-                            {scene.objective}
-                          </p>
-                        </div>
-                      </button>
-                    );
-                  })}
+          {activeGate && (
+            <section
+              aria-label="Interactive pause gate"
+              data-testid="lesson-gate-panel"
+              className="rounded-2xl border-2 border-amber-300 bg-amber-50/70 p-5 space-y-4"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-200 text-amber-950 text-xs font-bold uppercase">
+                    Pause Gate · {activeGate.kind}
+                  </span>
+                  <h2 className="text-base font-bold text-slate-950 mt-1">
+                    Complete before continuing
+                  </h2>
                 </div>
-              )}
-
-              {/* Tab 2: Audio / Voice Studio Controls */}
-              {deckTab === 'audio' && (
-                <div className="p-5 space-y-5">
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="voice-engine-select"
-                      className="block text-xs font-semibold text-slate-600"
-                    >
-                      Voice Narration Engine
-                    </label>
-                    <select
-                      id="voice-engine-select"
-                      value={audioSettings.voiceEngine}
-                      onChange={(e) => {
-                        setTtsError(null);
-                        setAudioSettings((s) => ({
-                          ...s,
-                          voiceEngine: e.target.value as VoiceEngine,
-                        }));
-                      }}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800"
-                    >
-                      <option value="openai">OpenAI Voice (Recommended)</option>
-                      <option value="browser">
-                        Browser Voice (Offline Fallback)
-                      </option>
-                      <option value="off">No Voice (Subtitles Only)</option>
-                    </select>
-                  </div>
-
-                  {audioSettings.voiceEngine === 'openai' && (
-                    <div className="space-y-3">
-                      <div className="space-y-1.5">
-                        <p className="text-xs font-semibold text-slate-600">
-                          OpenAI GPT Audio 1.5
-                        </p>
-                        <p className="text-xs text-slate-500">
-                          AI-generated narration powered by OpenAI.
-                        </p>
-                      </div>
-
-                      <div className="space-y-1.5">
-                        <label
-                          htmlFor="openai-voice-select"
-                          className="block text-xs font-semibold text-slate-600"
-                        >
-                          Teacher Voice Persona
-                        </label>
-                        <select
-                          id="openai-voice-select"
-                          value={audioSettings.openaiVoice}
-                          onChange={(e) =>
-                            setAudioSettings((s) => ({
-                              ...s,
-                              openaiVoice: e.target.value as OpenAIVoiceName,
-                            }))
-                          }
-                          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800"
-                        >
-                          {OPENAI_VOICES.map((v) => (
-                            <option key={v.id} value={v.id}>
-                              {v.label}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-slate-600">
-                        Narration Speed
-                      </span>
-                      <span className="text-xs font-mono font-bold text-sky-700">
-                        {audioSettings.voiceSpeed.toFixed(2)}×
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-4 gap-1.5">
-                      {VOICE_SPEEDS.map((sp) => (
-                        <button
-                          key={sp}
-                          type="button"
-                          onClick={() =>
-                            setAudioSettings((s) => ({ ...s, voiceSpeed: sp }))
-                          }
-                          className={`py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
-                            audioSettings.voiceSpeed === sp
-                              ? 'bg-sky-600 text-white border-sky-600'
-                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                          }`}
-                        >
-                          {sp}×
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="music-mood-select"
-                      className="block text-xs font-semibold text-slate-600"
-                    >
-                      Background Music Mood
-                    </label>
-                    <select
-                      id="music-mood-select"
-                      value={audioSettings.musicMood}
-                      onChange={(e) =>
-                        setAudioSettings((s) => ({
-                          ...s,
-                          musicMood: e.target.value as MusicMood,
-                        }))
-                      }
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800"
-                    >
-                      <option value="classroom-lofi">
-                        Gentle Classroom Lo-Fi
-                      </option>
-                      <option value="acoustic-chimes">
-                        Bright Acoustic Chimes
-                      </option>
-                      <option value="calm-piano">Calm Piano Pulse</option>
-                      <option value="off">Music Off</option>
-                    </select>
-                  </div>
-
-                  <div className="space-y-2 pt-2 border-t border-slate-100">
-                    <label className="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
-                      <span className="text-sm font-medium text-slate-700">
-                        Sound Effects (Pencil, Ruler, Chime)
-                      </span>
-                      <input
-                        type="checkbox"
-                        checked={audioSettings.sfxEnabled}
-                        onChange={(e) =>
-                          setAudioSettings((s) => ({
-                            ...s,
-                            sfxEnabled: e.target.checked,
-                          }))
-                        }
-                        className="w-4 h-4 accent-sky-600"
-                      />
-                    </label>
-
-                    <label className="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
-                      <span className="text-sm font-medium text-slate-700">
-                        On-Screen Subtitles
-                      </span>
-                      <input
-                        type="checkbox"
-                        checked={audioSettings.subtitlesEnabled}
-                        onChange={(e) =>
-                          setAudioSettings((s) => ({
-                            ...s,
-                            subtitlesEnabled: e.target.checked,
-                          }))
-                        }
-                        className="w-4 h-4 accent-sky-600"
-                      />
-                    </label>
-                  </div>
-
+                {canCompleteGate && (
                   <button
                     type="button"
-                    disabled={audioSettings.voiceEngine === 'off' || ttsLoading}
-                    onClick={handlePreviewVoice}
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white text-sm font-semibold transition-colors cursor-pointer"
+                    onClick={() =>
+                      controller.completeGate(
+                        activeGate.id,
+                        gateAttemptIds.some((id) => id.includes('gate-rev-'))
+                          ? 'revealed'
+                          : 'submitted',
+                        gateAttemptIds,
+                      )
+                    }
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold cursor-pointer"
                   >
-                    {ttsLoading ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        Generating OpenAI Voice...
-                      </>
-                    ) : (
-                      <>
-                        <Volume2 className="w-4 h-4" />
-                        Preview Current Narration
-                      </>
-                    )}
+                    Continue Lesson
+                    <ChevronRight className="w-4 h-4" />
                   </button>
+                )}
+              </div>
 
-                  {ttsError && (
-                    <div
-                      role="alert"
-                      className="flex items-start gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900"
-                    >
-                      <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                      <span>{ttsError}</span>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Tab 3: Synchronized Scene Script */}
-              {deckTab === 'script' && (
-                <div className="p-4 space-y-3 max-h-[540px] overflow-y-auto">
-                  <div className="text-xs font-semibold text-slate-500 px-1">
-                    Scene {activeScene.number} Narration Cues (
-                    {sceneCues.length})
-                  </div>
-                  {sceneCues.map((cue) => {
-                    const isActive = cue.id === activeCue?.id;
+              <div className="space-y-4">
+                {activeGateQuestions.map(({ specIndex, question, error }) => {
+                  if (!question) {
                     return (
-                      <button
-                        key={cue.id}
-                        type="button"
-                        onClick={() => handleSeek(cue.startSec + 0.05)}
-                        className={`w-full text-left p-3.5 rounded-xl border transition-colors cursor-pointer ${
-                          isActive
-                            ? 'bg-sky-50 border-sky-400 text-slate-900'
-                            : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
-                        }`}
+                      <div
+                        key={`missing-${specIndex}`}
+                        className="rounded-xl bg-white border border-slate-200 p-4 text-xs text-slate-700"
                       >
-                        <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 mb-1">
-                          <span>
-                            {formatTimecode(cue.startSec)} –{' '}
-                            {formatTimecode(cue.endSec)}
-                          </span>
-                          {cue.sfx && <span>SFX: {cue.sfx}</span>}
-                        </div>
-                        <p className="text-sm leading-relaxed">{cue.text}</p>
-                      </button>
+                        Practice gate question could not load ({error}). You may
+                        continue the lesson.
+                      </div>
                     );
-                  })}
-                </div>
-              )}
-            </aside>
-          </div>
-        ) : (
-          <div id="practice-lab-anchor">
-            <PracticeLab />
-          </div>
-        )}
+                  }
+                  const fb = gateFeedback[question.id];
+                  return (
+                    <div
+                      key={question.id}
+                      className="rounded-xl bg-white border border-slate-200 p-4 space-y-3"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-xs text-slate-600">
+                        <span className="font-mono">
+                          {question.objectiveId}
+                        </span>
+                        <span>{question.grading.marks} mark</span>
+                      </div>
+                      <p className="text-sm font-medium text-slate-900">
+                        {question.prompt}
+                      </p>
+                      {question.stimulus && (
+                        <div className="max-w-md rounded-xl border border-slate-200 bg-slate-50 p-2">
+                          <svg
+                            viewBox="0 0 1280 720"
+                            className="w-full h-auto"
+                            role="img"
+                            aria-label={question.stimulus.label}
+                          >
+                            <ManipulativeSvg
+                              spec={question.stimulus}
+                              response={null}
+                              onChange={() => {}}
+                              onSpecChange={() => {}}
+                              disabled={true}
+                              idPrefix={`gate-${question.id}`}
+                              reducedMotion={reducedMotion}
+                              renderMode="live"
+                            />
+                          </svg>
+                        </div>
+                      )}
 
-        {/* Secondary Section: Learning Objectives & Three Golden Rules */}
-        <section
-          id="objectives"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2"
-        >
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6">
-            <h2 className="text-xl font-bold text-slate-900 mb-4">
-              Lesson Learning Objectives
-            </h2>
-            <ul className="space-y-3">
-              {LEARNING_OBJECTIVES.map((obj) => (
-                <li
-                  key={obj}
-                  className="flex items-start gap-3 text-sm text-slate-700 leading-relaxed"
+                      {question.answerKind === 'choice' ? (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {question.choices.map((ch) => (
+                            <button
+                              key={ch.id}
+                              type="button"
+                              onClick={() =>
+                                setGateAnswers((prev) => ({
+                                  ...prev,
+                                  [question.id]: ch.id,
+                                }))
+                              }
+                              className={`text-left px-3 py-2 rounded-lg border text-xs font-medium cursor-pointer ${
+                                gateAnswers[question.id] === ch.id
+                                  ? 'border-sky-600 bg-sky-50 text-sky-950'
+                                  : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300'
+                              }`}
+                            >
+                              {ch.label}
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <input
+                          type="text"
+                          value={gateAnswers[question.id] ?? ''}
+                          onChange={(e) =>
+                            setGateAnswers((prev) => ({
+                              ...prev,
+                              [question.id]: e.target.value,
+                            }))
+                          }
+                          placeholder="Type your answer..."
+                          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+                        />
+                      )}
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleSubmitGateQuestion(question)}
+                          className="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer"
+                        >
+                          Check Answer
+                        </button>
+                        {activeGate.allowReveal && (
+                          <button
+                            type="button"
+                            onClick={() => handleRevealGateQuestion(question)}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-medium cursor-pointer"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                            Reveal Answer
+                          </button>
+                        )}
+                      </div>
+
+                      {fb && (
+                        <div
+                          className={`rounded-lg px-3 py-2 text-xs ${
+                            fb.correct
+                              ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
+                              : 'bg-rose-50 text-rose-900 border border-rose-200'
+                          }`}
+                        >
+                          {fb.message}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-xs">
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-mono tabular-nums text-slate-600 w-11">
+                {formatTimecodeMs(playerState.baseTimeMs)}
+              </span>
+              <input
+                type="range"
+                aria-label="Lesson timeline scrub"
+                min={0}
+                max={lesson.instructionalMs}
+                step={500}
+                value={playerState.baseTimeMs}
+                onChange={(e) => controller.seek(Number(e.target.value))}
+                className="flex-1 accent-sky-600 cursor-pointer"
+              />
+              <span className="text-xs font-mono tabular-nums text-slate-600 w-11 text-right">
+                {formatTimecodeMs(lesson.instructionalMs)}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    playerState.phase === 'playing'
+                      ? controller.pause()
+                      : controller.play()
+                  }
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold cursor-pointer"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-1" />
-                  <span>{obj}</span>
+                  {playerState.phase === 'playing' ? (
+                    <Pause className="w-4 h-4" />
+                  ) : (
+                    <Play className="w-4 h-4" />
+                  )}
+                  {playerState.phase === 'playing' ? 'Pause' : 'Play'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => controller.seek(0)}
+                  aria-label="Restart lesson"
+                  className="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  disabled={activeScene.number <= 1}
+                  onClick={() =>
+                    controller.seek(
+                      getSceneByNumber(lesson, activeScene.number - 1).startMs,
+                    )
+                  }
+                  aria-label="Previous scene"
+                  className="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+                >
+                  <SkipBack className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  disabled={activeScene.number >= lesson.scenes.length}
+                  onClick={() =>
+                    controller.seek(
+                      getSceneByNumber(lesson, activeScene.number + 1).startMs,
+                    )
+                  }
+                  aria-label="Next scene"
+                  className="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+                >
+                  <SkipForward className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex items-center rounded-xl bg-slate-100 p-0.5">
+                  {SPEEDS.map((sp) => (
+                    <button
+                      key={sp}
+                      type="button"
+                      onClick={() => handleSpeedChange(sp)}
+                      className={`px-2 py-1 text-xs font-mono rounded-lg cursor-pointer ${
+                        playerState.speed === sp
+                          ? 'bg-white text-slate-950 font-bold shadow-xs'
+                          : 'text-slate-600 hover:text-slate-950'
+                      }`}
+                    >
+                      {sp}x
+                    </button>
+                  ))}
+                </div>
+
+                <select
+                  aria-label="Narration engine"
+                  value={playerState.requestedEngine}
+                  onChange={(e) =>
+                    handleVoiceEngine(
+                      e.target.value as LearnerPreferences['voiceEngine'],
+                    )
+                  }
+                  className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800"
+                >
+                  <option value="openai">OpenAI Voice</option>
+                  <option value="browser">Browser Voice</option>
+                  <option value="off">Voice Off</option>
+                </select>
+
+                <select
+                  aria-label="Narration speaker"
+                  value={playerState.voice}
+                  onChange={(e) =>
+                    handleVoice(e.target.value as LearnerPreferences['voice'])
+                  }
+                  className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800"
+                >
+                  {VOICES.map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {v.label}
+                    </option>
+                  ))}
+                </select>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleVoiceEngine(
+                      playerState.requestedEngine === 'off' ? 'browser' : 'off',
+                    )
+                  }
+                  aria-label={
+                    playerState.requestedEngine === 'off'
+                      ? 'Enable voice'
+                      : 'Mute voice'
+                  }
+                  className="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer"
+                >
+                  {playerState.requestedEngine === 'off' ? (
+                    <VolumeX className="w-4 h-4" />
+                  ) : (
+                    <Volume2 className="w-4 h-4" />
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={toggleCaptions}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-medium cursor-pointer ${
+                    captionsEnabled
+                      ? 'border-sky-300 bg-sky-50 text-sky-900'
+                      : 'border-slate-200 bg-white text-slate-600'
+                  }`}
+                >
+                  <Subtitles className="w-4 h-4" />
+                  CC
+                </button>
+
+                <button
+                  ref={fullscreenBtnRef}
+                  type="button"
+                  onClick={() => setFullscreenOpen(true)}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer"
+                >
+                  <Maximize2 className="w-4 h-4" />
+                  Fullscreen
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setExportOpen(true)}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer"
+                >
+                  <Film className="w-4 h-4" />
+                  Export WebM
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-xs">
+            <div
+              role="tablist"
+              aria-label="Lesson study sections"
+              className="flex flex-wrap gap-2 border-b border-slate-200 pb-3"
+            >
+              {(
+                [
+                  { id: 'examples', label: 'Worked Examples', icon: Sparkles },
+                  { id: 'vocabulary', label: 'Vocabulary', icon: BookOpen },
+                  { id: 'transcript', label: 'Transcript', icon: Subtitles },
+                  {
+                    id: 'misconceptions',
+                    label: 'Watch Out & Extension',
+                    icon: HelpCircle,
+                  },
+                ] as const
+              ).map(({ id, label, icon: Icon }) => (
+                <button
+                  key={id}
+                  role="tab"
+                  type="button"
+                  aria-selected={activeTab === id}
+                  onClick={() => setActiveTab(id)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+                    activeTab === id
+                      ? 'bg-slate-900 text-white'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {activeTab === 'examples' && (
+              <div className="space-y-4">
+                {lesson.workedExamples.map((ex, idx) => (
+                  <article
+                    key={ex.id}
+                    className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3"
+                  >
+                    <div className="flex items-center justify-between text-xs text-slate-600">
+                      <span className="font-semibold text-slate-800">
+                        Worked Example {idx + 1} · {ex.objectiveId}
+                      </span>
+                      <span className="font-mono">
+                        Answer: {formatAnswerBrief(ex.question.expected)}
+                      </span>
+                    </div>
+                    <p className="text-sm font-medium text-slate-900">
+                      {ex.question.prompt}
+                    </p>
+                    {ex.question.stimulus && (
+                      <div className="max-w-md rounded-lg border border-slate-200 bg-white p-2">
+                        <svg
+                          viewBox="0 0 1280 720"
+                          className="w-full h-auto"
+                          role="img"
+                          aria-label={ex.question.stimulus.label}
+                        >
+                          <ManipulativeSvg
+                            spec={ex.question.stimulus}
+                            response={null}
+                            onChange={() => {}}
+                            onSpecChange={() => {}}
+                            disabled={true}
+                            idPrefix={`ex-${ex.id}`}
+                            reducedMotion={reducedMotion}
+                            renderMode="live"
+                          />
+                        </svg>
+                      </div>
+                    )}
+                    <ol className="list-decimal pl-5 space-y-1 text-xs text-slate-700">
+                      {ex.question.solution.map((step, sIdx) => (
+                        <li key={sIdx}>
+                          {step.text}
+                          {step.equation ? (
+                            <span className="ml-1.5 font-mono text-slate-900">
+                              ({step.equation})
+                            </span>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ol>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            {activeTab === 'vocabulary' && (
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {lesson.vocabulary.map((item) => (
+                  <div
+                    key={item.term}
+                    className="rounded-xl border border-slate-200 bg-slate-50 p-3.5"
+                  >
+                    <dt className="text-sm font-bold text-slate-900">
+                      {item.term}
+                    </dt>
+                    <dd className="text-xs text-slate-700 mt-1 leading-relaxed">
+                      {item.definition}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
+            {activeTab === 'transcript' && (
+              <div className="space-y-3">
+                {renderLessonBlocks(lesson.transcript, `${lesson.id}-tr`)}
+              </div>
+            )}
+
+            {activeTab === 'misconceptions' && (
+              <div className="space-y-4">
+                <div className="space-y-2.5">
+                  <h3 className="text-sm font-bold text-slate-900">
+                    Common Misconceptions
+                  </h3>
+                  {lesson.misconceptions.map((m) => (
+                    <div
+                      key={m.id}
+                      className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs space-y-1"
+                    >
+                      <div className="font-semibold text-rose-800">
+                        Pitfall ({m.objectiveId}): {m.wrongReasoning}
+                      </div>
+                      <div className="text-emerald-900">
+                        Correction: {m.correction}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                {lesson.extensionNotes.length > 0 && (
+                  <div className="space-y-2 border-t border-slate-200 pt-3">
+                    <h3 className="text-sm font-bold text-slate-900">
+                      Extension Notes
+                    </h3>
+                    {renderLessonBlocks(
+                      lesson.extensionNotes,
+                      `${lesson.id}-ext`,
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+        </div>
+
+        <aside className="lg:col-span-4 space-y-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-xs">
+            <h2 className="text-sm font-bold text-slate-900 font-display">
+              9 Lesson Chapters
+            </h2>
+            <nav aria-label="Lesson chapters" className="space-y-1.5">
+              {lesson.scenes.map((sc) => {
+                const isCurrent = sc.id === activeScene.id;
+                return (
+                  <button
+                    key={sc.id}
+                    type="button"
+                    onClick={() => controller.seek(sc.startMs)}
+                    className={`w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+                      isCurrent
+                        ? 'bg-sky-50 border border-sky-200 text-sky-950 font-semibold'
+                        : 'hover:bg-slate-50 border border-transparent text-slate-700'
+                    }`}
+                  >
+                    <span className="truncate">
+                      {sc.number}. {sc.title}
+                    </span>
+                    <span className="font-mono text-slate-700 shrink-0">
+                      {formatTimecodeMs(sc.startMs)}
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5 shadow-xs">
+            <h2 className="text-sm font-bold text-slate-900 font-display">
+              Objectives Covered
+            </h2>
+            <ul className="space-y-2">
+              {lesson.objectives.map((obj) => (
+                <li
+                  key={obj.id}
+                  className="text-xs text-slate-700 flex items-start gap-2"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-mono font-semibold text-slate-900">
+                      {obj.id}:
+                    </span>{' '}
+                    {obj.text}
+                  </div>
                 </li>
               ))}
             </ul>
           </div>
-
-          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <h2 className="text-xl font-bold text-slate-900 mb-2">
-                Three Golden Protractor Rules
-              </h2>
-              <p className="text-sm text-slate-600 mb-5">
-                Follow these three steps every time you measure or draw an
-                angle:
-              </p>
-              <ol className="space-y-3">
-                <li className="flex items-center gap-3 text-sm">
-                  <span className="w-7 h-7 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-mono font-bold flex items-center justify-center shrink-0">
-                    1
-                  </span>
-                  <span className="text-slate-800">
-                    <strong>Centre</strong> — Place the centre crosshair right
-                    on the vertex.
-                  </span>
-                </li>
-                <li className="flex items-center gap-3 text-sm">
-                  <span className="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 font-mono font-bold flex items-center justify-center shrink-0">
-                    2
-                  </span>
-                  <span className="text-slate-800">
-                    <strong>Align</strong> — Match the 0° baseline flush with
-                    one arm.
-                  </span>
-                </li>
-                <li className="flex items-center gap-3 text-sm">
-                  <span className="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono font-bold flex items-center justify-center shrink-0">
-                    3
-                  </span>
-                  <span className="text-slate-800">
-                    <strong>Read from zero</strong> — Count from 0° on the
-                    matching scale.
-                  </span>
-                </li>
-              </ol>
-            </div>
-
-            {mainView === 'video' && (
-              <button
-                type="button"
-                onClick={() => {
-                  setIsPlaying(false);
-                  setMainView('lab');
-                }}
-                className="mt-6 w-full py-2.5 px-4 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-900 text-sm font-semibold transition-colors cursor-pointer"
-              >
-                Open Interactive Protractor Lab
-              </button>
-            )}
-          </div>
-        </section>
-
-        {/* Complete 9-Scene Lesson Storyboard Reference */}
-        <section id="scene-guide" className="space-y-4">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 className="text-xl font-bold text-slate-900">
-              Complete 9-Scene Storyboard Guide
-            </h2>
-            <span className="text-xs font-mono text-slate-500">
-              Click any scene to jump directly
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {SCENES.map((scene) => {
-              const isActive =
-                mainView === 'video' && scene.id === activeScene.id;
-              return (
-                <button
-                  key={scene.id}
-                  type="button"
-                  onClick={() => {
-                    setMainView('video');
-                    handleSeek(scene.startSec);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className={`text-left p-5 rounded-2xl border transition-colors cursor-pointer ${
-                    isActive
-                      ? 'bg-sky-50 border-sky-400'
-                      : 'bg-white border-slate-200 hover:border-slate-300'
-                  }`}
-                >
-                  <div className="flex items-center justify-between text-xs font-mono text-slate-500 mb-1.5">
-                    <span>Scene {scene.number}</span>
-                    <span>
-                      {formatTimecode(scene.startSec)} –{' '}
-                      {formatTimecode(scene.endSec)}
-                    </span>
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900">
-                    {scene.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                    {scene.objective}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-      </main>
-
-      <footer className="border-t border-slate-200 bg-white mt-12">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <span>
-            Studytomy · Exploring Angles – Grade 5 Mathematics (Ages 10–11)
-          </span>
-          <span>Centre → Align → Read from zero</span>
-        </div>
-      </footer>
-
-      <VideoExportModal
-        open={exportOpen}
-        onClose={() => setExportOpen(false)}
-        activeScene={activeScene}
-        svgRef={svgRef}
-        audioSettings={audioSettings}
-        audioEngineRef={audioEngineRef}
-        onSeekToTime={(t) => setCurrentTime(t)}
-        onPausePlayback={() => setIsPlaying(false)}
-      />
+        </aside>
+      </div>
 
       <FullscreenVideoModal
+        lesson={lesson}
+        controller={controller}
         open={fullscreenOpen}
         onClose={() => setFullscreenOpen(false)}
-        currentTime={currentTime}
-        isPlaying={isPlaying}
-        ttsLoading={ttsLoading}
-        audioSettings={audioSettings}
+        triggerRef={fullscreenBtnRef}
+        captionsEnabled={captionsEnabled}
+        narrationDisclosure={playerState.effectiveEngine === 'openai'}
+        onToggleCaptions={toggleCaptions}
+        reducedMotion={reducedMotion}
         selectedQuizAnswers={selectedQuizAnswers}
-        onSelectQuizAnswer={handleSelectQuizAnswer}
-        onTogglePlay={handleTogglePlay}
-        onSeek={handleSeek}
-        onPrevScene={handlePrevScene}
-        onNextScene={handleNextScene}
-        onToggleVoiceMute={handleToggleVoiceMute}
-        onToggleSubtitles={handleToggleSubtitles}
-        onChangeSpeed={(speed) =>
-          setAudioSettings((s) => ({ ...s, voiceSpeed: speed }))
+        onSelectQuizAnswer={(qid, opt) =>
+          setSelectedQuizAnswers((prev) => ({ ...prev, [qid]: opt }))
         }
+      />
+
+      <VideoExportModal
+        lesson={lesson}
+        activeScene={activeScene}
+        open={exportOpen}
+        onClose={() => setExportOpen(false)}
+        defaultVoice={playerState.voice}
+        captionsDefault={captionsEnabled}
       />
     </div>
   );

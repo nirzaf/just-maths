@@ -15,6 +15,7 @@ import {
 
 interface SceneProps {
   localTime: number; // 0 .. 58s
+  idPrefix?: string;
 }
 
 interface MeasureDemo {
@@ -66,7 +67,11 @@ const DEMOS: MeasureDemo[] = [
   },
 ];
 
-export function Scene4MeasuringAngles({ localTime }: SceneProps) {
+export function Scene4MeasuringAngles({
+  localTime,
+  idPrefix = 'l35',
+}: SceneProps) {
+  const clipId = `${idPrefix}-scene4-canvas-clip`;
   const demoIdx = Math.max(
     0,
     DEMOS.findIndex((d) => localTime >= d.start && localTime < d.end),
@@ -117,7 +122,7 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
   return (
     <g>
       <defs>
-        <clipPath id="scene4-canvas-clip">
+        <clipPath id={clipId}>
           <rect x={64} y={108} width={772} height={476} rx={18} />
         </clipPath>
       </defs>
@@ -134,7 +139,7 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
         strokeWidth={1.8}
       />
 
-      <g clipPath="url(#scene4-canvas-clip)">
+      <g clipPath={`url(#${clipId})`}>
         {/* Angle wedge */}
         <path
           d={describeAngleSector(vx, vy, 102, baseAngle, sweepDeg)}
@@ -212,7 +217,7 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
         fill="#64748B"
         fontSize={14}
         fontWeight={600}
-        fontFamily="var(--font-jakarta), sans-serif"
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
       >
         Example {demoIdx + 1} of 4 · Starting arm points{' '}
         {demo.baseDirection.toUpperCase()}
@@ -238,7 +243,7 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
             fill="#047857"
             fontSize={24}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             ✓ {demo.angleDeg}°
           </text>
@@ -263,7 +268,7 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
         fill="#64748B"
         fontSize={13.5}
         fontWeight={600}
-        fontFamily="var(--font-jakarta), sans-serif"
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
       >
         Measuring Checklist
       </text>
@@ -273,7 +278,7 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
         fill="#0F172A"
         fontSize={26}
         fontWeight={700}
-        fontFamily="var(--font-outfit), sans-serif"
+        fontFamily="'Outfit', system-ui, sans-serif"
       >
         Target: {recordReady ? `${demo.angleDeg}°` : 'Measure Angle'}
       </text>
@@ -295,7 +300,7 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
         fill="#92400E"
         fontSize={13}
         fontWeight={700}
-        fontFamily="var(--font-outfit), sans-serif"
+        fontFamily="'Outfit', system-ui, sans-serif"
       >
         Estimate First Check
       </text>
@@ -305,7 +310,7 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
         fill="#78350F"
         fontSize={14.5}
         fontWeight={600}
-        fontFamily="var(--font-jakarta), sans-serif"
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
       >
         {demo.estimateLabel}
       </text>
@@ -315,7 +320,7 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
           y={266}
           fill="#B45309"
           fontSize={12}
-          fontFamily="var(--font-jakarta), sans-serif"
+          fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
         >
           Avoids misreading {demo.wrongScaleReadout}° on the wrong scale
         </text>
@@ -345,7 +350,7 @@ export function Scene4MeasuringAngles({ localTime }: SceneProps) {
                 fill={isCurrent ? '#0369A1' : isDone ? '#166534' : '#475569'}
                 fontSize={13.5}
                 fontWeight={isCurrent ? 700 : 500}
-                fontFamily="var(--font-jakarta), sans-serif"
+                fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
               >
                 {isDone ? '✓ ' : ''}
                 {label}

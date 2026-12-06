@@ -872,7 +872,20 @@ export interface AssessmentSession {
   submittedAt: string | null;
   earnedMarks: number | null;
 }
-export type VoiceName = 'marin' | 'coral' | 'sage';
+export type VoiceName =
+  | 'alloy'
+  | 'ash'
+  | 'ballad'
+  | 'coral'
+  | 'echo'
+  | 'fable'
+  | 'nova'
+  | 'onyx'
+  | 'sage'
+  | 'shimmer'
+  | 'verse'
+  | 'marin'
+  | 'cedar';
 export interface LearnerPreferences {
   captions: boolean;
   reducedMotion: 'system' | 'on';

@@ -8,6 +8,7 @@ import {
 } from '@/lib/angles-math';
 import { QUIZ_QUESTIONS } from '@/lib/lesson-timeline';
 import { ProtractorSVG } from '@/components/geometry/ProtractorSVG';
+import { wrapSvgLines } from './svg-text';
 import {
   AngleRaySVG,
   PencilSVG,
@@ -18,12 +19,14 @@ interface SceneProps {
   globalTime: number; // 314 .. 368s
   selectedAnswers: Record<number, string>;
   onSelectAnswer?: (questionId: number, option: string) => void;
+  revealedQuestionIds?: ReadonlySet<number>;
 }
 
 export function Scene8KnowledgeCheck({
   globalTime,
   selectedAnswers,
   onSelectAnswer,
+  revealedQuestionIds,
 }: SceneProps) {
   const q =
     QUIZ_QUESTIONS.find(
@@ -31,7 +34,8 @@ export function Scene8KnowledgeCheck({
     ) ?? QUIZ_QUESTIONS[QUIZ_QUESTIONS.length - 1];
 
   const userChoice = selectedAnswers[q.id];
-  const isRevealed = globalTime >= q.revealSec || Boolean(userChoice);
+  const isRevealed =
+    Boolean(userChoice) || Boolean(revealedQuestionIds?.has(q.id));
   const thinkRemaining = Math.max(0, Math.ceil(q.revealSec - globalTime));
   const thinkProgress = segmentProgress(globalTime, q.startSec, q.revealSec);
 
@@ -58,7 +62,7 @@ export function Scene8KnowledgeCheck({
         fill="#0284C7"
         fontSize={14}
         fontWeight={700}
-        fontFamily="var(--font-outfit), sans-serif"
+        fontFamily="'Outfit', system-ui, sans-serif"
       >
         Question {q.id} of {QUIZ_QUESTIONS.length}
       </text>
@@ -102,7 +106,7 @@ export function Scene8KnowledgeCheck({
             fill="#0F172A"
             fontSize={30}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             {q.targetDeg}°
           </text>
@@ -178,7 +182,7 @@ export function Scene8KnowledgeCheck({
             fill="#B45309"
             fontSize={15}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             ← Starting arm points LEFT
           </text>
@@ -277,7 +281,7 @@ export function Scene8KnowledgeCheck({
             fill="#0369A1"
             fontSize={22}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             80°
           </text>
@@ -287,7 +291,7 @@ export function Scene8KnowledgeCheck({
             fill="#BE123C"
             fontSize={26}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             {isRevealed ? '280°' : '?°'}
           </text>
@@ -306,86 +310,162 @@ export function Scene8KnowledgeCheck({
         strokeWidth={1.8}
       />
 
-      <foreignObject x={734} y={132} width={452} height={430}>
-        <div className="flex flex-col h-full justify-between font-sans">
-          <div>
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
-              <span>
-                Knowledge Check · Q{q.id} / {QUIZ_QUESTIONS.length}
-              </span>
-              {!isRevealed ? (
-                <span className="font-mono tabular-nums text-sky-700">
-                  Thinking time: {thinkRemaining}s
-                </span>
-              ) : (
-                <span className="text-emerald-700">Answer revealed</span>
-              )}
-            </div>
+      <text
+        x={734}
+        y={152}
+        fill="#64748B"
+        fontSize={13}
+        fontWeight={700}
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+      >
+        Knowledge Check · Q{q.id} / {QUIZ_QUESTIONS.length}
+      </text>
+      <text
+        x={1186}
+        y={152}
+        textAnchor="end"
+        fill={isRevealed ? '#047857' : '#0369A1'}
+        fontSize={13}
+        fontWeight={700}
+        fontFamily="'IBM Plex Mono', ui-monospace, monospace"
+      >
+        {isRevealed
+          ? 'Answer revealed'
+          : `Pause to answer (${thinkRemaining}s)`}
+      </text>
+      <rect x={734} y={166} width={452} height={6} rx={3} fill="#F1F5F9" />
+      <rect
+        x={734}
+        y={166}
+        width={Math.round(452 * Math.max(0, Math.min(1, thinkProgress)))}
+        height={6}
+        rx={3}
+        fill="#0284C7"
+      />
+      <text
+        x={734}
+        y={202}
+        fill="#0F172A"
+        fontSize={21}
+        fontWeight={700}
+        fontFamily="'Outfit', system-ui, sans-serif"
+      >
+        {wrapSvgLines(q.prompt, 36).map((line, i) => (
+          <tspan key={i} x={734} dy={i === 0 ? 0 : 26}>
+            {line}
+          </tspan>
+        ))}
+      </text>
+      {(q.options ?? []).map((opt, idx) => {
+        const isCorrect = opt === q.correctAnswer;
+        const isSelected = userChoice === opt;
+        const oy = 266 + idx * 54;
+        const fill = isRevealed
+          ? isCorrect
+            ? '#ECFDF5'
+            : isSelected
+              ? '#FFF1F2'
+              : '#F8FAFC'
+          : '#F8FAFC';
+        const stroke = isRevealed
+          ? isCorrect
+            ? '#10B981'
+            : isSelected
+              ? '#FB7185'
+              : '#E2E8F0'
+          : '#CBD5E1';
+        const textFill = isRevealed
+          ? isCorrect
+            ? '#065F46'
+            : isSelected
+              ? '#881337'
+              : '#94A3B8'
+          : '#1E293B';
 
-            {/* Thinking progress bar */}
-            <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden mb-4">
-              <div
-                className="h-full bg-sky-600 transition-all duration-150"
-                style={{ width: `${Math.round(thinkProgress * 100)}%` }}
-              />
-            </div>
-
-            <h3 className="text-[22px] font-bold text-slate-900 leading-snug mb-4 font-display">
-              {q.prompt}
-            </h3>
-
-            <div className="space-y-2.5">
-              {(q.options ?? []).map((opt) => {
-                const isCorrect = opt === q.correctAnswer;
-                const isSelected = userChoice === opt;
-                let styleClass =
-                  'bg-slate-50 border-slate-200 text-slate-800 hover:bg-sky-50 hover:border-sky-300';
-                if (isRevealed) {
-                  if (isCorrect) {
-                    styleClass =
-                      'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
-                  } else if (isSelected && !isCorrect) {
-                    styleClass = 'bg-rose-50 border-rose-400 text-rose-900';
-                  } else {
-                    styleClass = 'bg-slate-50 border-slate-200 text-slate-400';
-                  }
-                }
-                return (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => onSelectAnswer?.(q.id, opt)}
-                    className={`w-full text-left px-4 py-2.5 rounded-xl border text-[15px] transition-colors flex items-center justify-between cursor-pointer ${styleClass}`}
-                  >
-                    <span>{opt}</span>
-                    {isRevealed && isCorrect && (
-                      <span className="text-emerald-700 font-bold text-sm">
-                        ✓ Correct
-                      </span>
-                    )}
-                    {isRevealed && isSelected && !isCorrect && (
-                      <span className="text-rose-700 font-bold text-sm">
-                        ✗ Try again
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {isRevealed ? (
-            <div className="mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[14px] text-emerald-900 leading-snug">
-              <strong>Explanation:</strong> {q.explanation}
-            </div>
-          ) : (
-            <div className="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-[13.5px] text-slate-600">
-              Click an answer above to test yourself, or wait for the guided
-              reveal.
-            </div>
-          )}
-        </div>
-      </foreignObject>
+        return (
+          <g
+            key={opt}
+            onClick={() => onSelectAnswer?.(q.id, opt)}
+            style={onSelectAnswer ? { cursor: 'pointer' } : undefined}
+          >
+            <rect
+              x={734}
+              y={oy}
+              width={452}
+              height={44}
+              rx={10}
+              fill={fill}
+              stroke={stroke}
+              strokeWidth={1.6}
+            />
+            <text
+              x={750}
+              y={oy + 27}
+              fill={textFill}
+              fontSize={15}
+              fontWeight={isRevealed && isCorrect ? 700 : 500}
+              fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+            >
+              {opt}
+            </text>
+            {isRevealed && isCorrect && (
+              <text
+                x={1170}
+                y={oy + 27}
+                textAnchor="end"
+                fill="#047857"
+                fontSize={13}
+                fontWeight={700}
+                fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+              >
+                ✓ Correct
+              </text>
+            )}
+            {isRevealed && isSelected && !isCorrect && (
+              <text
+                x={1170}
+                y={oy + 27}
+                textAnchor="end"
+                fill="#BE123C"
+                fontSize={13}
+                fontWeight={700}
+                fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+              >
+                ✗ Try again
+              </text>
+            )}
+          </g>
+        );
+      })}
+      <rect
+        x={734}
+        y={490}
+        width={452}
+        height={72}
+        rx={12}
+        fill={isRevealed ? '#ECFDF5' : '#F8FAFC'}
+        stroke={isRevealed ? '#A7F3D0' : '#E2E8F0'}
+        strokeWidth={1.4}
+      />
+      <text
+        x={748}
+        y={516}
+        fill={isRevealed ? '#064E3B' : '#475569'}
+        fontSize={13.5}
+        fontWeight={500}
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+      >
+        {wrapSvgLines(
+          isRevealed
+            ? `Explanation: ${q.explanation}`
+            : 'Pause at the check gate to submit your answer or reveal the solution.',
+          54,
+        ).map((line, i) => (
+          <tspan key={i} x={748} dy={i === 0 ? 0 : 19}>
+            {line}
+          </tspan>
+        ))}
+      </text>
     </g>
   );
 }

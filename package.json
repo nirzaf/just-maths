@@ -8,7 +8,11 @@
   },
   "scripts": {
     "dev": "vite --host 0.0.0.0",
+    "prebuild": "bun run curriculum:generate && bun run curriculum:check",
     "build": "vite build",
+    "curriculum:generate": "bun run scripts/build-curriculum-index.ts",
+    "curriculum:check": "bun run scripts/validate-curriculum.ts",
+    "tts:prewarm": "bun run scripts/prewarm-tts.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
     "test:e2e": "playwright test",

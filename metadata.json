@@ -1,6 +1,6 @@
 {
-  "name": "Exploring Angles – Grade 5 Animated Lesson",
-  "description": "Interactive HyperFrames animated mathematics video lesson and protractor practice lab teaching Grade 5 students types of angles, measuring, drawing, and reflex angles.",
+  "name": "Studytomy Grade 5 Edexcel Maths",
+  "description": "Complete Grade 5 mathematics platform: 16 units, 48 HyperFrames SVG lessons, 147 deterministic practice generators, 21 assessments, and isolated WebM export.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_OPENAI_TTS"]
 }

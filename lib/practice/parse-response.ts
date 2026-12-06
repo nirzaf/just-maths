@@ -56,7 +56,6 @@ const UNIT_SUFFIXES: readonly (readonly [string, UnitCode])[] = [
 ];
 
 const INTEGER_TOKEN = '(?:0|[1-9]\\d*|[1-9]\\d{0,2}(?:,\\d{3})+)';
-const SIGNED_INTEGER_TOKEN = `-?${INTEGER_TOKEN}`;
 const MAX_SAFE = BigInt(Number.MAX_SAFE_INTEGER);
 const MIN_SAFE = BigInt(Number.MIN_SAFE_INTEGER);
 
@@ -322,11 +321,11 @@ function parsePairTokens(raw: string): [string, string][] | string {
     input = input.slice(1, -1).trim();
   }
   if (!input) return 'Enter at least one coordinate pair.';
-  const bracketed = [...input.matchAll(/[\[(]\s*([^\]()]+?)\s*[\])]/g)];
+  const bracketed = [...input.matchAll(/[[(]\s*([^\]()]+?)\s*[\])]/g)];
   if (bracketed.length > 0) {
     const reconstructed = bracketed.map((m) => m[0]).join(', ');
     const stripped = input
-      .replace(/[\[(]\s*[^\]()]+?\s*[\])]/g, '')
+      .replace(/[[(]\s*[^\]()]+?\s*[\])]/g, '')
       .replace(/[,;\s]/g, '');
     if (stripped.length > 0) {
       return 'Enter each pair as (first, second).';

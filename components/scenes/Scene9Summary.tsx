@@ -7,6 +7,7 @@ import {
   segmentProgress,
 } from '@/lib/angles-math';
 import { ANGLE_TYPES_CATALOG } from '@/lib/lesson-timeline';
+import { wrapSvgLines } from './svg-text';
 import {
   AngleRaySVG,
   VertexDotSVG,
@@ -56,7 +57,7 @@ export function Scene9Summary({ localTime }: SceneProps) {
         fill="#0F172A"
         fontSize={30}
         fontWeight={700}
-        fontFamily="var(--font-outfit), sans-serif"
+        fontFamily="'Outfit', system-ui, sans-serif"
       >
         Lesson Summary: Angle Types &amp; Protractor Rules
       </text>
@@ -136,7 +137,7 @@ export function Scene9Summary({ localTime }: SceneProps) {
                 fill="#0F172A"
                 fontSize={14.5}
                 fontWeight={700}
-                fontFamily="var(--font-outfit), sans-serif"
+                fontFamily="'Outfit', system-ui, sans-serif"
               >
                 {item.name}
               </text>
@@ -147,7 +148,7 @@ export function Scene9Summary({ localTime }: SceneProps) {
                 fill={item.color}
                 fontSize={12.5}
                 fontWeight={700}
-                fontFamily="var(--font-ibm-mono), monospace"
+                fontFamily="'IBM Plex Mono', ui-monospace, monospace"
               >
                 {item.sampleDeg === 0 ||
                 item.sampleDeg === 90 ||
@@ -184,7 +185,7 @@ export function Scene9Summary({ localTime }: SceneProps) {
           fill="#0F172A"
           fontSize={22}
           fontWeight={700}
-          fontFamily="var(--font-outfit), sans-serif"
+          fontFamily="'Outfit', system-ui, sans-serif"
         >
           The Three Golden Rules of Using a Protractor: Centre → Align → Read
           from zero
@@ -212,7 +213,7 @@ export function Scene9Summary({ localTime }: SceneProps) {
                 fill="#FFFFFF"
                 fontSize={16}
                 fontWeight={700}
-                fontFamily="var(--font-ibm-mono), monospace"
+                fontFamily="'IBM Plex Mono', ui-monospace, monospace"
               >
                 {rule.num}
               </text>
@@ -222,15 +223,24 @@ export function Scene9Summary({ localTime }: SceneProps) {
                 fill="#0F172A"
                 fontSize={23}
                 fontWeight={700}
-                fontFamily="var(--font-outfit), sans-serif"
+                fontFamily="'Outfit', system-ui, sans-serif"
               >
                 {rule.title}
               </text>
-              <foreignObject x={22} y={66} width={310} height={58}>
-                <div className="text-[14.5px] leading-snug text-slate-700 font-sans">
-                  {rule.detail}
-                </div>
-              </foreignObject>
+              <text
+                x={22}
+                y={84}
+                fill="#334155"
+                fontSize={14.5}
+                fontWeight={500}
+                fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+              >
+                {wrapSvgLines(rule.detail, 36).map((line, i) => (
+                  <tspan key={i} x={22} dy={i === 0 ? 0 : 20}>
+                    {line}
+                  </tspan>
+                ))}
+              </text>
             </g>
           );
         })}

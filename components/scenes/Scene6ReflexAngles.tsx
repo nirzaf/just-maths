@@ -8,6 +8,7 @@ import {
   segmentProgress,
 } from '@/lib/angles-math';
 import { ProtractorSVG } from '@/components/geometry/ProtractorSVG';
+import { wrapSvgLines } from './svg-text';
 import {
   AngleRaySVG,
   VertexDotSVG,
@@ -15,9 +16,14 @@ import {
 
 interface SceneProps {
   localTime: number; // 0 .. 30s
+  idPrefix?: string;
 }
 
-export function Scene6ReflexAngles({ localTime }: SceneProps) {
+export function Scene6ReflexAngles({
+  localTime,
+  idPrefix = 'l35',
+}: SceneProps) {
+  const clipId = `${idPrefix}-scene6-canvas-clip`;
   // 0..8s: Highlight the 250° reflex angle (note protractor maxes out at 180°)
   // 8..17s: Slide protractor in to measure smaller interior angle (110°)
   // 17..30s: Subtract 360° - 110° = 250° and highlight reflex angle result
@@ -52,7 +58,7 @@ export function Scene6ReflexAngles({ localTime }: SceneProps) {
   return (
     <g>
       <defs>
-        <clipPath id="scene6-canvas-clip">
+        <clipPath id={clipId}>
           <rect x={64} y={108} width={742} height={476} rx={18} />
         </clipPath>
       </defs>
@@ -69,14 +75,14 @@ export function Scene6ReflexAngles({ localTime }: SceneProps) {
         strokeWidth={1.8}
       />
 
-      <g clipPath="url(#scene6-canvas-clip)">
+      <g clipPath={`url(#${clipId})`}>
         <text
           x={92}
           y={145}
           fill="#64748B"
           fontSize={14}
           fontWeight={600}
-          fontFamily="var(--font-jakarta), sans-serif"
+          fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
         >
           Strategy: Measure the smaller angle, then subtract from 360°
         </text>
@@ -162,7 +168,7 @@ export function Scene6ReflexAngles({ localTime }: SceneProps) {
             fill="#0369A1"
             fontSize={19}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             110°
           </text>
@@ -188,7 +194,7 @@ export function Scene6ReflexAngles({ localTime }: SceneProps) {
           fill="#BE123C"
           fontSize={23}
           fontWeight={700}
-          fontFamily="var(--font-ibm-mono), monospace"
+          fontFamily="'IBM Plex Mono', ui-monospace, monospace"
         >
           {stepResult > 0.3 ? '250°' : '?° Reflex'}
         </text>
@@ -211,7 +217,7 @@ export function Scene6ReflexAngles({ localTime }: SceneProps) {
         fill="#64748B"
         fontSize={13.5}
         fontWeight={600}
-        fontFamily="var(--font-jakarta), sans-serif"
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
       >
         Reflex Angle Formula
       </text>
@@ -221,17 +227,28 @@ export function Scene6ReflexAngles({ localTime }: SceneProps) {
         fill="#0F172A"
         fontSize={26}
         fontWeight={700}
-        fontFamily="var(--font-outfit), sans-serif"
+        fontFamily="'Outfit', system-ui, sans-serif"
       >
         Beyond 180°
       </text>
 
-      <foreignObject x={858} y={200} width={330} height={80}>
-        <div className="text-[15.5px] leading-relaxed text-slate-600 font-sans">
-          A semicircular protractor only measures up to <strong>180°</strong>.
-          Use a full turn (<strong>360°</strong>) to find any reflex angle!
-        </div>
-      </foreignObject>
+      <text
+        x={858}
+        y={220}
+        fill="#475569"
+        fontSize={15.5}
+        fontWeight={500}
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+      >
+        {wrapSvgLines(
+          'A semicircular protractor only measures up to 180°. Use a full turn (360°) to find any reflex angle!',
+          38,
+        ).map((line, i) => (
+          <tspan key={i} x={858} dy={i === 0 ? 0 : 22}>
+            {line}
+          </tspan>
+        ))}
+      </text>
 
       {/* Step 1 box */}
       <g opacity={Math.max(0.35, stepEq1)}>
@@ -251,7 +268,7 @@ export function Scene6ReflexAngles({ localTime }: SceneProps) {
           fill="#0369A1"
           fontSize={13}
           fontWeight={700}
-          fontFamily="var(--font-outfit), sans-serif"
+          fontFamily="'Outfit', system-ui, sans-serif"
         >
           Step 1: Measure the smaller angle
         </text>
@@ -261,7 +278,7 @@ export function Scene6ReflexAngles({ localTime }: SceneProps) {
           fill="#0F172A"
           fontSize={17}
           fontWeight={700}
-          fontFamily="var(--font-ibm-mono), monospace"
+          fontFamily="'IBM Plex Mono', ui-monospace, monospace"
         >
           Smaller angle = 110°
         </text>
@@ -285,7 +302,7 @@ export function Scene6ReflexAngles({ localTime }: SceneProps) {
           fill="#92400E"
           fontSize={13}
           fontWeight={700}
-          fontFamily="var(--font-outfit), sans-serif"
+          fontFamily="'Outfit', system-ui, sans-serif"
         >
           Step 2: Subtract from a full turn (360°)
         </text>
@@ -295,7 +312,7 @@ export function Scene6ReflexAngles({ localTime }: SceneProps) {
           fill="#0F172A"
           fontSize={25}
           fontWeight={700}
-          fontFamily="var(--font-ibm-mono), monospace"
+          fontFamily="'IBM Plex Mono', ui-monospace, monospace"
         >
           360° − 110° = 250°
         </text>
@@ -320,7 +337,7 @@ export function Scene6ReflexAngles({ localTime }: SceneProps) {
           fill="#BE123C"
           fontSize={15}
           fontWeight={700}
-          fontFamily="var(--font-outfit), sans-serif"
+          fontFamily="'Outfit', system-ui, sans-serif"
         >
           Therefore, the reflex angle is
         </text>
@@ -331,7 +348,7 @@ export function Scene6ReflexAngles({ localTime }: SceneProps) {
           fill="#E11D48"
           fontSize={40}
           fontWeight={700}
-          fontFamily="var(--font-ibm-mono), monospace"
+          fontFamily="'IBM Plex Mono', ui-monospace, monospace"
         >
           250°
         </text>

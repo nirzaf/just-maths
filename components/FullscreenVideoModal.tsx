@@ -2,344 +2,361 @@
 
 import React, { useEffect, useRef } from 'react';
 import {
-  Play,
+  Maximize2,
+  Minimize2,
   Pause,
+  Play,
+  RotateCcw,
   SkipBack,
   SkipForward,
-  RotateCcw,
+  Subtitles,
   Volume2,
   VolumeX,
-  Subtitles,
-  Minimize2,
-  Loader2,
 } from 'lucide-react';
+import type {
+  LearnerPreferences,
+  LessonDefinition,
+} from '@/lib/curriculum/types';
+import type { LessonPlayerController } from '@/hooks/use-lesson-player';
 import {
-  formatTimecode,
-  getSceneAtTime,
-  QUIZ_QUESTIONS,
-  SCENES,
-  TOTAL_DURATION_SEC,
-} from '@/lib/lesson-timeline';
-import type { AudioStudioSettings } from '@/lib/audio-engine';
+  formatTimecodeMs,
+  getSceneAtBaseTime,
+  getSceneByNumber,
+} from '@/lib/player/timeline';
 import { HyperFramesStage } from '@/components/scenes/HyperFramesStage';
 
-const VOICE_SPEEDS = [0.85, 0.95, 1.0, 1.15];
+const SPEEDS: readonly LearnerPreferences['speed'][] = [0.85, 0.95, 1, 1.15];
 
-interface FullscreenVideoModalProps {
+export interface FullscreenVideoModalProps {
+  lesson: LessonDefinition;
+  controller: LessonPlayerController;
   open: boolean;
   onClose: () => void;
-  currentTime: number;
-  isPlaying: boolean;
-  ttsLoading: boolean;
-  audioSettings: AudioStudioSettings;
-  selectedQuizAnswers: Record<number, string>;
-  onSelectQuizAnswer: (questionId: number, option: string) => void;
-  onTogglePlay: () => void;
-  onSeek: (nextSec: number) => void;
-  onPrevScene: () => void;
-  onNextScene: () => void;
-  onToggleVoiceMute: () => void;
-  onToggleSubtitles: () => void;
-  onChangeSpeed: (speed: number) => void;
+  triggerRef?: React.RefObject<HTMLButtonElement | null>;
+  captionsEnabled: boolean;
+  narrationDisclosure?: boolean;
+  onToggleCaptions: () => void;
+  reducedMotion?: boolean;
+  selectedQuizAnswers?: Record<number, string>;
+  onSelectQuizAnswer?: (questionId: number, option: string) => void;
 }
 
-/**
- * Full-screen theater player that fills the entire viewport (and invokes the native
- * Browser Fullscreen API when permitted, gracefully remaining full-viewport inside iframes).
- */
 export function FullscreenVideoModal({
+  lesson,
+  controller,
   open,
   onClose,
-  currentTime,
-  isPlaying,
-  ttsLoading,
-  audioSettings,
+  triggerRef,
+  captionsEnabled,
+  narrationDisclosure = false,
+  onToggleCaptions,
+  reducedMotion = false,
   selectedQuizAnswers,
   onSelectQuizAnswer,
-  onTogglePlay,
-  onSeek,
-  onPrevScene,
-  onNextScene,
-  onToggleVoiceMute,
-  onToggleSubtitles,
-  onChangeSpeed,
 }: FullscreenVideoModalProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const onCloseRef = useRef(onClose);
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  }, [onClose]);
+  onCloseRef.current = onClose;
 
-  const activeScene = getSceneAtTime(currentTime);
+  const { state } = controller;
+  const activeScene = getSceneAtBaseTime(lesson, state.baseTimeMs);
+  const isPlaying = state.phase === 'playing';
+  const voiceMuted = state.requestedEngine === 'off';
 
-  // Lock page scroll and sync with native Browser Fullscreen API without re-running on frame ticks
   useEffect(() => {
     if (!open) return;
-
-    let enteredNativeFs = Boolean(document.fullscreenElement);
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    const appShell = document.getElementById('app-shell-root') as
+      (HTMLElement & { inert: boolean }) | null;
+    if (appShell) {
+      appShell.inert = true;
+    }
+
+    const prevFocus =
+      triggerRef?.current ?? (document.activeElement as HTMLElement | null);
+    closeBtnRef.current?.focus();
+
+    let enteredNative = Boolean(document.fullscreenElement);
+    const el = dialogRef.current;
+    if (
+      el &&
+      typeof el.requestFullscreen === 'function' &&
+      !document.fullscreenElement
+    ) {
+      el.requestFullscreen().catch(() => {
+        // Native fullscreen may be blocked in automated/headless contexts; dialog overlay handles layout.
+      });
+    }
+
     const onFullscreenChange = () => {
       if (document.fullscreenElement) {
-        enteredNativeFs = true;
-      } else if (enteredNativeFs) {
-        enteredNativeFs = false;
+        enteredNative = true;
+      } else if (enteredNative) {
+        enteredNative = false;
         onCloseRef.current();
       }
     };
 
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
     document.addEventListener('fullscreenchange', onFullscreenChange);
+    document.addEventListener('keydown', onKeyDown);
+
     return () => {
       document.body.style.overflow = prevOverflow;
+      if (appShell) {
+        appShell.inert = false;
+      }
       document.removeEventListener('fullscreenchange', onFullscreenChange);
+      document.removeEventListener('keydown', onKeyDown);
       if (document.fullscreenElement) {
         document.exitFullscreen().catch(() => {});
       }
+      if (prevFocus && typeof prevFocus.focus === 'function') {
+        prevFocus.focus();
+      }
     };
-  }, [open]);
+  }, [open, triggerRef]);
 
   if (!open) return null;
 
-  const handleExit = () => {
+  const handleClose = () => {
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(() => {});
     }
     onClose();
   };
 
+  const prevScene = () => {
+    const target = Math.max(1, activeScene.number - 1);
+    controller.seek(getSceneByNumber(lesson, target).startMs);
+  };
+
+  const nextScene = () => {
+    const target = Math.min(lesson.scenes.length, activeScene.number + 1);
+    controller.seek(getSceneByNumber(lesson, target).startMs);
+  };
+
   return (
     <div
-      ref={containerRef}
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-label="Full screen video player"
+      aria-label={`${lesson.id} full-screen lesson player`}
       data-testid="fullscreen-video-overlay"
-      className="fixed inset-0 z-50 bg-slate-950 text-white flex flex-col justify-between p-3 sm:p-5 select-none overflow-hidden"
+      className="fixed inset-0 z-50 bg-slate-950 text-white flex flex-col justify-between p-3 sm:p-5 overflow-hidden"
     >
-      {/* Top Cinema Header */}
-      <div className="flex items-center justify-between gap-4 shrink-0 px-1">
+      <div className="flex items-center justify-between gap-4 shrink-0">
         <div className="min-w-0 flex items-center gap-3">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-800 text-sky-300 text-xs font-mono">
+            {lesson.id}
+          </span>
           <span className="text-sm sm:text-base font-bold font-display truncate">
             Scene {activeScene.number}: {activeScene.title}
           </span>
-          <span aria-hidden="true" className="text-slate-600 hidden sm:inline">
-            ·
-          </span>
           <span className="text-xs font-mono tabular-nums text-slate-400 hidden sm:inline">
-            {formatTimecode(currentTime)} / {formatTimecode(TOTAL_DURATION_SEC)}
+            {formatTimecodeMs(state.baseTimeMs)} /{' '}
+            {formatTimecodeMs(lesson.instructionalMs)}
           </span>
-          {ttsLoading && (
-            <span className="inline-flex items-center gap-1.5 text-xs text-sky-300">
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              Preparing OpenAI voice
-            </span>
-          )}
         </div>
 
         <button
+          ref={closeBtnRef}
           type="button"
-          onClick={handleExit}
-          aria-label="Exit full screen"
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          onClick={handleClose}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold cursor-pointer"
+          aria-label="Exit fullscreen"
         >
           <Minimize2 className="w-4 h-4" />
-          Exit Full Screen
+          Exit Fullscreen
         </button>
       </div>
 
-      {/* Centered Maximum-Size 16:9 Stage (guaranteed no clipping at any aspect ratio) */}
       <div className="flex-1 min-h-0 flex items-center justify-center py-2">
-        <div className="w-full max-w-[min(96vw,calc((100vh-236px)*16/9))]">
+        <div className="w-full max-w-6xl max-h-full aspect-video">
           <HyperFramesStage
-            currentTime={currentTime}
-            subtitlesEnabled={audioSettings.subtitlesEnabled}
+            lesson={lesson}
+            baseTimeMs={state.baseTimeMs}
+            mode="interactive"
+            idPrefix={`fs-${lesson.id}`}
+            captionsEnabled={captionsEnabled}
+            narrationDisclosure={narrationDisclosure}
+            reducedMotion={reducedMotion}
             selectedQuizAnswers={selectedQuizAnswers}
             onSelectQuizAnswer={onSelectQuizAnswer}
           />
         </div>
       </div>
 
-      {/* Bottom Cinema Controls */}
-      <div className="shrink-0 max-w-6xl w-full mx-auto bg-slate-900/90 border border-slate-800 rounded-2xl p-3 sm:p-3.5 space-y-2.5">
-        {/* Scrubber + Scene Buttons */}
-        <div className="space-y-1.5">
+      <div className="shrink-0 max-w-6xl w-full mx-auto bg-slate-900/95 border border-slate-800 rounded-xl p-3 space-y-2">
+        {state.phase === 'awaiting-input' && (
+          <div className="flex items-center justify-between gap-3 rounded-lg bg-amber-950/70 border border-amber-700/60 px-3 py-2 text-xs text-amber-100">
+            <span>
+              Interactive pause gate reached. Exit fullscreen to complete the
+              check in the lesson panel.
+            </span>
+            <button
+              type="button"
+              onClick={handleClose}
+              className="px-2.5 py-1 rounded bg-amber-400 text-slate-950 font-semibold cursor-pointer shrink-0"
+            >
+              Return to Gate
+            </button>
+          </div>
+        )}
+
+        <div className="flex items-center gap-3">
+          <span className="text-xs font-mono text-slate-400 w-11">
+            {formatTimecodeMs(state.baseTimeMs)}
+          </span>
           <input
             type="range"
-            aria-label="Full screen video timeline scrubber"
+            aria-label="Fullscreen timeline scrub"
             min={0}
-            max={TOTAL_DURATION_SEC}
-            step={0.1}
-            value={currentTime}
-            onChange={(e) => onSeek(Number(e.target.value))}
-            className="w-full accent-sky-400 cursor-pointer h-2"
+            max={lesson.instructionalMs}
+            step={500}
+            value={state.baseTimeMs}
+            onChange={(e) => controller.seek(Number(e.target.value))}
+            className="flex-1 accent-sky-500 cursor-pointer"
           />
-          <div className="grid grid-cols-9 gap-1">
-            {SCENES.map((s) => {
-              const isActive = s.id === activeScene.id;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => onSeek(s.startSec)}
-                  title={`Scene ${s.number}: ${s.title}`}
-                  aria-label={`Full screen jump to Scene ${s.number}: ${s.title}`}
-                  className={`py-1 px-1 rounded-md text-[11px] font-mono font-semibold transition-colors cursor-pointer truncate ${
-                    isActive
-                      ? 'bg-sky-500 text-slate-950'
-                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                  }`}
-                >
-                  S{s.number}
-                </button>
-              );
-            })}
-          </div>
+          <span className="text-xs font-mono text-slate-400 w-11 text-right">
+            {formatTimecodeMs(lesson.instructionalMs)}
+          </span>
         </div>
 
-        {/* Transport Row */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={onTogglePlay}
-              aria-label={isPlaying ? 'Pause lesson' : 'Play lesson'}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={() =>
+                isPlaying ? controller.pause() : controller.play()
+              }
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold cursor-pointer"
+              aria-label={isPlaying ? 'Pause' : 'Play'}
             >
               {isPlaying ? (
-                <>
-                  <Pause className="w-4 h-4" />
-                  Pause
-                </>
+                <Pause className="w-4 h-4" />
               ) : (
-                <>
-                  <Play className="w-4 h-4" />
-                  Play
-                </>
+                <Play className="w-4 h-4" />
               )}
+              {isPlaying ? 'Pause' : 'Play'}
             </button>
-
             <button
               type="button"
-              onClick={onPrevScene}
-              aria-label="Full screen previous scene"
-              className="p-2 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-100 cursor-pointer"
+              onClick={() => controller.seek(0)}
+              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer"
+              aria-label="Restart lesson"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={prevScene}
+              disabled={activeScene.number <= 1}
+              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 cursor-pointer"
+              aria-label="Previous scene"
             >
               <SkipBack className="w-4 h-4" />
             </button>
             <button
               type="button"
-              onClick={onNextScene}
-              aria-label="Full screen next scene"
-              className="p-2 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-100 cursor-pointer"
+              onClick={nextScene}
+              disabled={activeScene.number >= lesson.scenes.length}
+              className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 cursor-pointer"
+              aria-label="Next scene"
             >
               <SkipForward className="w-4 h-4" />
             </button>
-            <button
-              type="button"
-              onClick={() => onSeek(activeScene.startSec)}
-              aria-label="Full screen replay scene"
-              className="p-2 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-100 cursor-pointer"
-            >
-              <RotateCcw className="w-4 h-4" />
-            </button>
-
-            <span className="ml-2 text-xs sm:text-sm font-mono tabular-nums text-slate-200 font-semibold">
-              {formatTimecode(currentTime)}{' '}
-              <span className="text-slate-500">
-                / {formatTimecode(TOTAL_DURATION_SEC)}
-              </span>
-            </span>
           </div>
 
           <div className="flex items-center gap-2">
+            <div className="inline-flex items-center rounded-lg bg-slate-800 p-0.5">
+              {SPEEDS.map((sp) => (
+                <button
+                  key={sp}
+                  type="button"
+                  onClick={() => controller.setSpeed(sp)}
+                  className={`px-2 py-1 text-xs font-mono rounded cursor-pointer ${
+                    state.speed === sp
+                      ? 'bg-sky-500 text-slate-950 font-bold'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {sp}x
+                </button>
+              ))}
+            </div>
+
             <button
               type="button"
-              onClick={onToggleVoiceMute}
-              aria-label={
-                audioSettings.voiceEngine === 'off'
-                  ? 'Unmute voice narration'
-                  : 'Mute voice narration'
+              onClick={() =>
+                controller.setAudio(voiceMuted ? 'browser' : 'off', state.voice)
               }
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                audioSettings.voiceEngine === 'off'
-                  ? 'bg-slate-800 border-slate-700 text-slate-400'
-                  : 'bg-sky-500/20 border-sky-400/40 text-sky-200'
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
+                voiceMuted
+                  ? 'bg-slate-800 text-slate-400'
+                  : 'bg-slate-800 text-sky-300'
               }`}
+              aria-label={voiceMuted ? 'Unmute voice' : 'Mute voice'}
             >
-              {audioSettings.voiceEngine === 'off' ? (
+              {voiceMuted ? (
                 <VolumeX className="w-4 h-4" />
               ) : (
                 <Volume2 className="w-4 h-4" />
               )}
-              {audioSettings.voiceEngine === 'openai'
-                ? `OpenAI · ${audioSettings.openaiVoice}`
-                : audioSettings.voiceEngine === 'browser'
-                  ? 'Browser Voice'
-                  : 'Voice Off'}
+              {voiceMuted ? 'Muted' : 'Voice'}
             </button>
 
             <button
               type="button"
-              onClick={onToggleSubtitles}
-              aria-label="Toggle full screen captions"
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                audioSettings.subtitlesEnabled
-                  ? 'bg-white border-white text-slate-950'
-                  : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
+              onClick={onToggleCaptions}
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
+                captionsEnabled
+                  ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
+                  : 'bg-slate-800 text-slate-400'
               }`}
+              aria-label="Toggle captions"
             >
               <Subtitles className="w-4 h-4" />
               Captions
             </button>
 
-            <select
-              aria-label="Full screen narration speed"
-              value={audioSettings.voiceSpeed}
-              onChange={(e) => onChangeSpeed(Number(e.target.value))}
-              className="rounded-xl border border-slate-700 bg-slate-800 px-2.5 py-2 text-xs font-mono font-semibold text-slate-100 cursor-pointer"
+            <button
+              type="button"
+              onClick={handleClose}
+              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer"
+              aria-label="Close fullscreen modal"
             >
-              {VOICE_SPEEDS.map((sp) => (
-                <option key={sp} value={sp}>
-                  {sp.toFixed(2).replace(/\.00$/, '.0')}×
-                </option>
-              ))}
-            </select>
+              <Maximize2 className="w-3.5 h-3.5" />
+              Done
+            </button>
           </div>
         </div>
-
-        {/* Scene 8 Quiz Jumper inside Full Screen */}
-        {activeScene.id === 'scene-8' && (
-          <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-slate-400">
-              Jump to Knowledge Check Question:
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {QUIZ_QUESTIONS.map((q) => {
-                const isCurr =
-                  currentTime >= q.startSec && currentTime < q.endSec;
-                const answered = Boolean(selectedQuizAnswers[q.id]);
-                return (
-                  <button
-                    key={q.id}
-                    type="button"
-                    onClick={() => onSeek(q.startSec + 0.2)}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
-                      isCurr
-                        ? 'bg-sky-500 text-slate-950 border-sky-400'
-                        : answered
-                          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                          : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
-                    }`}
-                  >
-                    Q{q.id}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

@@ -1,0 +1,238 @@
+import type {
+  AttemptRecord,
+  Difficulty,
+  GradeResult,
+  LearningMode,
+  LessonDefinition,
+  PracticeSession,
+  QuestionItem,
+} from '../curriculum/types';
+import { grade } from './grade';
+import { parseResponse } from './parse-response';
+import { generateQuestion } from './registry';
+
+const DEMAND_CYCLE = [
+  'fluency',
+  'application',
+  'reasoning',
+  'fluency',
+] as const;
+
+export function difficultyForMode(
+  mode: Exclude<LearningMode, 'assessment'>,
+): Difficulty {
+  if (mode === 'guided') return 'foundation';
+  if (mode === 'mastery') return 'challenge';
+  return 'standard';
+}
+
+/**
+ * Creates a deterministic 12-question PracticeSession round-robin over the lesson's objective IDs.
+ */
+export function createPracticeSession(
+  lesson: LessonDefinition,
+  seed: number,
+  mode: Exclude<LearningMode, 'assessment'>,
+  options: { sessionId?: string; nowIso?: string } = {},
+): PracticeSession {
+  const objectives = lesson.objectives;
+  if (objectives.length === 0) {
+    throw new RangeError(`Lesson ${lesson.id} has no objectives.`);
+  }
+  const questions: QuestionItem[] = [];
+  const totalQuestions = 12;
+  const difficulty = difficultyForMode(mode);
+
+  for (let i = 0; i < totalQuestions; i += 1) {
+    const obj = objectives[i % objectives.length];
+    const cycle = Math.floor(i / objectives.length);
+    const demand =
+      difficulty === 'challenge'
+        ? 'reasoning'
+        : DEMAND_CYCLE[cycle % DEMAND_CYCLE.length];
+    const q = generateQuestion(obj.generatorId, {
+      seed,
+      index: i + 1,
+      contentVersion: lesson.contentVersion,
+      mode,
+      difficulty,
+      demand,
+    });
+    questions.push(q);
+  }
+
+  return {
+    id: options.sessionId ?? crypto.randomUUID(),
+    lessonId: lesson.id,
+    seed,
+    mode,
+    state: 'answering',
+    questions,
+    currentIndex: 0,
+    drafts: {},
+    responses: {},
+    attemptIds: [],
+    submittedQuestionIds: [],
+    hintsUsed: {},
+    revealedQuestionIds: [],
+    startedAt: options.nowIso ?? new Date().toISOString(),
+    completedAt: null,
+  };
+}
+
+export function updatePracticeDraft(
+  session: PracticeSession,
+  questionId: string,
+  rawResponse: string,
+): PracticeSession {
+  if (session.state === 'completed') return session;
+  return {
+    ...session,
+    drafts: {
+      ...session.drafts,
+      [questionId]: rawResponse,
+    },
+  };
+}
+
+export function requestPracticeHint(
+  session: PracticeSession,
+  questionId: string,
+): PracticeSession {
+  if (session.state === 'completed') return session;
+  const prev = session.hintsUsed[questionId] ?? 0;
+  const nextCount = Math.min(2, prev + 1);
+  return {
+    ...session,
+    hintsUsed: {
+      ...session.hintsUsed,
+      [questionId]: nextCount,
+    },
+  };
+}
+
+export function revealPracticeSolution(
+  session: PracticeSession,
+  questionId: string,
+): PracticeSession {
+  if (session.state === 'completed') return session;
+  const revealedQuestionIds = session.revealedQuestionIds.includes(questionId)
+    ? session.revealedQuestionIds
+    : [...session.revealedQuestionIds, questionId];
+  return {
+    ...session,
+    state: 'feedback',
+    revealedQuestionIds,
+  };
+}
+
+export interface SubmitPracticeResult {
+  session: PracticeSession;
+  attempt: AttemptRecord | null;
+  result: GradeResult;
+}
+
+export function submitPracticeAnswer(
+  session: PracticeSession,
+  rawResponse: string,
+  options: { attemptId?: string; nowIso?: string } = {},
+): SubmitPracticeResult {
+  const question = session.questions[session.currentIndex];
+  if (!question || session.state === 'completed') {
+    return {
+      session,
+      attempt: null,
+      result: {
+        outcome: 'invalid',
+        earnedMarks: 0,
+        maxMarks: 1,
+        normalized: null,
+        feedback: 'Session is already complete.',
+      },
+    };
+  }
+
+  const parsed = parseResponse(rawResponse, question);
+  const result = grade(question, parsed);
+
+  if (result.outcome === 'invalid') {
+    return {
+      session: updatePracticeDraft(session, question.id, rawResponse),
+      attempt: null,
+      result,
+    };
+  }
+
+  const alreadySubmitted = session.submittedQuestionIds.includes(question.id);
+  const isRetry = alreadySubmitted && session.state === 'feedback';
+
+  // Idempotent guard if called twice while already transitioning or for identical state
+  if (alreadySubmitted && session.state === 'answering') {
+    return {
+      session: { ...session, state: 'feedback' },
+      attempt: null,
+      result,
+    };
+  }
+
+  const attemptId = options.attemptId ?? crypto.randomUUID();
+  const hintsCount =
+    session.mode === 'guided'
+      ? Math.max(1, session.hintsUsed[question.id] ?? 0)
+      : (session.hintsUsed[question.id] ?? 0);
+  const solutionViewed = session.revealedQuestionIds.includes(question.id);
+
+  const attempt: AttemptRecord = {
+    id: attemptId,
+    sessionId: session.id,
+    recordedAt: options.nowIso ?? new Date().toISOString(),
+    question,
+    response: result.normalized,
+    rawResponse,
+    outcome: result.outcome,
+    earnedMarks: result.earnedMarks,
+    hintsUsed: hintsCount,
+    solutionViewed,
+    firstSubmission: !isRetry && !alreadySubmitted,
+  };
+
+  const nextSubmitted = alreadySubmitted
+    ? session.submittedQuestionIds
+    : [...session.submittedQuestionIds, question.id];
+
+  const nextSession: PracticeSession = {
+    ...session,
+    state: 'feedback',
+    drafts: {
+      ...session.drafts,
+      [question.id]: rawResponse,
+    },
+    responses: result.normalized
+      ? { ...session.responses, [question.id]: result.normalized }
+      : session.responses,
+    attemptIds: [...session.attemptIds, attempt.id],
+    submittedQuestionIds: nextSubmitted,
+  };
+
+  return { session: nextSession, attempt, result };
+}
+
+export function advancePracticeSession(
+  session: PracticeSession,
+  nowIso?: string,
+): PracticeSession {
+  if (session.state !== 'feedback') return session;
+  const nextIndex = session.currentIndex + 1;
+  if (nextIndex >= session.questions.length) {
+    return {
+      ...session,
+      state: 'completed',
+      completedAt: nowIso ?? new Date().toISOString(),
+    };
+  }
+  return {
+    ...session,
+    state: 'answering',
+    currentIndex: nextIndex,
+  };
+}

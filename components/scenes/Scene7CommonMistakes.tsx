@@ -1,6 +1,7 @@
 import React from 'react';
 import { describeAngleArc, describeAngleSector } from '@/lib/angles-math';
 import { ProtractorSVG } from '@/components/geometry/ProtractorSVG';
+import { wrapSvgLines } from './svg-text';
 import {
   AngleRaySVG,
   VertexDotSVG,
@@ -88,7 +89,7 @@ function StatusBadge({
         fill={isWrong ? '#B91C1C' : '#047857'}
         fontSize={16}
         fontWeight={700}
-        fontFamily="var(--font-outfit), sans-serif"
+        fontFamily="'Outfit', system-ui, sans-serif"
       >
         {isWrong ? '✗ Incorrect' : '✓ Correct'}
       </text>
@@ -114,7 +115,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
         fill="#0F172A"
         fontSize={27}
         fontWeight={700}
-        fontFamily="var(--font-outfit), sans-serif"
+        fontFamily="'Outfit', system-ui, sans-serif"
       >
         {item.title}
       </text>
@@ -125,7 +126,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
         fill="#64748B"
         fontSize={15}
         fontWeight={600}
-        fontFamily="var(--font-jakarta), sans-serif"
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
       >
         Check {idx + 1} of 6 · Spot the error on the left and apply the fix on
         the right
@@ -191,7 +192,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#DC2626"
             fontSize={15}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             ✗ Centre missed vertex!
           </text>
@@ -228,7 +229,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#047857"
             fontSize={15}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             ✓ Centre locked on vertex
           </text>
@@ -270,7 +271,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#DC2626"
             fontSize={15}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             ✗ Baseline tilted off the arm
           </text>
@@ -307,7 +308,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#047857"
             fontSize={15}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             ✓ Baseline flush with 0° arm
           </text>
@@ -353,7 +354,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#DC2626"
             fontSize={16}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             ✗ Read 120° (wrong scale!)
           </text>
@@ -394,7 +395,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#047857"
             fontSize={16}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             ✓ Read 60° (inner scale from 0°)
           </text>
@@ -444,7 +445,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#B91C1C"
             fontSize={11}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             180
           </text>
@@ -455,7 +456,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#DC2626"
             fontSize={15}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             ✗ Started at 180° → got 130°
           </text>
@@ -500,7 +501,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#047857"
             fontSize={12}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             0°
           </text>
@@ -511,7 +512,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#047857"
             fontSize={15}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             ✓ Started at 0° → 50°
           </text>
@@ -551,7 +552,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#DC2626"
             fontSize={32}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             &lt; ?
           </text>
@@ -584,7 +585,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#DC2626"
             fontSize={15}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             ✗ Longer lines do NOT make a larger angle
           </text>
@@ -617,7 +618,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#047857"
             fontSize={18}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             50°
           </text>
@@ -629,7 +630,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#059669"
             fontSize={34}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             =
           </text>
@@ -661,7 +662,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#047857"
             fontSize={18}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             50°
           </text>
@@ -672,7 +673,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#047857"
             fontSize={15}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             ✓ Same rotation = exact same 50° angle
           </text>
@@ -717,7 +718,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#DC2626"
             fontSize={18}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             ✗ &ldquo;130° is an acute angle&rdquo;
           </text>
@@ -738,7 +739,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#059669"
             fontSize={14}
             fontWeight={700}
-            fontFamily="var(--font-ibm-mono), monospace"
+            fontFamily="'IBM Plex Mono', ui-monospace, monospace"
           >
             90° guide
           </text>
@@ -776,7 +777,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             fill="#047857"
             fontSize={18}
             fontWeight={700}
-            fontFamily="var(--font-outfit), sans-serif"
+            fontFamily="'Outfit', system-ui, sans-serif"
           >
             ✓ Wider than 90° → 130° is Obtuse!
           </text>
@@ -784,16 +785,34 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
       )}
 
       {/* Bottom comparison notes inside cards */}
-      <foreignObject x={92} y={518} width={506} height={54}>
-        <div className="text-[14.5px] font-medium text-rose-800 font-sans leading-snug">
-          {item.wrongNote}
-        </div>
-      </foreignObject>
-      <foreignObject x={682} y={518} width={506} height={54}>
-        <div className="text-[14.5px] font-medium text-emerald-800 font-sans leading-snug">
-          {item.rightNote}
-        </div>
-      </foreignObject>
+      <text
+        x={92}
+        y={534}
+        fill="#9F1239"
+        fontSize={14.5}
+        fontWeight={600}
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+      >
+        {wrapSvgLines(item.wrongNote, 56).map((line, i) => (
+          <tspan key={i} x={92} dy={i === 0 ? 0 : 20}>
+            {line}
+          </tspan>
+        ))}
+      </text>
+      <text
+        x={682}
+        y={534}
+        fill="#065F46"
+        fontSize={14.5}
+        fontWeight={600}
+        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+      >
+        {wrapSvgLines(item.rightNote, 56).map((line, i) => (
+          <tspan key={i} x={682} dy={i === 0 ? 0 : 20}>
+            {line}
+          </tspan>
+        ))}
+      </text>
     </g>
   );
 }
