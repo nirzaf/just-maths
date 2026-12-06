@@ -1,6 +1,5 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { LessonStudio } from '@/components/LessonStudio';
-import { SCENES } from '@/lib/lesson-timeline';
+import { createFileRoute, redirect } from '@tanstack/react-router';
+import { ExploreLibrary } from '@/components/ExploreLibrary';
 
 export const Route = createFileRoute('/')({
   validateSearch: (search) => ({
@@ -10,24 +9,15 @@ export const Route = createFileRoute('/')({
       ? { autostart: search.autostart }
       : {}),
   }),
-  component: HomePage,
+  beforeLoad: ({ search }) => {
+    if (search.scene || search.view || search.autostart) {
+      throw redirect({
+        to: '/lessons/$slug',
+        params: { slug: 'angles' },
+        search,
+        replace: true,
+      });
+    }
+  },
+  component: ExploreLibrary,
 });
-
-function HomePage() {
-  const params = Route.useSearch();
-  const sceneNum = Number(params.scene);
-  const initialTime =
-    sceneNum >= 1 && sceneNum <= SCENES.length
-      ? SCENES[sceneNum - 1].startSec + 0.5
-      : 0;
-  const initialView = params.view === 'lab' ? 'lab' : 'video';
-  const initialAutoStart = params.autostart === '1';
-
-  return (
-    <LessonStudio
-      initialTime={initialTime}
-      initialView={initialView}
-      initialAutoStart={initialAutoStart}
-    />
-  );
-}
