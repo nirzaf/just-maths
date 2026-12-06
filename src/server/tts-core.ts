@@ -896,6 +896,11 @@ function precisionInstructionForCue(text: string): string | null {
       'Read the closing words “Think carefully” after the question fully and distinctly; do not omit either word.',
     );
   }
+  if (/\bimperial equivalences\b/i.test(text)) {
+    instructions.push(
+      'Clearly pronounce “equivalences” with its final “-ences” syllables; do not say “equivalents”.',
+    );
+  }
   if (
     /\bstandard\b[^.]*\b[IVXLCDM](?:\s*,\s*[IVXLCDM]){2,}[^.]*\btiles?\b/i.test(
       text,
