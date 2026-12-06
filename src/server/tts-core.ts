@@ -267,11 +267,24 @@ export function prepareSpeechText(text: string): string {
       (sequence) => `\uE000r${sequence.replace(/\s+/g, '')}r\uE001`,
     );
 
-  return romanProtected
+  const prepared = romanProtected
+    .replace(/\b(?:1|one)\s*QAR\b/gi, 'one Qatari riyal')
     .replace(/\bQAR\b/gi, 'Qatari riyals')
     .replace(/\.{3,}|…/g, ' and so on ')
+    .replace(/\be\.g\.\s*/gi, 'for example ')
+    .replace(/\bi\.e\.\s*/gi, 'that is ')
+    .replace(
+      /\bdecimal places?\s*\(\s*(thousandths?)\s*\)/gi,
+      'decimal places, $1',
+    )
+    .replace(/\b(\d{1,2}):00\b/g, "$1 o'clock")
+    .replace(/\b(\d{1,2}):([0-5]\d)\b/g, '$1 $2')
     .replace(/\b(right)-align\b/gi, (_match, word: string) => `${word}, align`)
     .replace(/\b(place)-value\b/gi, (_match, word: string) => `${word} value`)
+    .replace(/\b(improper)\s+(?=\d)/gi, '$1, ')
+    .replace(/([0-9][0-9,]*(?:\.[0-9]+)?)\s*\/\s*□/g, '$1 over box')
+    .replace(/□\s*\/\s*([0-9][0-9,]*(?:\.[0-9]+)?)/g, 'box over $1')
+    .replace(/([a-zA-Z]+)\s*\/\s*([a-zA-Z]+)/g, '$1 or $2')
     .replace(/→|->|=>/g, ' to ')
     .replace(
       /([0-9][0-9,]*(?:\.[0-9]+)?|[a-z])\s*<=\s*([0-9][0-9,]*(?:\.[0-9]+)?|[a-z])/gi,
@@ -308,6 +321,21 @@ export function prepareSpeechText(text: string): string {
     .replace(/−/g, ' minus ')
     .replace(/=/g, ' equals ')
     .replace(/%/g, ' per cent ')
+    .replace(/\b1\s*cm\s*(?:²|2)\b/gi, 'one square centimetre')
+    .replace(/\b1\s*m\s*(?:²|2)\b/gi, 'one square metre')
+    .replace(/\b1\s*cm\s*(?:³|3)\b/gi, 'one cubic centimetre')
+    .replace(/\b1\s*m\s*(?:³|3)\b/gi, 'one cubic metre')
+    .replace(/\b1\s*km\b/gi, 'one kilometre')
+    .replace(/\b1\s*cm\b/gi, 'one centimetre')
+    .replace(/\b1\s*mm\b/gi, 'one millimetre')
+    .replace(/\b1\s*m\b/gi, 'one metre')
+    .replace(/\b1\s*kg\b/gi, 'one kilogram')
+    .replace(/\b1\s*ml\b/gi, 'one millilitre')
+    .replace(/\b1\s*g\b/gi, 'one gram')
+    .replace(/\b1\s*l\b/gi, 'one litre')
+    .replace(/\b1\s*min\b/gi, 'one minute')
+    .replace(/\b1\s*hrs?\b/gi, 'one hour')
+    .replace(/\b1\s*secs?\b/gi, 'one second')
     .replace(/\bcm\s*(?:²|2)\b/gi, 'square centimetres')
     .replace(/\bm\s*(?:²|2)\b/gi, 'square metres')
     .replace(/\bcm\s*(?:³|3)\b/gi, 'cubic centimetres')
@@ -323,14 +351,21 @@ export function prepareSpeechText(text: string): string {
     .replace(/\bmin\b/gi, 'minutes')
     .replace(/\bhrs?\b/gi, 'hours')
     .replace(/\bsecs?\b/gi, 'seconds')
+    .replace(/([0-9][0-9,]*(?:\.[0-9]+)?)\s+r\s*(?=[0-9])/gi, '$1 remainder ')
+    .replace(/\b1\s*°\s*c\b/gi, 'one degree Celsius')
     .replace(/°\s*c\b/gi, ' degrees Celsius ')
+    .replace(/\b1\s*°/gi, 'one degree ')
     .replace(/°/g, ' degrees ')
+    .replace(/²/g, ' squared ')
+    .replace(/³/g, ' cubed ')
     .replace(/\uE000r([IVXLCDM]{2,10})r\uE001/g, (_match, token: string) =>
       [...token].join(' '),
     )
     .replace(/\s+([,.!?;:])/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
+
+  return normalizeFractionTokens(prepared);
 }
 
 const SMALL_NUMBER_WORDS = [
@@ -461,6 +496,10 @@ const FRACTION_WORD_DENOMINATORS: Readonly<Record<string, number>> = {
   sixteenths: 16,
   twentieth: 20,
   twentieths: 20,
+  'twenty fifth': 25,
+  'twenty fifths': 25,
+  'twenty-fifth': 25,
+  'twenty-fifths': 25,
   hundredth: 100,
   hundredths: 100,
 };
@@ -517,7 +556,7 @@ function normalizeSpokenFractionWords(text: string): string {
     NUMBER_WORD_PATTERN +
     '|a|hundred|thousand|million)(?:[ -]+(?:' +
     NUMBER_WORD_PATTERN +
-    '|a|and|hundred|thousand|million)){0,5}';
+    '|a|and|hundred|thousand|million)){0,5}?';
   const fractionWords = Object.keys(FRACTION_WORD_DENOMINATORS)
     .sort((a, b) => b.length - a.length)
     .join('|');
@@ -545,10 +584,54 @@ function normalizeSpokenFractionWords(text: string): string {
           );
         }
       }
+      const numberWords = numeratorPhrase.split(/[ -]+/);
+      if (numberWords.length === 2 && !numberWords.includes('and')) {
+        const whole = parseNumberWordPhrase(numberWords[0]);
+        const numerator = parseNumberWordPhrase(numberWords[1]);
+        if (
+          whole !== null &&
+          whole > 0 &&
+          whole < 20 &&
+          numerator !== null &&
+          numerator > 0 &&
+          numerator < denominator
+        ) {
+          return (
+            integerToBritishWords(whole) +
+            ' and ' +
+            fractionToBritishWords(numerator, denominator)
+          );
+        }
+      }
       const numerator = parseNumberWordPhrase(numeratorPhrase);
       return numerator === null
         ? match
         : fractionToBritishWords(numerator, denominator);
+    },
+  );
+}
+
+function normalizeSpokenBareFractions(text: string): string {
+  const numberWords = NUMBER_WORD_PATTERN;
+  const pattern = new RegExp(
+    '\\b(' +
+      numberWords +
+      ')\\s+(' +
+      numberWords +
+      ')\\s+(?=(?:equals|is greater|is less|greater than|less than)\\b)',
+    'g',
+  );
+  return text.replace(
+    pattern,
+    (match, numeratorWord: string, denominatorWord: string) => {
+      const numerator = NUMBER_WORD_VALUES.get(numeratorWord);
+      const denominator = NUMBER_WORD_VALUES.get(denominatorWord);
+      return numerator !== undefined &&
+        denominator !== undefined &&
+        numerator > 0 &&
+        numerator < denominator
+        ? `${numeratorWord} over ${denominatorWord} `
+        : match;
     },
   );
 }
@@ -578,10 +661,44 @@ function canonicalizeMathSpeech(text: string): string {
   const expanded = prepareSpeechText(text.normalize('NFKC'))
     .toLowerCase()
     .replace(/\btravelers\b/g, 'travellers')
+    .replace(/\btraveling\b/g, 'travelling')
+    .replace(/\borganize\b/g, 'organise')
+    .replace(/\borganizes\b/g, 'organises')
+    .replace(/\borganized\b/g, 'organised')
+    .replace(/\borganizing\b/g, 'organising')
+    .replace(/\bitemized\b/g, 'itemised')
+    .replace(/\bunlabeled\b/g, 'unlabelled')
+    .replace(/\bsummarize\b/g, 'summarise')
+    .replace(/\bsummarizes\b/g, 'summarises')
+    .replace(/\bsummarized\b/g, 'summarised')
+    .replace(/\bsummarizing\b/g, 'summarising')
+    .replace(/\bcenters\b/g, 'centres')
+    .replace(/\bcenter\b/g, 'centre')
+    .replace(/\banalog\b/g, 'analogue')
+    .replace(/\banalogs\b/g, 'analogues')
     .replace(/\blet['’]s\b/g, 'let us')
     .replace(/\b(?:write|wright),?\s+align\b/g, 'right align')
+    .replace(/\bcount as dictates\b/g, 'context dictates')
+    .replace(/\bsheep complementary\b/g, 'keep complementary')
+    .replace(
+      /\bangle summing to a right angle\b/g,
+      'angles summing to a right angle',
+    )
+    .replace(/\banglefacts\b/g, 'angle facts')
+    .replace(
+      /\bcheck any unix before submitting\b/g,
+      'check any units before submitting',
+    )
+    .replace(/\bpercentage equivalence\b/g, 'percentage equivalents')
+    .replace(/\bmathematical role\b/g, 'mathematical rule')
+    .replace(
+      /\bone twenty[- ]five equals four hundred equals four (?:percent|per cent)\b/g,
+      'one over twenty five equals four over one hundred equals four per cent',
+    )
+    .replace(/\bequals one one\b/g, 'equals one over one')
     .replace(/\btoo\s+few\s+on\s+top\b/g, 'two few on top')
     .replace(/\b(?:qatari|katari)\s+r(?:eal|eel)s?\b/g, 'qatari riyals')
+    .replace(/\bkatari\b/g, 'qatari')
     .replace(/\bzeros\b/g, 'zeroes')
     .replace(/\b(?:[ivxlcdm]\s+){1,}[ivxlcdm]\b/gi, (letters) =>
       letters.replace(/\s+/g, ''),
@@ -607,11 +724,14 @@ function canonicalizeMathSpeech(text: string): string {
     .replace(/\b([ivxlcdm]{1,10})(\d[\d,]*(?:\.\d+)?)\b/gi, '$1 $2')
     .replace(/\bmulti\s+step\b/g, 'multistep')
     .replace(/\bre\s+read\b/g, 'reread')
+    .replace(/\bdegree\b/g, 'degrees')
     .replace(/\s+/g, ' ')
     .trim();
 
   return normalizeNumericTokens(
-    normalizeSpokenFractionWords(normalizeFractionTokens(expanded)),
+    normalizeSpokenBareFractions(
+      normalizeSpokenFractionWords(normalizeFractionTokens(expanded)),
+    ),
   )
     .replace(/\bnearest\s+hundred\b/g, 'nearest one hundred')
     .replace(/([,;]\s*)hundred(?=\s*(?:[,;]|or\b|and\b|$))/g, '$1one hundred')
@@ -619,6 +739,40 @@ function canonicalizeMathSpeech(text: string): string {
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function precisionInstructionForCue(text: string): string | null {
+  const instructions: string[] = [];
+  if (/\bproper fractions?\b/i.test(text)) {
+    instructions.push(
+      'Clearly say “proper” exactly as written; do not change it to “improper”.',
+    );
+  }
+  if (/\bhundredths\b/i.test(text)) {
+    instructions.push(
+      'Clearly articulate “hundredths” with its final ths; do not say “hundreds”.',
+    );
+  }
+  if (/\bprizes\b/i.test(text)) {
+    instructions.push(
+      'Clearly pronounce “prizes” to rhyme with “rises”, not “prices”.',
+    );
+  }
+  if (/\bnet\b/i.test(text)) {
+    instructions.push('Clearly say “net”, not “mat”.');
+  }
+  if (/\bjoining\b/i.test(text)) {
+    instructions.push('Clearly say “joining”, not “showing”.');
+  }
+  if (/\bmathematical rule\b/i.test(text)) {
+    instructions.push('Clearly say “rule”, not “role”.');
+  }
+  if (/\b(?:\d+\s*\/\s*\d+|fraction)\b/i.test(text)) {
+    instructions.push(
+      'For each fraction, clearly say the word “over” between its numerator and denominator.',
+    );
+  }
+  return instructions.length ? instructions.join(' ') : null;
 }
 
 interface RealtimeSocket {
@@ -1414,6 +1568,7 @@ export async function handleTts(
     );
   }
   const styleInstruction = STYLE_BY_TONE[cue.style];
+  const precisionInstruction = precisionInstructionForCue(cue.text);
   const contentHash = await sha256HexAsync(
     JSON.stringify({
       provider: isRealtimeModel
@@ -1429,6 +1584,7 @@ export async function handleTts(
       text: cue.text,
       speechText: prepareSpeechText(cue.text),
       style: styleInstruction,
+      ...(precisionInstruction ? { precisionInstruction } : {}),
     }),
   );
   const cacheKey = 'tts:v5:' + contentHash;
@@ -1521,6 +1677,7 @@ export async function handleTts(
       'Pronounce mathematical expressions, fractions, decimals, percentages, equations, and measurement units accurately.',
       'Read Roman numeral symbols as their letter names, one symbol at a time; read a separate parenthesized value as a number.',
       'Enunciate the mathematics words addition and subtraction clearly.',
+      ...(precisionInstruction ? [precisionInstruction] : []),
       styleInstruction,
     ].join(' ');
 

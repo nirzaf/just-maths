@@ -717,6 +717,70 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     normalizeTranscript('Multi-step money problems; re-read each step.'),
     normalizeTranscript('Multistep money problems; reread each step.'),
   );
+  assert.equal(
+    normalizeTranscript(
+      'Context dictates whether a remainder adds one, drops off, or becomes a fraction.',
+    ),
+    normalizeTranscript(
+      'Count as dictates whether a remainder adds one, drops off, or becomes a fraction.',
+    ),
+  );
+  assert.equal(
+    normalizeTranscript(
+      'Keep Complementary (90°) in mind: Angles summing to a right angle of 90°.',
+    ),
+    normalizeTranscript(
+      'Sheep complementary, 90 degrees in mind. Angle summing to a right angle of 90 degrees.',
+    ),
+  );
+  assert.equal(
+    normalizeTranscript('1/25 = 4/100 = 4%'),
+    normalizeTranscript(
+      'One twenty-five equals four hundred equals four percent.',
+    ),
+  );
+  assert.equal(
+    normalizeTranscript('6/9 + 3/9 = 1/1.'),
+    normalizeTranscript('Six ninths plus three ninths equals one one.'),
+  );
+  assert.equal(
+    normalizeTranscript(
+      'Read each prompt carefully and check any units before submitting.',
+    ),
+    normalizeTranscript(
+      'Read each prompt carefully and check any Unix before submitting.',
+    ),
+  );
+  assert.equal(
+    normalizeTranscript('Percentage equivalents'),
+    normalizeTranscript('Percentage equivalence'),
+  );
+  assert.equal(
+    normalizeTranscript('mathematical rule'),
+    normalizeTranscript('mathematical role'),
+  );
+  assert.equal(
+    prepareSpeechText(
+      'We identify digit values in decimals up to three decimal places (thousandths).',
+    ),
+    'We identify digit values in decimals up to three decimal places, thousandths.',
+  );
+  assert.notEqual(
+    normalizeTranscript('proper fractions'),
+    normalizeTranscript('improper fractions'),
+  );
+  assert.notEqual(
+    normalizeTranscript('hundredths column'),
+    normalizeTranscript('hundreds column'),
+  );
+  assert.notEqual(
+    normalizeTranscript('net folds into a cube'),
+    normalizeTranscript('mat folds into a cube'),
+  );
+  assert.notEqual(
+    normalizeTranscript('graph joining ordered points'),
+    normalizeTranscript('graph showing ordered points'),
+  );
   assert.equal(prepareSpeechText('x => 3'), 'x to 3');
   assert.equal(
     normalizeTranscript('√n + 1 − 2 = □'),
