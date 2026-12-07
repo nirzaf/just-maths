@@ -1,16 +1,32 @@
 import React from 'react';
+import { rationalToNumber } from '../../lib/math/rational';
 import type { ManipulativeProps } from './types';
 
 export function HundredGrid({
   spec,
+  response,
   idPrefix,
   viewport,
   disabled,
   onChange,
   onSpecChange,
 }: ManipulativeProps<'hundred-grid'>) {
+  const responseCount =
+    spec.mode !== 'explore' && response?.kind === 'rational'
+      ? Math.round(
+          rationalToNumber(response.value) *
+            (response.unit === 'percent' ? 1 : 100),
+        )
+      : null;
+  const shaded =
+    responseCount === null
+      ? spec.shaded
+      : Array.from(
+          { length: Math.max(0, Math.min(100, responseCount)) },
+          (_, index) => index,
+        );
   const seen = new Set<number>();
-  for (const idx of spec.shaded) {
+  for (const idx of shaded) {
     if (!Number.isInteger(idx) || idx < 0 || idx > 99 || seen.has(idx)) {
       throw new RangeError(
         `HundredGrid shaded contains invalid or duplicate index ${idx}`,
@@ -28,13 +44,13 @@ export function HundredGrid({
     if (disabled) return;
     const next = seen.has(idx)
       ? spec.shaded.filter((v) => v !== idx)
-      : [...spec.shaded, idx].sort((a, b) => a - b);
+      : [...shaded, idx].sort((a, b) => a - b);
     if (spec.mode === 'explore') {
       onSpecChange({ ...spec, shaded: next });
     } else {
       onChange({
         kind: 'rational',
-        value: { n: next.length, d: 100 },
+        value: { n: next.length, d: 1 },
         unit: 'percent',
       });
     }

@@ -14,6 +14,8 @@ import { registerGenerators } from './registry';
 import {
   advancePracticeSession,
   createPracticeSession,
+  markPracticeModelExplored,
+  setPracticeExplorationMode,
   requestPracticeHint,
   revealPracticeSolution,
   submitPracticeAnswer,
@@ -167,4 +169,21 @@ test('createPracticeSession generates 12 round-robin items (4/atom ordinary, 2/a
   // Retry after feedback records firstSubmission: false
   const retry = submitPracticeAnswer(sub.session, '4');
   assert.equal(retry.attempt?.firstSubmission, false);
+
+  const exploredQuestion = s01.questions[0];
+  const exploredSession = markPracticeModelExplored(s01, exploredQuestion.id);
+  assert.ok(exploredSession.exploredQuestionIds?.includes(exploredQuestion.id));
+  assert.equal(exploredSession.questions[0], exploredQuestion);
+  const blockedAttempt = submitPracticeAnswer(exploredSession, '3');
+  assert.equal(blockedAttempt.result.outcome, 'invalid');
+  assert.equal(blockedAttempt.attempt, null);
+  assert.equal(blockedAttempt.session, exploredSession);
+  const answerModeSession = setPracticeExplorationMode(
+    exploredSession,
+    exploredQuestion.id,
+    false,
+  );
+  const exploredAttempt = submitPracticeAnswer(answerModeSession, '3');
+  assert.equal(exploredAttempt.attempt?.outcome, 'correct');
+  assert.equal(exploredAttempt.attempt?.exploredModel, true);
 });

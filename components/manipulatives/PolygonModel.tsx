@@ -8,21 +8,35 @@ export function PolygonModel({
   viewport,
   disabled,
   onSpecChange,
+  reducedMotion,
+  renderMode,
 }: ManipulativeProps<'polygon'>) {
   const pts = validateSimplePolygon(spec.vertices);
   const minX = Math.min(...pts.map((p) => p.x));
   const maxX = Math.max(...pts.map((p) => p.x));
   const minY = Math.min(...pts.map((p) => p.y));
   const maxY = Math.max(...pts.map((p) => p.y));
+  const spanX = Math.max(1, maxX - minX);
+  const spanY = Math.max(1, maxY - minY);
+  const stableFrame = spec.viewBounds ?? {
+    minX: minX - spanX * 0.5,
+    maxX: maxX + spanX * 0.5,
+    minY: minY - spanY * 0.5,
+    maxY: maxY + spanY * 0.5,
+  };
   const scale = Math.min(
-    (viewport.width - 240) / Math.max(1, maxX - minX),
-    (viewport.height - 160) / Math.max(1, maxY - minY),
+    (viewport.width - 240) / Math.max(1, stableFrame.maxX - stableFrame.minX),
+    (viewport.height - 160) / Math.max(1, stableFrame.maxY - stableFrame.minY),
   );
-  const ox = viewport.x + (viewport.width - (maxX - minX) * scale) / 2;
-  const oy = viewport.y + (viewport.height - (maxY - minY) * scale) / 2;
+  const ox =
+    viewport.x +
+    (viewport.width - (stableFrame.maxX - stableFrame.minX) * scale) / 2;
+  const oy =
+    viewport.y +
+    (viewport.height - (stableFrame.maxY - stableFrame.minY) * scale) / 2;
 
-  const mapX = (x: number) => ox + (x - minX) * scale;
-  const mapY = (y: number) => oy + (maxY - y) * scale;
+  const mapX = (x: number) => ox + (x - stableFrame.minX) * scale;
+  const mapY = (y: number) => oy + (stableFrame.maxY - y) * scale;
 
   const mapped = pts.map((p) => ({ x: mapX(p.x), y: mapY(p.y) }));
   const updateVertex = (index: number, x: number, y: number) => {
@@ -30,8 +44,14 @@ export function PolygonModel({
     const candidate = spec.vertices.map((point, pointIndex) =>
       pointIndex === index
         ? {
-            x: Math.max(minX, Math.min(maxX, Number(x.toFixed(1)))),
-            y: Math.max(minY, Math.min(maxY, Number(y.toFixed(1)))),
+            x: Math.max(
+              stableFrame.minX,
+              Math.min(stableFrame.maxX, Number(x.toFixed(1))),
+            ),
+            y: Math.max(
+              stableFrame.minY,
+              Math.min(stableFrame.maxY, Number(y.toFixed(1))),
+            ),
           }
         : point,
     );
@@ -56,8 +76,8 @@ export function PolygonModel({
     const local = pointer.matrixTransform(ctm.inverse());
     updateVertex(
       index,
-      minX + (local.x - ox) / scale,
-      maxY - (local.y - oy) / scale,
+      stableFrame.minX + (local.x - ox) / scale,
+      stableFrame.maxY - (local.y - oy) / scale,
     );
   };
 
@@ -82,6 +102,11 @@ export function PolygonModel({
         stroke="#0F172A"
         strokeWidth={3.5}
         strokeLinejoin="round"
+        style={
+          spec.mode === 'explore' && renderMode === 'live' && !reducedMotion
+            ? { transition: 'points 360ms ease-in-out' }
+            : undefined
+        }
       />
       {mapped.map((p, i) => {
         const next = mapped[(i + 1) % mapped.length];
@@ -120,7 +145,14 @@ export function PolygonModel({
               aria-label={`Move vertex ${spec.labels[i] ?? i + 1}`}
               style={
                 spec.mode === 'explore'
-                  ? { cursor: 'grab', touchAction: 'none' }
+                  ? {
+                      cursor: 'grab',
+                      touchAction: 'none',
+                      transition:
+                        renderMode === 'live' && !reducedMotion
+                          ? 'cx 360ms ease-in-out, cy 360ms ease-in-out'
+                          : undefined,
+                    }
                   : undefined
               }
               onKeyDown={(event) => {

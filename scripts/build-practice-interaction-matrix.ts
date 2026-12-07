@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { format } from 'prettier';
 import { getLesson } from '../lib/curriculum/registry';
@@ -40,12 +40,38 @@ const INTERACTIONS: Readonly<Record<string, string>> = {
   chart: 'Edit a chart point or add a data point.',
 };
 
+interface BrowserObjectiveResult {
+  status: 'passed' | 'failed' | 'not-run';
+  completedAt: string | null;
+}
+
+interface BrowserRunManifest {
+  runId: string;
+  startedAt: string;
+  completedAt: string | null;
+  objectives: Record<string, BrowserObjectiveResult>;
+}
+
+async function loadBrowserRun(): Promise<BrowserRunManifest | null> {
+  try {
+    return JSON.parse(
+      await readFile(
+        join(process.cwd(), 'test-results/practice-objective-results.json'),
+        'utf8',
+      ),
+    ) as BrowserRunManifest;
+  } catch {
+    return null;
+  }
+}
+
 function escapeCell(value: string): string {
   return value.replaceAll('|', '\\|').replaceAll('\n', ' ').trim();
 }
 
 async function main() {
   await ensureAllGenerators();
+  const browserRun = await loadBrowserRun();
   const rows: string[] = [];
   const objectiveIds = new Set<string>();
 
@@ -75,8 +101,16 @@ async function main() {
         );
       }
       objectiveIds.add(objective.id);
+      const browserStatus =
+        browserRun?.objectives[objective.id]?.status ?? 'not-run';
+      const browserLabel =
+        browserStatus === 'passed'
+          ? 'Playwright: passed'
+          : browserStatus === 'failed'
+            ? 'Playwright: failed'
+            : 'Playwright: not run';
       rows.push(
-        `| ${objective.id} | ${escapeCell(lesson.id)} | ${escapeCell(objective.text)} | ${model.kind} | ${interaction} | Browser E2E: pass |`,
+        `| ${objective.id} | ${escapeCell(lesson.id)} | ${escapeCell(objective.text)} | ${model.kind} | ${interaction} | ${browserLabel} |`,
       );
     }
   }
@@ -88,9 +122,13 @@ async function main() {
   const document = [
     '# Practice Lab interaction coverage',
     '',
-    'This generated matrix maps all 147 Year 5 learning objectives to the SVG model used in guided practice and its topic-specific learner action. Objectives that do not author a stimulus use a deterministic model derived from the question stem; final answers remain hidden while exploring.',
+    'This generated matrix maps all 147 Year 5 learning objectives to the SVG model used in guided practice and its topic-specific learner action. Objectives that do not author a stimulus use a deterministic model derived from the question stem. Explore mode shows recalculated model results and disables grading.',
     '',
-    'The Playwright suite `tests/e2e/manipulatives.pw.ts` visits every objective, changes its model through learner-facing controls, and checks the SVG updates. Topic-level browser cases exercise drag, rotation, keyboard access, regrouping, undo, reset, valid boundaries, and touch. `lib/practice/stimulus.test.ts` checks every objective for a guided model with no answer reveal.',
+    browserRun
+      ? `Browser run: ${browserRun.completedAt ? 'completed' : 'incomplete'} · started ${browserRun.startedAt} · run ${browserRun.runId}. Results come from test-results/practice-objective-results.json; missing objective results are reported as not run.`
+      : 'Browser run: not run. Results come from `test-results/practice-objective-results.json`; the matrix never marks objectives passed without a Playwright result.',
+    '',
+    'The Playwright suite visits every objective, verifies model edits and Explore grading locks, and checks that Answer mode restores the authored model. Topic-level cases exercise pointer, keyboard, touch, direct response synchronisation, regrouping, undo, reset, and valid boundaries. `lib/practice/stimulus.test.ts` checks every objective for a guided model with no answer reveal.',
     '',
     '| Objective | Lesson | Learning objective | Model | Verified interaction | Browser coverage |',
     '| --- | --- | --- | --- | --- | --- |',

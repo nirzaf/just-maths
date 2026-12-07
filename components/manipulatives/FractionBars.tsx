@@ -9,19 +9,37 @@ import type { ManipulativeProps } from './types';
 
 export function FractionBars({
   spec,
+  response,
   idPrefix,
   viewport,
   disabled,
   onChange,
   onSpecChange,
+  reducedMotion,
+  renderMode,
 }: ManipulativeProps<'fraction-bars'>) {
   if (!Number.isFinite(spec.wholeWidth) || spec.wholeWidth <= 0) {
     throw new RangeError('FractionBars wholeWidth must be positive');
   }
   const padX = 48;
+  const displayBars =
+    spec.mode !== 'explore' &&
+    response?.kind === 'rational' &&
+    spec.bars.length === 1
+      ? spec.bars.map((bar) => ({ ...bar, value: response.value }))
+      : spec.mode !== 'explore' &&
+          response?.kind === 'list' &&
+          response.values.length === spec.bars.length
+        ? spec.bars.map((bar, index) => ({
+            ...bar,
+            value: response.values[index],
+          }))
+        : spec.bars;
   const maxVal = Math.max(
     1,
-    ...spec.bars.map((b) => Math.ceil(Math.max(1, rationalToNumber(b.value)))),
+    ...displayBars.map((b) =>
+      Math.ceil(Math.max(1, rationalToNumber(b.value))),
+    ),
   );
   const availableW = viewport.width - padX * 2 - 110;
   const wholePx = Math.min(spec.wholeWidth, availableW / maxVal);
@@ -29,7 +47,7 @@ export function FractionBars({
   const startY = viewport.y + 84;
   const barH = Math.min(
     54,
-    (viewport.height - 140) / Math.max(1, spec.bars.length) - 18,
+    (viewport.height - 140) / Math.max(1, displayBars.length) - 18,
   );
 
   return (
@@ -46,7 +64,22 @@ export function FractionBars({
       >
         {spec.label}
       </text>
-      {spec.bars.map((bar, bi) => {
+      {spec.mode !== 'explore' &&
+        spec.bars.length > 1 &&
+        response?.kind === 'rational' && (
+          <text
+            x={viewport.x + 24}
+            y={viewport.y + 60}
+            fill="#0369A1"
+            fontSize={16}
+            fontWeight={800}
+            fontFamily="'IBM Plex Mono', monospace"
+            aria-live="polite"
+          >
+            Submitted answer: {formatRationalDisplay(response.value)}
+          </text>
+        )}
+      {displayBars.map((bar, bi) => {
         if (!Number.isInteger(bar.partitions) || bar.partitions <= 0) {
           throw new RangeError(
             'FractionBar partitions must be a positive integer',
@@ -74,6 +107,7 @@ export function FractionBars({
               const chooseFraction = () => {
                 if (disabled) return;
                 const value = rational(si + 1, bar.partitions);
+                const candidate = { n: si + 1, d: bar.partitions };
                 if (spec.mode === 'explore') {
                   onSpecChange({
                     ...spec,
@@ -81,8 +115,15 @@ export function FractionBars({
                       current.id === bar.id ? { ...current, value } : current,
                     ),
                   });
-                } else if (spec.bars.length === 1) {
-                  onChange({ kind: 'rational', value, unit: 'none' });
+                } else {
+                  const values = displayBars.map((current) =>
+                    current.id === bar.id ? candidate : current.value,
+                  );
+                  onChange(
+                    values.length === 1
+                      ? { kind: 'rational', value: candidate, unit: 'none' }
+                      : { kind: 'list', values, ordered: true },
+                  );
                 }
               };
               return (
@@ -95,18 +136,9 @@ export function FractionBars({
                     fill="#FFFFFF"
                     stroke="#94A3B8"
                     strokeWidth={1.2}
-                    role={
-                      spec.mode === 'explore' || spec.bars.length === 1
-                        ? 'button'
-                        : undefined
-                    }
+                    role={'button'}
                     aria-label={`${bar.id} section ${si + 1} of ${totalSegments}`}
-                    tabIndex={
-                      !disabled &&
-                      (spec.mode === 'explore' || spec.bars.length === 1)
-                        ? 0
-                        : undefined
-                    }
+                    tabIndex={!disabled ? 0 : undefined}
                     onClick={chooseFraction}
                     onKeyDown={(event) => {
                       if (event.key === 'Enter' || event.key === ' ') {
@@ -128,6 +160,13 @@ export function FractionBars({
                       fill={bi % 2 === 0 ? '#0284C7' : '#059669'}
                       opacity={0.78}
                       pointerEvents="none"
+                      style={
+                        spec.mode === 'explore' &&
+                        renderMode === 'live' &&
+                        !reducedMotion
+                          ? { transition: 'x 280ms ease, width 280ms ease' }
+                          : undefined
+                      }
                     />
                   )}
                   {isWholeBoundary && segEndPx > 0 && (

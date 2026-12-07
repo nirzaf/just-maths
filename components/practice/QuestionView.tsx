@@ -13,9 +13,161 @@ import {
   ManipulativeSvg,
 } from '@/components/manipulatives/registry';
 import { createStimulusForProblem } from '@/lib/practice/stimulus';
+import { parseResponse } from '@/lib/practice/parse-response';
+import { manipulativeAnswerToDraft } from '@/lib/practice/manipulative-response';
+import {
+  add,
+  divide,
+  formatRationalDisplay,
+  multiply,
+  rational,
+  rationalToNumber,
+  subtract,
+} from '@/lib/math/rational';
+import { classifyAngle } from '@/lib/math/angles';
+import { formatTime24h } from '@/lib/math/measurement';
 
 function formatRational(r: Rational): string {
-  return r.d === 1 ? String(r.n) : `${r.n}/${r.d}`;
+  return formatRationalDisplay(r);
+}
+
+function summarizeExploration(spec: InteractiveManipulativeSpec): string {
+  const measure = (value: Rational) => `${formatRational(value)}`;
+  switch (spec.kind) {
+    case 'place-value':
+      return `Represented value: ${measure(spec.value)}.`;
+    case 'number-line': {
+      const values = spec.points.map((point) => rationalToNumber(point.value));
+      const jump =
+        values.length > 1
+          ? `; jump ${Number((values[1] - values[0]).toFixed(3))}`
+          : '';
+      return `Number line points: ${spec.points.map((point) => `${point.label || point.id} = ${measure(point.value)}`).join(', ') || 'none placed'}${jump}.`;
+    }
+    case 'base-ten':
+      return `Total value remains ${spec.value.toLocaleString('en-GB')} after ${spec.regroupedPowers.length} exchange${spec.regroupedPowers.length === 1 ? '' : 's'}.`;
+    case 'column': {
+      if (spec.operands.length < 2)
+        return 'Add at least two numbers to calculate a result.';
+      const result =
+        spec.op === 'add'
+          ? spec.operands.reduce((sum, value) => add(sum, value), rational(0))
+          : spec.op === 'subtract'
+            ? subtract(spec.operands[0], spec.operands[1])
+            : spec.op === 'multiply'
+              ? multiply(spec.operands[0], spec.operands[1])
+              : spec.operands[1].n === 0
+                ? null
+                : divide(spec.operands[0], spec.operands[1]);
+      return result
+        ? `Calculated result: ${measure(result)}.`
+        : 'Division by zero has no defined result.';
+    }
+    case 'arrays':
+      return `${spec.rows} × ${spec.columns} = ${spec.rows * spec.columns}; with ${spec.remainder} leftover, total ${spec.rows * spec.columns + spec.remainder}.`;
+    case 'factor-grid':
+      return `Grid shows 1 to ${spec.max}; selected numbers: ${spec.selected.join(', ') || 'none'}.`;
+    case 'fraction-bars':
+      return `Shaded amounts: ${spec.bars.map((bar) => `${bar.id} ${measure(bar.value)}`).join('; ')}.`;
+    case 'hundred-grid':
+      return `${spec.shaded.length} of 100 squares are shaded: ${spec.shaded.length}%.`;
+    case 'measurement':
+      return `Scale reading ${measure(spec.value)} ${spec.unit}; measured length ${measure(subtract(spec.value, spec.start))} ${spec.unit}.`;
+    case 'money': {
+      const total = spec.pricesMinor.reduce(
+        (sum, price, index) => sum + price * (spec.quantities[index] ?? 0),
+        0,
+      );
+      return `Items: ${spec.pricesMinor.map((price, index) => `QAR ${(price / 100).toFixed(2)} × ${spec.quantities[index] ?? 0}`).join(', ')}; total QAR ${(total / 100).toFixed(2)}; change QAR ${((spec.tenderMinor - total) / 100).toFixed(2)}.`;
+    }
+    case 'clock':
+      return `Clock time: ${formatTime24h(spec.totalMinutes)} (${spec.totalMinutes} minutes after midnight).`;
+    case 'timetable': {
+      const serviceId = spec.highlightedServiceId ?? spec.data.services[0]?.id;
+      const service = spec.data.services.find((item) => item.id === serviceId);
+      const times =
+        service?.minutes
+          .map((minute, index) =>
+            minute === null ? null : { minute, stop: spec.data.stops[index] },
+          )
+          .filter(
+            (item): item is { minute: number; stop: string } => item !== null,
+          ) ?? [];
+      return service && times.length > 1
+        ? `Service ${service.id}: ${times[0].stop} ${formatTime24h(times[0].minute)} to ${times.at(-1)!.stop} ${formatTime24h(times.at(-1)!.minute)}; ${times.at(-1)!.minute - times[0].minute} minutes.`
+        : `Service ${service?.id ?? 'not selected'} has ${times.length} scheduled stop${times.length === 1 ? '' : 's'}.`;
+    }
+    case 'rectilinear': {
+      let twiceArea = 0;
+      let perimeter = 0;
+      spec.vertices.forEach((point, index) => {
+        const next = spec.vertices[(index + 1) % spec.vertices.length];
+        twiceArea += point.x * next.y - next.x * point.y;
+        perimeter += Math.hypot(next.x - point.x, next.y - point.y);
+      });
+      return `Perimeter ${Number(perimeter.toFixed(2))} ${spec.unit}; area ${Number((Math.abs(twiceArea) / 2).toFixed(2))} ${spec.unit === 'm' ? 'm²' : 'cm²'}.`;
+    }
+    case 'solid':
+      return `${spec.dimensions.width} × ${spec.dimensions.depth} × ${spec.dimensions.height} = ${spec.dimensions.width * spec.dimensions.depth * spec.dimensions.height} unit cubes.`;
+    case 'polygon': {
+      const perimeter = spec.vertices.reduce((sum, point, index) => {
+        const next = spec.vertices[(index + 1) % spec.vertices.length];
+        return sum + Math.hypot(next.x - point.x, next.y - point.y);
+      }, 0);
+      return `${spec.vertices.length}-sided polygon; perimeter ${Number(perimeter.toFixed(2))} units.`;
+    }
+    case 'protractor':
+      return `Baseline ${spec.baseDeg}°; sweep ${spec.sweepDeg}° is a ${classifyAngle(spec.sweepDeg).name.toLowerCase()}.`;
+    case 'coordinates':
+      return `Points: ${spec.points.map((point) => `${point.id} (${point.point.x}, ${point.point.y})`).join('; ') || 'none plotted'}.`;
+    case 'chart': {
+      const series = spec.series.map(
+        (item) =>
+          `${item.label}: ${item.points.map((point) => `(${point.x}, ${point.y})`).join(' ')}`,
+      );
+      return `Plotted values: ${series.join('; ') || 'no points yet'}.`;
+    }
+    case 'table': {
+      const completeRows = spec.data.cells.map((row) =>
+        row.every((cell) => cell !== null),
+      );
+      const completeCount = spec.data.cells
+        .flat()
+        .filter((cell) => cell !== null).length;
+      const total = spec.data.cells
+        .flat()
+        .reduce<Rational>(
+          (sum, cell) => (cell !== null ? add(sum, cell) : sum),
+          rational(0),
+        );
+      return `Table: ${completeCount} values present; ${completeRows.filter(Boolean).length} complete rows; known total ${measure(total)}.`;
+    }
+    case 'sequence':
+      return `Sequence: ${spec.terms.map((term) => (term === null ? '□' : term)).join(', ')}.`;
+    case 'roman':
+      return `Roman numeral: ${spec.text || 'empty'}.`;
+  }
+}
+
+function withPolygonViewBounds(
+  spec: InteractiveManipulativeSpec,
+): InteractiveManipulativeSpec {
+  if (spec.kind !== 'polygon' || spec.viewBounds) return spec;
+  const minX = Math.min(...spec.vertices.map((point) => point.x));
+  const maxX = Math.max(...spec.vertices.map((point) => point.x));
+  const minY = Math.min(...spec.vertices.map((point) => point.y));
+  const maxY = Math.max(...spec.vertices.map((point) => point.y));
+  const spanX = Math.max(1, maxX - minX);
+  const spanY = Math.max(1, maxY - minY);
+  return {
+    ...spec,
+    viewBounds: {
+      minX: minX - spanX * 0.5,
+      maxX: maxX + spanX * 0.5,
+      minY: minY - spanY * 0.5,
+      maxY: maxY + spanY * 0.5,
+    },
+  };
 }
 
 export function serializeAnswerValue(val: AnswerValue): string {
@@ -50,8 +202,8 @@ export function serializeAnswerValue(val: AnswerValue): string {
 export interface QuestionViewProps {
   question: QuestionItem;
   rawDraft: string;
-  response: AnswerValue | null;
   onChangeDraft: (nextRaw: string) => void;
+  onExplorationChange?: (exploring: boolean) => void;
   disabled: boolean;
   idPrefix: string;
   reducedMotion?: boolean;
@@ -61,35 +213,40 @@ export interface QuestionViewProps {
 export function QuestionView({
   question,
   rawDraft,
-  response,
   onChangeDraft,
+  onExplorationChange,
   disabled,
   idPrefix,
   reducedMotion = false,
   onSubmitEnter,
 }: QuestionViewProps) {
-  const initialSpec =
+  const initialSpec = withPolygonViewBounds(
     question.stimulus ??
-    createStimulusForProblem(question.model, `prac-${question.id}-model`);
+      createStimulusForProblem(question.model, `prac-${question.id}-model`),
+  );
   const [localSpec, setLocalSpec] =
     useState<InteractiveManipulativeSpec | null>(initialSpec);
   const [exploring, setExploring] = useState(false);
   const [undoDrafts, setUndoDrafts] = useState<string[]>([]);
   const [undoSpecs, setUndoSpecs] = useState<InteractiveManipulativeSpec[]>([]);
   const latestDraft = useRef(rawDraft);
+  const rawDraftRef = useRef(rawDraft);
   const latestSpec = useRef<InteractiveManipulativeSpec | null>(initialSpec);
+  rawDraftRef.current = rawDraft;
 
   useEffect(() => {
-    const next =
+    const next = withPolygonViewBounds(
       question.stimulus ??
-      createStimulusForProblem(question.model, `prac-${question.id}-model`);
+        createStimulusForProblem(question.model, `prac-${question.id}-model`),
+    );
     setLocalSpec(next);
     latestSpec.current = next;
     setExploring(false);
+    onExplorationChange?.(false);
     setUndoDrafts([]);
     setUndoSpecs([]);
-    latestDraft.current = '';
-  }, [question.id, question.model, question.stimulus]);
+    latestDraft.current = rawDraftRef.current;
+  }, [question.id, question.model, question.stimulus, onExplorationChange]);
 
   useEffect(() => {
     if (latestDraft.current !== rawDraft) {
@@ -99,28 +256,92 @@ export function QuestionView({
   }, [rawDraft]);
 
   const handleManipulativeChange = (val: AnswerValue) => {
-    onChangeDraft(serializeAnswerValue(val));
+    onChangeDraft(manipulativeAnswerToDraft(question, val));
   };
+
+  const parsedDraft = rawDraft.trim()
+    ? parseResponse(rawDraft, question)
+    : null;
+  const response = parsedDraft?.error === null ? parsedDraft.value : null;
+  const manipulativeResponse = (() => {
+    if (
+      response?.kind === 'choice' &&
+      question.model.solver === 'prime' &&
+      response.ids.length === 1
+    ) {
+      return {
+        kind: 'list' as const,
+        values: [rational(question.model.args.value)],
+        ordered: true,
+      };
+    }
+    if (
+      response?.kind === 'tuple' &&
+      question.model.solver === 'coordinates' &&
+      question.model.args.query === 'read' &&
+      response.values.length === 2 &&
+      response.values[0].kind === 'rational' &&
+      response.values[1].kind === 'rational'
+    ) {
+      return {
+        kind: 'points' as const,
+        values: [
+          {
+            x: response.values[0].value.n / response.values[0].value.d,
+            y: response.values[1].value.n / response.values[1].value.d,
+          },
+        ],
+        ordered: true,
+      };
+    }
+    if (
+      response?.kind !== 'choice' ||
+      question.model.solver !== 'angle' ||
+      response.ids.length !== 1
+    ) {
+      return response;
+    }
+    const selected = question.choices.find(
+      (choice) => choice.id === response.ids[0],
+    )?.mathematicalValue;
+    if (selected?.kind !== 'text') return response;
+    const degrees: Readonly<Record<string, number>> = {
+      zero: 0,
+      acute: 45,
+      right: 90,
+      obtuse: 135,
+      straight: 180,
+      reflex: 225,
+      'full-turn': 360,
+    };
+    const degreesForChoice = degrees[selected.value.toLowerCase()];
+    return degreesForChoice === undefined
+      ? response
+      : { kind: 'angle' as const, degrees: degreesForChoice };
+  })();
 
   const handleSpecChange = (next: InteractiveManipulativeSpec) => {
     const previous = latestSpec.current;
     if (exploring && previous && previous !== next) {
       setUndoSpecs((current) => [...current, previous].slice(-12));
     }
-    latestSpec.current = next;
-    setLocalSpec(next);
+    const prepared = withPolygonViewBounds(next);
+    latestSpec.current = prepared;
+    setLocalSpec(prepared);
   };
 
   const setExplorationMode = (next: boolean) => {
     setExploring(next);
+    onExplorationChange?.(next);
     setUndoSpecs([]);
     setLocalSpec((current) => {
       if (!current) return current;
-      const original =
+      const original = withPolygonViewBounds(
         question.stimulus ??
-        createStimulusForProblem(question.model, `prac-${question.id}-model`);
+          createStimulusForProblem(question.model, `prac-${question.id}-model`),
+      );
       const updated: InteractiveManipulativeSpec = next
-        ? { ...current, mode: 'explore', showAnswer: false }
+        ? { ...current, mode: 'explore', showAnswer: true }
         : { ...original, mode: 'guided', showAnswer: false };
       latestSpec.current = updated;
       return updated;
@@ -128,9 +349,10 @@ export function QuestionView({
   };
 
   const resetActivity = () => {
-    const original =
+    const original = withPolygonViewBounds(
       question.stimulus ??
-      createStimulusForProblem(question.model, `prac-${question.id}-model`);
+        createStimulusForProblem(question.model, `prac-${question.id}-model`),
+    );
     const updated: InteractiveManipulativeSpec = {
       ...original,
       mode: exploring ? 'explore' : 'guided',
@@ -258,8 +480,12 @@ export function QuestionView({
     }
 
     if (
-      question.expected.kind === 'points' &&
-      question.expected.values.length === 1
+      (question.expected.kind === 'points' &&
+        question.expected.values.length === 1) ||
+      (question.expected.kind === 'tuple' &&
+        question.expected.values.length === 2 &&
+        question.model.solver === 'coordinates' &&
+        question.model.args.query === 'read')
     ) {
       const match = rawDraft.match(
         /^\s*\(?\s*([^,\s)]*)\s*,\s*([^,\s)]*)\s*\)?\s*$/,
@@ -267,7 +493,11 @@ export function QuestionView({
       const xVal = match ? match[1] : '';
       const yVal = match ? match[2] : '';
       const updateXY = (nx: string, ny: string) => {
-        onChangeDraft(`(${nx}, ${ny})`);
+        onChangeDraft(
+          question.expected.kind === 'points'
+            ? `(${nx}, ${ny})`
+            : `${nx}, ${ny}`,
+        );
       };
       return (
         <div className="flex flex-wrap items-center gap-3">
@@ -509,7 +739,7 @@ export function QuestionView({
           >
             <ManipulativeSvg
               spec={localSpec}
-              response={response}
+              response={manipulativeResponse}
               onChange={handleManipulativeChange}
               onSpecChange={handleSpecChange}
               disabled={disabled}
@@ -518,6 +748,15 @@ export function QuestionView({
               renderMode="live"
             />
           </svg>
+          {exploring && (
+            <p
+              data-testid="exploration-result"
+              aria-live="polite"
+              className="mx-auto max-w-2xl rounded-lg border border-sky-200 bg-white px-3 py-2 text-sm font-semibold text-sky-950"
+            >
+              {summarizeExploration(localSpec)}
+            </p>
+          )}
           <div className="border-t border-slate-200 pt-2.5">
             {exploring ? (
               <ManipulativeExplorerControls
@@ -527,7 +766,7 @@ export function QuestionView({
             ) : (
               <ManipulativeControls
                 spec={localSpec}
-                response={response}
+                response={manipulativeResponse}
                 onChange={handleManipulativeChange}
                 onSpecChange={handleSpecChange}
                 disabled={disabled}

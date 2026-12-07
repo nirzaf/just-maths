@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import type { Rational } from '../../lib/curriculum/types';
 import type { ManipulativeProps } from './types';
 
 export function FactorGrid({
   spec,
+  response,
   idPrefix,
   viewport,
   disabled,
@@ -16,7 +18,13 @@ export function FactorGrid({
   const startNum = page * pageSize + 1;
   const endNum = Math.min(max, (page + 1) * pageSize);
 
-  const selectedSet = new Set(spec.selected);
+  const draftSelected =
+    spec.mode !== 'explore' && response?.kind === 'list'
+      ? response.values
+          .filter((value) => value.d === 1)
+          .map((value: Rational) => value.n)
+      : spec.selected;
+  const selectedSet = new Set(draftSelected);
   const cols = 10;
   const count = endNum - startNum + 1;
   const rows = Math.ceil(count / cols);
@@ -29,7 +37,7 @@ export function FactorGrid({
     if (disabled) return;
     const next = selectedSet.has(num)
       ? spec.selected.filter((n) => n !== num)
-      : [...spec.selected, num].sort((a, b) => a - b);
+      : [...draftSelected, num].sort((a, b) => a - b);
     if (spec.mode === 'explore') {
       onSpecChange({ ...spec, selected: next });
     } else {

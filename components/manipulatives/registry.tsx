@@ -6,6 +6,8 @@ import {
   rationalToNumber,
 } from '../../lib/math/rational';
 import { getColumnRegroupingSteps } from '../../lib/math/column-regrouping';
+import { validateSimplePolygon } from '../../lib/math/geometry';
+import { measurementTickStep } from '../../lib/math/measurement';
 import type {
   AnswerValue,
   InteractiveManipulativeSpec,
@@ -712,6 +714,13 @@ export function ManipulativeExplorerControls({
   spec,
   onSpecChange,
 }: Pick<ManipulativeControlsProps, 'spec' | 'onSpecChange'>) {
+  const [selectedCoordinateIndex, setSelectedCoordinateIndex] =
+    React.useState(0);
+  const [selectedPolygonVertex, setSelectedPolygonVertex] = React.useState(0);
+  const initialPolygonSize = React.useRef<{ id: string; size: number } | null>(
+    null,
+  );
+  const [selectedTimetableStop, setSelectedTimetableStop] = React.useState(0);
   const set = (next: InteractiveManipulativeSpec) => onSpecChange(next);
   const field = (
     label: string,
@@ -1070,29 +1079,76 @@ export function ManipulativeExplorerControls({
       const min = rationalToNumber(spec.min);
       const max = rationalToNumber(spec.max);
       const value = rationalToNumber(spec.value);
+      const start = rationalToNumber(spec.start);
+      const step = rationalToNumber(spec.step);
+      const decimal = (number: number) => Number(number.toFixed(3));
+      const commitScale = (candidate: {
+        min?: number;
+        max?: number;
+        start?: number;
+        value?: number;
+        step?: number;
+      }) => {
+        const nextMin = decimal(candidate.min ?? min);
+        const nextMax = decimal(candidate.max ?? max);
+        if (nextMin >= nextMax) return;
+        const span = nextMax - nextMin;
+        const minimumStep = rationalToNumber(measurementTickStep(span));
+        const nextStep = Math.max(
+          0.001,
+          decimal(candidate.step ?? step),
+          minimumStep,
+        );
+        const nextStart = decimal(
+          Math.max(nextMin, Math.min(nextMax, candidate.start ?? start)),
+        );
+        const readingMin = spec.instrument === 'ruler' ? nextStart : nextMin;
+        const nextValue = decimal(
+          Math.max(readingMin, Math.min(nextMax, candidate.value ?? value)),
+        );
+        set({
+          ...spec,
+          min: decimalStringToRational(String(nextMin)),
+          max: decimalStringToRational(String(nextMax)),
+          start: decimalStringToRational(String(nextStart)),
+          value: decimalStringToRational(String(nextValue)),
+          step: decimalStringToRational(String(nextStep)),
+        });
+      };
+      const minimumStep = rationalToNumber(measurementTickStep(max - min));
       return (
         <div
           className="flex flex-wrap items-end gap-3"
           data-model-controls="measurement"
         >
+          {field('Scale minimum', min, -10000, max - 0.001, 0.1, (next) =>
+            commitScale({ min: next }),
+          )}
+          {field('Scale maximum', max, min + 0.001, 10000, 0.1, (next) =>
+            commitScale({ max: next }),
+          )}
+          {field('Object start', start, min, max, 0.1, (next) =>
+            commitScale({ start: next }),
+          )}
+          {field(
+            'Tick step',
+            step,
+            minimumStep,
+            Math.max(minimumStep, max - min),
+            minimumStep,
+            (next) => commitScale({ step: next }),
+          )}
           <ExplorationRange
             label={`Move the ${spec.instrument} reading (${spec.unit})`}
             value={value}
-            min={min}
+            min={spec.instrument === 'ruler' ? Math.max(min, start) : min}
             max={max}
             step={Math.max(0.001, rationalToNumber(spec.step))}
-            onValue={(next) => {
-              const nextValue = decimalStringToRational(String(next));
-              const safeValue =
-                spec.instrument === 'ruler' &&
-                rationalToNumber(nextValue) < rationalToNumber(spec.start)
-                  ? spec.start
-                  : nextValue;
-              set({ ...spec, value: safeValue });
-            }}
+            onValue={(next) => commitScale({ value: next })}
           />
           <p className="pb-3 text-xs text-slate-600">
-            The marker, liquid level or measured length follows the scale.
+            Bounds stay ordered, tick spacing keeps the scale readable, and a
+            ruler reading cannot fall before the object's start.
           </p>
         </div>
       );
@@ -1186,28 +1242,118 @@ export function ManipulativeExplorerControls({
           </p>
         </div>
       );
-    case 'timetable':
+    case 'timetable': {
+      const selectedServiceId =
+        spec.highlightedServiceId ?? spec.data.services[0]?.id ?? '';
+      const selectedService = spec.data.services.find(
+        (service) => service.id === selectedServiceId,
+      );
+      const stopIndex = Math.min(
+        Math.max(0, selectedTimetableStop),
+        Math.max(0, spec.data.stops.length - 1),
+      );
+      const minutes = selectedService?.minutes[stopIndex] ?? null;
+      const previousMinute =
+        selectedService?.minutes
+          .slice(0, stopIndex)
+          .filter((value): value is number => value !== null)
+          .at(-1) ?? 0;
+      const nextMinute =
+        selectedService?.minutes
+          .slice(stopIndex + 1)
+          .find((value): value is number => value !== null) ?? 2879;
+      const updateSelectedTime = (next: number | null) => {
+        if (!selectedService) return;
+        const services = spec.data.services.map((service) => {
+          if (service.id !== selectedService.id) return service;
+          const nextMinutes = [...service.minutes];
+          nextMinutes[stopIndex] =
+            next === null
+              ? null
+              : Math.max(
+                  previousMinute,
+                  Math.min(nextMinute, Math.round(next)),
+                );
+          return { ...service, minutes: nextMinutes };
+        });
+        set({ ...spec, data: { ...spec.data, services } });
+      };
       return (
         <div
-          className="flex flex-wrap items-center gap-2"
+          className="flex flex-wrap items-end gap-3"
           data-model-controls="timetable"
         >
-          <span className="mr-1 text-xs font-semibold text-slate-700">
-            Highlight a service
-          </span>
-          {spec.data.services.map((service) => (
-            <button
-              key={service.id}
-              type="button"
-              aria-pressed={spec.highlightedServiceId === service.id}
-              onClick={() => set({ ...spec, highlightedServiceId: service.id })}
-              className={`min-h-[44px] rounded-lg border px-3 text-sm font-semibold ${spec.highlightedServiceId === service.id ? 'border-sky-700 bg-sky-700 text-white' : 'border-slate-300 bg-white text-slate-700'}`}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-xs font-semibold text-slate-700">
+              Select a service
+            </span>
+            {spec.data.services.map((service) => (
+              <button
+                key={service.id}
+                type="button"
+                aria-pressed={selectedServiceId === service.id}
+                onClick={() =>
+                  set({ ...spec, highlightedServiceId: service.id })
+                }
+                className={`min-h-[44px] rounded-lg border px-3 text-sm font-semibold ${selectedServiceId === service.id ? 'border-sky-700 bg-sky-700 text-white' : 'border-slate-300 bg-white text-slate-700'}`}
+              >
+                Service {service.id}
+              </button>
+            ))}
+          </div>
+          <label className="flex min-w-44 flex-col gap-1 text-xs font-semibold text-slate-700">
+            <span>Stop to edit</span>
+            <select
+              value={stopIndex}
+              onChange={(event) =>
+                setSelectedTimetableStop(Number(event.currentTarget.value))
+              }
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900"
             >
-              Service {service.id}
-            </button>
-          ))}
+              {spec.data.stops.map((stop, index) => (
+                <option key={stop} value={index}>
+                  {stop}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex min-w-48 flex-col gap-1 text-xs font-semibold text-slate-700">
+            <span>
+              Time at {spec.data.stops[stopIndex] ?? 'selected stop'} (minutes
+              after midnight)
+            </span>
+            <input
+              type="number"
+              min={previousMinute}
+              max={nextMinute}
+              step={1}
+              value={minutes ?? ''}
+              onChange={(event) => {
+                if (event.currentTarget.value === '') {
+                  updateSelectedTime(null);
+                  return;
+                }
+                const next = Number(event.currentTarget.value);
+                if (Number.isFinite(next)) updateSelectedTime(next);
+              }}
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900"
+            />
+          </label>
+          <button
+            type="button"
+            disabled={minutes === null}
+            onClick={() => updateSelectedTime(null)}
+            className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 disabled:opacity-50"
+          >
+            Clear stop time
+          </button>
+          <p className="basis-full text-xs text-slate-600">
+            Times are bounded by neighbouring stops, so a service cannot run
+            backwards.
+          </p>
         </div>
       );
+    }
     case 'rectilinear': {
       const minX = Math.min(...spec.vertices.map((point) => point.x));
       const maxX = Math.max(...spec.vertices.map((point) => point.x));
@@ -1361,17 +1507,82 @@ export function ManipulativeExplorerControls({
           ) / spec.vertices.length,
         ),
       );
+      if (initialPolygonSize.current?.id !== spec.id) {
+        initialPolygonSize.current = { id: spec.id, size };
+      }
+      const startingSize = initialPolygonSize.current.size;
+      const minimumSize = Math.max(0.25, startingSize * 0.5);
+      const maximumSize = startingSize * 1.5;
+      const bounds =
+        spec.viewBounds ??
+        ({ minX: -40, maxX: 40, minY: -40, maxY: 40 } as const);
+      const vertexIndex = Math.min(
+        Math.max(0, selectedPolygonVertex),
+        spec.vertices.length - 1,
+      );
+      const vertex = spec.vertices[vertexIndex];
+      const updateVertex = (x: number, y: number) => {
+        const vertices = spec.vertices.map((point, index) =>
+          index === vertexIndex
+            ? { x: Number(x.toFixed(2)), y: Number(y.toFixed(2)) }
+            : point,
+        );
+        try {
+          validateSimplePolygon(vertices);
+          set({ ...spec, vertices });
+        } catch {
+          // Keep the last valid, non-crossing polygon.
+        }
+      };
+      const rotate = (direction: 1 | -1) => {
+        const vertices = spec.vertices.map((point) => {
+          const x = point.x - centroid.x;
+          const y = point.y - centroid.y;
+          return {
+            x: centroid.x + direction * -y,
+            y: centroid.y + direction * x,
+          };
+        });
+        try {
+          validateSimplePolygon(vertices);
+          set({ ...spec, vertices });
+        } catch {
+          // Keep the last valid polygon if a transform violates its geometry.
+        }
+      };
       return (
         <div
           className="flex flex-wrap items-end gap-3"
           data-model-controls="polygon"
         >
+          <label className="flex min-w-40 flex-col gap-1 text-xs font-semibold text-slate-700">
+            <span>Vertex to edit</span>
+            <select
+              value={vertexIndex}
+              onChange={(event) =>
+                setSelectedPolygonVertex(Number(event.currentTarget.value))
+              }
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900"
+            >
+              {spec.vertices.map((_, index) => (
+                <option key={index} value={index}>
+                  {spec.labels[index] ?? `Vertex ${index + 1}`}
+                </option>
+              ))}
+            </select>
+          </label>
+          {field('Vertex x', vertex.x, bounds.minX, bounds.maxX, 0.25, (x) =>
+            updateVertex(x, vertex.y),
+          )}
+          {field('Vertex y', vertex.y, bounds.minY, bounds.maxY, 0.25, (y) =>
+            updateVertex(vertex.x, y),
+          )}
           <ExplorationRange
             label="Resize the shape"
             value={size}
-            min={0.25}
-            max={20}
-            step={0.25}
+            min={minimumSize}
+            max={maximumSize}
+            step={Math.max(0.05, Number((startingSize / 20).toFixed(3)))}
             onValue={(nextSize) =>
               set({
                 ...spec,
@@ -1382,6 +1593,26 @@ export function ManipulativeExplorerControls({
               })
             }
           />
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Rotate polygon"
+          >
+            <button
+              type="button"
+              onClick={() => rotate(-1)}
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700"
+            >
+              Rotate 90° clockwise
+            </button>
+            <button
+              type="button"
+              onClick={() => rotate(1)}
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700"
+            >
+              Rotate 90° anticlockwise
+            </button>
+          </div>
           <button
             type="button"
             aria-pressed={spec.showSideLengths}
@@ -1433,7 +1664,11 @@ export function ManipulativeExplorerControls({
         </div>
       );
     case 'coordinates': {
-      const point = spec.points[0]?.point ?? { x: 0, y: 0 };
+      const pointIndex = Math.min(
+        Math.max(0, selectedCoordinateIndex),
+        Math.max(0, spec.points.length - 1),
+      );
+      const point = spec.points[pointIndex]?.point ?? { x: 0, y: 0 };
       const mirrorX =
         spec.mirror?.axis === 'x'
           ? spec.mirror.at
@@ -1493,12 +1728,31 @@ export function ManipulativeExplorerControls({
           className="flex flex-wrap items-end gap-3"
           data-model-controls="coordinates"
         >
+          <label className="flex min-w-40 flex-col gap-1 text-xs font-semibold text-slate-700">
+            <span>Point to edit</span>
+            <select
+              value={pointIndex}
+              onChange={(event) =>
+                setSelectedCoordinateIndex(Number(event.currentTarget.value))
+              }
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900"
+            >
+              {(spec.points.length > 0
+                ? spec.points
+                : [{ id: 'P', point: { x: 0, y: 0 } }]
+              ).map((entry, index) => (
+                <option key={entry.id} value={index}>
+                  {entry.id}
+                </option>
+              ))}
+            </select>
+          </label>
           {field('Point x', point.x, spec.xMin, spec.xMax, 1, (x) =>
             set({
               ...spec,
               points: spec.points.length
                 ? spec.points.map((current, index) =>
-                    index === 0
+                    index === pointIndex
                       ? { ...current, point: { ...point, x: Math.round(x) } }
                       : current,
                   )
@@ -1510,7 +1764,7 @@ export function ManipulativeExplorerControls({
               ...spec,
               points: spec.points.length
                 ? spec.points.map((current, index) =>
-                    index === 0
+                    index === pointIndex
                       ? { ...current, point: { ...point, y: Math.round(y) } }
                       : current,
                   )
@@ -1702,75 +1956,97 @@ export function ManipulativeExplorerControls({
       );
     }
     case 'table': {
-      const editable = spec.editableCells[0];
-      if (!editable)
-        return (
-          <div
-            className="flex flex-wrap items-center gap-3"
-            data-model-controls="table"
-          >
-            <button
-              type="button"
-              disabled={
-                spec.data.cells.length === 0 ||
-                spec.data.columnLabels.length === 0
-              }
-              onClick={() => set({ ...spec, editableCells: [{ x: 0, y: 0 }] })}
-              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 disabled:opacity-50"
-            >
-              Open first cell to edit
-            </button>
-            <p className="text-xs text-slate-600">
-              Editing a cell recalculates any complete row and column totals.
-            </p>
-          </div>
+      const editable = spec.editableCells[0] ?? { x: 0, y: 0 };
+      const cell = spec.data.cells[editable.y]?.[editable.x] ?? null;
+      const updateCell = (value: number | null) => {
+        const cells = spec.data.cells.map((row, rowIndex) =>
+          row.map((old, columnIndex) =>
+            rowIndex === editable.y && columnIndex === editable.x
+              ? value === null
+                ? null
+                : rational(Math.max(0, Math.min(99999, Math.round(value))))
+              : old,
+          ),
         );
-      const cell = spec.data.cells[editable.y]?.[editable.x];
-      const current = cell ? rationalToNumber(cell) : 0;
+        const rowTotals = cells.map((row) =>
+          row.some((value) => value === null)
+            ? null
+            : row.reduce<Rational>(
+                (sum, value) => add(sum, value ?? rational(0)),
+                rational(0),
+              ),
+        );
+        const columnTotals = spec.data.columnLabels.map((_, columnIndex) =>
+          cells.some((row) => row[columnIndex] === null)
+            ? null
+            : cells.reduce<Rational>(
+                (sum, row) => add(sum, row[columnIndex] ?? rational(0)),
+                rational(0),
+              ),
+        );
+        set({
+          ...spec,
+          data: { ...spec.data, cells, rowTotals, columnTotals },
+        });
+      };
       return (
         <div
           className="flex flex-wrap items-end gap-3"
           data-model-controls="table"
         >
-          {field(
-            `Row ${editable.y + 1}, column ${editable.x + 1}`,
-            current,
-            -99999,
-            99999,
-            1,
-            (value) => {
-              const cells = spec.data.cells.map((row, rowIndex) =>
-                row.map((old, columnIndex) =>
-                  rowIndex === editable.y && columnIndex === editable.x
-                    ? rational(Math.round(value))
-                    : old,
-                ),
-              );
-              const rowTotals = cells.map((row) =>
-                row.some((value) => value === null)
-                  ? null
-                  : row.reduce<Rational>(
-                      (sum, value) => add(sum, value ?? rational(0)),
-                      rational(0),
-                    ),
-              );
-              const columnTotals = spec.data.columnLabels.map(
-                (_, columnIndex) =>
-                  cells.some((row) => row[columnIndex] === null)
-                    ? null
-                    : cells.reduce<Rational>(
-                        (sum, row) => add(sum, row[columnIndex] ?? rational(0)),
-                        rational(0),
-                      ),
-              );
-              set({
-                ...spec,
-                data: { ...spec.data, cells, rowTotals, columnTotals },
-              });
-            },
-          )}
+          <label className="flex min-w-48 flex-col gap-1 text-xs font-semibold text-slate-700">
+            <span>Cell to edit</span>
+            <select
+              value={`${editable.x},${editable.y}`}
+              onChange={(event) => {
+                const [x, y] = event.currentTarget.value.split(',').map(Number);
+                set({ ...spec, editableCells: [{ x, y }] });
+              }}
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900"
+            >
+              {spec.data.cells.flatMap((row, y) =>
+                row.map((_, x) => (
+                  <option key={`${x},${y}`} value={`${x},${y}`}>
+                    {spec.data.rowLabels[y] ?? `Row ${y + 1}`} ·{' '}
+                    {spec.data.columnLabels[x] ?? `Column ${x + 1}`}
+                  </option>
+                )),
+              )}
+            </select>
+          </label>
+          <label className="flex min-w-40 flex-col gap-1 text-xs font-semibold text-slate-700">
+            <span>
+              Row {editable.y + 1}, column {editable.x + 1}
+            </span>
+            <input
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={99999}
+              step={1}
+              value={cell === null ? '' : rationalToNumber(cell)}
+              onChange={(event) => {
+                if (event.currentTarget.value === '') {
+                  updateCell(null);
+                  return;
+                }
+                const value = Number(event.currentTarget.value);
+                if (Number.isFinite(value)) updateCell(value);
+              }}
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900"
+            />
+          </label>
+          <button
+            type="button"
+            disabled={cell === null}
+            onClick={() => updateCell(null)}
+            className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 disabled:opacity-50"
+          >
+            Leave cell blank
+          </button>
           <p className="pb-3 text-xs text-slate-600">
-            The selected cell and any complete totals update immediately.
+            Edit any cell. Missing entries stay blank and incomplete totals stay
+            hidden.
           </p>
         </div>
       );

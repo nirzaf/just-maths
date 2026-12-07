@@ -117,6 +117,7 @@ export function PlaceValueChart({
       {cols.map((exp, idx) => {
         const cx = viewport.x + padX + idx * colW;
         const digit = digitAtExponent(spec.value, exp);
+        const placeName = PLACE_NAMES[exp] ?? `10^${exp}`;
         const isHighlighted = spec.highlightedExponent === exp;
         const contribution =
           digit === 0
@@ -133,9 +134,15 @@ export function PlaceValueChart({
             key={exp}
             data-place-exponent={exp}
             role={spec.mode === 'explore' ? 'button' : undefined}
-            aria-label={
+            aria-labelledby={
               spec.mode === 'explore'
-                ? `${PLACE_NAMES[exp] ?? `10 to the power ${exp}`} digit ${digit}; select or swap place`
+                ? [
+                    `${idPrefix}-place-${exp}`,
+                    `${idPrefix}-digit-${exp}`,
+                    ...(spec.showAnswer
+                      ? [`${idPrefix}-contribution-${exp}`]
+                      : []),
+                  ].join(' ')
                 : undefined
             }
             tabIndex={spec.mode === 'explore' && !disabled ? 0 : undefined}
@@ -207,6 +214,7 @@ export function PlaceValueChart({
               fill={isHighlighted ? '#0284C7' : '#F1F5F9'}
             />
             <text
+              id={`${idPrefix}-place-${exp}`}
               x={cx + colW / 2}
               y={startY + 29}
               textAnchor="middle"
@@ -215,9 +223,10 @@ export function PlaceValueChart({
               fontWeight={700}
               fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
             >
-              {PLACE_NAMES[exp] ?? `10^${exp}`}
-            </text>
+              {placeName}
+            </text>{' '}
             <text
+              id={`${idPrefix}-digit-${exp}`}
               x={cx + colW / 2}
               y={startY + 126}
               textAnchor="middle"
@@ -229,17 +238,21 @@ export function PlaceValueChart({
               {digit}
             </text>
             {spec.showAnswer && (
-              <text
-                x={cx + colW / 2}
-                y={startY + boxH - 22}
-                textAnchor="middle"
-                fill={isHighlighted ? '#0369A1' : '#64748B'}
-                fontSize={16}
-                fontWeight={600}
-                fontFamily="'IBM Plex Mono', monospace"
-              >
-                {contribution}
-              </text>
+              <>
+                {' '}
+                <text
+                  id={`${idPrefix}-contribution-${exp}`}
+                  x={cx + colW / 2}
+                  y={startY + boxH - 22}
+                  textAnchor="middle"
+                  fill={isHighlighted ? '#0369A1' : '#64748B'}
+                  fontSize={16}
+                  fontWeight={600}
+                  fontFamily="'IBM Plex Mono', monospace"
+                >
+                  {contribution}
+                </text>
+              </>
             )}
             {exp === 0 && cols[idx + 1] === -1 && (
               <circle cx={cx + colW} cy={startY + 124} r={7} fill="#0284C7" />

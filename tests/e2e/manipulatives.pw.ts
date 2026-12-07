@@ -5,7 +5,69 @@ import {
   type Locator,
   type Page,
 } from '@playwright/test';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { generatedLessonSummaries } from '../../lib/curriculum/index.generated';
+
+interface ObjectiveBrowserResult {
+  status: 'passed' | 'failed' | 'not-run';
+  completedAt: string | null;
+  error?: string;
+}
+
+interface PracticeBrowserManifest {
+  runId: string;
+  startedAt: string;
+  completedAt: string | null;
+  objectives: Record<string, ObjectiveBrowserResult>;
+}
+
+const PRACTICE_BROWSER_RESULTS = resolve(
+  process.cwd(),
+  'test-results/practice-objective-results.json',
+);
+
+function normalizedSvgMarkup(element: Element): string {
+  const clone = element.cloneNode(true) as Element;
+  const comments = document.createTreeWalker(clone, NodeFilter.SHOW_COMMENT);
+  const commentNodes: Comment[] = [];
+  while (comments.nextNode())
+    commentNodes.push(comments.currentNode as Comment);
+  for (const comment of commentNodes) comment.remove();
+  for (const node of [clone, ...clone.querySelectorAll('*')]) {
+    if (node.getAttribute('class') === '') node.removeAttribute('class');
+    const style = (node as HTMLElement | SVGElement).style;
+    const declarations = Array.from(style)
+      .sort()
+      .map(
+        (property) =>
+          `${property}: ${style.getPropertyValue(property).trim()};`,
+      )
+      .join(' ');
+    if (declarations) node.setAttribute('style', declarations);
+    else node.removeAttribute('style');
+    const attributes = Array.from(node.attributes)
+      .map(({ name, value }) => ({ name, value }))
+      .sort((left, right) => left.name.localeCompare(right.name));
+    for (const { name } of attributes) node.removeAttribute(name);
+    for (const { name, value } of attributes) node.setAttribute(name, value);
+  }
+  return clone.outerHTML;
+}
+
+async function updateObjectiveResult(
+  objectiveId: string,
+  result: ObjectiveBrowserResult,
+) {
+  const manifest = JSON.parse(
+    await readFile(PRACTICE_BROWSER_RESULTS, 'utf8'),
+  ) as PracticeBrowserManifest;
+  manifest.objectives[objectiveId] = result;
+  await writeFile(
+    PRACTICE_BROWSER_RESULTS,
+    `${JSON.stringify(manifest, null, 2)}\n`,
+  );
+}
 
 interface ManipulativeTarget {
   lessonId: string;
@@ -261,11 +323,32 @@ async function changeNumberField(input: Locator) {
 async function changeRange(input: Locator) {
   await input.focus();
   const current = Number(await input.inputValue());
+  const min = Number((await input.getAttribute('min')) ?? '0');
   const max = Number((await input.getAttribute('max')) ?? '100');
-  await input.press(current < max ? 'ArrowRight' : 'ArrowLeft');
+  const step = Number((await input.getAttribute('step')) ?? '1') || 1;
+  const epsilon = Math.max(1e-9, Math.abs(step) * 1e-9);
+  const canIncrease = current + step <= max + epsilon;
+  const canDecrease = current - step >= min - epsilon;
+  if (!canIncrease && !canDecrease) {
+    throw new Error(
+      `Range ${current} has no valid step inside [${min}, ${max}].`,
+    );
+  }
+  await input.press(canIncrease ? 'ArrowRight' : 'ArrowLeft');
 }
 
 async function changeAnyModelControl(controls: Locator, modelKind: string) {
+  if (modelKind === 'column') {
+    const operands = controls.locator('input[type="number"]');
+    const count = await operands.count();
+    for (let index = 0; index < count; index += 1) {
+      if (Number(await operands.nth(index).inputValue()) === 0) {
+        await changeNumberField(operands.nth(index));
+        return;
+      }
+    }
+  }
+
   if (modelKind === 'solid') {
     const view = controls.getByLabel('View');
     if (await view.count()) {
@@ -273,16 +356,16 @@ async function changeAnyModelControl(controls: Locator, modelKind: string) {
       await view.selectOption(
         currentView === 'unit-cubes' ? 'net' : 'unit-cubes',
       );
+      const width = controls.getByLabel('Width in cubes');
+      if (await width.count()) await changeNumberField(width);
       return;
     }
   }
 
   if (modelKind === 'polygon') {
-    const showLengths = controls.getByRole('button', {
-      name: /Show side lengths|Hide side lengths/,
-    });
-    if (await showLengths.count()) {
-      await showLengths.click();
+    const resize = controls.locator('input[type="range"]').first();
+    if (await resize.count()) {
+      await changeRange(resize);
       return;
     }
   }
@@ -355,12 +438,16 @@ test('every registered manipulative changes its mathematical SVG model in a real
   test.setTimeout(300_000);
   const covered = new Set<string>();
 
-  for (const target of TARGETS) {
-    await withPracticePage(
-      browser,
-      target.lessonId,
-      target.objectiveId,
-      async (page) => {
+  const firstTarget = TARGETS[0];
+  await withPracticePage(
+    browser,
+    firstTarget.lessonId,
+    firstTarget.objectiveId,
+    async (page) => {
+      for (const [targetIndex, target] of TARGETS.entries()) {
+        if (targetIndex > 0) {
+          await moveToObjective(page, target.lessonId, target.objectiveId);
+        }
         await page.getByRole('button', { name: 'Explore model' }).click();
         const controls = page.locator(`[data-model-controls="${target.kind}"]`);
         await expect(controls).toBeVisible();
@@ -464,10 +551,10 @@ test('every registered manipulative changes its mathematical SVG model in a real
         await expect
           .poll(() => svgModel.evaluate((element) => element.outerHTML))
           .not.toBe(before);
-      },
-    );
-    covered.add(target.kind);
-  }
+        covered.add(target.kind);
+      }
+    },
+  );
 
   expect(covered.size).toBe(21);
 });
@@ -480,33 +567,83 @@ test('all 147 learning objectives have a model that changes through its learner 
     (lesson) => lesson.objectiveIds,
   );
   expect(objectiveIds).toHaveLength(147);
+  const startedAt = new Date().toISOString();
+  await mkdir(resolve(process.cwd(), 'test-results'), { recursive: true });
+  const objectiveResults = Object.fromEntries(
+    objectiveIds.map((id) => [id, { status: 'not-run', completedAt: null }]),
+  ) as Record<string, ObjectiveBrowserResult>;
+  await writeFile(
+    PRACTICE_BROWSER_RESULTS,
+    `${JSON.stringify(
+      {
+        runId: `${startedAt}-${process.pid}`,
+        startedAt,
+        completedAt: null,
+        objectives: objectiveResults,
+      } satisfies PracticeBrowserManifest,
+      null,
+      2,
+    )}\n`,
+  );
   const visited = new Set<string>();
 
   for (const lesson of generatedLessonSummaries) {
     await withPracticePage(browser, lesson.id, null, async (page) => {
       for (let index = 0; index < lesson.objectiveIds.length; index += 1) {
         const objectiveId = lesson.objectiveIds[index];
-        await expect(
-          page.getByText(objectiveId, { exact: true }),
-        ).toBeVisible();
-        await page.getByRole('button', { name: 'Explore model' }).click();
-        const svgModel = page.locator('[data-manipulative]').first();
-        await expect(svgModel).toBeVisible();
-        const modelKind = await svgModel.getAttribute('data-manipulative');
-        if (!modelKind)
-          throw new Error(`${objectiveId} has no registered model kind.`);
-        const controls = page.locator(`[data-model-controls="${modelKind}"]`);
-        await expect(controls).toBeVisible();
-        const before = await svgModel.evaluate((element) => element.outerHTML);
-        await changeAnyModelControl(controls, modelKind);
-        await expect
-          .poll(() => svgModel.evaluate((element) => element.outerHTML))
-          .not.toBe(before);
-        visited.add(objectiveId);
+        try {
+          await expect(
+            page.getByText(objectiveId, { exact: true }),
+          ).toBeVisible();
+          const svgModel = page.locator('[data-manipulative]').first();
+          await expect(svgModel).toBeVisible();
+          const originalSvg = await svgModel.evaluate(normalizedSvgMarkup);
+          await page.getByRole('button', { name: 'Explore model' }).click();
+          const submit = page.getByTestId('practice-submit');
+          await expect(submit).toBeDisabled();
+          await submit.evaluate((element) =>
+            (element as HTMLButtonElement).click(),
+          );
+          await expect(
+            page.getByText(objectiveId, { exact: true }),
+          ).toBeVisible();
+          const modelKind = await svgModel.getAttribute('data-manipulative');
+          if (!modelKind)
+            throw new Error(`${objectiveId} has no registered model kind.`);
+          const controls = page.locator(`[data-model-controls="${modelKind}"]`);
+          await expect(controls).toBeVisible();
+          const result = page.getByTestId('exploration-result');
+          await expect(result).toBeVisible();
+          const resultBefore = await result.textContent();
+          const before = await svgModel.evaluate(normalizedSvgMarkup);
+          await changeAnyModelControl(controls, modelKind);
+          await expect
+            .poll(() => svgModel.evaluate(normalizedSvgMarkup))
+            .not.toBe(before);
+          await expect.poll(() => result.textContent()).not.toBe(resultBefore);
+          visited.add(objectiveId);
 
-        await page.getByRole('button', { name: 'Answer', exact: true }).click();
-        if (index < lesson.objectiveIds.length - 1) {
-          await submitPracticeResponse(page);
+          await page
+            .getByRole('button', { name: 'Answer', exact: true })
+            .click();
+          await expect(submit).toBeEnabled();
+          await expect
+            .poll(() => svgModel.evaluate(normalizedSvgMarkup))
+            .toBe(originalSvg);
+          await updateObjectiveResult(objectiveId, {
+            status: 'passed',
+            completedAt: new Date().toISOString(),
+          });
+          if (index < lesson.objectiveIds.length - 1) {
+            await submitPracticeResponse(page);
+          }
+        } catch (error) {
+          await updateObjectiveResult(objectiveId, {
+            status: 'failed',
+            completedAt: new Date().toISOString(),
+            error: error instanceof Error ? error.message : String(error),
+          });
+          throw error;
         }
       }
 
@@ -515,6 +652,14 @@ test('all 147 learning objectives have a model that changes through its learner 
   }
 
   expect(visited.size).toBe(147);
+  const manifest = JSON.parse(
+    await readFile(PRACTICE_BROWSER_RESULTS, 'utf8'),
+  ) as PracticeBrowserManifest;
+  manifest.completedAt = new Date().toISOString();
+  await writeFile(
+    PRACTICE_BROWSER_RESULTS,
+    `${JSON.stringify(manifest, null, 2)}\n`,
+  );
 });
 
 test('coordinate and angle models support pointer dragging and keyboard access', async ({
@@ -572,6 +717,72 @@ test('coordinate and angle models support pointer dragging and keyboard access',
     await expect
       .poll(() => vertex.getAttribute('aria-valuenow'))
       .not.toBe(vertexBefore);
+  });
+});
+
+test('live answer drafts stay synchronized with coordinate, angle, fraction and hundred-grid SVGs', async ({
+  browser,
+}) => {
+  await withPracticePage(browser, 'L41', 'L41-A', async (page) => {
+    const x = page.getByRole('textbox', { name: /^x =$/ });
+    const y = page.getByRole('textbox', { name: /^y =$/ });
+    const point = page
+      .locator('[data-manipulative="coordinates"] circle')
+      .first();
+    await x.fill('3');
+    await y.fill('4');
+    await expect(point).toHaveAttribute('aria-valuetext', 'Point resp-0: 3, 4');
+
+    const grid = page.locator('[data-manipulative="coordinates"] rect').first();
+    const gridBox = await grid.boundingBox();
+    if (!gridBox) throw new Error('Coordinate grid is not visible.');
+    await page.mouse.click(
+      gridBox.x + gridBox.width * 0.72,
+      gridBox.y + gridBox.height * 0.36,
+    );
+    await expect(x).not.toHaveValue('3');
+    const changedX = await x.inputValue();
+    const changedY = await y.inputValue();
+    await expect(point).toHaveAttribute(
+      'aria-valuetext',
+      `Point resp-0: ${changedX}, ${changedY}`,
+    );
+  });
+
+  await withPracticePage(browser, 'L35', 'L35-B', async (page) => {
+    const slider = page.getByRole('slider', { name: 'Rotate angle arm' });
+    await page.getByRole('radio', { name: /Acute angle/i }).click();
+    await expect(slider).toHaveAttribute('aria-valuenow', '45');
+    await slider.focus();
+    await slider.press('ArrowRight');
+    await expect(page.getByRole('radio', { checked: true })).toHaveCount(1);
+  });
+
+  await withPracticePage(browser, 'L25', 'L25-A', async (page) => {
+    const answer = page.getByRole('textbox', { name: 'Your answer' });
+    const squares = page.locator(
+      '[data-manipulative="hundred-grid"] [role="checkbox"]',
+    );
+    await answer.fill('40%');
+    await expect(squares.nth(39)).toHaveAttribute('aria-checked', 'true');
+    await expect(squares.nth(40)).toHaveAttribute('aria-checked', 'false');
+    await squares.nth(40).click();
+    await expect(answer).toHaveValue(/41 percent/i);
+    await answer.fill('23%');
+    await expect(squares.nth(22)).toHaveAttribute('aria-checked', 'true');
+    await expect(squares.nth(23)).toHaveAttribute('aria-checked', 'false');
+  });
+
+  await withPracticePage(browser, 'L17', 'L17-A', async (page) => {
+    const answer = page.getByRole('textbox', { name: 'Your answer' });
+    await page.getByRole('button', { name: /b2 section 1 of/ }).click();
+    await expect(answer).not.toHaveValue('');
+    await answer.fill('2');
+    await expect(
+      page.locator('[data-manipulative="fraction-bars"] text').filter({
+        hasText: 'Submitted answer: 2',
+      }),
+    ).toBeVisible();
   });
 });
 

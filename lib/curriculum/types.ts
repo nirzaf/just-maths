@@ -586,6 +586,7 @@ export type ManipulativeData =
   | {
       kind: 'polygon';
       vertices: readonly Point[];
+      viewBounds?: { minX: number; maxX: number; minY: number; maxY: number };
       labels: readonly string[];
       showSideLengths: boolean;
       showAngleMarks: boolean;
@@ -823,6 +824,8 @@ export interface AttemptRecord {
   hintsUsed: number;
   solutionViewed: boolean;
   firstSubmission: boolean;
+  /** True when the learner changed the model and saw recalculated results. */
+  exploredModel?: boolean;
 }
 export type MasteryStatus =
   'not-started' | 'learning' | 'practising' | 'mastered' | 'review';
@@ -856,6 +859,10 @@ export interface PracticeSession {
   submittedQuestionIds: readonly string[];
   hintsUsed: Readonly<Record<string, number>>;
   revealedQuestionIds: readonly string[];
+  /** Optional for compatibility with sessions saved before Explore tracking. */
+  exploredQuestionIds?: readonly string[];
+  /** The question currently in ungraded Explore mode, if any. */
+  activeExploreQuestionId?: string | null;
   startedAt: string;
   completedAt: string | null;
 }

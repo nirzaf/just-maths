@@ -16,6 +16,7 @@ function makeAttempt(overrides: {
   hintsUsed?: number;
   solutionViewed?: boolean;
   firstSubmission?: boolean;
+  exploredModel?: boolean;
   contentVersion?: string;
   bankKey?: string | null;
   templateId?: string;
@@ -80,6 +81,7 @@ function makeAttempt(overrides: {
     hintsUsed: overrides.hintsUsed ?? 0,
     solutionViewed: overrides.solutionViewed ?? false,
     firstSubmission: overrides.firstSubmission ?? true,
+    exploredModel: overrides.exploredModel ?? false,
   };
 }
 
@@ -154,6 +156,22 @@ test('rolling 4/5 mastery requires 2 sessions, unassisted first submission, and 
       .status,
     'review',
   );
+});
+
+test('model exploration cannot count as independent mastery evidence', () => {
+  const attempts = [1, 2, 3, 4, 5].map((i) =>
+    makeAttempt({
+      id: `explore-${i}`,
+      sessionId: i < 3 ? 's1' : 's2',
+      recordedAt: `2026-12-06T10:0${i}:00Z`,
+      fingerprint: `explore-fp-${i}`,
+      outcome: 'correct',
+      demand: i === 5 ? 'application' : 'fluency',
+      exploredModel: i === 5,
+    }),
+  );
+  assert.equal(deriveObjectiveProgress('L01-A', attempts).status, 'practising');
+  assert.equal(deriveObjectiveProgress('L01-A', attempts).eligible, 4);
 });
 
 test('L40-A finite-bank mastery covers 3 templates across 2 sessions and replaces earlier errors', () => {

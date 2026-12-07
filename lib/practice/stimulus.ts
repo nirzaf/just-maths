@@ -5,6 +5,7 @@ import type {
   Rational,
 } from '../curriculum/types';
 import { rational, rationalToNumber } from '../math/rational';
+import { measurementTickStep } from '../math/measurement';
 
 const base = (id: string, label: string, instructions: string) => ({
   id,
@@ -458,7 +459,7 @@ export function createStimulusForProblem(
               : 'ruler',
         min: rational(min),
         max: rational(max),
-        step: rational(1),
+        step: measurementTickStep(max - min),
         start: rational(min),
         value,
         unit: problem.args.from,

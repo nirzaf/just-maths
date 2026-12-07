@@ -9,6 +9,8 @@ export function CoordinateGrid({
   disabled,
   onChange,
   onSpecChange,
+  reducedMotion,
+  renderMode,
 }: ManipulativeProps<'coordinates'>) {
   const draggingPointerId = useRef<number | null>(null);
   if (
@@ -313,7 +315,14 @@ export function CoordinateGrid({
             }}
             style={
               spec.mode === 'explore'
-                ? { cursor: 'grab', touchAction: 'none' }
+                ? {
+                    cursor: 'grab',
+                    touchAction: 'none',
+                    transition:
+                      renderMode === 'live' && !reducedMotion
+                        ? 'cx 320ms ease, cy 320ms ease'
+                        : undefined,
+                  }
                 : undefined
             }
           />

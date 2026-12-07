@@ -7,10 +7,14 @@ import type { ManipulativeProps } from './types';
 
 export function ChartCanvas({
   spec,
+  response,
   idPrefix,
   viewport,
   disabled,
+  onChange,
   onSpecChange,
+  reducedMotion,
+  renderMode,
 }: ManipulativeProps<'chart'>) {
   if (
     spec.xDomain[0] >= spec.xDomain[1] ||
@@ -99,6 +103,19 @@ export function ChartCanvas({
       >
         {spec.label}
       </text>
+      {spec.mode !== 'explore' && response?.kind === 'rational' && (
+        <text
+          x={viewport.x + 24}
+          y={viewport.y + 60}
+          fill="#0369A1"
+          fontSize={16}
+          fontWeight={800}
+          fontFamily="'IBM Plex Mono', monospace"
+          aria-live="polite"
+        >
+          Selected answer: {formatRationalDisplay(response.value)}
+        </text>
+      )}
 
       {spec.chartType === 'pictogram' && primary ? (
         <g>
@@ -308,17 +325,38 @@ export function ChartCanvas({
                       fill={color}
                       stroke="#FFFFFF"
                       strokeWidth={2}
-                      tabIndex={
-                        spec.mode === 'explore' && !disabled ? 0 : undefined
+                      tabIndex={!disabled ? 0 : undefined}
+                      role={spec.mode === 'explore' ? 'slider' : 'button'}
+                      aria-label={
+                        spec.mode === 'explore'
+                          ? `${s.label} point ${pi + 1}`
+                          : `Select ${s.label} point ${pi + 1}`
                       }
-                      role={spec.mode === 'explore' ? 'slider' : undefined}
-                      aria-label={`${s.label} point ${pi + 1}`}
                       style={
                         spec.mode === 'explore'
-                          ? { cursor: 'grab', touchAction: 'none' }
+                          ? {
+                              cursor: 'grab',
+                              touchAction: 'none',
+                              transition:
+                                renderMode === 'live' && !reducedMotion
+                                  ? 'cx 320ms ease, cy 320ms ease'
+                                  : undefined,
+                            }
                           : undefined
                       }
                       onKeyDown={(event) => {
+                        if (
+                          spec.mode !== 'explore' &&
+                          (event.key === 'Enter' || event.key === ' ')
+                        ) {
+                          event.preventDefault();
+                          onChange({
+                            kind: 'points',
+                            values: [pt],
+                            ordered: true,
+                          });
+                          return;
+                        }
                         if (
                           event.key !== 'ArrowLeft' &&
                           event.key !== 'ArrowRight' &&
@@ -342,7 +380,15 @@ export function ChartCanvas({
                         updateDataPoint(si, pi, pt.x + dx, pt.y + dy);
                       }}
                       onPointerDown={(event) => {
-                        if (spec.mode !== 'explore' || disabled) return;
+                        if (disabled) return;
+                        if (spec.mode !== 'explore') {
+                          onChange({
+                            kind: 'points',
+                            values: [pt],
+                            ordered: true,
+                          });
+                          return;
+                        }
                         event.currentTarget.setPointerCapture(event.pointerId);
                         dragDataPoint(si, pi, event);
                       }}

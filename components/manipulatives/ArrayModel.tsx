@@ -5,6 +5,8 @@ export function ArrayModel({
   spec,
   idPrefix,
   viewport,
+  renderMode,
+  reducedMotion,
 }: ManipulativeProps<'arrays'>) {
   const rows = Math.max(0, Math.floor(spec.rows));
   const cols = Math.max(0, Math.floor(spec.columns));
@@ -63,20 +65,57 @@ export function ArrayModel({
       ) : (
         <g>
           {cols <= 24 && rows <= 14 ? (
-            Array.from({ length: drawRows }, (_, r) =>
-              Array.from({ length: drawCols }, (_, c) => (
-                <rect
-                  key={`${r}-${c}`}
-                  x={startX + c * cellW}
-                  y={startY + r * cellH}
-                  width={Math.max(8, cellW - 4)}
-                  height={Math.max(8, cellH - 4)}
-                  rx={4}
-                  fill="#0284C7"
-                  opacity={0.85}
+            Array.from({ length: drawRows }, (_, r) => (
+              <g
+                key={`${r}-${cols}-${rows}`}
+                role="group"
+                aria-label={`${cols} objects in group ${r + 1}`}
+                className={
+                  spec.mode === 'explore' &&
+                  renderMode === 'live' &&
+                  !reducedMotion
+                    ? 'practice-group-assemble'
+                    : undefined
+                }
+                style={
+                  spec.mode === 'explore' &&
+                  renderMode === 'live' &&
+                  !reducedMotion
+                    ? { animationDelay: `${r * 45}ms` }
+                    : undefined
+                }
+              >
+                <path
+                  d={`M ${startX - 12} ${startY + r * cellH + 4} h -8 v ${Math.max(8, cellH - 12)} h 8`}
+                  fill="none"
+                  stroke="#059669"
+                  strokeWidth={2}
                 />
-              )),
-            )
+                <text
+                  x={startX - 24}
+                  y={startY + r * cellH + cellH / 2 + 4}
+                  textAnchor="end"
+                  fill="#047857"
+                  fontSize={10}
+                  fontWeight={700}
+                  fontFamily="'IBM Plex Mono', monospace"
+                >
+                  G{r + 1}
+                </text>
+                {Array.from({ length: drawCols }, (_, c) => (
+                  <rect
+                    key={`${r}-${c}`}
+                    x={startX + c * cellW}
+                    y={startY + r * cellH}
+                    width={Math.max(8, cellW - 4)}
+                    height={Math.max(8, cellH - 4)}
+                    rx={4}
+                    fill="#0284C7"
+                    opacity={0.85}
+                  />
+                ))}
+              </g>
+            ))
           ) : (
             <g>
               <rect

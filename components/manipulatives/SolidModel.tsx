@@ -1,7 +1,7 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { SolidName } from '../../lib/curriculum/types';
 import { POLYHEDRAL_MESHES, polyhedralCounts } from '../../lib/math/geometry';
-import { NET_TEMPLATES } from '../../lib/math/nets';
+import { foldNetFaces, NET_TEMPLATES } from '../../lib/math/nets';
 import type { ManipulativeProps } from './types';
 
 function isPolyhedralName(
@@ -30,17 +30,153 @@ export function SolidModel({
   viewport,
   disabled,
   renderMode,
+  reducedMotion,
 }: ManipulativeProps<'solid'>) {
   const [yawDeg, setYawDeg] = useState(30);
+  const [foldProgress, setFoldProgress] = useState(
+    spec.view === 'solid' ? 1 : 0,
+  );
+  const [folding, setFolding] = useState(false);
+  const previousView = useRef(spec.view);
   const rotationDrag = useRef<{ pointerId: number; lastX: number } | null>(
     null,
   );
   const effectiveYaw = renderMode === 'export' ? 30 : yawDeg;
+  const netTemplate = spec.netTemplateId
+    ? NET_TEMPLATES[spec.netTemplateId]
+    : null;
+
+  useEffect(() => {
+    const previous = previousView.current;
+    previousView.current = spec.view;
+    if (
+      !netTemplate ||
+      !(
+        (previous === 'net' && spec.view === 'solid') ||
+        (previous === 'solid' && spec.view === 'net')
+      )
+    ) {
+      return;
+    }
+
+    const target = spec.view === 'solid' ? 1 : 0;
+    if (renderMode === 'export' || reducedMotion) {
+      setFoldProgress(target);
+      setFolding(false);
+      return;
+    }
+
+    const start = target === 1 ? 0 : 1;
+    setFoldProgress(start);
+    setFolding(true);
+    let frame = 0;
+    let animationFrame = 0;
+    const animate = (now: number) => {
+      if (frame === 0) frame = now;
+      const progress = Math.min(1, (now - frame) / 700);
+      const eased =
+        progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+      setFoldProgress(start + (target - start) * eased);
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(animate);
+      } else {
+        setFolding(false);
+      }
+    };
+    animationFrame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationFrame);
+  }, [netTemplate, reducedMotion, renderMode, spec.view]);
+
+  const renderHingedNet = (progress: number) => {
+    if (!netTemplate) return null;
+    const projected = foldNetFaces(netTemplate, progress).map((face) => ({
+      id: face.id,
+      points: face.vertices.map((point) => project3D(point, effectiveYaw, -20)),
+    }));
+    const allPoints = projected.flatMap((face) => face.points);
+    const minX = Math.min(...allPoints.map((point) => point.x));
+    const maxX = Math.max(...allPoints.map((point) => point.x));
+    const minY = Math.min(...allPoints.map((point) => point.y));
+    const maxY = Math.max(...allPoints.map((point) => point.y));
+    const scale = Math.min(
+      (viewport.width - 260) / Math.max(1, maxX - minX),
+      (viewport.height - 190) / Math.max(1, maxY - minY),
+    );
+    const left = viewport.x + (viewport.width - (maxX - minX) * scale) / 2;
+    const top =
+      viewport.y + 100 + (viewport.height - 150 - (maxY - minY) * scale) / 2;
+    const map = (point: { x: number; y: number }) => ({
+      x: left + (point.x - minX) * scale,
+      y: top + (point.y - minY) * scale,
+    });
+    return (
+      <g data-manipulative="solid" data-fold-progress={progress.toFixed(3)}>
+        <title id={`${idPrefix}-sol-title`}>{spec.label}</title>
+        <desc id={`${idPrefix}-sol-desc`}>
+          Each face rotates around its shared edge as the net folds.
+        </desc>
+        <text
+          x={viewport.x + 24}
+          y={viewport.y + 34}
+          fill="#0F172A"
+          fontSize={22}
+          fontWeight={700}
+          fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+        >
+          {spec.label} · Folding {Math.round(progress * 100)}%
+        </text>
+        {projected.map((face) => {
+          const points = face.points.map(map);
+          const center = points.reduce(
+            (sum, point) => ({
+              x: sum.x + point.x / points.length,
+              y: sum.y + point.y / points.length,
+            }),
+            { x: 0, y: 0 },
+          );
+          return (
+            <g key={face.id}>
+              <polygon
+                points={points
+                  .map((point) => `${point.x},${point.y}`)
+                  .join(' ')}
+                fill="#BAE6FD"
+                fillOpacity={0.82}
+                stroke="#0369A1"
+                strokeWidth={2.5}
+                strokeLinejoin="round"
+              />
+              <text
+                x={center.x}
+                y={center.y + 5}
+                textAnchor="middle"
+                fill="#0F172A"
+                fontSize={15}
+                fontWeight={800}
+                fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+              >
+                {face.id}
+              </text>
+            </g>
+          );
+        })}
+      </g>
+    );
+  };
+
+  if (
+    netTemplate &&
+    renderMode === 'live' &&
+    !reducedMotion &&
+    (folding ||
+      (spec.view === 'solid' && foldProgress < 1) ||
+      (spec.view === 'net' && foldProgress > 0))
+  ) {
+    return renderHingedNet(foldProgress);
+  }
 
   if (spec.view === 'net') {
-    const template = spec.netTemplateId
-      ? NET_TEMPLATES[spec.netTemplateId]
-      : null;
+    const template = netTemplate;
     if (template) {
       const allPts = template.faces.flatMap((f) => f.vertices);
       const minX = Math.min(...allPts.map((p) => p.x));

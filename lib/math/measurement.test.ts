@@ -3,12 +3,21 @@ import test from 'node:test';
 
 import {
   computeClockHandAngles,
+  measurementTickStep,
   solveConvert,
   solveEstimatedArea,
   solveMoney,
   solveTime,
   solveVolume,
 } from './measurement';
+import { rationalToNumber } from './rational';
+
+test('measurement tick steps stay exact and bound long scales to 120 marks', () => {
+  assert.deepEqual(measurementTickStep(501), { n: 5, d: 1 });
+  assert.deepEqual(measurementTickStep(0.002), { n: 1, d: 1000 });
+  assert.ok(2001 / rationalToNumber(measurementTickStep(2001)) <= 119);
+  assert.throws(() => measurementTickStep(0), RangeError);
+});
 
 test('unit conversions handle exact metric/imperial and supplied approximate factors', () => {
   assert.deepEqual(

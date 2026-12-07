@@ -363,7 +363,6 @@ export function AssessmentPlayer({
             <QuestionView
               question={currentQuestion}
               rawDraft={session.drafts[currentQuestion.id] ?? ''}
-              response={session.responses[currentQuestion.id] ?? null}
               onChangeDraft={(nextRaw) =>
                 handleDraftChange(currentQuestion.id, nextRaw)
               }

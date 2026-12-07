@@ -10,9 +10,41 @@ import {
   subtract,
 } from '../../lib/math/rational';
 import type { ManipulativeProps } from './types';
+import type { AnswerValue, Rational } from '../../lib/curriculum/types';
+
+function responsePoints(
+  response: AnswerValue | null,
+): { id: string; value: Rational; label: string }[] | null {
+  if (response?.kind === 'rational')
+    return [
+      {
+        id: 'answer-0',
+        value: response.value,
+        label: formatRationalDisplay(response.value),
+      },
+    ];
+  if (response?.kind === 'list')
+    return response.values.map((value, index) => ({
+      id: `answer-${index}`,
+      value,
+      label: formatRationalDisplay(value),
+    }));
+  if (response?.kind === 'tuple') {
+    const values = response.values.flatMap((item) =>
+      item.kind === 'rational' ? [item.value] : [],
+    );
+    return values.map((value, index) => ({
+      id: `answer-${index}`,
+      value,
+      label: formatRationalDisplay(value),
+    }));
+  }
+  return null;
+}
 
 export function NumberLine({
   spec,
+  response,
   idPrefix,
   viewport,
   disabled,
@@ -32,6 +64,8 @@ export function NumberLine({
   const span = maxNum - minNum;
   const mapX = (val: { n: number; d: number }) =>
     left + (width * (rationalToNumber(val) - minNum)) / span;
+  const draftPoints = spec.mode === 'explore' ? null : responsePoints(response);
+  const displayedPoints = draftPoints ?? spec.points;
 
   const valueAtPointer = (clientX: number, svg: SVGSVGElement) => {
     const ctm = svg.getScreenCTM();
@@ -50,9 +84,10 @@ export function NumberLine({
   const setPointValue = (index: number, next: { n: number; d: number }) => {
     if (disabled) return;
     if (spec.mode === 'explore') {
+      const sourcePoints = displayedPoints;
       const updated =
-        spec.points.length > 0
-          ? spec.points.map((pt, currentIndex) =>
+        sourcePoints.length > 0
+          ? sourcePoints.map((pt, currentIndex) =>
               currentIndex === index
                 ? {
                     ...pt,
@@ -71,13 +106,13 @@ export function NumberLine({
       onSpecChange({ ...spec, points: updated });
       return;
     }
-    if (spec.points.length <= 1) {
+    if (displayedPoints.length <= 1) {
       onChange({ kind: 'rational', value: next, unit: 'none' });
     } else {
       onChange({
         kind: 'list',
         ordered: true,
-        values: spec.points.map((pt, currentIndex) =>
+        values: displayedPoints.map((pt, currentIndex) =>
           currentIndex === index ? next : pt.value,
         ),
       });
@@ -96,8 +131,8 @@ export function NumberLine({
   const labelStride = ticks.length > 21 ? Math.ceil(ticks.length / 11) : 1;
 
   const nudgePoint = (deltaSteps: number) => {
-    if (disabled || spec.points.length === 0) return;
-    const p0 = spec.points[0];
+    if (disabled || displayedPoints.length === 0) return;
+    const p0 = displayedPoints[0];
     const delta = multiply(spec.step, rational(deltaSteps, 1));
     let next = add(p0.value, delta);
     if (compare(next, spec.min) < 0) next = spec.min;
@@ -191,7 +226,7 @@ export function NumberLine({
           </g>
         );
       })}
-      {spec.points.map((pt, idx) => {
+      {displayedPoints.map((pt, idx) => {
         const px = mapX(pt.value);
         const color = idx === 0 ? '#0284C7' : '#D97706';
         return (
@@ -279,18 +314,21 @@ export function NumberLine({
           </g>
         );
       })}
-      {spec.points.length >= 2 && (
+      {displayedPoints.length >= 2 && (
         <path
-          d={`M ${mapX(spec.points[0].value)} ${axisY - 12} Q ${(mapX(spec.points[0].value) + mapX(spec.points[1].value)) / 2} ${axisY - 110} ${mapX(spec.points[1].value)} ${axisY - 12}`}
+          d={`M ${mapX(displayedPoints[0].value)} ${axisY - 12} Q ${(mapX(displayedPoints[0].value) + mapX(displayedPoints[1].value)) / 2} ${axisY - 110} ${mapX(displayedPoints[1].value)} ${axisY - 12}`}
           fill="none"
           stroke="#059669"
           strokeWidth={3}
           strokeDasharray="6 4"
         />
       )}
-      {spec.points.length >= 2 && spec.showAnswer && (
+      {displayedPoints.length >= 2 && spec.showAnswer && (
         <text
-          x={(mapX(spec.points[0].value) + mapX(spec.points[1].value)) / 2}
+          x={
+            (mapX(displayedPoints[0].value) + mapX(displayedPoints[1].value)) /
+            2
+          }
           y={axisY - 82}
           textAnchor="middle"
           fill="#059669"
@@ -298,7 +336,21 @@ export function NumberLine({
           fontWeight={700}
           fontFamily="'IBM Plex Mono', monospace"
         >
-          {`Jump: ${formatRationalDisplay(subtract(spec.points[1].value, spec.points[0].value))}`}
+          {`Jump: ${formatRationalDisplay(subtract(displayedPoints[1].value, displayedPoints[0].value))}`}
+        </text>
+      )}
+      {spec.mode !== 'explore' && response?.kind === 'relation' && (
+        <text
+          x={left + width / 2}
+          y={axisY + 72}
+          textAnchor="middle"
+          fill="#0369A1"
+          fontSize={20}
+          fontWeight={800}
+          fontFamily="'IBM Plex Mono', monospace"
+          aria-label={`Selected relation ${response.value}`}
+        >
+          Selected relation: {response.value}
         </text>
       )}
     </g>

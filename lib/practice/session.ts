@@ -126,6 +126,36 @@ export function revealPracticeSolution(
   };
 }
 
+/** Records model exploration without mutating the authored question snapshot. */
+export function markPracticeModelExplored(
+  session: PracticeSession,
+  questionId: string,
+): PracticeSession {
+  if (session.state === 'completed') return session;
+  const exploredQuestionIds = session.exploredQuestionIds ?? [];
+  if (exploredQuestionIds.includes(questionId)) {
+    return session.activeExploreQuestionId === questionId
+      ? session
+      : { ...session, activeExploreQuestionId: questionId };
+  }
+  return {
+    ...session,
+    exploredQuestionIds: [...exploredQuestionIds, questionId],
+    activeExploreQuestionId: questionId,
+  };
+}
+
+export function setPracticeExplorationMode(
+  session: PracticeSession,
+  questionId: string,
+  exploring: boolean,
+): PracticeSession {
+  if (session.state === 'completed') return session;
+  if (exploring) return markPracticeModelExplored(session, questionId);
+  if (session.activeExploreQuestionId !== questionId) return session;
+  return { ...session, activeExploreQuestionId: null };
+}
+
 export interface SubmitPracticeResult {
   session: PracticeSession;
   attempt: AttemptRecord | null;
@@ -148,6 +178,20 @@ export function submitPracticeAnswer(
         maxMarks: 1,
         normalized: null,
         feedback: 'Session is already complete.',
+      },
+    };
+  }
+
+  if (session.activeExploreQuestionId === question.id) {
+    return {
+      session,
+      attempt: null,
+      result: {
+        outcome: 'invalid',
+        earnedMarks: 0,
+        maxMarks: 1,
+        normalized: null,
+        feedback: 'Switch to Answer mode before submitting this response.',
       },
     };
   }
@@ -181,6 +225,8 @@ export function submitPracticeAnswer(
       ? Math.max(1, session.hintsUsed[question.id] ?? 0)
       : (session.hintsUsed[question.id] ?? 0);
   const solutionViewed = session.revealedQuestionIds.includes(question.id);
+  const exploredModel =
+    session.exploredQuestionIds?.includes(question.id) ?? false;
 
   const attempt: AttemptRecord = {
     id: attemptId,
@@ -194,6 +240,7 @@ export function submitPracticeAnswer(
     hintsUsed: hintsCount,
     solutionViewed,
     firstSubmission: !isRetry && !alreadySubmitted,
+    exploredModel,
   };
 
   const nextSubmitted = alreadySubmitted

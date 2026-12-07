@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import type { ManipulativeProps } from './types';
 
 export interface BaseTenBucket {
@@ -43,7 +43,10 @@ export function BaseTenBlocks({
   spec,
   idPrefix,
   viewport,
+  reducedMotion,
+  renderMode,
 }: ManipulativeProps<'base-ten'>) {
+  const exchangeMotion = useRef<SVGAnimateMotionElement | null>(null);
   const buckets = computeBaseTenBuckets(
     spec.value,
     spec.largestPower,
@@ -53,6 +56,17 @@ export function BaseTenBlocks({
   const colW = (viewport.width - padX * 2) / Math.max(1, buckets.length);
   const startY = viewport.y + 72;
   const boxH = viewport.height - 130;
+  const exchangePower = spec.regroupedPowers.at(-1);
+  useEffect(() => {
+    if (
+      exchangePower !== undefined &&
+      spec.mode === 'explore' &&
+      renderMode === 'live' &&
+      !reducedMotion
+    ) {
+      exchangeMotion.current?.beginElement();
+    }
+  }, [exchangePower, reducedMotion, renderMode, spec.mode]);
 
   return (
     <g data-manipulative="base-ten">
@@ -163,6 +177,67 @@ export function BaseTenBlocks({
           </g>
         );
       })}
+      {exchangePower !== undefined &&
+        spec.mode === 'explore' &&
+        renderMode === 'live' &&
+        !reducedMotion &&
+        (() => {
+          const sourceIndex = buckets.findIndex(
+            (bucket) => bucket.power === exchangePower,
+          );
+          const targetIndex = buckets.findIndex(
+            (bucket) => bucket.power === exchangePower - 1,
+          );
+          if (sourceIndex < 0 || targetIndex < 0) return null;
+          const sourceX = viewport.x + padX + sourceIndex * colW + colW / 2;
+          const targetX = viewport.x + padX + targetIndex * colW + colW / 2;
+          return (
+            <g
+              key={`${exchangePower}-${spec.regroupedPowers.length}`}
+              pointerEvents="none"
+            >
+              <g transform={`translate(${sourceX} ${startY + 76})`}>
+                <circle
+                  cx={0}
+                  cy={0}
+                  r={18}
+                  fill="#FEF3C7"
+                  stroke="#D97706"
+                  strokeWidth={2.5}
+                />
+                <text
+                  x={0}
+                  y={5}
+                  textAnchor="middle"
+                  fill="#92400E"
+                  fontSize={15}
+                  fontWeight={800}
+                  fontFamily="'IBM Plex Mono', monospace"
+                >
+                  1
+                </text>
+                <animateMotion
+                  ref={exchangeMotion}
+                  begin="indefinite"
+                  path={`M 0 0 Q ${(targetX - sourceX) / 2} -44 ${targetX - sourceX} 0`}
+                  dur="560ms"
+                  fill="freeze"
+                />
+              </g>
+              <text
+                x={(sourceX + targetX) / 2}
+                y={startY + 40}
+                textAnchor="middle"
+                fill="#0369A1"
+                fontSize={13}
+                fontWeight={800}
+                fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+              >
+                1 block becomes 10
+              </text>
+            </g>
+          );
+        })()}
       {spec.showAnswer && (
         <text
           x={viewport.x + padX}

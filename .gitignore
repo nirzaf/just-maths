@@ -3,6 +3,10 @@ node_modules/
 .tanstack/
 .vite/
 .playwright-cli/
+test-results/
+!test-results/
+test-results/*
+!test-results/practice-objective-results.json
 coverage/
 *.tsbuildinfo
 .DS_Store

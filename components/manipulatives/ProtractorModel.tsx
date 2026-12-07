@@ -35,11 +35,13 @@ export function ProtractorModel({
 
   // Never reveal target sweep for unanswered draw questions
   const displayedSweep =
-    spec.purpose === 'draw' && spec.mode !== 'explore'
-      ? response?.kind === 'angle'
+    spec.mode === 'explore'
+      ? spec.sweepDeg
+      : response?.kind === 'angle'
         ? Math.max(0, Math.min(360, response.degrees))
-        : 0
-      : spec.sweepDeg;
+        : spec.purpose === 'draw'
+          ? 0
+          : spec.sweepDeg;
 
   const cx = Math.max(
     viewport.x + 120,
@@ -52,7 +54,10 @@ export function ProtractorModel({
   const rayLen = Math.min(spec.radius + 36, 260);
   const cls = classifyAngle(displayedSweep);
   const canRotateArm =
-    !disabled && (spec.mode === 'explore' || spec.purpose === 'draw');
+    !disabled &&
+    (spec.mode === 'explore' ||
+      spec.purpose === 'draw' ||
+      spec.purpose === 'explore');
   const canMoveVertex = !disabled && spec.mode === 'explore';
   const armRadians = ((spec.baseDeg + displayedSweep) * Math.PI) / 180;
   const armHandle = {
@@ -223,11 +228,15 @@ export function ProtractorModel({
         stroke={canMoveVertex ? '#0F172A' : undefined}
         strokeWidth={canMoveVertex ? 3 : undefined}
         role={canMoveVertex ? 'slider' : undefined}
-        aria-label="Move protractor vertex"
-        aria-valuemin={0}
-        aria-valuemax={1280}
-        aria-valuenow={spec.vertex.x}
-        aria-valuetext={`Vertex at ${Math.round(spec.vertex.x)}, ${Math.round(spec.vertex.y)}`}
+        aria-label={canMoveVertex ? 'Move protractor vertex' : undefined}
+        aria-valuemin={canMoveVertex ? 0 : undefined}
+        aria-valuemax={canMoveVertex ? 1280 : undefined}
+        aria-valuenow={canMoveVertex ? spec.vertex.x : undefined}
+        aria-valuetext={
+          canMoveVertex
+            ? `Vertex at ${Math.round(spec.vertex.x)}, ${Math.round(spec.vertex.y)}`
+            : undefined
+        }
         tabIndex={canMoveVertex ? 0 : undefined}
         style={
           canMoveVertex ? { cursor: 'move', touchAction: 'none' } : undefined

@@ -107,7 +107,34 @@ export function TimetableView({
               const min = svc.minutes[ri];
               const highlighted = spec.highlightedServiceId === svc.id;
               return (
-                <g key={svc.id}>
+                <g
+                  key={svc.id}
+                  role={spec.mode === 'explore' ? 'button' : undefined}
+                  tabIndex={
+                    spec.mode === 'explore' && !disabled ? 0 : undefined
+                  }
+                  aria-label={`Select Service ${svc.id} at ${stop}`}
+                  onClick={() => {
+                    if (!disabled && spec.mode === 'explore') {
+                      onSpecChange({ ...spec, highlightedServiceId: svc.id });
+                    }
+                  }}
+                  onKeyDown={(event) => {
+                    if (
+                      !disabled &&
+                      spec.mode === 'explore' &&
+                      (event.key === 'Enter' || event.key === ' ')
+                    ) {
+                      event.preventDefault();
+                      onSpecChange({ ...spec, highlightedServiceId: svc.id });
+                    }
+                  }}
+                  style={
+                    spec.mode === 'explore'
+                      ? { cursor: 'pointer', touchAction: 'manipulation' }
+                      : undefined
+                  }
+                >
                   <rect
                     x={x}
                     y={y}
@@ -138,6 +165,40 @@ export function TimetableView({
           </g>
         );
       })}
+      {spec.showAnswer &&
+        (() => {
+          const service = services.find(
+            (item) => item.id === spec.highlightedServiceId,
+          );
+          const journey =
+            service?.minutes
+              .map((minute, index) =>
+                minute === null ? null : { minute, index },
+              )
+              .filter(
+                (entry): entry is { minute: number; index: number } =>
+                  entry !== null,
+              ) ?? [];
+          if (!service || journey.length < 2) return null;
+          const first = journey[0];
+          const last = journey[journey.length - 1];
+          return (
+            <text
+              x={left}
+              y={viewport.y + viewport.height - 16}
+              fill="#0369A1"
+              fontSize={18}
+              fontWeight={800}
+              fontFamily="'IBM Plex Mono', monospace"
+              aria-live="polite"
+            >
+              Service {service.id}: {stops[first.index]}{' '}
+              {formatTime24h(first.minute)} → {stops[last.index]}{' '}
+              {formatTime24h(last.minute)} = {last.minute - first.minute}{' '}
+              minutes
+            </text>
+          );
+        })()}
     </g>
   );
 }

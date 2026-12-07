@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   add,
   divide,
@@ -14,7 +14,10 @@ export function ColumnCalculation({
   spec,
   idPrefix,
   viewport,
+  reducedMotion,
+  renderMode,
 }: ManipulativeProps<'column'>) {
+  const carryMotion = useRef<SVGAnimateMotionElement | null>(null);
   const opSymbol =
     spec.op === 'add'
       ? '+'
@@ -32,6 +35,22 @@ export function ColumnCalculation({
       : spec.showAnswer
         ? regroupingSteps
         : [];
+  useEffect(() => {
+    if (
+      spec.mode === 'explore' &&
+      renderMode === 'live' &&
+      !reducedMotion &&
+      visibleRegroupingSteps.length > 0
+    ) {
+      carryMotion.current?.beginElement();
+    }
+  }, [
+    reducedMotion,
+    renderMode,
+    spec.mode,
+    spec.visibleStep,
+    visibleRegroupingSteps.length,
+  ]);
   const result = (() => {
     if (spec.operands.length === 0) return null;
     if (spec.op === 'add') {
@@ -254,6 +273,65 @@ export function ColumnCalculation({
                   </text>
                 ));
               })()}
+              {spec.mode === 'explore' &&
+                renderMode === 'live' &&
+                !reducedMotion &&
+                (() => {
+                  const step = visibleRegroupingSteps.at(-1);
+                  if (!step) return null;
+                  const sourceExponent =
+                    step.kind === 'carry'
+                      ? step.targetExponent - 1
+                      : step.targetExponent + 1;
+                  const sourceX = rightX - sourceExponent * cellW;
+                  const targetX = rightX - step.targetExponent * cellW;
+                  return (
+                    <g
+                      key={`${spec.visibleStep}-${step.kind}`}
+                      pointerEvents="none"
+                    >
+                      <circle
+                        cx={sourceX}
+                        cy={startY + 48}
+                        r={14}
+                        fill="#FEF3C7"
+                        stroke="#D97706"
+                        strokeWidth={2}
+                      />
+                      <text
+                        x={sourceX}
+                        y={startY + 53}
+                        textAnchor="middle"
+                        fill="#92400E"
+                        fontSize={14}
+                        fontWeight={800}
+                        fontFamily="'IBM Plex Mono', monospace"
+                      >
+                        {step.kind === 'carry' ? step.value : '1'}
+                        <animateMotion
+                          ref={carryMotion}
+                          begin="indefinite"
+                          path={`M 0 0 L ${targetX - sourceX} 0`}
+                          dur="520ms"
+                          fill="freeze"
+                        />
+                      </text>
+                      {step.kind === 'borrow' && (
+                        <text
+                          x={targetX}
+                          y={startY + 72}
+                          textAnchor="middle"
+                          fill="#0369A1"
+                          fontSize={13}
+                          fontWeight={800}
+                          fontFamily="'IBM Plex Mono', monospace"
+                        >
+                          +10 units
+                        </text>
+                      )}
+                    </g>
+                  );
+                })()}
             </g>
           )}
           <line

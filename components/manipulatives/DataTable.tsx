@@ -4,8 +4,11 @@ import type { ManipulativeProps } from './types';
 
 export function DataTable({
   spec,
+  response,
   idPrefix,
   viewport,
+  disabled,
+  onChange,
 }: ManipulativeProps<'table'>) {
   const { rowLabels, columnLabels, cells, rowTotals, columnTotals } = spec.data;
   const cols = columnLabels.length + 2;
@@ -31,6 +34,19 @@ export function DataTable({
       >
         {spec.label}
       </text>
+      {spec.mode !== 'explore' && response?.kind === 'rational' && (
+        <text
+          x={viewport.x + 24}
+          y={viewport.y + 60}
+          fill="#0369A1"
+          fontSize={16}
+          fontWeight={800}
+          fontFamily="'IBM Plex Mono', monospace"
+          aria-live="polite"
+        >
+          Selected answer: {formatRationalDisplay(response.value)}
+        </text>
+      )}
       {/* Header row */}
       <rect
         x={left}
@@ -108,6 +124,8 @@ export function DataTable({
             </text>
             {cells[r].map((cell, c) => {
               const isEditable = editableSet.has(`${c},${r}`);
+              const canAnswer =
+                cell !== null && spec.mode !== 'explore' && !disabled;
               return (
                 <g key={c}>
                   <rect
@@ -118,10 +136,45 @@ export function DataTable({
                     fill={isEditable ? '#FEF3C7' : '#FFFFFF'}
                     stroke={isEditable ? '#D97706' : '#CBD5E1'}
                     strokeWidth={isEditable ? 2.2 : 1}
+                    role={
+                      cell !== null && spec.mode !== 'explore'
+                        ? 'button'
+                        : undefined
+                    }
+                    tabIndex={canAnswer ? 0 : undefined}
+                    aria-label={`Select ${rLabel}, ${columnLabels[c]} value`}
+                    onClick={() => {
+                      if (canAnswer && cell)
+                        onChange({
+                          kind: 'rational',
+                          value: cell,
+                          unit: 'none',
+                        });
+                    }}
+                    onKeyDown={(event) => {
+                      if (
+                        canAnswer &&
+                        cell &&
+                        (event.key === 'Enter' || event.key === ' ')
+                      ) {
+                        event.preventDefault();
+                        onChange({
+                          kind: 'rational',
+                          value: cell,
+                          unit: 'none',
+                        });
+                      }
+                    }}
+                    style={
+                      canAnswer
+                        ? { cursor: 'pointer', touchAction: 'manipulation' }
+                        : undefined
+                    }
                   />
                   <text
                     x={left + (c + 1.5) * colW}
                     y={y + rowH / 2 + 6}
+                    pointerEvents="none"
                     textAnchor="middle"
                     fill={cell === null ? '#64748B' : '#0F172A'}
                     fontSize={17}
@@ -140,10 +193,35 @@ export function DataTable({
               height={rowH}
               fill="#EFF6FF"
               stroke="#CBD5E1"
+              role={
+                rt !== null && spec.mode !== 'explore' ? 'button' : undefined
+              }
+              tabIndex={
+                rt !== null && spec.mode !== 'explore' && !disabled
+                  ? 0
+                  : undefined
+              }
+              aria-label={`Select ${rLabel} total`}
+              onClick={() => {
+                if (rt !== null && !disabled && spec.mode !== 'explore')
+                  onChange({ kind: 'rational', value: rt, unit: 'none' });
+              }}
+              onKeyDown={(event) => {
+                if (
+                  rt !== null &&
+                  !disabled &&
+                  spec.mode !== 'explore' &&
+                  (event.key === 'Enter' || event.key === ' ')
+                ) {
+                  event.preventDefault();
+                  onChange({ kind: 'rational', value: rt, unit: 'none' });
+                }
+              }}
             />
             <text
               x={left + (cols - 0.5) * colW}
               y={y + rowH / 2 + 6}
+              pointerEvents="none"
               textAnchor="middle"
               fill="#1E3A8A"
               fontSize={17}
@@ -188,10 +266,37 @@ export function DataTable({
                   height={rowH}
                   fill="#EFF6FF"
                   stroke="#CBD5E1"
+                  role={
+                    ct !== null && spec.mode !== 'explore'
+                      ? 'button'
+                      : undefined
+                  }
+                  tabIndex={
+                    ct !== null && spec.mode !== 'explore' && !disabled
+                      ? 0
+                      : undefined
+                  }
+                  aria-label={`Select ${columnLabels[c]} total`}
+                  onClick={() => {
+                    if (ct !== null && !disabled && spec.mode !== 'explore')
+                      onChange({ kind: 'rational', value: ct, unit: 'none' });
+                  }}
+                  onKeyDown={(event) => {
+                    if (
+                      ct !== null &&
+                      !disabled &&
+                      spec.mode !== 'explore' &&
+                      (event.key === 'Enter' || event.key === ' ')
+                    ) {
+                      event.preventDefault();
+                      onChange({ kind: 'rational', value: ct, unit: 'none' });
+                    }
+                  }}
                 />
                 <text
                   x={left + (c + 1.5) * colW}
                   y={y + rowH / 2 + 6}
+                  pointerEvents="none"
                   textAnchor="middle"
                   fill="#1E3A8A"
                   fontSize={17}

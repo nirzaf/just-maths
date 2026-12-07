@@ -59,6 +59,7 @@ function isEligibleAttempt(
   }
   if (!attempt.firstSubmission) return false;
   if (attempt.hintsUsed > 0 || attempt.solutionViewed) return false;
+  if (attempt.exploredModel) return false;
   if (
     q.mode !== 'independent' &&
     q.mode !== 'mastery' &&

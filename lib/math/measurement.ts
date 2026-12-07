@@ -23,6 +23,20 @@ interface UnitScale {
   toBase: Rational;
 }
 
+/** Choose a readable, exact decimal tick step that keeps a scale under 120 ticks. */
+export function measurementTickStep(span: number): Rational {
+  if (!Number.isFinite(span) || span <= 0) {
+    throw new RangeError('measurement scale span must be finite and positive');
+  }
+
+  const minimum = Math.max(0.001, span / 119);
+  const magnitude = 10 ** Math.floor(Math.log10(minimum));
+  const normalized = minimum / magnitude;
+  const multiplier =
+    normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10;
+  return rational(Math.round(multiplier * magnitude * 1000), 1000);
+}
+
 const EXACT_SCALES: Partial<Record<UnitCode, UnitScale>> = {
   mm: { dimension: 'length', toBase: { n: 1, d: 1 } },
   cm: { dimension: 'length', toBase: { n: 10, d: 1 } },

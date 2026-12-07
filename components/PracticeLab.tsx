@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
   ChevronRight,
@@ -25,6 +25,7 @@ import {
   requestPracticeHint,
   revealPracticeSolution,
   submitPracticeAnswer,
+  setPracticeExplorationMode,
   updatePracticeDraft,
 } from '@/lib/practice/session';
 import { QuestionView } from '@/components/practice/QuestionView';
@@ -91,12 +92,29 @@ export function PracticeLab({
       : tryCreateSession(lesson, initialSeed, initialMode),
   );
   const [lastFeedback, setLastFeedback] = useState<GradeResult | null>(null);
+  const [isExploring, setIsExploring] = useState(false);
   const [hydratedKey, setHydratedKey] = useState<string>('');
   const feedbackAudioContext = useRef<AudioContext | null>(null);
 
   const { session, error } = sessionState;
   const sessionRef = useRef(session);
   sessionRef.current = session;
+
+  const handleExplorationChange = useCallback(
+    (exploring: boolean) => {
+      setIsExploring(exploring);
+      const current = sessionRef.current;
+      const question = current?.questions[current.currentIndex];
+      if (!current || !question) return;
+      const next = setPracticeExplorationMode(current, question.id, exploring);
+      if (next !== current) {
+        setSessionState({ session: next, error: null });
+        sessionRef.current = next;
+        if (hydrated) savePracticeSession(next);
+      }
+    },
+    [hydrated, savePracticeSession],
+  );
 
   useEffect(
     () => () => {
@@ -177,6 +195,7 @@ export function PracticeLab({
     setSeed(nextSeed);
     setMode(nextMode);
     setLastFeedback(null);
+    setIsExploring(false);
     setHydratedKey(`${lesson.id}:${nextMode}`);
     const created = tryCreateSession(lesson, nextSeed, nextMode);
     setSessionState(created);
@@ -209,9 +228,6 @@ export function PracticeLab({
   const draft = currentQuestion
     ? (session.drafts[currentQuestion.id] ?? '')
     : '';
-  const response = currentQuestion
-    ? (session.responses[currentQuestion.id] ?? null)
-    : null;
   const hintsRevealed = currentQuestion
     ? session.mode === 'guided'
       ? Math.max(1, session.hintsUsed[currentQuestion.id] ?? 1)
@@ -222,7 +238,7 @@ export function PracticeLab({
     : false;
 
   const handleSubmit = () => {
-    if (!currentQuestion) return;
+    if (!currentQuestion || isExploring) return;
     const res = submitPracticeAnswer(session, draft);
     setLastFeedback(res.result);
     if (progressState.preferences.soundEffects) {
@@ -250,6 +266,7 @@ export function PracticeLab({
 
   const handleAdvance = () => {
     setLastFeedback(null);
+    setIsExploring(false);
     updateAndPersist(advancePracticeSession(session));
   };
 
@@ -388,7 +405,7 @@ export function PracticeLab({
             <QuestionView
               question={currentQuestion}
               rawDraft={draft}
-              response={response}
+              onExplorationChange={handleExplorationChange}
               onChangeDraft={(nextRaw) =>
                 updateAndPersist(
                   updatePracticeDraft(session, currentQuestion.id, nextRaw),
@@ -404,12 +421,26 @@ export function PracticeLab({
               <button
                 type="button"
                 onClick={handleSubmit}
-                className="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold cursor-pointer"
+                data-testid="practice-submit"
+                disabled={isExploring}
+                aria-describedby={
+                  isExploring ? 'explore-submit-help' : undefined
+                }
+                className="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {session.state === 'feedback'
                   ? 'Try Again / Re-check'
                   : 'Check Answer'}
               </button>
+              {isExploring && (
+                <span
+                  id="explore-submit-help"
+                  className="text-xs text-slate-600"
+                >
+                  Switch to Answer mode to submit. Exploring does not create a
+                  graded attempt.
+                </span>
+              )}
 
               {hintsRevealed < currentQuestion.hints.length && (
                 <button

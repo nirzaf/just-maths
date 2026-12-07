@@ -37,6 +37,21 @@
   background-size: 20px 20px;
 }
 
+@keyframes practice-group-assemble {
+  from {
+    opacity: 0.2;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.practice-group-assemble {
+  animation: practice-group-assemble 360ms ease-out both;
+}
+
 /* Accessible focus rings */
 :focus-visible {
   outline: 2px solid #0284c7;
@@ -48,5 +63,7 @@
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

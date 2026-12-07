@@ -119,6 +119,164 @@ export const NET_TEMPLATES: Readonly<Record<string, NetTemplate>> = {
 
 type Vec3 = readonly [number, number, number];
 
+export interface FoldedNetFace {
+  id: string;
+  vertices: readonly Vec3[];
+}
+
+interface FaceTransform {
+  origin: Vec3;
+  u: Vec3;
+  v: Vec3;
+}
+
+function add3(a: Vec3, b: Vec3): Vec3 {
+  return [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+}
+
+function scale3(v: Vec3, factor: number): Vec3 {
+  return [v[0] * factor, v[1] * factor, v[2] * factor];
+}
+
+function subtract3(a: Vec3, b: Vec3): Vec3 {
+  return [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+}
+
+function cross3(a: Vec3, b: Vec3): Vec3 {
+  return [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0],
+  ];
+}
+
+function dot3(a: Vec3, b: Vec3): number {
+  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+
+function unit3(v: Vec3): Vec3 {
+  const length = Math.hypot(...v);
+  if (!length) throw new RangeError('A net hinge must have positive length.');
+  return scale3(v, 1 / length);
+}
+
+function rotateAroundAxis(value: Vec3, axis: Vec3, radians: number): Vec3 {
+  const cosine = Math.cos(radians);
+  const sine = Math.sin(radians);
+  return add3(
+    add3(scale3(value, cosine), scale3(cross3(axis, value), sine)),
+    scale3(axis, dot3(axis, value) * (1 - cosine)),
+  );
+}
+
+function mapFacePoint(transform: FaceTransform, point: Point): Vec3 {
+  return add3(
+    transform.origin,
+    add3(scale3(transform.u, point.x), scale3(transform.v, point.y)),
+  );
+}
+
+function pointsEqual(a: Point, b: Point): boolean {
+  return Math.abs(a.x - b.x) < 1e-8 && Math.abs(a.y - b.y) < 1e-8;
+}
+
+/**
+ * Maps a 2D net into 3D by rotating each child face around its shared hinge.
+ * `progress` is 0 for the authored flat net and 1 for the fully folded solid.
+ */
+export function foldNetFaces(
+  template: NetTemplate,
+  progress: number,
+): readonly FoldedNetFace[] {
+  if (!Number.isFinite(progress)) {
+    throw new RangeError('Net fold progress must be finite.');
+  }
+  if (template.faces.length === 0) return [];
+  const t = Math.max(0, Math.min(1, progress));
+  const facesById = new Map(template.faces.map((face) => [face.id, face]));
+  const transforms = new Map<string, FaceTransform>([
+    [template.faces[0].id, { origin: [0, 0, 0], u: [1, 0, 0], v: [0, 1, 0] }],
+  ]);
+  const queue = [template.faces[0].id];
+
+  while (queue.length) {
+    const parentId = queue.shift()!;
+    const parent = facesById.get(parentId)!;
+    const parentTransform = transforms.get(parentId)!;
+    for (const hinge of template.hinges) {
+      const forward = hinge.aFaceId === parentId;
+      const reverse = hinge.bFaceId === parentId;
+      if (!forward && !reverse) continue;
+      const childId = forward ? hinge.bFaceId : hinge.aFaceId;
+      if (transforms.has(childId)) continue;
+      const child = facesById.get(childId);
+      if (!child)
+        throw new RangeError(`Net hinge references missing face ${childId}.`);
+      const parentEdgeIndex = forward ? hinge.aEdge : hinge.bEdge;
+      const childEdgeIndex = forward ? hinge.bEdge : hinge.aEdge;
+      const parentStart = parent.vertices[parentEdgeIndex];
+      const parentEnd =
+        parent.vertices[(parentEdgeIndex + 1) % parent.vertices.length];
+      const childStart = child.vertices[childEdgeIndex];
+      const childEnd =
+        child.vertices[(childEdgeIndex + 1) % child.vertices.length];
+      if (!(
+        (pointsEqual(parentStart, childStart) &&
+          pointsEqual(parentEnd, childEnd)) ||
+        (pointsEqual(parentStart, childEnd) &&
+          pointsEqual(parentEnd, childStart))
+      )) {
+        throw new RangeError(
+          `Net hinge ${parentId}/${childId} does not share its authored edge.`,
+        );
+      }
+
+      const edgeX = parentEnd.x - parentStart.x;
+      const edgeY = parentEnd.y - parentStart.y;
+      const centroid = child.vertices.reduce(
+        (sum, point) => ({
+          x: sum.x + point.x / child.vertices.length,
+          y: sum.y + point.y / child.vertices.length,
+        }),
+        { x: 0, y: 0 },
+      );
+      const side =
+        edgeX * (centroid.y - parentStart.y) -
+        edgeY * (centroid.x - parentStart.x);
+      const axis = unit3(
+        subtract3(
+          mapFacePoint(parentTransform, parentEnd),
+          mapFacePoint(parentTransform, parentStart),
+        ),
+      );
+      const foldAngle = (side >= 0 ? 1 : -1) * (Math.PI / 2) * t;
+      const u = rotateAroundAxis(parentTransform.u, axis, foldAngle);
+      const v = rotateAroundAxis(parentTransform.v, axis, foldAngle);
+      const childStartTarget = pointsEqual(childStart, parentStart)
+        ? mapFacePoint(parentTransform, parentStart)
+        : mapFacePoint(parentTransform, parentEnd);
+      const origin = subtract3(
+        childStartTarget,
+        add3(scale3(u, childStart.x), scale3(v, childStart.y)),
+      );
+      transforms.set(childId, { origin, u, v });
+      queue.push(childId);
+    }
+  }
+
+  if (transforms.size !== template.faces.length) {
+    throw new RangeError(
+      'Every net face must be connected to the root by a hinge.',
+    );
+  }
+  return template.faces.map((face) => ({
+    id: face.id,
+    vertices: face.vertices.map((point) =>
+      mapFacePoint(transforms.get(face.id)!, point),
+    ),
+  }));
+}
+
 interface CellBasis {
   u: Vec3;
   v: Vec3;
