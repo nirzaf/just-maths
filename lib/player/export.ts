@@ -200,6 +200,10 @@ export async function exportLesson(
   let stream: MediaStream | null = null;
   let recorder: MediaRecorder | null = null;
   const activeSources: AudioBufferSourceNode[] = [];
+  let cachedDrawable: {
+    drawable: CanvasImageSource;
+    cleanup: () => void;
+  } | null = null;
 
   try {
     const overlappingCues = lesson.cues.filter(
@@ -402,6 +406,7 @@ export async function exportLesson(
     const frameIntervalMs = 1000 / spec.fps;
     let paintedFrames = 0;
     let missedFrames = 0;
+    let lastRenderKey: string | null = null;
 
     for (let k = 0; k < totalFrames; k += 1) {
       const frameStartWall = now();
@@ -449,26 +454,56 @@ export async function exportLesson(
       );
       const baseAtMs = playbackToBase(timeline, resolvedAtMs);
 
-      const svgMarkup = renderToStaticMarkup(
-        React.createElement(StageSvg, {
-          lesson,
-          baseTimeMs: baseAtMs,
-          mode: 'export',
-          idPrefix: `exp-${lesson.id}`,
-          captionsEnabled: spec.captions,
-          narrationDisclosure: spec.audio === 'cached-openai',
-          reducedMotion: true,
-        }),
-      );
-
-      const { drawable, cleanup } = await decodeSvg(svgMarkup, signal);
-      try {
-        ctx2d.clearRect(0, 0, spec.width, spec.height);
-        ctx2d.drawImage(drawable, 0, 0, spec.width, spec.height);
-        paintedFrames += 1;
-      } finally {
-        cleanup();
+      const scene =
+        lesson.scenes.find(
+          (candidate) =>
+            baseAtMs >= candidate.startMs && baseAtMs < candidate.endMs,
+        ) ?? lesson.scenes[lesson.scenes.length - 1];
+      let renderKey = `frame-${k}`;
+      if (scene.visual.renderer === 'manipulative') {
+        const localMs = Math.max(0, baseAtMs - scene.startMs);
+        let keyframeIndex = -1;
+        for (let i = 0; i < scene.visual.frames.length; i += 1) {
+          if (scene.visual.frames[i].atMs <= localMs) keyframeIndex = i;
+        }
+        const activeCue = lesson.cues.find(
+          (cue) => baseAtMs >= cue.startMs && baseAtMs < cue.endMs,
+        );
+        // Manipulative exports use reduced motion, so the illustration changes
+        // only at keyframes. The caption and clock change at cue and second
+        // boundaries. Reuse the decoded SVG between those boundaries while
+        // still painting every MediaRecorder frame to preserve the A/V clock.
+        renderKey = [
+          scene.id,
+          Math.floor(baseAtMs / 1000),
+          activeCue?.id ?? '',
+          keyframeIndex,
+          spec.captions ? 'captions' : 'no-captions',
+          spec.audio === 'cached-openai' ? 'narration' : 'silent',
+        ].join('|');
       }
+
+      if (renderKey !== lastRenderKey || !cachedDrawable) {
+        cachedDrawable?.cleanup();
+        cachedDrawable = null;
+        const svgMarkup = renderToStaticMarkup(
+          React.createElement(StageSvg, {
+            lesson,
+            baseTimeMs: baseAtMs,
+            mode: 'export',
+            idPrefix: `exp-${lesson.id}`,
+            captionsEnabled: spec.captions,
+            narrationDisclosure: spec.audio === 'cached-openai',
+            reducedMotion: true,
+          }),
+        );
+        cachedDrawable = await decodeSvg(svgMarkup, signal);
+        lastRenderKey = renderKey;
+      }
+
+      ctx2d.clearRect(0, 0, spec.width, spec.height);
+      ctx2d.drawImage(cachedDrawable.drawable, 0, 0, spec.width, spec.height);
+      paintedFrames += 1;
 
       onState({
         phase: 'recording',
@@ -579,6 +614,8 @@ export async function exportLesson(
     });
     return { status: 'failed', code: 'RECORD_FAILED', message: msg };
   } finally {
+    cachedDrawable?.cleanup();
+    cachedDrawable = null;
     for (const src of activeSources) {
       try {
         src.stop();
