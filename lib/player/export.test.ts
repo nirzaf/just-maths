@@ -212,7 +212,7 @@ test('export filename, MIME fallback, unsupported check, empty-blob rejection, a
   const lesson = makeExportLesson();
   assert.equal(
     buildExportFilename(lesson, BASE_SPEC),
-    'just-maths-L01-v1.0.0-full.webm',
+    'Studytomy Portal - L01 - v1.0.0-full.webm',
   );
   assert.equal(
     buildExportFilename(lesson, {
@@ -220,7 +220,7 @@ test('export filename, MIME fallback, unsupported check, empty-blob rejection, a
       baseStartMs: 0,
       baseEndMs: 1200,
     }),
-    'just-maths-L01-v1.0.0-scene-1.webm',
+    'Studytomy Portal - L01 - v1.0.0-scene-1.webm',
   );
   assert.equal(
     buildExportFilename(lesson, {
@@ -228,7 +228,7 @@ test('export filename, MIME fallback, unsupported check, empty-blob rejection, a
       baseStartMs: 100,
       baseEndMs: 1500,
     }),
-    'just-maths-L01-v1.0.0-preview.webm',
+    'Studytomy Portal - L01 - v1.0.0-preview.webm',
   );
 
   assert.equal(

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type {
   AnswerValue,
   InteractiveManipulativeSpec,
@@ -8,9 +8,11 @@ import type {
   Rational,
 } from '@/lib/curriculum/types';
 import {
+  ManipulativeExplorerControls,
   ManipulativeControls,
   ManipulativeSvg,
 } from '@/components/manipulatives/registry';
+import { createStimulusForProblem } from '@/lib/practice/stimulus';
 
 function formatRational(r: Rational): string {
   return r.d === 1 ? String(r.n) : `${r.n}/${r.d}`;
@@ -66,15 +68,69 @@ export function QuestionView({
   reducedMotion = false,
   onSubmitEnter,
 }: QuestionViewProps) {
+  const initialSpec =
+    question.stimulus ??
+    createStimulusForProblem(question.model, `prac-${question.id}-model`);
   const [localSpec, setLocalSpec] =
-    useState<InteractiveManipulativeSpec | null>(question.stimulus);
+    useState<InteractiveManipulativeSpec | null>(initialSpec);
+  const [exploring, setExploring] = useState(false);
+  const [undoDrafts, setUndoDrafts] = useState<string[]>([]);
+  const latestDraft = useRef(rawDraft);
 
   useEffect(() => {
-    setLocalSpec(question.stimulus);
-  }, [question.id, question.stimulus]);
+    const next =
+      question.stimulus ??
+      createStimulusForProblem(question.model, `prac-${question.id}-model`);
+    setLocalSpec(next);
+    setExploring(false);
+    setUndoDrafts([]);
+    latestDraft.current = '';
+  }, [question.id, question.model, question.stimulus]);
+
+  useEffect(() => {
+    if (latestDraft.current !== rawDraft) {
+      setUndoDrafts((current) => [...current, latestDraft.current].slice(-12));
+      latestDraft.current = rawDraft;
+    }
+  }, [rawDraft]);
 
   const handleManipulativeChange = (val: AnswerValue) => {
     onChangeDraft(serializeAnswerValue(val));
+  };
+
+  const setExplorationMode = (next: boolean) => {
+    setExploring(next);
+    setLocalSpec((current) => {
+      if (!current) return current;
+      const original =
+        question.stimulus ??
+        createStimulusForProblem(question.model, `prac-${question.id}-model`);
+      return next
+        ? { ...current, mode: 'explore', showAnswer: false }
+        : { ...original, mode: 'guided', showAnswer: false };
+    });
+  };
+
+  const resetActivity = () => {
+    const original =
+      question.stimulus ??
+      createStimulusForProblem(question.model, `prac-${question.id}-model`);
+    setLocalSpec({
+      ...original,
+      mode: exploring ? 'explore' : 'guided',
+      showAnswer: false,
+    });
+    setUndoDrafts([]);
+    latestDraft.current = '';
+    onChangeDraft('');
+  };
+
+  const undoAnswer = () => {
+    const previous = undoDrafts.at(-1);
+    if (previous === undefined) return;
+    setUndoDrafts((current) => current.slice(0, -1));
+    latestDraft.current = previous;
+    onChangeDraft(previous);
   };
 
   const renderInput = () => {
@@ -359,6 +415,55 @@ export function QuestionView({
 
       {localSpec && (
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div
+              className="inline-flex rounded-lg border border-slate-200 bg-white p-1"
+              role="group"
+              aria-label="Practice activity mode"
+            >
+              <button
+                type="button"
+                aria-pressed={!exploring}
+                onClick={() => setExplorationMode(false)}
+                className={`min-h-[40px] rounded-md px-3 text-sm font-semibold ${!exploring ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-50'}`}
+              >
+                Answer
+              </button>
+              <button
+                type="button"
+                aria-pressed={exploring}
+                onClick={() => setExplorationMode(true)}
+                className={`min-h-[40px] rounded-md px-3 text-sm font-semibold ${exploring ? 'bg-sky-700 text-white' : 'text-slate-700 hover:bg-slate-50'}`}
+              >
+                Explore model
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {!exploring && (
+                <button
+                  type="button"
+                  disabled={disabled || undoDrafts.length === 0}
+                  onClick={undoAnswer}
+                  className="min-h-[40px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 disabled:opacity-50"
+                >
+                  Undo answer
+                </button>
+              )}
+              <button
+                type="button"
+                disabled={disabled}
+                onClick={resetActivity}
+                className="min-h-[40px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700"
+              >
+                Reset activity
+              </button>
+            </div>
+          </div>
+          <p className="text-xs text-slate-600" aria-live="polite">
+            {exploring
+              ? 'Exploration mode: change the model and watch its mathematical value update. Your answer is not graded until you switch back to Answer.'
+              : 'Answer mode: use the diagram or answer controls, then check your answer.'}
+          </p>
           <svg
             viewBox="0 0 1280 720"
             className="w-full max-w-2xl h-auto mx-auto block"
@@ -377,13 +482,20 @@ export function QuestionView({
             />
           </svg>
           <div className="border-t border-slate-200 pt-2.5">
-            <ManipulativeControls
-              spec={localSpec}
-              response={response}
-              onChange={handleManipulativeChange}
-              onSpecChange={setLocalSpec}
-              disabled={disabled}
-            />
+            {exploring ? (
+              <ManipulativeExplorerControls
+                spec={localSpec}
+                onSpecChange={setLocalSpec}
+              />
+            ) : (
+              <ManipulativeControls
+                spec={localSpec}
+                response={response}
+                onChange={handleManipulativeChange}
+                onSpecChange={setLocalSpec}
+                disabled={disabled}
+              />
+            )}
           </div>
         </div>
       )}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { StageSvg } from '../../components/scenes/StageSvg';
+import { playProceduralSfx } from '../audio-engine';
 import type {
   ExportResult,
   ExportSpec,
@@ -30,7 +31,7 @@ export function buildExportFilename(
   lesson: LessonDefinition,
   spec: ExportSpec,
 ): string {
-  const base = `just-maths-${lesson.id}-v${lesson.contentVersion}`;
+  const base = `Studytomy Portal - ${lesson.id} - v${lesson.contentVersion}`;
   if (spec.baseStartMs === 0 && spec.baseEndMs === lesson.instructionalMs) {
     return `${base}-full.webm`;
   }
@@ -361,6 +362,25 @@ export async function exportLesson(
         src.connect(dest);
         src.start(audioCtx.currentTime + whenSec, bufferOffsetSec);
         activeSources.push(src);
+      }
+      if (spec.soundEffects) {
+        for (const cue of lesson.cues) {
+          if (!cue.sfx) continue;
+          const range = cuePlaybackRanges.get(cue.id);
+          if (
+            !range ||
+            range.startMs < resolvedStartMs ||
+            range.startMs >= resolvedEndMs
+          )
+            continue;
+          const whenSec = (range.startMs - resolvedStartMs) / 1000 / spec.speed;
+          playProceduralSfx(
+            audioCtx,
+            cue.sfx,
+            dest,
+            audioCtx.currentTime + whenSec,
+          );
+        }
       }
       tracks.push(...dest.stream.getAudioTracks());
     }

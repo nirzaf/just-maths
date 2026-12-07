@@ -49,7 +49,7 @@ import { FullscreenVideoModal } from '@/components/FullscreenVideoModal';
 import { VideoExportModal } from '@/components/VideoExportModal';
 import { ManipulativeSvg } from '@/components/manipulatives/registry';
 
-const SPEEDS: readonly LearnerPreferences['speed'][] = [0.85, 0.95, 1, 1.15];
+const SPEEDS: readonly LearnerPreferences['speed'][] = [0.95, 1];
 const VOICES: readonly { id: LearnerPreferences['voice']; label: string }[] = [
   { id: 'cedar', label: 'Cedar' },
   { id: 'marin', label: 'Marin' },

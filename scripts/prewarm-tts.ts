@@ -7,11 +7,11 @@ import type {
 } from '../lib/curriculum/types';
 import {
   analyzeWavQuality,
-  normalizeTranscript,
+  narrationTranscriptMatches,
   validateWavBase64,
 } from '../src/server/tts-core';
 
-const DEFAULT_AUDIO_MODEL = 'gpt-4o-mini-tts';
+const DEFAULT_AUDIO_MODEL = 'gpt-audio-1.5';
 const SPEECH_API_VOICES = new Set<VoiceName>([
   'alloy',
   'ash',
@@ -93,17 +93,25 @@ async function loadCurriculumCues(voice: VoiceName): Promise<PrewarmCue[]> {
 function validatePreparedAudio(
   payload: TtsSuccess,
   cue: PrewarmCue,
-  configuredModel: string | undefined,
+  expectedModel: string,
 ): void {
+  const voiceMatchesRequest = payload.voiceName === cue.voice;
+  const isDocumentedVoiceFallback =
+    cue.voice === 'marin' && payload.voiceName === 'alloy';
+  const isApprovedKokoroFallback =
+    payload.model === 'kokoro' &&
+    (payload.voiceName === 'bf_emma' || payload.voiceName === 'af_heart');
   if (
     payload.mimeType !== 'audio/wav' ||
-    payload.voiceName !== cue.voice ||
+    (!voiceMatchesRequest &&
+      !isDocumentedVoiceFallback &&
+      !isApprovedKokoroFallback) ||
     !payload.audioBase64 ||
     !Number.isFinite(payload.durationMs) ||
     payload.durationMs <= 0 ||
     payload.durationMs > 60_000 ||
-    (configuredModel && payload.model !== configuredModel) ||
-    normalizeTranscript(payload.transcript) !== normalizeTranscript(cue.text)
+    (payload.model !== expectedModel && payload.model !== 'kokoro') ||
+    !narrationTranscriptMatches(payload.transcript, cue.text, payload.model)
   ) {
     throw new Error('Narration response did not match the authored cue.');
   }
@@ -127,8 +135,8 @@ async function prepareCue(
   cue: PrewarmCue,
   endpoint: string,
   secret: string,
-  configuredModel: string | undefined,
-): Promise<void> {
+  expectedModel: string,
+): Promise<TtsSuccess> {
   let lastError = 'unknown request error';
 
   for (let attempt = 1; attempt <= 3; attempt += 1) {
@@ -154,12 +162,9 @@ async function prepareCue(
       });
 
       if (res.ok) {
-        validatePreparedAudio(
-          (await res.json()) as TtsSuccess,
-          cue,
-          configuredModel,
-        );
-        return;
+        const payload = (await res.json()) as TtsSuccess;
+        validatePreparedAudio(payload, cue, expectedModel);
+        return payload;
       }
 
       const responseBody = (await res
@@ -240,18 +245,25 @@ async function main() {
   }
 
   const selected = cues.slice(0, Math.min(maxCues, cues.length));
-  const configuredModel = process.env.OPENAI_AUDIO_MODEL?.trim();
+  const expectedModel =
+    process.env.OPENAI_AUDIO_MODEL?.trim() || DEFAULT_AUDIO_MODEL;
   let completed = 0;
   let processed = 0;
   let nextIndex = 0;
   const failures: string[] = [];
+  const approvedProviders = new Map<string, number>();
 
   const worker = async () => {
     while (nextIndex < selected.length) {
       const cue = selected[nextIndex];
       nextIndex += 1;
       try {
-        await prepareCue(cue, endpoint, secret, configuredModel);
+        const approved = await prepareCue(cue, endpoint, secret, expectedModel);
+        const provider = `${approved.model}/${approved.voiceName}`;
+        approvedProviders.set(
+          provider,
+          (approvedProviders.get(provider) ?? 0) + 1,
+        );
         completed += 1;
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
@@ -274,6 +286,13 @@ async function main() {
   console.log(
     `Prewarm complete: ${completed}/${selected.length} narration cues validated for ${lessonCount} lessons.`,
   );
+  if (approvedProviders.size > 0) {
+    console.log(
+      `Approved audio: ${[...approvedProviders.entries()]
+        .map(([provider, count]) => `${provider} (${count})`)
+        .join(', ')}.`,
+    );
+  }
   if (failures.length > 0) {
     for (const failure of failures.slice(0, 20)) {
       console.error(`  ${failure}`);

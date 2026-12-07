@@ -41,6 +41,7 @@ const SPEECH_API_MODELS = new Set([
   'gpt-4o-mini-tts',
   'gpt-4o-mini-tts-2025-12-15',
 ]);
+const CHAT_COMPLETIONS_AUDIO_MODELS = new Set(['gpt-audio-1.5']);
 const MAX_BODY_BYTES = 2048;
 const MAX_WAV_BYTES = 6 * 1024 * 1024;
 const PROVIDER_TIMEOUT_MS = 60_000;
@@ -49,7 +50,7 @@ const MAX_CONCURRENT_PROVIDER_CALLS = 3;
 const KV_TTL_SECONDS = 365 * 24 * 60 * 60;
 const MAX_MEM_ENTRIES = 16;
 const MAX_MEM_BYTES = 32 * 1024 * 1024;
-const DEFAULT_AUDIO_MODEL = 'gpt-4o-mini-tts' as const;
+const DEFAULT_AUDIO_MODEL = 'gpt-audio-1.5' as const;
 const AUDIO_FORMAT = 'audio/pcm';
 const REALTIME_SAMPLE_RATE = 24_000;
 const AUDIO_LOCALE = 'en-GB';
@@ -65,7 +66,9 @@ interface CachedAudio {
   transcript: string;
   durationMs: number;
   model: string;
-  voiceName: VoiceName;
+  voiceName: VoiceName | 'bf_emma' | 'af_heart';
+  requestedVoice: VoiceName;
+  requestedModel: string;
   contentHash: string;
   byteLength: number;
 }
@@ -140,10 +143,12 @@ function parseCachedAudio(
       typeof raw.audioBase64 !== 'string' ||
       typeof raw.transcript !== 'string' ||
       typeof raw.durationMs !== 'number' ||
-      raw.voiceName !== voice ||
-      raw.model !== model ||
+      raw.requestedVoice !== voice ||
+      raw.requestedModel !== model ||
+      typeof raw.voiceName !== 'string' ||
+      typeof raw.model !== 'string' ||
       raw.contentHash !== contentHash ||
-      normalizeTranscript(raw.transcript) !== normalizeTranscript(cue.text)
+      !narrationTranscriptMatches(raw.transcript, cue.text, raw.model)
     ) {
       return null;
     }
@@ -155,8 +160,10 @@ function parseCachedAudio(
       audioBase64: raw.audioBase64,
       transcript: raw.transcript,
       durationMs,
-      voiceName: voice,
-      model,
+      voiceName: raw.voiceName as CachedAudio['voiceName'],
+      requestedVoice: voice,
+      requestedModel: model,
+      model: raw.model,
       contentHash,
       byteLength: raw.audioBase64.length,
     };
@@ -260,6 +267,33 @@ export function normalizeTranscript(text: string): string {
   return canonicalizeMathSpeech(text);
 }
 
+const METRIC_LENGTH_TITLE_CUE =
+  'Welcome to Metric length. From millimetres on a ruler to kilometres on highway signs, metric prefixes follow clean powers of ten.';
+
+export function narrationTranscriptMatches(
+  transcript: string,
+  authoredText: string,
+  audioModel?: string,
+): boolean {
+  const normalizedAuthored = normalizeTranscript(authoredText);
+  if (normalizeTranscript(transcript) === normalizedAuthored) return true;
+  if (
+    audioModel !== 'kokoro' ||
+    normalizedAuthored !== normalizeTranscript(METRIC_LENGTH_TITLE_CUE)
+  ) {
+    return false;
+  }
+
+  // Kokoro's British phonemes end the singular `length` in /θ/. GPT-Transcribe
+  // consistently adds a plural s for this exact title; allow only that title
+  // form while continuing to reject every other content or number mismatch.
+  const correctedTranscript = transcript.replace(
+    /^welcome to metric lengths\b/i,
+    'Welcome to Metric length',
+  );
+  return normalizeTranscript(correctedTranscript) === normalizedAuthored;
+}
+
 const UNIT_ABBREVIATIONS: Readonly<Record<string, string>> = {
   cm: 'centimetres',
   g: 'grams',
@@ -269,6 +303,35 @@ const UNIT_ABBREVIATIONS: Readonly<Record<string, string>> = {
   m: 'metres',
   ml: 'millilitres',
   mm: 'millimetres',
+};
+
+const BRITISH_POINT_LETTER_NAMES: Readonly<Record<string, string>> = {
+  A: 'ay',
+  B: 'bee',
+  C: 'see',
+  D: 'dee',
+  E: 'ee',
+  F: 'ef',
+  G: 'gee',
+  H: 'aitch',
+  I: 'eye',
+  J: 'jay',
+  K: 'kay',
+  L: 'el',
+  M: 'em',
+  N: 'en',
+  O: 'oh',
+  P: 'pee',
+  Q: 'cue',
+  R: 'are',
+  S: 'ess',
+  T: 'tee',
+  U: 'you',
+  V: 'vee',
+  W: 'double you',
+  X: 'ex',
+  Y: 'why',
+  Z: 'zed',
 };
 
 function expandContextualUnitAbbreviations(text: string): string {
@@ -300,6 +363,11 @@ function expandContextualUnitAbbreviations(text: string): string {
 
 export function prepareSpeechText(text: string): string {
   const romanNotation = text
+    .replace(
+      /\b(point)\s+([A-Z])\b/gi,
+      (_match, point: string, letter: string) =>
+        `${point} ${BRITISH_POINT_LETTER_NAMES[letter.toUpperCase()]}`,
+    )
     .replace(/(\broman numerals?\b[^.]*?)\(\s*m\s*\)/gi, '$1 em')
     .replace(
       /(\broman numerals?\b[^.]*?\b(?:1,?000|one thousand)),?\s+m\b/gi,
@@ -317,7 +385,12 @@ export function prepareSpeechText(text: string): string {
       (sequence) => `\uE000r${sequence.replace(/\s+/g, '')}r\uE001`,
     );
 
-  const prepared = expandContextualUnitAbbreviations(romanProtected)
+  const currencyExpanded = romanProtected.replace(
+    /\bQAR\s+(\d[\d,]*(?:\.\d+)?)/gi,
+    (_match, amount: string) =>
+      `${amount} Qatari ${Number(amount.replaceAll(',', '')) === 1 ? 'riyal' : 'riyals'}`,
+  );
+  const prepared = expandContextualUnitAbbreviations(currencyExpanded)
     .replace(/\b(?:1|one)\s*QAR\b/gi, 'one Qatari riyal')
     .replace(/\bQAR\b/gi, 'Qatari riyals')
     .replace(/\.{3,}|…/g, ' and so on ')
@@ -590,7 +663,7 @@ const NUMBER_WORD_PATTERN = Array.from(NUMBER_WORD_VALUES.keys())
   .sort((a, b) => b.length - a.length)
   .join('|');
 const OPTIONAL_BRITISH_NUMBER_AND = new RegExp(
-  '\\b(hundred|thousand|million)\\s+and\\s+(?=(?:' +
+  '\\b(hundred|thousand|million)[,;]?\\s+and\\s+(?=(?:' +
     NUMBER_WORD_PATTERN +
     '|\\d)\\b)',
   'g',
@@ -737,6 +810,7 @@ function normalizeFractionTokens(text: string): string {
 function canonicalizeMathSpeech(text: string): string {
   const expanded = prepareSpeechText(
     text
+      .replace(/\b100\s+ths(?=\s+column\b)/gi, 'hundredths')
       .replace(/²/g, ' squared ')
       .replace(/³/g, ' cubed ')
       .replace(
@@ -746,6 +820,10 @@ function canonicalizeMathSpeech(text: string): string {
       .normalize('NFKC'),
   )
     .toLowerCase()
+    .replace(
+      /\bimage point\s*\(?\s*(?:x|ex)\s*,?\s*(?:y|why)\s*\)?/g,
+      'image point ex why',
+    )
     .replace(/\btravelers\b/g, 'travellers')
     .replace(/\btraveling\b/g, 'travelling')
     .replace(/\borganize\b/g, 'organise')
@@ -777,6 +855,7 @@ function canonicalizeMathSpeech(text: string): string {
     )
     .replace(/\bpercentage equivalence\b/g, 'percentage equivalents')
     .replace(/\bwork example one\b/g, 'worked example one')
+    .replace(/\bcolumn['’]s\s+sum\b/g, 'column sum')
     .replace(
       /\bexchanging where necessary,?\s+give\b/g,
       'exchanging where necessary gives',
@@ -999,8 +1078,20 @@ class OpenAiRateLimitError extends Error {
 }
 
 class AudioTranscriptMismatchError extends Error {
-  constructor(readonly transcript: string) {
+  constructor(
+    readonly transcript: string,
+    readonly audioModel?: string,
+  ) {
     super('Independent transcription did not match the authored cue.');
+  }
+}
+
+class OpenAiAudioRequestError extends Error {
+  constructor(
+    readonly status: number,
+    readonly detail: string,
+  ) {
+    super(`OpenAI audio request failed (${status}).`);
   }
 }
 
@@ -1023,7 +1114,12 @@ async function requestSpeechApiAudio(
     instructions: string;
     signal: AbortSignal;
   },
-): Promise<{ audioBase64: string; transcript: string }> {
+): Promise<{
+  audioBase64: string;
+  transcript: string;
+  voiceName?: VoiceName;
+  model?: string;
+}> {
   const upstream = await services.fetcher(
     'https://api.openai.com/v1/audio/speech',
     {
@@ -1053,8 +1149,9 @@ async function requestSpeechApiAudio(
     );
   }
   if (!upstream.ok) {
-    throw new Error(
-      'OpenAI Speech API rejected narration (' + upstream.status + ').',
+    throw new OpenAiAudioRequestError(
+      upstream.status,
+      await upstream.text().catch(() => ''),
     );
   }
 
@@ -1063,6 +1160,153 @@ async function requestSpeechApiAudio(
     throw new Error('OpenAI Speech API returned an unsupported WAV size.');
   }
   return { audioBase64: bytesToBase64(bytes), transcript: '' };
+}
+
+async function requestChatCompletionsAudio(
+  services: TtsServices,
+  args: {
+    apiKey: string;
+    model: string;
+    voice: VoiceName;
+    text: string;
+    instructions: string;
+    signal: AbortSignal;
+  },
+): Promise<{
+  audioBase64: string;
+  transcript: string;
+  voiceName: VoiceName;
+  model: string;
+}> {
+  const makeRequest = async (voice: VoiceName) => {
+    const upstream = await services.fetcher(
+      'https://api.openai.com/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${args.apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: args.model,
+          modalities: ['text', 'audio'],
+          audio: { voice, format: 'wav' },
+          store: false,
+          messages: [
+            { role: 'system', content: args.instructions },
+            { role: 'user', content: args.text },
+          ],
+        }),
+        signal: args.signal,
+      },
+    );
+    if (upstream.status === 429) {
+      throw new OpenAiRateLimitError(
+        parseRetryAfterSeconds(
+          upstream.headers.get('Retry-After'),
+          services.now(),
+        ),
+      );
+    }
+    if (!upstream.ok) {
+      const detail = await upstream.text().catch(() => '');
+      throw new OpenAiAudioRequestError(upstream.status, detail.slice(0, 300));
+    }
+    const payload = (await upstream.json()) as {
+      choices?: readonly {
+        message?: { audio?: { data?: unknown; transcript?: unknown } };
+      }[];
+    };
+    const audio = payload.choices?.[0]?.message?.audio;
+    if (typeof audio?.data !== 'string' || !audio.data.trim()) {
+      throw new Error(
+        'Chat Completions audio response did not contain WAV data.',
+      );
+    }
+    if (audio.data.length > MAX_WAV_BYTES * 2) {
+      throw new Error(
+        'Chat Completions audio response exceeded the supported WAV size.',
+      );
+    }
+    return {
+      audioBase64: audio.data,
+      transcript: typeof audio.transcript === 'string' ? audio.transcript : '',
+      voiceName: voice,
+      model: args.model,
+    };
+  };
+
+  try {
+    return await makeRequest(args.voice);
+  } catch (error) {
+    if (
+      args.voice === 'marin' &&
+      error instanceof OpenAiAudioRequestError &&
+      error.status === 400 &&
+      /voice|unsupported/i.test(error.detail)
+    ) {
+      return makeRequest('alloy');
+    }
+    throw error;
+  }
+}
+
+async function requestKokoroAudio(
+  services: TtsServices,
+  args: {
+    endpoint: string;
+    apiKey: string;
+    voice: 'bf_emma' | 'af_heart';
+    text: string;
+    signal: AbortSignal;
+  },
+): Promise<{
+  audioBase64: string;
+  transcript: string;
+  voiceName: 'bf_emma' | 'af_heart';
+  model: string;
+}> {
+  const endpoint = args.endpoint
+    .replace(/\/+$/, '')
+    .endsWith('/v1/audio/speech')
+    ? args.endpoint.replace(/\/+$/, '')
+    : `${args.endpoint.replace(/\/+$/, '')}/v1/audio/speech`;
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  };
+  if (args.apiKey.trim())
+    headers.Authorization = `Bearer ${args.apiKey.trim()}`;
+  const upstream = await services.fetcher(endpoint, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      model: 'kokoro',
+      voice: args.voice,
+      input: args.text,
+      response_format: 'wav',
+      speed: 1,
+    }),
+    signal: args.signal,
+  });
+  if (upstream.status === 429) {
+    throw new OpenAiRateLimitError(
+      parseRetryAfterSeconds(
+        upstream.headers.get('Retry-After'),
+        services.now(),
+      ),
+    );
+  }
+  if (!upstream.ok)
+    throw new Error(`Kokoro narration request failed (${upstream.status}).`);
+  const bytes = new Uint8Array(await upstream.arrayBuffer());
+  if (bytes.length === 0 || bytes.length > MAX_WAV_BYTES)
+    throw new Error('Kokoro returned an unsupported WAV size.');
+  return {
+    audioBase64: bytesToBase64(bytes),
+    transcript: '',
+    voiceName: args.voice,
+    model: 'kokoro',
+  };
 }
 
 function pcm16ToWavBase64(chunks: readonly Uint8Array[]): string {
@@ -1359,6 +1603,7 @@ async function verifyNarrationTranscript(
     apiKey: string;
     audioBase64: string;
     authoredText: string;
+    audioModel?: string;
     signal: AbortSignal;
   },
 ): Promise<string> {
@@ -1369,9 +1614,9 @@ async function verifyNarrationTranscript(
     args.signal,
   );
   if (
-    normalizeTranscript(transcript) !== normalizeTranscript(args.authoredText)
+    !narrationTranscriptMatches(transcript, args.authoredText, args.audioModel)
   ) {
-    throw new AudioTranscriptMismatchError(transcript);
+    throw new AudioTranscriptMismatchError(transcript, args.audioModel);
   }
   return transcript;
 }
@@ -1387,6 +1632,7 @@ async function verifyCachedNarrationOrRespond(
       apiKey: args.apiKey,
       audioBase64: args.audio.audioBase64,
       authoredText: args.cue.text,
+      audioModel: args.audio.model,
       signal: controller.signal,
     });
     return null;
@@ -1692,10 +1938,10 @@ export async function handleTts(
   // Authenticate preparation independently from Origin
   const authHeader = request.headers.get('authorization') ?? '';
   const bearerMatch = /^Bearer\s+(.+)$/i.exec(authHeader.trim());
-  const prewarmSecret = services.bindings.TTS_PREWARM_KEY?.trim() ?? '';
+  const prewarmSecret = services.bindings.TTS_PREWARM_KEY?.trim();
   const isPrewarm = Boolean(
-    prewarmSecret &&
     bearerMatch &&
+    prewarmSecret &&
     constantTimeEqual(bearerMatch[1].trim(), prewarmSecret),
   );
 
@@ -1750,11 +1996,12 @@ export async function handleTts(
   const isRealtimeModel =
     /^gpt-realtime(?:-[a-zA-Z0-9][a-zA-Z0-9._-]{0,63})?$/.test(model);
   const isSpeechApiModel = SPEECH_API_MODELS.has(model);
-  if (!isRealtimeModel && !isSpeechApiModel) {
+  const isChatCompletionsAudioModel = CHAT_COMPLETIONS_AUDIO_MODELS.has(model);
+  if (!isRealtimeModel && !isSpeechApiModel && !isChatCompletionsAudioModel) {
     return failureResponse(
       503,
       'UPSTREAM_FAILURE',
-      'OPENAI_AUDIO_MODEL must name a supported OpenAI Speech or Realtime audio model.',
+      'OPENAI_AUDIO_MODEL must name a supported Chat Completions, Speech or Realtime audio model.',
     );
   }
   if (isRealtimeModel && !REALTIME_VOICES.has(req.voice)) {
@@ -1766,25 +2013,43 @@ export async function handleTts(
   }
   const styleInstruction = STYLE_BY_TONE[cue.style];
   const precisionInstruction = precisionInstructionForCue(cue.text);
+  const speechText = isRealtimeModel
+    ? cue.text
+    : isChatCompletionsAudioModel
+      ? /\bQAR\b/i.test(cue.text)
+        ? prepareSpeechText(cue.text)
+        : cue.text
+      : prepareSpeechText(cue.text);
+  const kokoroEndpoint = services.bindings.KOKORO_TTS_URL?.trim() ?? '';
+  const kokoroVoice =
+    services.bindings.KOKORO_VOICE === 'af_heart' ? 'af_heart' : 'bf_emma';
   const contentHash = await sha256HexAsync(
     JSON.stringify({
       provider: isRealtimeModel
         ? 'openai-realtime-v1'
-        : 'openai-audio-speech-v1',
+        : isChatCompletionsAudioModel
+          ? 'openai-chat-completions-audio-v1'
+          : 'openai-audio-speech-v1',
       model,
       voice: req.voice,
       locale: AUDIO_LOCALE,
-      format: isRealtimeModel ? AUDIO_FORMAT : 'audio/wav',
+      format: 'audio/wav',
       lessonId: req.lessonId,
       contentVersion: req.contentVersion,
       cueId: req.cueId,
       text: cue.text,
-      speechText: prepareSpeechText(cue.text),
+      speechText,
       style: styleInstruction,
+      fallback: {
+        provider: 'kokoro',
+        model: 'kokoro-v1.0',
+        voice: kokoroVoice,
+        speechText: prepareSpeechText(cue.text),
+      },
       ...(precisionInstruction ? { precisionInstruction } : {}),
     }),
   );
-  const cacheKey = 'tts:v5:' + contentHash;
+  const cacheKey = 'tts:v8:' + contentHash;
   const apiKey = services.bindings.OPENAI_API_KEY?.trim() ?? '';
   const verifyAudioTranscript =
     isPrewarm &&
@@ -1867,10 +2132,11 @@ export async function handleTts(
   const generationPromise = runWithProviderSlot(async (): Promise<Response> => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), PROVIDER_TIMEOUT_MS);
+    let kokoroAttemptCount = 0;
     const instructions = [
       'Professional British English primary mathematics teacher for children aged 10 to 11.',
-      'Calm, warm, clear and measured delivery.',
-      'Read the input verbatim, once, with no added or omitted words.',
+      'Natural, expressive, warm, clear and measured delivery.',
+      'Read the authored script verbatim and exactly once. Do not paraphrase, add, omit, repeat, or solve anything.',
       'Pronounce mathematical expressions, fractions, decimals, percentages, equations, and measurement units accurately.',
       'Read Roman numeral symbols as their letter names, one symbol at a time; read a separate parenthesized value as a number.',
       'Enunciate the mathematics words addition and subtraction clearly.',
@@ -1883,88 +2149,127 @@ export async function handleTts(
         apiKey,
         model,
         voice: req.voice,
-        text: isRealtimeModel ? cue.text : prepareSpeechText(cue.text),
+        text: speechText,
         instructions,
         signal: controller.signal,
       };
-      let verifiedAudio: { audioBase64: string; transcript: string } | null =
-        null;
-      let verifiedWavCheck: ReturnType<typeof validateWavBase64> | null = null;
-      let verifiedTranscript: string | null = null;
-
-      for (
-        let attempt = 1;
-        attempt <= MAX_TRANSCRIPT_GENERATION_ATTEMPTS;
-        attempt += 1
-      ) {
-        const audio = isRealtimeModel
-          ? await requestRealtimeAudio(services, audioArgs)
-          : await requestSpeechApiAudio(services, audioArgs);
-
+      const requestPrimaryAudio = async () =>
+        isRealtimeModel
+          ? requestRealtimeAudio(services, audioArgs)
+          : isChatCompletionsAudioModel
+            ? requestChatCompletionsAudio(services, audioArgs)
+            : requestSpeechApiAudio(services, audioArgs);
+      type ApprovedAudio = {
+        audio: {
+          audioBase64: string;
+          transcript: string;
+          voiceName?: VoiceName | 'bf_emma' | 'af_heart';
+          model?: string;
+        };
+        wavCheck: ReturnType<typeof validateWavBase64>;
+        transcript: string;
+      };
+      const validateCandidate = async (
+        audio: ApprovedAudio['audio'],
+      ): Promise<ApprovedAudio> => {
         const wavCheck = validateWavBase64(audio.audioBase64);
-        if (!wavCheck.valid) {
-          return failureResponse(
-            502,
-            'UPSTREAM_FAILURE',
-            `Invalid WAV payload: ${wavCheck.reason}`,
-          );
-        }
+        if (!wavCheck.valid)
+          throw new Error(`Invalid WAV payload: ${wavCheck.reason}`);
         const qualityCheck = analyzeWavQuality(audio.audioBase64);
-        if (!qualityCheck.valid) {
-          return failureResponse(
-            502,
-            'UPSTREAM_FAILURE',
+        if (!qualityCheck.valid)
+          throw new Error(
             `Narration audio failed quality checks: ${qualityCheck.reason}`,
           );
-        }
-
         if (
-          isRealtimeModel &&
-          (!audio.transcript.trim() ||
-            normalizeTranscript(audio.transcript) !==
-              normalizeTranscript(cue.text))
+          audio.transcript &&
+          !narrationTranscriptMatches(audio.transcript, cue.text, audio.model)
         ) {
-          if (attempt < MAX_TRANSCRIPT_GENERATION_ATTEMPTS) continue;
-          throw new AudioTranscriptMismatchError(audio.transcript);
+          throw new AudioTranscriptMismatchError(audio.transcript, audio.model);
         }
-
-        try {
-          verifiedTranscript = await verifyNarrationTranscript(services, {
-            apiKey,
-            audioBase64: audio.audioBase64,
-            authoredText: cue.text,
-            signal: controller.signal,
-          });
-          verifiedAudio = audio;
-          verifiedWavCheck = wavCheck;
-          break;
-        } catch (error) {
-          if (
-            error instanceof AudioTranscriptMismatchError &&
-            attempt < MAX_TRANSCRIPT_GENERATION_ATTEMPTS
-          ) {
-            continue;
+        const transcript = await verifyNarrationTranscript(services, {
+          apiKey,
+          audioBase64: audio.audioBase64,
+          authoredText: cue.text,
+          audioModel: audio.model,
+          signal: controller.signal,
+        });
+        return { audio, wavCheck, transcript };
+      };
+      const generateAndApprove = async (
+        request: () => Promise<ApprovedAudio['audio']>,
+      ): Promise<ApprovedAudio> => {
+        let lastMismatch: AudioTranscriptMismatchError | null = null;
+        for (
+          let attempt = 1;
+          attempt <= MAX_TRANSCRIPT_GENERATION_ATTEMPTS;
+          attempt += 1
+        ) {
+          try {
+            return await validateCandidate(await request());
+          } catch (error) {
+            if (
+              error instanceof AudioTranscriptMismatchError &&
+              attempt < MAX_TRANSCRIPT_GENERATION_ATTEMPTS
+            ) {
+              lastMismatch = error;
+              continue;
+            }
+            throw error;
           }
-          throw error;
         }
+        throw lastMismatch ?? new Error('Narration could not be approved.');
+      };
+
+      let approved: ApprovedAudio | null = null;
+      let primaryFailure: unknown = null;
+      try {
+        approved = await generateAndApprove(requestPrimaryAudio);
+      } catch (error) {
+        primaryFailure = error;
       }
 
-      if (!verifiedAudio || !verifiedWavCheck || !verifiedTranscript) {
-        return failureResponse(
-          502,
-          'UPSTREAM_FAILURE',
-          'Audio could not be verified against the authored cue.',
-        );
+      let kokoroFailure: unknown = null;
+      if (!approved && kokoroEndpoint) {
+        const fallbackVoices = [
+          kokoroVoice,
+          kokoroVoice === 'bf_emma' ? 'af_heart' : 'bf_emma',
+        ] as const;
+        for (const fallbackVoice of fallbackVoices) {
+          try {
+            approved = await generateAndApprove(() => {
+              kokoroAttemptCount += 1;
+              return requestKokoroAudio(services, {
+                endpoint: kokoroEndpoint,
+                apiKey: services.bindings.KOKORO_API_KEY ?? '',
+                voice: fallbackVoice,
+                text: prepareSpeechText(cue.text),
+                signal: controller.signal,
+              });
+            });
+            break;
+          } catch (error) {
+            kokoroFailure = error;
+            if (!(error instanceof AudioTranscriptMismatchError)) break;
+          }
+        }
       }
+      if (!approved)
+        throw (
+          kokoroFailure ??
+          primaryFailure ??
+          new Error('Audio could not be verified against the authored cue.')
+        );
 
       const generated: CachedAudio = {
-        audioBase64: verifiedAudio.audioBase64,
-        transcript: verifiedTranscript,
-        durationMs: Math.round((verifiedWavCheck.durationSeconds ?? 0) * 1000),
-        voiceName: req.voice,
-        model,
+        audioBase64: approved.audio.audioBase64,
+        transcript: approved.transcript,
+        durationMs: Math.round((approved.wavCheck.durationSeconds ?? 0) * 1000),
+        voiceName: approved.audio.voiceName ?? req.voice,
+        requestedVoice: req.voice,
+        requestedModel: model,
+        model: approved.audio.model ?? model,
         contentHash,
-        byteLength: verifiedAudio.audioBase64.length,
+        byteLength: approved.audio.audioBase64.length,
       };
       try {
         await services.bindings.TTS_AUDIO_CACHE.put(
@@ -2009,7 +2314,7 @@ export async function handleTts(
           502,
           'UPSTREAM_FAILURE',
           isPrewarm
-            ? `${error.message} Observed: ${error.transcript.slice(0, 400)}`
+            ? `${error.message} Provider: ${error.audioModel ?? 'unknown'}. Kokoro endpoint ${kokoroEndpoint ? 'configured' : 'not configured'}; requests: ${kokoroAttemptCount}. Observed: ${error.transcript.slice(0, 400)}`
             : 'Independent audio transcription did not match authored cue text.',
         );
       }

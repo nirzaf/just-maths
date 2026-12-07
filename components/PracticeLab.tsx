@@ -29,6 +29,7 @@ import {
 } from '@/lib/practice/session';
 import { QuestionView } from '@/components/practice/QuestionView';
 import { formatAnswerBrief } from '@/components/LessonStudio';
+import { playProceduralSfx } from '@/lib/audio-engine';
 
 export type PracticeMode = Exclude<LearningMode, 'assessment'>;
 
@@ -91,10 +92,18 @@ export function PracticeLab({
   );
   const [lastFeedback, setLastFeedback] = useState<GradeResult | null>(null);
   const [hydratedKey, setHydratedKey] = useState<string>('');
+  const feedbackAudioContext = useRef<AudioContext | null>(null);
 
   const { session, error } = sessionState;
   const sessionRef = useRef(session);
   sessionRef.current = session;
+
+  useEffect(
+    () => () => {
+      feedbackAudioContext.current?.close().catch(() => {});
+    },
+    [],
+  );
 
   useEffect(() => {
     void ensureUnitGenerators(lesson.unitId).then(() => {
@@ -216,6 +225,23 @@ export function PracticeLab({
     if (!currentQuestion) return;
     const res = submitPracticeAnswer(session, draft);
     setLastFeedback(res.result);
+    if (progressState.preferences.soundEffects) {
+      try {
+        const AudioContextConstructor = window.AudioContext;
+        if (AudioContextConstructor) {
+          feedbackAudioContext.current ??= new AudioContextConstructor();
+          if (feedbackAudioContext.current.state === 'suspended') {
+            void feedbackAudioContext.current.resume();
+          }
+          playProceduralSfx(
+            feedbackAudioContext.current,
+            res.result.outcome === 'correct' ? 'complete' : 'error',
+          );
+        }
+      } catch {
+        // Feedback remains available visually when audio is blocked.
+      }
+    }
     if (res.attempt) {
       addAttempt(res.attempt);
     }

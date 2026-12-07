@@ -68,6 +68,9 @@ export function FactorGrid({
             key={num}
             onClick={() => toggleNumber(num)}
             tabIndex={disabled ? undefined : 0}
+            role="checkbox"
+            aria-label={`Select ${num}`}
+            aria-checked={active}
             onKeyDown={(e) => {
               if (!disabled && (e.key === ' ' || e.key === 'Enter')) {
                 e.preventDefault();

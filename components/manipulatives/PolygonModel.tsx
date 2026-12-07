@@ -6,6 +6,8 @@ export function PolygonModel({
   spec,
   idPrefix,
   viewport,
+  disabled,
+  onSpecChange,
 }: ManipulativeProps<'polygon'>) {
   const pts = validateSimplePolygon(spec.vertices);
   const minX = Math.min(...pts.map((p) => p.x));
@@ -23,6 +25,41 @@ export function PolygonModel({
   const mapY = (y: number) => oy + (maxY - y) * scale;
 
   const mapped = pts.map((p) => ({ x: mapX(p.x), y: mapY(p.y) }));
+  const updateVertex = (index: number, x: number, y: number) => {
+    if (disabled || spec.mode !== 'explore') return;
+    const candidate = spec.vertices.map((point, pointIndex) =>
+      pointIndex === index
+        ? {
+            x: Math.max(minX, Math.min(maxX, Number(x.toFixed(1)))),
+            y: Math.max(minY, Math.min(maxY, Number(y.toFixed(1)))),
+          }
+        : point,
+    );
+    try {
+      validateSimplePolygon(candidate);
+      onSpecChange({ ...spec, vertices: candidate });
+    } catch {
+      // Keep the last valid outline if a vertex would cross another edge.
+    }
+  };
+  const dragVertex = (
+    index: number,
+    event: React.PointerEvent<SVGCircleElement>,
+  ) => {
+    if (disabled || spec.mode !== 'explore') return;
+    const svg = event.currentTarget.ownerSVGElement;
+    const ctm = svg?.getScreenCTM();
+    if (!svg || !ctm) return;
+    const pointer = svg.createSVGPoint();
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    const local = pointer.matrixTransform(ctm.inverse());
+    updateVertex(
+      index,
+      minX + (local.x - ox) / scale,
+      maxY - (local.y - oy) / scale,
+    );
+  };
 
   return (
     <g data-manipulative="polygon">
@@ -71,7 +108,58 @@ export function PolygonModel({
                 strokeWidth={2.2}
               />
             )}
-            <circle cx={p.x} cy={p.y} r={5.5} fill="#0284C7" />
+            <circle
+              cx={p.x}
+              cy={p.y}
+              r={spec.mode === 'explore' ? 9 : 5.5}
+              fill="#0284C7"
+              stroke={spec.mode === 'explore' ? '#FFFFFF' : undefined}
+              strokeWidth={spec.mode === 'explore' ? 2 : undefined}
+              tabIndex={spec.mode === 'explore' && !disabled ? 0 : undefined}
+              role={spec.mode === 'explore' ? 'slider' : undefined}
+              aria-label={`Move vertex ${spec.labels[i] ?? i + 1}`}
+              style={
+                spec.mode === 'explore'
+                  ? { cursor: 'grab', touchAction: 'none' }
+                  : undefined
+              }
+              onKeyDown={(event) => {
+                if (
+                  event.key !== 'ArrowLeft' &&
+                  event.key !== 'ArrowRight' &&
+                  event.key !== 'ArrowUp' &&
+                  event.key !== 'ArrowDown'
+                )
+                  return;
+                event.preventDefault();
+                const dx =
+                  event.key === 'ArrowLeft'
+                    ? -1
+                    : event.key === 'ArrowRight'
+                      ? 1
+                      : 0;
+                const dy =
+                  event.key === 'ArrowUp'
+                    ? 1
+                    : event.key === 'ArrowDown'
+                      ? -1
+                      : 0;
+                updateVertex(i, pts[i].x + dx, pts[i].y + dy);
+              }}
+              onPointerDown={(event) => {
+                if (spec.mode !== 'explore' || disabled) return;
+                event.currentTarget.setPointerCapture(event.pointerId);
+                dragVertex(i, event);
+              }}
+              onPointerMove={(event) => {
+                if (event.currentTarget.hasPointerCapture(event.pointerId))
+                  dragVertex(i, event);
+              }}
+              onPointerUp={(event) => {
+                if (event.currentTarget.hasPointerCapture(event.pointerId))
+                  event.currentTarget.releasePointerCapture(event.pointerId);
+              }}
+            />
             {spec.labels[i] && (
               <text
                 x={p.x - 14}

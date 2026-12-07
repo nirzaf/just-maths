@@ -9,7 +9,7 @@ const BASE_PREFS: LearnerPreferences = {
   reducedMotion: 'system',
   voiceEngine: 'openai',
   voice: 'marin',
-  speed: 1.15,
+  speed: 0.95,
   music: 'off',
   soundEffects: true,
 };
@@ -130,13 +130,13 @@ test('AudioEngine sends registered-cue payloads, handles 429/503, aborts cleanly
   assert.equal(JSON.parse(requests[0]).lessonId, 'L01');
   assert.equal(JSON.parse(requests[0]).contentVersion, '1.0.0');
 
-  // 4s offset at 1.15x speed passes exact 4.0 to source.start, NOT 4 / 1.15
-  engine.playCue('L01-s1-c1', 4, 1.15);
+  // Seeking passes the exact, unscaled buffer offset to source.start.
+  engine.playCue('L01-s1-c1', 4, 0.95);
   assert.equal(fake.started.length, 1);
   assert.equal(fake.started[0].offset, 4);
-  assert.equal(fake.started[0].rate, 1.15);
+  assert.equal(fake.started[0].rate, 0.95);
 
-  engine.setRate(0.85);
+  engine.setRate(1);
   engine.dispose();
   assert.equal(fake.stopped.length, 1);
   assert.equal(fake.isClosed(), true);

@@ -12,6 +12,7 @@
     "build": "vite build",
     "curriculum:generate": "bun run scripts/build-curriculum-index.ts",
     "curriculum:check": "bun run scripts/validate-curriculum.ts",
+    "practice:coverage": "bun run scripts/build-practice-interaction-matrix.ts",
     "tts:prewarm": "bun run scripts/prewarm-tts.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test",

@@ -891,7 +891,7 @@ export interface LearnerPreferences {
   reducedMotion: 'system' | 'on';
   voiceEngine: 'openai' | 'browser' | 'off';
   voice: VoiceName;
-  speed: 0.85 | 0.95 | 1 | 1.15;
+  speed: 0.95 | 1;
   music: 'off' | 'classroom-lofi' | 'acoustic-chimes' | 'calm-piano';
   soundEffects: boolean;
 }
@@ -920,7 +920,7 @@ export interface TtsRequest {
 export interface TtsSuccess {
   audioBase64: string;
   mimeType: 'audio/wav';
-  voiceName: VoiceName;
+  voiceName: VoiceName | 'bf_emma' | 'af_heart';
   model: string;
   contentHash: string;
   transcript: string;
@@ -943,6 +943,9 @@ export interface TtsFailure {
 export interface TtsRuntimeBindings {
   OPENAI_API_KEY?: string;
   OPENAI_AUDIO_MODEL?: string;
+  KOKORO_TTS_URL?: string;
+  KOKORO_API_KEY?: string;
+  KOKORO_VOICE?: 'bf_emma' | 'af_heart' | string;
   TTS_PREWARM_KEY?: string;
   TTS_AUDIO_CACHE: {
     get(key: string): Promise<string | null>;

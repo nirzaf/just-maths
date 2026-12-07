@@ -116,8 +116,13 @@ function isBrowserSpeechSupported(): boolean {
   );
 }
 
-export function playProceduralSfx(ctx: AudioContext, kind: SfxName): void {
-  const now = ctx.currentTime;
+export function playProceduralSfx(
+  ctx: AudioContext,
+  kind: SfxName,
+  destination: AudioNode = ctx.destination,
+  when = ctx.currentTime,
+): void {
+  const now = Math.max(ctx.currentTime, when);
   if (kind === 'chime' || kind === 'complete') {
     const notes =
       kind === 'complete' ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
@@ -130,7 +135,7 @@ export function playProceduralSfx(ctx: AudioContext, kind: SfxName): void {
       gain.gain.exponentialRampToValueAtTime(0.075, now + idx * 0.08 + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.38);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(destination);
       osc.start(now + idx * 0.08);
       osc.stop(now + idx * 0.08 + 0.4);
     });
@@ -146,7 +151,7 @@ export function playProceduralSfx(ctx: AudioContext, kind: SfxName): void {
     gain.gain.setValueAtTime(0.065, now);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(destination);
     osc.start(now);
     osc.stop(now + 0.25);
     return;
@@ -168,14 +173,14 @@ export function playProceduralSfx(ctx: AudioContext, kind: SfxName): void {
   gain.gain.setValueAtTime(0.06, now);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
   osc.connect(gain);
-  gain.connect(ctx.destination);
+  gain.connect(destination);
   osc.start(now);
   osc.stop(now + 0.075);
 }
 
 /**
  * Creates an isolated, disposable AudioEngine bound to one LessonDefinition
- * with bounded LRU caches, AbortSignal cancellation, and browser-speech fallback.
+ * with bounded LRU caches, AbortSignal cancellation, and explicit browser speech.
  */
 export function createAudioEngine(options: AudioEngineOptions): AudioEngine {
   const rawCache = new BoundedLru<ArrayBuffer>(MAX_RAW_CACHE_BYTES);
@@ -323,7 +328,10 @@ export function createAudioEngine(options: AudioEngineOptions): AudioEngine {
 
       const audioCtx = ensureContext();
       if (!audioCtx) {
-        effectiveEngine = isBrowserSpeechSupported() ? 'browser' : 'off';
+        effectiveEngine = 'off';
+        options.onFailure(
+          'Prepared narration is unavailable; captions remain active.',
+        );
         return { buffers, effectiveEngine };
       }
 
@@ -361,11 +369,9 @@ export function createAudioEngine(options: AudioEngineOptions): AudioEngine {
       }
 
       if (failed || (cues.length > 0 && buffers.size === 0)) {
-        effectiveEngine = isBrowserSpeechSupported() ? 'browser' : 'off';
+        effectiveEngine = 'off';
         options.onFailure(
-          effectiveEngine === 'browser'
-            ? 'Prepared audio unavailable — using browser speech.'
-            : 'Prepared audio unavailable — continuing with captions.',
+          'Validated narration is unavailable; continuing with captions.',
         );
         return { buffers: new Map(), effectiveEngine };
       }
@@ -381,6 +387,11 @@ export function createAudioEngine(options: AudioEngineOptions): AudioEngine {
       if (!cue) return;
       const myToken = playToken;
       activeCueId = cueId;
+
+      if (cue.sfx && options.preferences.soundEffects) {
+        const effectsContext = ensureContext();
+        if (effectsContext) playProceduralSfx(effectsContext, cue.sfx);
+      }
 
       if (effectiveEngine === 'off') {
         return;

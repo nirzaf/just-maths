@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import type { ManipulativeProps } from './types';
 
 export function CoordinateGrid({
@@ -10,6 +10,7 @@ export function CoordinateGrid({
   onChange,
   onSpecChange,
 }: ManipulativeProps<'coordinates'>) {
+  const draggingPointerId = useRef<number | null>(null);
   if (
     !Number.isFinite(spec.xMin) ||
     !Number.isFinite(spec.xMax) ||
@@ -37,7 +38,7 @@ export function CoordinateGrid({
       ? response.values.map((p, idx) => ({ id: `resp-${idx}`, point: p }))
       : spec.points;
 
-  const handleSvgClick = (e: React.MouseEvent<SVGRectElement>) => {
+  const placePoint = (e: React.PointerEvent<SVGRectElement>) => {
     if (disabled) return;
     const svg = e.currentTarget.ownerSVGElement;
     if (!svg) return;
@@ -69,6 +70,18 @@ export function CoordinateGrid({
     }
   };
 
+  const handlePointerDown = (e: React.PointerEvent<SVGRectElement>) => {
+    if (disabled) return;
+    draggingPointerId.current = e.pointerId;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    placePoint(e);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<SVGRectElement>) => {
+    if (draggingPointerId.current !== e.pointerId) return;
+    placePoint(e);
+  };
+
   return (
     <g data-manipulative="coordinates">
       <title id={`${idPrefix}-coord-title`}>{spec.label}</title>
@@ -76,6 +89,7 @@ export function CoordinateGrid({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
+        pointerEvents="none"
         fill="#0F172A"
         fontSize={22}
         fontWeight={700}
@@ -91,7 +105,21 @@ export function CoordinateGrid({
         fill="#FFFFFF"
         stroke="#CBD5E1"
         strokeWidth={1.5}
-        onClick={handleSvgClick}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={(e) => {
+          draggingPointerId.current = null;
+          if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+            e.currentTarget.releasePointerCapture(e.pointerId);
+          }
+        }}
+        onPointerCancel={() => {
+          draggingPointerId.current = null;
+        }}
+        style={{
+          touchAction: 'none',
+          cursor: disabled ? 'default' : 'crosshair',
+        }}
       />
       {spec.gridVisible &&
         Array.from({ length: Math.floor(xSpan) + 1 }, (_, i) => {
@@ -104,12 +132,14 @@ export function CoordinateGrid({
                 y1={top}
                 x2={px}
                 y2={top + size}
+                pointerEvents="none"
                 stroke="#E2E8F0"
                 strokeWidth={1}
               />
               <text
                 x={px}
                 y={top + size + 22}
+                pointerEvents="none"
                 textAnchor="middle"
                 fill="#475569"
                 fontSize={13}
@@ -132,12 +162,14 @@ export function CoordinateGrid({
                 y1={py}
                 x2={left + size}
                 y2={py}
+                pointerEvents="none"
                 stroke="#E2E8F0"
                 strokeWidth={1}
               />
               <text
                 x={left - 14}
                 y={py + 4}
+                pointerEvents="none"
                 textAnchor="end"
                 fill="#475569"
                 fontSize={13}
@@ -156,6 +188,7 @@ export function CoordinateGrid({
           y1={mapY(0)}
           x2={left + size}
           y2={mapY(0)}
+          pointerEvents="none"
           stroke="#0F172A"
           strokeWidth={2.5}
         />
@@ -166,6 +199,7 @@ export function CoordinateGrid({
           y1={top}
           x2={mapX(0)}
           y2={top + size}
+          pointerEvents="none"
           stroke="#0F172A"
           strokeWidth={2.5}
         />
@@ -176,6 +210,7 @@ export function CoordinateGrid({
           y1={spec.mirror.axis === 'y' ? mapY(spec.mirror.at) : top}
           x2={spec.mirror.axis === 'x' ? mapX(spec.mirror.at) : left + size}
           y2={spec.mirror.axis === 'y' ? mapY(spec.mirror.at) : top + size}
+          pointerEvents="none"
           stroke="#E11D48"
           strokeWidth={2.5}
           strokeDasharray="8 5"
@@ -186,6 +221,7 @@ export function CoordinateGrid({
           points={activePoints
             .map((p) => `${mapX(p.point.x)},${mapY(p.point.y)}`)
             .join(' ')}
+          pointerEvents="none"
           fill="#0284C7"
           fillOpacity={0.14}
           stroke="#0284C7"
@@ -198,6 +234,7 @@ export function CoordinateGrid({
             cx={mapX(pt.point.x)}
             cy={mapY(pt.point.y)}
             r={7}
+            pointerEvents="none"
             fill="#0284C7"
             stroke="#FFFFFF"
             strokeWidth={2}

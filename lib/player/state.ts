@@ -135,7 +135,7 @@ export function reducePlayer(
       return {
         ...state,
         phase: 'paused',
-        effectiveEngine: state.requestedEngine === 'openai' ? 'browser' : 'off',
+        effectiveEngine: 'off',
         error: event.message,
       };
     }

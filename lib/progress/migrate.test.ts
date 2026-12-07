@@ -25,6 +25,26 @@ test('migrate validates schema versions, rejects future schemas and prototype po
   assert.equal(pRes.ok, false);
 });
 
+test('migrate clamps old playback speeds to the narrated-video range', () => {
+  const base = createEmptyProgressState({
+    resetEpoch: 'epoch-speed',
+    deviceId: 'dev-speed',
+  });
+  for (const [oldSpeed, expectedSpeed] of [
+    [0.85, 0.95],
+    [1.15, 1],
+    [0.95, 0.95],
+    [1, 1],
+  ] as const) {
+    const result = validateProgressPayload({
+      ...base,
+      preferences: { ...base.preferences, speed: oldSpeed },
+    });
+    assert.equal(result.ok, true);
+    if (result.ok) assert.equal(result.state.preferences.speed, expectedSpeed);
+  }
+});
+
 test('mergeProgressStates respects resetEpoch and resolves preference ties deterministically', () => {
   const a = createEmptyProgressState({
     resetEpoch: 'epoch-1',

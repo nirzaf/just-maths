@@ -5,6 +5,7 @@ import type { LessonDefinition, TtsServices } from '../../lib/curriculum/types';
 import {
   analyzeWavQuality,
   handleTts,
+  narrationTranscriptMatches,
   normalizeTranscript,
   prepareSpeechText,
   resetServerTtsStateForTests,
@@ -637,6 +638,14 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     'Choose less than, equals, or greater than. A equals length times width.',
   );
   assert.equal(
+    prepareSpeechText('Point A sits at x = 1, y = 3.'),
+    'Point ay sits at x equals one, y equals three.',
+  );
+  assert.equal(
+    normalizeTranscript('Point A sits at x equals 1.'),
+    normalizeTranscript('Point ay sits at x equals 1.'),
+  );
+  assert.equal(
     normalizeTranscript('2 3/4 and 11/4'),
     normalizeTranscript('two and three quarters and eleven quarters'),
   );
@@ -651,6 +660,38 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
   assert.equal(
     normalizeTranscript('304'),
     normalizeTranscript('three hundred four'),
+  );
+  assert.equal(
+    normalizeTranscript('166,152'),
+    normalizeTranscript('100, and 66,152'),
+  );
+  assert.equal(
+    normalizeTranscript('a column sum'),
+    normalizeTranscript("a column's sum"),
+  );
+  const metricLengthCue =
+    'Welcome to Metric length. From millimetres on a ruler to kilometres on highway signs, metric prefixes follow clean powers of ten.';
+  const metricLengthAsr =
+    'Welcome to metric lengths. From millimeters on a ruler to kilometers on highway signs, metric prefixes follow clean powers of ten.';
+  assert.equal(
+    narrationTranscriptMatches(metricLengthAsr, metricLengthCue, 'kokoro'),
+    true,
+  );
+  assert.equal(
+    narrationTranscriptMatches(
+      metricLengthAsr,
+      metricLengthCue,
+      'gpt-audio-1.5',
+    ),
+    false,
+  );
+  assert.equal(
+    narrationTranscriptMatches(
+      `${metricLengthAsr} Welcome back.`,
+      metricLengthCue,
+      'kokoro',
+    ),
+    false,
   );
   assert.equal(
     prepareSpeechText('√n + 1 − 2 = □'),
@@ -671,6 +712,10 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
   assert.equal(
     prepareSpeechText('The cost is 25 QAR, and the sequence is 2, 4, 6, ...'),
     'The cost is twenty-five Qatari riyals, and the sequence is two, four, six, and so on',
+  );
+  assert.equal(
+    prepareSpeechText('Total bill = QAR 31.50.'),
+    'Total bill equals thirty-one point five zero Qatari riyals.',
   );
   assert.equal(
     prepareSpeechText('41,062 − 14,623'),
@@ -827,8 +872,16 @@ test('tts-core validates requests, enforces public no-spend guarantee, deduplica
     normalizeTranscript('hundredths column'),
   );
   assert.equal(
+    normalizeTranscript('100 THS column of 4.159'),
+    normalizeTranscript('hundredths column of 4.159'),
+  );
+  assert.equal(
     normalizeTranscript('HUN-dredths column'),
     normalizeTranscript('hundredths column'),
+  );
+  assert.equal(
+    normalizeTranscript('image point (x, y)'),
+    normalizeTranscript('image point ex y'),
   );
   assert.notEqual(
     normalizeTranscript('net folds into a cube'),
@@ -1034,6 +1087,7 @@ test('Speech API expands math notation and verifies audio before caching', async
   const services: TtsServices = {
     bindings: {
       OPENAI_API_KEY: 'sk-test',
+      OPENAI_AUDIO_MODEL: 'gpt-4o-mini-tts',
       TTS_PREWARM_KEY: 'prewarm-secret',
       TTS_AUDIO_CACHE: {
         get: async (key) => kvStore.get(key) ?? null,
@@ -1161,4 +1215,381 @@ test('Speech API expands math notation and verifies audio before caching', async
   assert.equal(transcriptionAttempt, 2);
   assert.equal(retrySpeechRequests.length, 2);
   assert.equal(retryCache.size, 1);
+});
+
+test('gpt-audio-1.5 uses exact authored text through Chat Completions and independently verifies WAV', async () => {
+  resetServerTtsStateForTests();
+  const lesson = makeTestLesson(
+    'The fraction is 3/4. Read 0.25 as twenty-five hundredths.',
+  );
+  const requests: Record<string, unknown>[] = [];
+  const kv = new Map<string, string>();
+  const wav = buildValidWavBase64();
+  const services: TtsServices = {
+    bindings: {
+      OPENAI_API_KEY: 'sk-test',
+      OPENAI_AUDIO_MODEL: 'gpt-audio-1.5',
+      TTS_PREWARM_KEY: 'prewarm-secret',
+      TTS_AUDIO_CACHE: {
+        get: async (key) => kv.get(key) ?? null,
+        put: async (key, value) => {
+          kv.set(key, value);
+        },
+      },
+    },
+    fetcher: (async (input, init) => {
+      const url = String(input);
+      if (url.endsWith('/v1/chat/completions')) {
+        requests.push(
+          JSON.parse(String(init?.body)) as Record<string, unknown>,
+        );
+        return Response.json({
+          choices: [
+            {
+              message: {
+                audio: { data: wav, transcript: lesson.cues[0].text },
+              },
+            },
+          ],
+        });
+      }
+      if (url.endsWith('/v1/audio/transcriptions')) {
+        const form = init?.body as FormData;
+        assert.equal(form.get('model'), 'gpt-transcribe');
+        assert.equal((form.get('file') as File).type, 'audio/wav');
+        return Response.json({ text: lesson.cues[0].text });
+      }
+      throw new Error(`Unexpected request ${url}`);
+    }) as typeof fetch,
+    getLesson: async () => lesson,
+    now: () => 1000,
+  };
+  const response = await handleTts(
+    new Request('https://example.com/api/tts', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer prewarm-secret' },
+      body: JSON.stringify({
+        lessonId: 'L01',
+        contentVersion: '1.0.0',
+        cueId: 'L01-s1-c1',
+        voice: 'marin',
+      }),
+    }),
+    services,
+  );
+
+  assert.equal(response.status, 200, await response.clone().text());
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].model, 'gpt-audio-1.5');
+  assert.deepEqual(requests[0].modalities, ['text', 'audio']);
+  assert.deepEqual(requests[0].audio, { voice: 'marin', format: 'wav' });
+  assert.equal(requests[0].store, false);
+  const messages = requests[0].messages as { role: string; content: string }[];
+  assert.equal(messages[1].content, lesson.cues[0].text);
+  const result = (await response.json()) as {
+    model: string;
+    voiceName: string;
+    transcript: string;
+    mimeType: string;
+  };
+  assert.equal(result.model, 'gpt-audio-1.5');
+  assert.equal(result.voiceName, 'marin');
+  assert.equal(result.transcript, lesson.cues[0].text);
+  assert.equal(result.mimeType, 'audio/wav');
+  assert.equal(kv.size, 1);
+});
+
+test('script mismatch falls back to Kokoro bf_emma and caches independently verified narration across endpoint changes', async () => {
+  resetServerTtsStateForTests();
+  const lesson = makeTestLesson('Count the tiles: 4 × 6 = 24.');
+  const correctTranscript = 'Count the tiles: 4 times 6 equals 24.';
+  const incorrectTranscript = 'Count the tiles: 4 times 5 equals 20.';
+  const wav = Uint8Array.from(atob(buildValidWavBase64()), (char) =>
+    char.charCodeAt(0),
+  );
+  const kv = new Map<string, string>();
+  let primaryCalls = 0;
+  let kokoroCalls = 0;
+  const services: TtsServices = {
+    bindings: {
+      OPENAI_API_KEY: 'sk-test',
+      OPENAI_AUDIO_MODEL: 'gpt-audio-1.5',
+      KOKORO_TTS_URL: 'https://kokoro.example',
+      KOKORO_API_KEY: 'kokoro-test',
+      KOKORO_VOICE: 'bf_emma',
+      TTS_PREWARM_KEY: 'prewarm-secret',
+      TTS_AUDIO_CACHE: {
+        get: async (key) => kv.get(key) ?? null,
+        put: async (key, value) => {
+          kv.set(key, value);
+        },
+      },
+    },
+    fetcher: (async (input, init) => {
+      const url = String(input);
+      if (url.endsWith('/v1/chat/completions')) {
+        primaryCalls += 1;
+        return Response.json({
+          choices: [
+            {
+              message: {
+                audio: {
+                  data: buildValidWavBase64(),
+                  transcript: incorrectTranscript,
+                },
+              },
+            },
+          ],
+        });
+      }
+      if (url.endsWith('/v1/audio/speech')) {
+        kokoroCalls += 1;
+        const payload = JSON.parse(String(init?.body)) as Record<
+          string,
+          unknown
+        >;
+        assert.equal(
+          new Headers(init?.headers).get('Authorization'),
+          'Bearer kokoro-test',
+        );
+        assert.equal(payload.voice, 'bf_emma');
+        assert.equal(
+          payload.input,
+          prepareSpeechText(lesson.cues[0]?.text ?? ''),
+        );
+        assert.equal(payload.response_format, 'wav');
+        return new Response(wav, { headers: { 'Content-Type': 'audio/wav' } });
+      }
+      if (url.endsWith('/v1/audio/transcriptions')) {
+        return Response.json({ text: correctTranscript });
+      }
+      throw new Error(`Unexpected request ${url}`);
+    }) as typeof fetch,
+    getLesson: async () => lesson,
+    now: () => 1000,
+  };
+  const response = await handleTts(
+    new Request('https://example.com/api/tts', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer prewarm-secret' },
+      body: JSON.stringify({
+        lessonId: 'L01',
+        contentVersion: '1.0.0',
+        cueId: 'L01-s1-c1',
+        voice: 'marin',
+      }),
+    }),
+    services,
+  );
+
+  assert.equal(response.status, 200, await response.clone().text());
+  assert.equal(primaryCalls, 2);
+  assert.equal(kokoroCalls, 1);
+  const result = (await response.json()) as {
+    model: string;
+    voiceName: string;
+    transcript: string;
+  };
+  assert.equal(result.model, 'kokoro');
+  assert.equal(result.voiceName, 'bf_emma');
+  assert.equal(result.transcript, correctTranscript);
+  const cachedAfterEndpointRemoval = await handleTts(
+    new Request('https://example.com/api/tts', {
+      method: 'POST',
+      body: JSON.stringify({
+        lessonId: 'L01',
+        contentVersion: '1.0.0',
+        cueId: 'L01-s1-c1',
+        voice: 'marin',
+      }),
+    }),
+    {
+      ...services,
+      bindings: { ...services.bindings, KOKORO_TTS_URL: '' },
+    },
+  );
+  assert.equal(
+    cachedAfterEndpointRemoval.status,
+    200,
+    await cachedAfterEndpointRemoval.clone().text(),
+  );
+  assert.equal(primaryCalls, 2);
+  assert.equal(kokoroCalls, 1);
+  assert.equal(kv.size, 1);
+});
+
+test('Kokoro tries af_heart only after British fallback fails a point-letter transcript check', async () => {
+  resetServerTtsStateForTests();
+  const lesson = makeTestLesson(
+    'Point A sits at x = 1, y = 3, written (1, 3).',
+  );
+  const expectedTranscript =
+    'Point A sits at x equals 1, y equals 3, written 1, 3.';
+  const rejectedTranscript =
+    'Point of sits at x equals 1, y equals 3, written 1, 3.';
+  const wav = Uint8Array.from(atob(buildValidWavBase64()), (char) =>
+    char.charCodeAt(0),
+  );
+  const kv = new Map<string, string>();
+  const kokoroVoices: string[] = [];
+  const services: TtsServices = {
+    bindings: {
+      OPENAI_API_KEY: 'sk-test',
+      OPENAI_AUDIO_MODEL: 'gpt-audio-1.5',
+      KOKORO_TTS_URL: 'https://kokoro.example',
+      KOKORO_API_KEY: 'kokoro-test',
+      KOKORO_VOICE: 'bf_emma',
+      TTS_PREWARM_KEY: 'prewarm-secret',
+      TTS_AUDIO_CACHE: {
+        get: async (key) => kv.get(key) ?? null,
+        put: async (key, value) => {
+          kv.set(key, value);
+        },
+      },
+    },
+    fetcher: (async (input, init) => {
+      const url = String(input);
+      if (url.endsWith('/v1/chat/completions')) {
+        return Response.json({
+          choices: [
+            {
+              message: {
+                audio: {
+                  data: buildValidWavBase64(),
+                  transcript: rejectedTranscript,
+                },
+              },
+            },
+          ],
+        });
+      }
+      if (url.endsWith('/v1/audio/speech')) {
+        const payload = JSON.parse(String(init?.body)) as Record<
+          string,
+          unknown
+        >;
+        kokoroVoices.push(String(payload.voice));
+        assert.equal(
+          payload.input,
+          prepareSpeechText(lesson.cues[0]?.text ?? ''),
+        );
+        return new Response(wav, { headers: { 'Content-Type': 'audio/wav' } });
+      }
+      if (url.endsWith('/v1/audio/transcriptions')) {
+        return Response.json({
+          text:
+            kokoroVoices.at(-1) === 'bf_emma'
+              ? rejectedTranscript
+              : expectedTranscript,
+        });
+      }
+      throw new Error(`Unexpected request ${url}`);
+    }) as typeof fetch,
+    getLesson: async () => lesson,
+    now: () => 1000,
+  };
+  const response = await handleTts(
+    new Request('https://example.com/api/tts', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer prewarm-secret' },
+      body: JSON.stringify({
+        lessonId: 'L01',
+        contentVersion: '1.0.0',
+        cueId: 'L01-s1-c1',
+        voice: 'marin',
+      }),
+    }),
+    services,
+  );
+
+  assert.equal(response.status, 200, await response.clone().text());
+  assert.deepEqual(kokoroVoices, ['bf_emma', 'bf_emma', 'af_heart']);
+  const result = (await response.json()) as {
+    model: string;
+    voiceName: string;
+    transcript: string;
+  };
+  assert.equal(result.model, 'kokoro');
+  assert.equal(result.voiceName, 'af_heart');
+  assert.equal(result.transcript, expectedTranscript);
+  assert.equal(kv.size, 1);
+});
+
+test('Kokoro accepts the verified singular metric-length phoneme for its one known ASR pluralization', async () => {
+  resetServerTtsStateForTests();
+  const authoredText =
+    'Welcome to Metric length. From millimetres on a ruler to kilometres on highway signs, metric prefixes follow clean powers of ten.';
+  const lesson = makeTestLesson(authoredText);
+  const transcript =
+    'Welcome to metric lengths. From millimeters on a ruler to kilometers on highway signs, metric prefixes follow clean powers of ten.';
+  const wav = Uint8Array.from(atob(buildValidWavBase64()), (char) =>
+    char.charCodeAt(0),
+  );
+  const kv = new Map<string, string>();
+  let kokoroCalls = 0;
+  const services: TtsServices = {
+    bindings: {
+      OPENAI_API_KEY: 'sk-test',
+      OPENAI_AUDIO_MODEL: 'gpt-audio-1.5',
+      KOKORO_TTS_URL: 'https://kokoro.example',
+      KOKORO_API_KEY: 'kokoro-test',
+      KOKORO_VOICE: 'bf_emma',
+      TTS_PREWARM_KEY: 'prewarm-secret',
+      TTS_AUDIO_CACHE: {
+        get: async (key) => kv.get(key) ?? null,
+        put: async (key, value) => {
+          kv.set(key, value);
+        },
+      },
+    },
+    fetcher: (async (input, init) => {
+      const url = String(input);
+      if (url.endsWith('/v1/chat/completions')) {
+        return Response.json({
+          choices: [
+            {
+              message: {
+                audio: {
+                  data: buildValidWavBase64(),
+                  transcript: transcript,
+                },
+              },
+            },
+          ],
+        });
+      }
+      if (url.endsWith('/v1/audio/speech')) {
+        kokoroCalls += 1;
+        const payload = JSON.parse(String(init?.body)) as Record<
+          string,
+          unknown
+        >;
+        assert.equal(payload.voice, 'bf_emma');
+        return new Response(wav, { headers: { 'Content-Type': 'audio/wav' } });
+      }
+      if (url.endsWith('/v1/audio/transcriptions')) {
+        return Response.json({ text: transcript });
+      }
+      throw new Error(`Unexpected request ${url}`);
+    }) as typeof fetch,
+    getLesson: async () => lesson,
+    now: () => 1000,
+  };
+  const response = await handleTts(
+    new Request('https://example.com/api/tts', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer prewarm-secret' },
+      body: JSON.stringify({
+        lessonId: 'L01',
+        contentVersion: '1.0.0',
+        cueId: 'L01-s1-c1',
+        voice: 'marin',
+      }),
+    }),
+    services,
+  );
+
+  assert.equal(response.status, 200, await response.clone().text());
+  assert.equal(kokoroCalls, 1);
+  assert.equal(kv.size, 1);
 });

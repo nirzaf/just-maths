@@ -167,11 +167,24 @@ export function validateProgressPayload(raw: unknown):
   }
 
   const candidate = obj as unknown as StudentProgressState;
+  const storedSpeed = (candidate.preferences as { speed?: unknown }).speed;
+  const migratedSpeed =
+    storedSpeed === 0.85
+      ? 0.95
+      : storedSpeed === 1.15
+        ? 1
+        : storedSpeed === 0.95
+          ? 0.95
+          : 1;
+  const normalizedCandidate: StudentProgressState = {
+    ...candidate,
+    preferences: { ...candidate.preferences, speed: migratedSpeed },
+  };
   return {
     ok: true,
     state: {
-      ...candidate,
-      objectives: deriveAllObjectives(candidate),
+      ...normalizedCandidate,
+      objectives: deriveAllObjectives(normalizedCandidate),
     },
   };
 }

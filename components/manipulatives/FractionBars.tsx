@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   formatRationalDisplay,
+  rational,
   rationalToNumber,
   reduceRational,
 } from '../../lib/math/rational';
@@ -10,6 +11,9 @@ export function FractionBars({
   spec,
   idPrefix,
   viewport,
+  disabled,
+  onChange,
+  onSpecChange,
 }: ManipulativeProps<'fraction-bars'>) {
   if (!Number.isFinite(spec.wholeWidth) || spec.wholeWidth <= 0) {
     throw new RangeError('FractionBars wholeWidth must be positive');
@@ -67,6 +71,20 @@ export function FractionBars({
                 Math.min(1, (shadedWidth - segStartPx) / partW),
               );
               const isWholeBoundary = (si + 1) % bar.partitions === 0;
+              const chooseFraction = () => {
+                if (disabled) return;
+                const value = rational(si + 1, bar.partitions);
+                if (spec.mode === 'explore') {
+                  onSpecChange({
+                    ...spec,
+                    bars: spec.bars.map((current) =>
+                      current.id === bar.id ? { ...current, value } : current,
+                    ),
+                  });
+                } else if (spec.bars.length === 1) {
+                  onChange({ kind: 'rational', value, unit: 'none' });
+                }
+              };
               return (
                 <g key={si}>
                   <rect
@@ -77,6 +95,29 @@ export function FractionBars({
                     fill="#FFFFFF"
                     stroke="#94A3B8"
                     strokeWidth={1.2}
+                    role={
+                      spec.mode === 'explore' || spec.bars.length === 1
+                        ? 'button'
+                        : undefined
+                    }
+                    aria-label={`${bar.id} section ${si + 1} of ${totalSegments}`}
+                    tabIndex={
+                      !disabled &&
+                      (spec.mode === 'explore' || spec.bars.length === 1)
+                        ? 0
+                        : undefined
+                    }
+                    onClick={chooseFraction}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        chooseFraction();
+                      }
+                    }}
+                    style={{
+                      cursor: disabled ? 'default' : 'pointer',
+                      touchAction: 'manipulation',
+                    }}
                   />
                   {fillRatio > 0 && (
                     <rect

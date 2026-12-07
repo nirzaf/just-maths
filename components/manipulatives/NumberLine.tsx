@@ -6,6 +6,7 @@ import {
   multiply,
   rational,
   rationalToNumber,
+  roundToStep,
   subtract,
 } from '../../lib/math/rational';
 import type { ManipulativeProps } from './types';
@@ -32,6 +33,57 @@ export function NumberLine({
   const mapX = (val: { n: number; d: number }) =>
     left + (width * (rationalToNumber(val) - minNum)) / span;
 
+  const valueAtPointer = (clientX: number, svg: SVGSVGElement) => {
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    const point = svg.createSVGPoint();
+    point.x = clientX;
+    point.y = 0;
+    const local = point.matrixTransform(ctm.inverse());
+    const ratio = Math.max(0, Math.min(1, (local.x - left) / width));
+    const raw = minNum + ratio * span;
+    const stepValue = rationalToNumber(spec.step);
+    const stepped = minNum + Math.round((raw - minNum) / stepValue) * stepValue;
+    return roundToStep(rational(Math.round(stepped * 1000), 1000), spec.step);
+  };
+
+  const setPointValue = (index: number, next: { n: number; d: number }) => {
+    if (disabled) return;
+    if (spec.mode === 'explore') {
+      const updated =
+        spec.points.length > 0
+          ? spec.points.map((pt, currentIndex) =>
+              currentIndex === index
+                ? {
+                    ...pt,
+                    value: next,
+                    label: pt.label || formatRationalDisplay(next),
+                  }
+                : pt,
+            )
+          : [
+              {
+                id: `p${index + 1}`,
+                value: next,
+                label: formatRationalDisplay(next),
+              },
+            ];
+      onSpecChange({ ...spec, points: updated });
+      return;
+    }
+    if (spec.points.length <= 1) {
+      onChange({ kind: 'rational', value: next, unit: 'none' });
+    } else {
+      onChange({
+        kind: 'list',
+        ordered: true,
+        values: spec.points.map((pt, currentIndex) =>
+          currentIndex === index ? next : pt.value,
+        ),
+      });
+    }
+  };
+
   // Build exact rational ticks (capped at 41 ticks visually so SVG stays crisp)
   const ticks: { value: { n: number; d: number }; x: number }[] = [];
   let cur = spec.min;
@@ -51,20 +103,7 @@ export function NumberLine({
     if (compare(next, spec.min) < 0) next = spec.min;
     if (compare(next, spec.max) > 0) next = spec.max;
 
-    if (spec.mode === 'explore') {
-      onSpecChange({
-        ...spec,
-        points: spec.points.map((pt, i) =>
-          i === 0 ? { ...pt, value: next } : pt,
-        ),
-      });
-    } else {
-      onChange({
-        kind: 'rational',
-        value: next,
-        unit: 'none',
-      });
-    }
+    setPointValue(0, next);
   };
 
   const zeroInRange =
@@ -164,6 +203,57 @@ export function NumberLine({
               fill={color}
               stroke="#FFFFFF"
               strokeWidth={3}
+              tabIndex={disabled ? undefined : 0}
+              role="slider"
+              aria-label={`Point ${idx + 1} on number line`}
+              aria-valuemin={minNum}
+              aria-valuemax={maxNum}
+              aria-valuenow={rationalToNumber(pt.value)}
+              style={{
+                cursor: disabled ? 'default' : 'grab',
+                touchAction: 'none',
+              }}
+              onKeyDown={(event) => {
+                if (disabled) return;
+                const direction =
+                  event.key === 'ArrowRight' || event.key === 'ArrowUp'
+                    ? 1
+                    : event.key === 'ArrowLeft' || event.key === 'ArrowDown'
+                      ? -1
+                      : 0;
+                if (direction) {
+                  event.preventDefault();
+                  const delta = multiply(
+                    spec.step,
+                    rational(direction * (event.shiftKey ? 10 : 1)),
+                  );
+                  let next = add(pt.value, delta);
+                  if (compare(next, spec.min) < 0) next = spec.min;
+                  if (compare(next, spec.max) > 0) next = spec.max;
+                  setPointValue(idx, next);
+                }
+              }}
+              onPointerDown={(event) => {
+                if (disabled) return;
+                event.currentTarget.setPointerCapture(event.pointerId);
+                const svg = event.currentTarget.ownerSVGElement;
+                const next = svg ? valueAtPointer(event.clientX, svg) : null;
+                if (next) setPointValue(idx, next);
+              }}
+              onPointerMove={(event) => {
+                if (
+                  disabled ||
+                  !event.currentTarget.hasPointerCapture(event.pointerId)
+                )
+                  return;
+                const svg = event.currentTarget.ownerSVGElement;
+                const next = svg ? valueAtPointer(event.clientX, svg) : null;
+                if (next) setPointValue(idx, next);
+              }}
+              onPointerUp={(event) => {
+                if (event.currentTarget.hasPointerCapture(event.pointerId))
+                  event.currentTarget.releasePointerCapture(event.pointerId);
+              }}
             />
             <rect
               x={px - 44}

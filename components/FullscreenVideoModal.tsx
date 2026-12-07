@@ -25,7 +25,7 @@ import {
 } from '@/lib/player/timeline';
 import { HyperFramesStage } from '@/components/scenes/HyperFramesStage';
 
-const SPEEDS: readonly LearnerPreferences['speed'][] = [0.85, 0.95, 1, 1.15];
+const SPEEDS: readonly LearnerPreferences['speed'][] = [0.95, 1];
 
 export interface FullscreenVideoModalProps {
   lesson: LessonDefinition;

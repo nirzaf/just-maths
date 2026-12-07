@@ -45,13 +45,14 @@ export function VideoExportModal({
   activeScene,
   open,
   onClose,
-  defaultVoice = 'cedar',
+  defaultVoice = 'marin',
   captionsDefault = true,
 }: VideoExportModalProps) {
   const [range, setRange] = useState<'preview' | 'scene' | 'full'>('preview');
   const [fps, setFps] = useState<15 | 24 | 30>(15);
   const [speed, setSpeed] = useState<LearnerPreferences['speed']>(1);
   const [captions, setCaptions] = useState(captionsDefault);
+  const [soundEffects, setSoundEffects] = useState(true);
   const [audioMode, setAudioMode] = useState<'cached-openai' | 'silent'>(
     'cached-openai',
   );
@@ -122,7 +123,7 @@ export function VideoExportModal({
     audio: audioMode,
     voice: defaultVoice,
     music: 'off',
-    soundEffects: false,
+    soundEffects,
     captions,
   });
 
@@ -279,10 +280,8 @@ export function VideoExportModal({
                 }
                 className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900"
               >
-                <option value={0.85}>0.85x</option>
                 <option value={0.95}>0.95x</option>
                 <option value={1}>1.0x</option>
-                <option value={1.15}>1.15x</option>
               </select>
             </div>
           </div>
@@ -304,9 +303,7 @@ export function VideoExportModal({
                 }
                 className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900"
               >
-                <option value="cached-openai">
-                  OpenAI narration (AI-generated)
-                </option>
+                <option value="cached-openai">Validated AI narration</option>
                 <option value="silent">Silent video only</option>
               </select>
             </div>
@@ -324,9 +321,23 @@ export function VideoExportModal({
               </label>
             </div>
 
+            <div className="col-span-2">
+              <label className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  disabled={isRunning}
+                  checked={soundEffects}
+                  onChange={(e) => setSoundEffects(e.target.checked)}
+                  className="rounded border-slate-300 text-sky-600"
+                />
+                Include visual sound effects
+              </label>
+            </div>
+
             {audioMode === 'cached-openai' && (
               <p className="col-span-2 text-xs text-slate-600">
-                This export includes an AI-generated narration track.
+                This export includes approved narration audio. Every cue must be
+                available; export fails if any cue is missing.
               </p>
             )}
           </div>

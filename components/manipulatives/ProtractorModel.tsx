@@ -14,6 +14,9 @@ export function ProtractorModel({
   response,
   idPrefix,
   viewport,
+  disabled,
+  onChange,
+  onSpecChange,
 }: ManipulativeProps<'protractor'>) {
   if (
     !Number.isFinite(spec.vertex.x) ||
@@ -48,6 +51,30 @@ export function ProtractorModel({
   );
   const rayLen = Math.min(spec.radius + 36, 260);
   const cls = classifyAngle(displayedSweep);
+  const canRotateArm =
+    !disabled && (spec.mode === 'explore' || spec.purpose === 'draw');
+  const armRadians = ((spec.baseDeg + displayedSweep) * Math.PI) / 180;
+  const armHandle = {
+    x: cx + Math.cos(armRadians) * rayLen,
+    y: cy - Math.sin(armRadians) * rayLen,
+  };
+  const rotateArm = (event: React.PointerEvent<SVGCircleElement>) => {
+    if (!canRotateArm) return;
+    const svg = event.currentTarget.ownerSVGElement;
+    const ctm = svg?.getScreenCTM();
+    if (!svg || !ctm) return;
+    const point = svg.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+    const local = point.matrixTransform(ctm.inverse());
+    const absoluteDeg =
+      (Math.atan2(cy - local.y, local.x - cx) * 180) / Math.PI;
+    const sweepDeg = Math.round(
+      (((absoluteDeg - spec.baseDeg) % 360) + 360) % 360,
+    );
+    if (spec.mode === 'explore') onSpecChange({ ...spec, sweepDeg });
+    else onChange({ kind: 'angle', degrees: sweepDeg });
+  };
 
   return (
     <g data-manipulative="protractor">
@@ -111,6 +138,50 @@ export function ProtractorModel({
         length={rayLen}
         color={cls.color}
       />
+      {canRotateArm && (
+        <circle
+          cx={armHandle.x}
+          cy={armHandle.y}
+          r={13}
+          fill="#FFFFFF"
+          stroke={cls.color}
+          strokeWidth={4}
+          role="slider"
+          aria-label="Rotate angle arm"
+          aria-valuemin={0}
+          aria-valuemax={360}
+          aria-valuenow={displayedSweep}
+          tabIndex={0}
+          style={{ cursor: 'grab', touchAction: 'none' }}
+          onKeyDown={(event) => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            const amount = event.key === 'ArrowRight' ? 1 : -1;
+            const next = Math.max(
+              0,
+              Math.min(
+                360,
+                displayedSweep + amount * (event.shiftKey ? 10 : 1),
+              ),
+            );
+            if (spec.mode === 'explore')
+              onSpecChange({ ...spec, sweepDeg: next });
+            else onChange({ kind: 'angle', degrees: next });
+          }}
+          onPointerDown={(event) => {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            rotateArm(event);
+          }}
+          onPointerMove={(event) => {
+            if (event.currentTarget.hasPointerCapture(event.pointerId))
+              rotateArm(event);
+          }}
+          onPointerUp={(event) => {
+            if (event.currentTarget.hasPointerCapture(event.pointerId))
+              event.currentTarget.releasePointerCapture(event.pointerId);
+          }}
+        />
+      )}
       <circle cx={cx} cy={cy} r={6} fill="#0F172A" />
       {spec.showInstrument && (
         <ProtractorSVG

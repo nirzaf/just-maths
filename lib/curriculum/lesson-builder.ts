@@ -234,7 +234,7 @@ export function buildStandardLesson(spec: LessonAuthorSpec): LessonDefinition {
 
     switch (role) {
       case 'hook':
-        cue1Text = `Welcome to ${summary.title}. ${spec.hookText}`;
+        cue1Text = `Welcome to our lesson on ${summary.title.toLowerCase()}. ${spec.hookText}`;
         cue2Text = `By the end of this lesson, we will ${firstObj.text.toLowerCase()}`;
         blocks.push({ kind: 'paragraph', text: spec.hookText });
         break;
@@ -252,7 +252,7 @@ export function buildStandardLesson(spec: LessonAuthorSpec): LessonDefinition {
         blocks.push({ kind: 'paragraph', text: spec.modelSummary });
         break;
       case 'worked-a':
-        cue1Text = `Worked example one: ${exA.prompt}`;
+        cue1Text = `Example one: ${exA.prompt}`;
         cue2Text =
           exA.solution.map((s) => s.text).join(' ') ||
           'Follow each step carefully in order.';

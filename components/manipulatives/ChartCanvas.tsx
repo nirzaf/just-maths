@@ -9,6 +9,8 @@ export function ChartCanvas({
   spec,
   idPrefix,
   viewport,
+  disabled,
+  onSpecChange,
 }: ManipulativeProps<'chart'>) {
   if (
     spec.xDomain[0] >= spec.xDomain[1] ||
@@ -33,6 +35,55 @@ export function ChartCanvas({
     top + plotH - ((y - spec.yDomain[0]) / ySpan) * plotH;
 
   const primary = spec.series[0];
+  const updateDataPoint = (
+    seriesIndex: number,
+    pointIndex: number,
+    x: number,
+    y: number,
+  ) => {
+    if (disabled || spec.mode !== 'explore') return;
+    const nextX = Math.max(
+      spec.xDomain[0],
+      Math.min(spec.xDomain[1], Math.round(x / spec.xStep) * spec.xStep),
+    );
+    const nextY = Math.max(
+      spec.yDomain[0],
+      Math.min(spec.yDomain[1], Math.round(y / spec.yStep) * spec.yStep),
+    );
+    onSpecChange({
+      ...spec,
+      series: spec.series.map((series, currentSeries) =>
+        currentSeries !== seriesIndex
+          ? series
+          : {
+              ...series,
+              points: series.points.map((point, currentPoint) =>
+                currentPoint !== pointIndex ? point : { x: nextX, y: nextY },
+              ),
+            },
+      ),
+    });
+  };
+  const dragDataPoint = (
+    seriesIndex: number,
+    pointIndex: number,
+    event: React.PointerEvent<SVGCircleElement>,
+  ) => {
+    if (disabled || spec.mode !== 'explore') return;
+    const svg = event.currentTarget.ownerSVGElement;
+    const ctm = svg?.getScreenCTM();
+    if (!svg || !ctm) return;
+    const pointer = svg.createSVGPoint();
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    const local = pointer.matrixTransform(ctm.inverse());
+    updateDataPoint(
+      seriesIndex,
+      pointIndex,
+      spec.xDomain[0] + ((local.x - left) / plotW) * xSpan,
+      spec.yDomain[0] + ((top + plotH - local.y) / plotH) * ySpan,
+    );
+  };
 
   return (
     <g data-manipulative="chart">
@@ -253,10 +304,62 @@ export function ChartCanvas({
                       key={pi}
                       cx={mapX(pt.x)}
                       cy={mapY(pt.y * sym)}
-                      r={6}
+                      r={spec.mode === 'explore' ? 10 : 6}
                       fill={color}
                       stroke="#FFFFFF"
                       strokeWidth={2}
+                      tabIndex={
+                        spec.mode === 'explore' && !disabled ? 0 : undefined
+                      }
+                      role={spec.mode === 'explore' ? 'slider' : undefined}
+                      aria-label={`${s.label} point ${pi + 1}`}
+                      style={
+                        spec.mode === 'explore'
+                          ? { cursor: 'grab', touchAction: 'none' }
+                          : undefined
+                      }
+                      onKeyDown={(event) => {
+                        if (
+                          event.key !== 'ArrowLeft' &&
+                          event.key !== 'ArrowRight' &&
+                          event.key !== 'ArrowUp' &&
+                          event.key !== 'ArrowDown'
+                        )
+                          return;
+                        event.preventDefault();
+                        const dx =
+                          event.key === 'ArrowLeft'
+                            ? -spec.xStep
+                            : event.key === 'ArrowRight'
+                              ? spec.xStep
+                              : 0;
+                        const dy =
+                          event.key === 'ArrowDown'
+                            ? -spec.yStep
+                            : event.key === 'ArrowUp'
+                              ? spec.yStep
+                              : 0;
+                        updateDataPoint(si, pi, pt.x + dx, pt.y + dy);
+                      }}
+                      onPointerDown={(event) => {
+                        if (spec.mode !== 'explore' || disabled) return;
+                        event.currentTarget.setPointerCapture(event.pointerId);
+                        dragDataPoint(si, pi, event);
+                      }}
+                      onPointerMove={(event) => {
+                        if (
+                          event.currentTarget.hasPointerCapture(event.pointerId)
+                        )
+                          dragDataPoint(si, pi, event);
+                      }}
+                      onPointerUp={(event) => {
+                        if (
+                          event.currentTarget.hasPointerCapture(event.pointerId)
+                        )
+                          event.currentTarget.releasePointerCapture(
+                            event.pointerId,
+                          );
+                      }}
                     />
                   ))}
                 </g>

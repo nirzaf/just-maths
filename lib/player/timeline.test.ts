@@ -73,8 +73,8 @@ test('resolveTimeline maps 10s base / 12s audio linearly without pre-scaling spe
   assert.equal(baseToPlayback(tl, 5000), 6000);
   assert.equal(playbackToBase(tl, 6000), 5000);
 
-  // At 1.15x speed, 12s resolved segment takes 12000 / 1.15 ms wall time
-  assert.ok(Math.abs(12000 / 1.15 - 10434.7826) < 0.01);
+  // At 0.95x speed, a 12s resolved segment takes 12000 / 0.95ms wall time
+  assert.ok(Math.abs(12000 / 0.95 - 12631.5789) < 0.01);
 
   // Invalid scene number safely defaults to scene 1
   assert.equal(getSceneByNumber(lesson, 999).number, 1);

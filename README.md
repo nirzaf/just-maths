@@ -19,15 +19,15 @@ bun run curriculum:generate
 bun run dev
 ```
 
-Prepared narration defaults to OpenAI's Speech API model `gpt-4o-mini-tts` with the `marin` voice and British English teacher delivery. The server expands mathematical symbols and compact unit notation before synthesis, then checks every generated WAV with `gpt-transcribe` against the authored cue before caching it. Set `OPENAI_AUDIO_MODEL` to a supported OpenAI Speech API model, or to a compatible Realtime model if that model passes the same strict transcript check. The current Speech API model is scheduled to shut down on 6 January 2027; cached curriculum audio is retained in Cloudflare KV for 365 days while a replacement is validated. See the [OpenAI TTS guide](https://developers.openai.com/api/docs/guides/text-to-speech).
+Prepared narration defaults to OpenAI `gpt-audio-1.5` through Chat Completions, using the `marin` voice and British English teacher delivery. Currency shorthand such as `QAR 31.50` is expanded deterministically into spoken numbers and units; every WAV is independently transcribed with `gpt-transcribe` and checked against its authored cue before it can enter the cache. Mismatched narration is rejected. If a Kokoro-compatible endpoint is configured with `KOKORO_TTS_URL`, the server tries `bf_emma` and independently verifies that fallback too. OpenAI credentials and any Kokoro key stay server-side. See the [OpenAI audio Chat Completions guide](https://developers.openai.com/api/docs/guides/audio-chat-completions) and [Chat Completions create reference](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create).
 
-Cues use SHA-256 keys in Cloudflare KV (`TTS_AUDIO_CACHE`). Keep `OPENAI_API_KEY` and `TTS_PREWARM_KEY` as Cloudflare Worker secrets. Public requests never call OpenAI on a cache miss and return structured HTTP 503 `NOT_PREPARED`, allowing the player to fall back to browser speech.
+Cues use SHA-256 keys in Cloudflare KV (`TTS_AUDIO_CACHE`). Keep `OPENAI_API_KEY`, `TTS_PREWARM_KEY`, and optional `KOKORO_API_KEY` as Cloudflare Worker secrets. Public requests never trigger paid generation on a cache miss. Narration stays paused with subtitles visible when no verified audio is available; browser speech is used only when the learner explicitly selects Browser Voice.
 
 To prepare and independently verify the complete curriculum, start the app and run:
 
 ```sh
 TTS_ENDPOINT_URL="https://<worker-host>/api/tts" \
-OPENAI_AUDIO_MODEL="gpt-4o-mini-tts" \
+OPENAI_AUDIO_MODEL="gpt-audio-1.5" \
 TTS_PREWARM_KEY="<operator-secret>" \
 bun run tts:prewarm --execute --max-cues 887 --concurrency 3
 ```

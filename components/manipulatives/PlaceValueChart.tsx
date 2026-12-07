@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   formatRationalDisplay,
+  rational,
   reduceRational,
   terminatingDecimalPlaces,
 } from '../../lib/math/rational';
@@ -48,6 +49,41 @@ export function PlaceValueChart({
   const boxH = Math.min(220, viewport.height * 0.52);
   const startY = viewport.y + 72;
 
+  const swapDigits = (firstExponent: number, secondExponent: number) => {
+    const red = reduceRational(spec.value);
+    const scaledAbs = (BigInt(Math.abs(red.n)) * 1000n) / BigInt(red.d);
+    const firstPlace = firstExponent + 3;
+    const secondPlace = secondExponent + 3;
+    if (firstPlace < 0 || secondPlace < 0 || firstPlace > 9 || secondPlace > 9)
+      return;
+    const firstUnit = 10n ** BigInt(firstPlace);
+    const secondUnit = 10n ** BigInt(secondPlace);
+    const firstDigit = Number((scaledAbs / firstUnit) % 10n);
+    const secondDigit = Number((scaledAbs / secondUnit) % 10n);
+    const updatedAbs =
+      scaledAbs +
+      BigInt(secondDigit - firstDigit) * firstUnit +
+      BigInt(firstDigit - secondDigit) * secondUnit;
+    const sign = red.n < 0 ? -1 : 1;
+    onSpecChange({
+      ...spec,
+      value: rational(Number(updatedAbs) * sign, 1000),
+      highlightedExponent: secondExponent,
+    });
+  };
+
+  const selectColumn = (exponent: number) => {
+    if (disabled || spec.mode !== 'explore') return;
+    if (
+      spec.highlightedExponent !== null &&
+      spec.highlightedExponent !== exponent
+    ) {
+      swapDigits(spec.highlightedExponent, exponent);
+    } else {
+      onSpecChange({ ...spec, highlightedExponent: exponent });
+    }
+  };
+
   return (
     <g data-manipulative="place-value">
       <title id={`${idPrefix}-pv-title`}>{spec.label}</title>
@@ -79,9 +115,18 @@ export function PlaceValueChart({
         return (
           <g
             key={exp}
-            onClick={() => {
-              if (!disabled && spec.mode === 'explore') {
-                onSpecChange({ ...spec, highlightedExponent: exp });
+            role={spec.mode === 'explore' ? 'button' : undefined}
+            aria-label={
+              spec.mode === 'explore'
+                ? `${PLACE_NAMES[exp] ?? `10 to the power ${exp}`} digit ${digit}; select or swap place`
+                : undefined
+            }
+            tabIndex={spec.mode === 'explore' && !disabled ? 0 : undefined}
+            onClick={() => selectColumn(exp)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                selectColumn(exp);
               }
             }}
             style={

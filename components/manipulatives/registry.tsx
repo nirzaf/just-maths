@@ -1,7 +1,14 @@
 import React from 'react';
+import {
+  add,
+  decimalStringToRational,
+  rational,
+  rationalToNumber,
+} from '../../lib/math/rational';
 import type {
   AnswerValue,
   InteractiveManipulativeSpec,
+  Rational,
 } from '../../lib/curriculum/types';
 import { ArrayModel } from './ArrayModel';
 import { BaseTenBlocks } from './BaseTenBlocks';
@@ -598,6 +605,935 @@ export function ManipulativeControls({
         <p className="text-xs text-slate-600">
           {spec.label}: {spec.instructions}
         </p>
+      );
+  }
+}
+
+function ExplorationNumberField({
+  label,
+  value,
+  min,
+  max,
+  step = 1,
+  onValue,
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  onValue: (value: number) => void;
+}) {
+  return (
+    <label className="flex min-w-40 flex-col gap-1 text-xs font-semibold text-slate-700">
+      <span>{label}</span>
+      <input
+        type="number"
+        inputMode="decimal"
+        min={min}
+        max={max}
+        step={step}
+        value={Number.isFinite(value) ? value : min}
+        onChange={(event) => {
+          const next = Number(event.currentTarget.value);
+          if (Number.isFinite(next))
+            onValue(Math.max(min, Math.min(max, next)));
+        }}
+        className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm font-medium text-slate-900"
+      />
+    </label>
+  );
+}
+
+function ExplorationRange({
+  label,
+  value,
+  min,
+  max,
+  step = 1,
+  onValue,
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  onValue: (value: number) => void;
+}) {
+  return (
+    <label className="flex min-w-44 flex-col gap-1 text-xs font-semibold text-slate-700">
+      <span>
+        {label}: {Number(value.toFixed(3))}
+      </span>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={Math.max(
+          min,
+          Math.min(max, Number.isFinite(value) ? value : min),
+        )}
+        onChange={(event) => onValue(Number(event.currentTarget.value))}
+        className="min-h-[44px] w-full accent-sky-700"
+      />
+    </label>
+  );
+}
+
+/** Accessible, responsive editing controls for the mathematical model itself. */
+export function ManipulativeExplorerControls({
+  spec,
+  onSpecChange,
+}: Pick<ManipulativeControlsProps, 'spec' | 'onSpecChange'>) {
+  const set = (next: InteractiveManipulativeSpec) => onSpecChange(next);
+  const field = (
+    label: string,
+    value: number,
+    min: number,
+    max: number,
+    step: number,
+    onValue: (value: number) => void,
+  ) => (
+    <ExplorationNumberField
+      key={label}
+      {...{ label, value, min, max, step, onValue }}
+    />
+  );
+
+  switch (spec.kind) {
+    case 'place-value': {
+      const value = rationalToNumber(spec.value);
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="place-value"
+        >
+          {field(
+            'Change the number',
+            value,
+            -999999.999,
+            999999.999,
+            0.001,
+            (next) => {
+              try {
+                set({ ...spec, value: decimalStringToRational(String(next)) });
+              } catch {
+                /* keep the last valid model */
+              }
+            },
+          )}
+          <p className="pb-3 text-xs text-slate-600">
+            Tap a place-value column in the chart to highlight its digit.
+          </p>
+        </div>
+      );
+    }
+    case 'number-line': {
+      const first = spec.points[0];
+      const min = rationalToNumber(spec.min);
+      const max = rationalToNumber(spec.max);
+      const value = first ? rationalToNumber(first.value) : min;
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="number-line"
+        >
+          <ExplorationRange
+            label="Move the first point"
+            value={value}
+            min={min}
+            max={max}
+            step={Math.max(0.001, rationalToNumber(spec.step))}
+            onValue={(next) => {
+              const point = {
+                id: 'P1',
+                value: decimalStringToRational(String(next)),
+                label: first?.label ?? 'P',
+              };
+              set({
+                ...spec,
+                points: first
+                  ? spec.points.map((current, index) =>
+                      index === 0 ? point : current,
+                    )
+                  : [point],
+              });
+            }}
+          />
+          {spec.points.length === 0 && (
+            <p className="pb-3 text-xs text-slate-600">
+              Drag a point onto the number line to place it.
+            </p>
+          )}
+        </div>
+      );
+    }
+    case 'base-ten':
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="base-ten"
+        >
+          {field('Number represented', spec.value, 0, 1_000_000, 1, (value) =>
+            set({
+              ...spec,
+              value: Math.round(value),
+              largestPower: Math.min(
+                6,
+                Math.max(
+                  spec.largestPower,
+                  String(Math.round(value)).length - 1,
+                ),
+              ),
+            }),
+          )}
+          <button
+            type="button"
+            onClick={() => {
+              const power = Math.max(1, spec.largestPower);
+              if (!spec.regroupedPowers.includes(power))
+                set({
+                  ...spec,
+                  regroupedPowers: [...spec.regroupedPowers, power],
+                });
+            }}
+            className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700"
+          >
+            Exchange one block
+          </button>
+          {spec.regroupedPowers.length > 0 && (
+            <button
+              type="button"
+              onClick={() =>
+                set({
+                  ...spec,
+                  regroupedPowers: spec.regroupedPowers.slice(0, -1),
+                })
+              }
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700"
+            >
+              Undo exchange
+            </button>
+          )}
+          <p className="pb-3 text-xs text-slate-600">
+            The blocks update to keep the represented value visible.
+          </p>
+        </div>
+      );
+    case 'column':
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="column"
+        >
+          {spec.operands.map((operand, index) =>
+            field(
+              `Operand ${index + 1}`,
+              rationalToNumber(operand),
+              -999999,
+              999999,
+              0.1,
+              (value) => {
+                try {
+                  set({
+                    ...spec,
+                    operands: spec.operands.map((current, currentIndex) =>
+                      currentIndex === index
+                        ? decimalStringToRational(String(value))
+                        : current,
+                    ),
+                  });
+                } catch {
+                  /* keep the last valid model */
+                }
+              },
+            ),
+          )}
+          <p className="pb-3 text-xs text-slate-600">
+            The column calculation and intermediate products change with the
+            operands.
+          </p>
+        </div>
+      );
+    case 'arrays':
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="arrays"
+        >
+          {field('Rows', spec.rows, 0, 14, 1, (value) =>
+            set({ ...spec, rows: Math.round(value) }),
+          )}
+          {field('Columns', spec.columns, 0, 24, 1, (value) =>
+            set({ ...spec, columns: Math.round(value) }),
+          )}
+          {field('Unmatched objects', spec.remainder, 0, 24, 1, (value) =>
+            set({ ...spec, remainder: Math.round(value) }),
+          )}
+          <p className="pb-3 text-xs text-slate-600">
+            Rows, columns and leftover objects update the array model.
+          </p>
+        </div>
+      );
+    case 'factor-grid':
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="factor-grid"
+        >
+          {field('Numbers shown', spec.max, 1, 200, 1, (value) =>
+            set({
+              ...spec,
+              max: Math.round(value),
+              selected: spec.selected.filter((n) => n <= value),
+            }),
+          )}
+          <p className="pb-3 text-xs text-slate-600">
+            Select or clear numbers in the grid to test factors and multiples.
+          </p>
+        </div>
+      );
+    case 'fraction-bars':
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="fraction-bars"
+        >
+          {spec.bars.map((bar, index) => (
+            <React.Fragment key={bar.id}>
+              {field(
+                `Bar ${index + 1} numerator`,
+                rationalToNumber(bar.value) * bar.partitions,
+                0,
+                100,
+                1,
+                (numerator) => {
+                  const value = rational(Math.round(numerator), bar.partitions);
+                  set({
+                    ...spec,
+                    bars: spec.bars.map((current, currentIndex) =>
+                      currentIndex === index ? { ...current, value } : current,
+                    ),
+                  });
+                },
+              )}
+              {field(
+                `Bar ${index + 1} sections`,
+                bar.partitions,
+                1,
+                100,
+                1,
+                (partitions) => {
+                  const value = rational(
+                    Math.round(rationalToNumber(bar.value) * partitions),
+                    Math.round(partitions),
+                  );
+                  set({
+                    ...spec,
+                    bars: spec.bars.map((current, currentIndex) =>
+                      currentIndex === index
+                        ? {
+                            ...current,
+                            partitions: Math.round(partitions),
+                            value,
+                          }
+                        : current,
+                    ),
+                  });
+                },
+              )}
+            </React.Fragment>
+          ))}
+          <p className="pb-3 text-xs text-slate-600">
+            Shaded lengths and equal sections change together.
+          </p>
+        </div>
+      );
+    case 'hundred-grid':
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="hundred-grid"
+        >
+          <ExplorationRange
+            label="Shaded squares"
+            value={spec.shaded.length}
+            min={0}
+            max={100}
+            onValue={(value) =>
+              set({
+                ...spec,
+                shaded: Array.from(
+                  { length: Math.round(value) },
+                  (_, index) => index,
+                ),
+              })
+            }
+          />
+          <p className="pb-3 text-xs text-slate-600">
+            Tap any square to shade or clear it; the percentage changes
+            immediately.
+          </p>
+        </div>
+      );
+    case 'measurement': {
+      const min = rationalToNumber(spec.min);
+      const max = rationalToNumber(spec.max);
+      const value = rationalToNumber(spec.value);
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="measurement"
+        >
+          <ExplorationRange
+            label={`Move the ${spec.instrument} reading (${spec.unit})`}
+            value={value}
+            min={min}
+            max={max}
+            step={Math.max(0.001, rationalToNumber(spec.step))}
+            onValue={(next) => {
+              const nextValue = decimalStringToRational(String(next));
+              const safeValue =
+                spec.instrument === 'ruler' &&
+                rationalToNumber(nextValue) < rationalToNumber(spec.start)
+                  ? spec.start
+                  : nextValue;
+              set({ ...spec, value: safeValue });
+            }}
+          />
+          <p className="pb-3 text-xs text-slate-600">
+            The marker, liquid level or measured length follows the scale.
+          </p>
+        </div>
+      );
+    }
+    case 'money':
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="money"
+        >
+          {field(
+            'First item price (QAR)',
+            (spec.pricesMinor[0] ?? 0) / 100,
+            0,
+            1000,
+            0.01,
+            (value) =>
+              set({
+                ...spec,
+                pricesMinor: spec.pricesMinor.map((price, index) =>
+                  index === 0 ? Math.round(value * 100) : price,
+                ),
+              }),
+          )}
+          {field(
+            'First item quantity',
+            spec.quantities[0] ?? 1,
+            0,
+            99,
+            1,
+            (value) =>
+              set({
+                ...spec,
+                quantities: spec.quantities.map((quantity, index) =>
+                  index === 0 ? Math.round(value) : quantity,
+                ),
+              }),
+          )}
+          {field(
+            'Cash tendered (QAR)',
+            spec.tenderMinor / 100,
+            0,
+            5000,
+            0.01,
+            (value) => set({ ...spec, tenderMinor: Math.round(value * 100) }),
+          )}
+          <p className="pb-3 text-xs text-slate-600">
+            The total and change update from the item values.
+          </p>
+        </div>
+      );
+    case 'clock':
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="clock"
+        >
+          <ExplorationRange
+            label="Move the minute hand"
+            value={spec.totalMinutes}
+            min={0}
+            max={2879}
+            step={1}
+            onValue={(value) =>
+              set({ ...spec, totalMinutes: Math.round(value) })
+            }
+          />
+          <p className="pb-3 text-xs text-slate-600">
+            The hour hand, minute hand and digital display stay synchronised.
+          </p>
+        </div>
+      );
+    case 'timetable':
+      return (
+        <div
+          className="flex flex-wrap items-center gap-2"
+          data-model-controls="timetable"
+        >
+          <span className="mr-1 text-xs font-semibold text-slate-700">
+            Highlight a service
+          </span>
+          {spec.data.services.map((service) => (
+            <button
+              key={service.id}
+              type="button"
+              aria-pressed={spec.highlightedServiceId === service.id}
+              onClick={() => set({ ...spec, highlightedServiceId: service.id })}
+              className={`min-h-[44px] rounded-lg border px-3 text-sm font-semibold ${spec.highlightedServiceId === service.id ? 'border-sky-700 bg-sky-700 text-white' : 'border-slate-300 bg-white text-slate-700'}`}
+            >
+              Service {service.id}
+            </button>
+          ))}
+        </div>
+      );
+    case 'rectilinear': {
+      const minX = Math.min(...spec.vertices.map((point) => point.x));
+      const maxX = Math.max(...spec.vertices.map((point) => point.x));
+      const minY = Math.min(...spec.vertices.map((point) => point.y));
+      const maxY = Math.max(...spec.vertices.map((point) => point.y));
+      const width = Math.max(0.1, maxX - minX);
+      const height = Math.max(0.1, maxY - minY);
+      const resize = (nextWidth: number, nextHeight: number) =>
+        set({
+          ...spec,
+          vertices: spec.vertices.map((point) => ({
+            x: ((point.x - minX) / width) * nextWidth,
+            y: ((point.y - minY) / height) * nextHeight,
+          })),
+        });
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="rectilinear"
+        >
+          {field('Width', width, 0.1, 40, 0.5, (value) =>
+            resize(value, height),
+          )}
+          {field('Height', height, 0.1, 40, 0.5, (value) =>
+            resize(width, value),
+          )}
+          <button
+            type="button"
+            aria-pressed={spec.gridVisible}
+            onClick={() => set({ ...spec, gridVisible: !spec.gridVisible })}
+            className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700"
+          >
+            {spec.gridVisible ? 'Hide grid' : 'Show grid'}
+          </button>
+        </div>
+      );
+    }
+    case 'solid':
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="solid"
+        >
+          {(['width', 'depth', 'height'] as const).map((dimension) =>
+            field(
+              `${dimension[0].toUpperCase()}${dimension.slice(1)} in cubes`,
+              spec.dimensions[dimension],
+              1,
+              8,
+              1,
+              (value) =>
+                set({
+                  ...spec,
+                  dimensions: {
+                    ...spec.dimensions,
+                    [dimension]: Math.round(value),
+                  },
+                }),
+            ),
+          )}
+          <label className="flex min-w-40 flex-col gap-1 text-xs font-semibold text-slate-700">
+            <span>View</span>
+            <select
+              value={spec.view}
+              onChange={(event) =>
+                set({
+                  ...spec,
+                  view: event.currentTarget.value as typeof spec.view,
+                })
+              }
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900"
+            >
+              <option value="solid">Solid</option>
+              <option value="net">Net</option>
+              <option value="unit-cubes">Unit cubes</option>
+            </select>
+          </label>
+        </div>
+      );
+    case 'polygon': {
+      const centroid = spec.vertices.reduce(
+        (sum, point) => ({
+          x: sum.x + point.x / spec.vertices.length,
+          y: sum.y + point.y / spec.vertices.length,
+        }),
+        { x: 0, y: 0 },
+      );
+      const size = Math.max(
+        0.25,
+        Math.sqrt(
+          spec.vertices.reduce(
+            (sum, point) =>
+              sum + (point.x - centroid.x) ** 2 + (point.y - centroid.y) ** 2,
+            0,
+          ) / spec.vertices.length,
+        ),
+      );
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="polygon"
+        >
+          <ExplorationRange
+            label="Resize the shape"
+            value={size}
+            min={0.25}
+            max={20}
+            step={0.25}
+            onValue={(nextSize) =>
+              set({
+                ...spec,
+                vertices: spec.vertices.map((point) => ({
+                  x: centroid.x + ((point.x - centroid.x) * nextSize) / size,
+                  y: centroid.y + ((point.y - centroid.y) * nextSize) / size,
+                })),
+              })
+            }
+          />
+          <button
+            type="button"
+            aria-pressed={spec.showSideLengths}
+            onClick={() =>
+              set({ ...spec, showSideLengths: !spec.showSideLengths })
+            }
+            className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700"
+          >
+            {spec.showSideLengths ? 'Hide side lengths' : 'Show side lengths'}
+          </button>
+          <button
+            type="button"
+            aria-pressed={spec.showAngleMarks}
+            onClick={() =>
+              set({ ...spec, showAngleMarks: !spec.showAngleMarks })
+            }
+            className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700"
+          >
+            {spec.showAngleMarks ? 'Hide angle marks' : 'Show angle marks'}
+          </button>
+        </div>
+      );
+    }
+    case 'protractor':
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="protractor"
+        >
+          {field(
+            'Rotate the baseline (degrees)',
+            spec.baseDeg,
+            -360,
+            360,
+            1,
+            (value) => set({ ...spec, baseDeg: value }),
+          )}
+          {field(
+            'Rotate the arm (degrees)',
+            spec.sweepDeg,
+            0,
+            360,
+            1,
+            (value) => set({ ...spec, sweepDeg: value }),
+          )}
+          <p className="pb-3 text-xs text-slate-600">
+            The rays, protractor markings and angle sector update together.
+          </p>
+        </div>
+      );
+    case 'coordinates': {
+      const point = spec.points[0]?.point ?? { x: 0, y: 0 };
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="coordinates"
+        >
+          {field('Point x', point.x, spec.xMin, spec.xMax, 1, (x) =>
+            set({
+              ...spec,
+              points: spec.points.length
+                ? spec.points.map((current, index) =>
+                    index === 0
+                      ? { ...current, point: { ...point, x: Math.round(x) } }
+                      : current,
+                  )
+                : [{ id: 'P', point: { ...point, x: Math.round(x) } }],
+            }),
+          )}
+          {field('Point y', point.y, spec.yMin, spec.yMax, 1, (y) =>
+            set({
+              ...spec,
+              points: spec.points.length
+                ? spec.points.map((current, index) =>
+                    index === 0
+                      ? { ...current, point: { ...point, y: Math.round(y) } }
+                      : current,
+                  )
+                : [{ id: 'P', point: { ...point, y: Math.round(y) } }],
+            }),
+          )}
+          <p className="pb-3 text-xs text-slate-600">
+            The point moves on the grid; values stay inside the labelled axes.
+          </p>
+        </div>
+      );
+    }
+    case 'chart': {
+      const seriesIndex = 0;
+      const point = spec.series[seriesIndex]?.points[0];
+      if (!point)
+        return (
+          <div
+            className="flex flex-wrap items-center gap-3"
+            data-model-controls="chart"
+          >
+            <button
+              type="button"
+              onClick={() =>
+                set({
+                  ...spec,
+                  series:
+                    spec.series.length > 0
+                      ? spec.series.map((series, index) =>
+                          index === 0
+                            ? {
+                                ...series,
+                                points: [
+                                  { x: spec.xDomain[0], y: spec.yDomain[0] },
+                                ],
+                              }
+                            : series,
+                        )
+                      : [
+                          {
+                            id: 'data',
+                            label: 'Data',
+                            points: [
+                              { x: spec.xDomain[0], y: spec.yDomain[0] },
+                            ],
+                          },
+                        ],
+                })
+              }
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700"
+            >
+              Add a data point
+            </button>
+            <p className="text-xs text-slate-600">
+              Place a new point at the origin of the chart.
+            </p>
+          </div>
+        );
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="chart"
+        >
+          {field(
+            'First point x',
+            point.x,
+            spec.xDomain[0],
+            spec.xDomain[1],
+            spec.xStep,
+            (x) =>
+              set({
+                ...spec,
+                series: spec.series.map((series, index) =>
+                  index !== seriesIndex
+                    ? series
+                    : {
+                        ...series,
+                        points: series.points.map((current, pointIndex) =>
+                          pointIndex === 0 ? { ...current, x } : current,
+                        ),
+                      },
+                ),
+              }),
+          )}
+          {field(
+            'First point y',
+            point.y,
+            spec.yDomain[0],
+            spec.yDomain[1],
+            spec.yStep,
+            (y) =>
+              set({
+                ...spec,
+                series: spec.series.map((series, index) =>
+                  index !== seriesIndex
+                    ? series
+                    : {
+                        ...series,
+                        points: series.points.map((current, pointIndex) =>
+                          pointIndex === 0 ? { ...current, y } : current,
+                        ),
+                      },
+                ),
+              }),
+          )}
+          <p className="pb-3 text-xs text-slate-600">
+            The plotted point and connected line update as the data changes.
+          </p>
+        </div>
+      );
+    }
+    case 'table': {
+      const editable = spec.editableCells[0];
+      if (!editable)
+        return (
+          <div
+            className="flex flex-wrap items-center gap-3"
+            data-model-controls="table"
+          >
+            <button
+              type="button"
+              disabled={
+                spec.data.cells.length === 0 ||
+                spec.data.columnLabels.length === 0
+              }
+              onClick={() => set({ ...spec, editableCells: [{ x: 0, y: 0 }] })}
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 disabled:opacity-50"
+            >
+              Open first cell to edit
+            </button>
+            <p className="text-xs text-slate-600">
+              Editing a cell recalculates any complete row and column totals.
+            </p>
+          </div>
+        );
+      const cell = spec.data.cells[editable.y]?.[editable.x];
+      const current = cell ? rationalToNumber(cell) : 0;
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="table"
+        >
+          {field(
+            `Row ${editable.y + 1}, column ${editable.x + 1}`,
+            current,
+            -99999,
+            99999,
+            1,
+            (value) => {
+              const cells = spec.data.cells.map((row, rowIndex) =>
+                row.map((old, columnIndex) =>
+                  rowIndex === editable.y && columnIndex === editable.x
+                    ? rational(Math.round(value))
+                    : old,
+                ),
+              );
+              const rowTotals = cells.map((row) =>
+                row.some((value) => value === null)
+                  ? null
+                  : row.reduce<Rational>(
+                      (sum, value) => add(sum, value ?? rational(0)),
+                      rational(0),
+                    ),
+              );
+              const columnTotals = spec.data.columnLabels.map(
+                (_, columnIndex) =>
+                  cells.some((row) => row[columnIndex] === null)
+                    ? null
+                    : cells.reduce<Rational>(
+                        (sum, row) => add(sum, row[columnIndex] ?? rational(0)),
+                        rational(0),
+                      ),
+              );
+              set({
+                ...spec,
+                data: { ...spec.data, cells, rowTotals, columnTotals },
+              });
+            },
+          )}
+          <p className="pb-3 text-xs text-slate-600">
+            The selected cell and any complete totals update immediately.
+          </p>
+        </div>
+      );
+    }
+    case 'sequence': {
+      const editableIndex = Math.max(
+        0,
+        spec.terms.findIndex((value) => value === null),
+      );
+      const current = spec.terms[editableIndex] ?? 0;
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="sequence"
+        >
+          {field(
+            `Term ${editableIndex + 1}`,
+            current,
+            -999999,
+            999999,
+            1,
+            (value) =>
+              set({
+                ...spec,
+                terms: spec.terms.map((term, index) =>
+                  index === editableIndex ? Math.round(value) : term,
+                ),
+              }),
+          )}
+          <button
+            type="button"
+            aria-pressed={spec.showJumps}
+            onClick={() => set({ ...spec, showJumps: !spec.showJumps })}
+            className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700"
+          >
+            {spec.showJumps ? 'Hide jumps' : 'Show jumps'}
+          </button>
+        </div>
+      );
+    }
+    case 'roman':
+      return (
+        <div
+          className="flex flex-wrap items-end gap-3"
+          data-model-controls="roman"
+        >
+          <label className="flex min-w-40 flex-col gap-1 text-xs font-semibold text-slate-700">
+            <span>Roman numeral</span>
+            <input
+              type="text"
+              value={spec.text}
+              maxLength={20}
+              onChange={(event) =>
+                set({ ...spec, text: event.currentTarget.value.toUpperCase() })
+              }
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-mono text-slate-900"
+            />
+          </label>
+          <p className="pb-3 text-xs text-slate-600">
+            The tiles rebuild from the Roman numeral you enter.
+          </p>
+        </div>
       );
   }
 }

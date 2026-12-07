@@ -70,7 +70,21 @@ export function HundredGrid({
             fill={active ? '#0284C7' : '#FFFFFF'}
             stroke="#64748B"
             strokeWidth={1}
+            role="checkbox"
+            aria-label={`Square ${idx + 1}`}
+            aria-checked={active}
+            tabIndex={disabled ? undefined : 0}
             onClick={() => toggleCell(idx)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggleCell(idx);
+              }
+            }}
+            style={{
+              cursor: disabled ? 'default' : 'pointer',
+              touchAction: 'manipulation',
+            }}
           />
         );
       })}
