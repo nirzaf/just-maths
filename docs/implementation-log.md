@@ -101,6 +101,23 @@
   boundaries, and narrated exports schedule a split cue once. Playback supports
   pause, resume, seeking and speed adjustment.
 
+## Narrated export reliability — 7 December 2026
+
+- A production browser sweep found that repeated SVG rendering could miss the
+  export frame budget on the L11 factor grid. `exportLesson` now reuses decoded
+  SVGs between visual keyframes, caption changes and one-second timecode
+  changes, while still painting every MediaRecorder frame so the audio and
+  lesson timeline continue together.
+- Verified narrated 18-second preview exports for all 48 lessons through the
+  production UI. Each WebM was nonempty, decoded in Chromium and contained one
+  audio track. The previously failing L11 export also passed after the change.
+- The full production prewarm validated all 887 narration cues. The narration
+  service rejects cues whose independent transcript does not match the authored
+  script and checks WAV structure and signal quality before caching.
+- Commit `a427500` is deployed as Cloudflare Worker version
+  `1632219d-c3f2-4fc5-9143-aa1031a1c65b`. Verification: 82 unit tests, typecheck,
+  lint, format check, and Cloudflare production build passed.
+
 ## TASK-004 — Implement number and sequence solvers
 
 - Added British-English number words, place value, comparison/order, rounding
