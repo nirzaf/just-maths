@@ -3,6 +3,9 @@ import { bindings, defineConfig } from 'cf/config';
 export default defineConfig({
   worker: {
     name: 'ai-studio-applet',
+    domains: ['practice.studytomy.com'],
+    workersDev: true,
+    previewUrls: true,
     compatibilityDate: '2026-12-06',
     observability: { enabled: true },
     entrypoint: '@tanstack/react-start/server-entry',
