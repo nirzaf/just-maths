@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import {
   formatRationalDisplay,
   rational,
@@ -41,6 +41,9 @@ export function PlaceValueChart({
   onSpecChange,
   renderMode,
 }: ManipulativeProps<'place-value'>) {
+  const dragSourceExponent = useRef<number | null>(null);
+  const dragCompleted = useRef(false);
+  const suppressClick = useRef(false);
   const cols = [...spec.columns].sort((a, b) => b - a);
   const count = Math.max(cols.length, 1);
   const padX = 24;
@@ -84,6 +87,19 @@ export function PlaceValueChart({
     }
   };
 
+  const exponentAtPointer = (event: React.PointerEvent<SVGGElement>) => {
+    const svg = event.currentTarget.ownerSVGElement;
+    const ctm = svg?.getScreenCTM();
+    if (!svg || !ctm) return null;
+    const point = svg.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+    const local = point.matrixTransform(ctm.inverse());
+    if (local.y < startY || local.y > startY + boxH) return null;
+    const index = Math.floor((local.x - (viewport.x + padX)) / colW);
+    return index >= 0 && index < cols.length ? cols[index] : null;
+  };
+
   return (
     <g data-manipulative="place-value">
       <title id={`${idPrefix}-pv-title`}>{spec.label}</title>
@@ -115,6 +131,7 @@ export function PlaceValueChart({
         return (
           <g
             key={exp}
+            data-place-exponent={exp}
             role={spec.mode === 'explore' ? 'button' : undefined}
             aria-label={
               spec.mode === 'explore'
@@ -123,15 +140,51 @@ export function PlaceValueChart({
             }
             tabIndex={spec.mode === 'explore' && !disabled ? 0 : undefined}
             onClick={() => selectColumn(exp)}
+            onPointerDown={(event) => {
+              if (disabled || spec.mode !== 'explore' || event.button !== 0)
+                return;
+              dragSourceExponent.current = exp;
+              dragCompleted.current = false;
+              event.currentTarget.setPointerCapture(event.pointerId);
+            }}
+            onPointerMove={(event) => {
+              const source = dragSourceExponent.current;
+              if (
+                source === null ||
+                dragCompleted.current ||
+                !event.currentTarget.hasPointerCapture(event.pointerId)
+              )
+                return;
+              const target = exponentAtPointer(event);
+              if (target === null || target === source) return;
+              dragCompleted.current = true;
+              suppressClick.current = true;
+              swapDigits(source, target);
+            }}
+            onPointerUp={(event) => {
+              if (event.currentTarget.hasPointerCapture(event.pointerId))
+                event.currentTarget.releasePointerCapture(event.pointerId);
+              dragSourceExponent.current = null;
+              dragCompleted.current = false;
+            }}
+            onPointerCancel={() => {
+              dragSourceExponent.current = null;
+              dragCompleted.current = false;
+            }}
             onKeyDown={(event) => {
               if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
                 selectColumn(exp);
               }
             }}
+            onClickCapture={(event) => {
+              if (!suppressClick.current) return;
+              event.stopPropagation();
+              suppressClick.current = false;
+            }}
             style={
               renderMode === 'live' && spec.mode === 'explore'
-                ? { cursor: 'pointer' }
+                ? { cursor: 'grab', touchAction: 'none' }
                 : undefined
             }
           >

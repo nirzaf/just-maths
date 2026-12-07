@@ -3,7 +3,9 @@ import {
   add,
   compare,
   formatRationalDisplay,
+  rational,
   rationalToNumber,
+  roundToStep,
   subtract,
 } from '../../lib/math/rational';
 import type { ManipulativeProps } from './types';
@@ -12,6 +14,9 @@ export function MeasurementScale({
   spec,
   idPrefix,
   viewport,
+  disabled,
+  onSpecChange,
+  renderMode,
 }: ManipulativeProps<'measurement'>) {
   if (
     compare(spec.min, spec.max) >= 0 ||
@@ -48,6 +53,52 @@ export function MeasurementScale({
   const left = viewport.x + 80;
   const width = viewport.width - 160;
   const baseY = viewport.y + 240;
+  const canAdjust =
+    !disabled && spec.mode === 'explore' && renderMode === 'live';
+  const adjustedMin = spec.instrument === 'ruler' ? startN : minN;
+  const setMeasuredValue = (value: number) => {
+    if (!canAdjust) return;
+    const bounded = Math.max(adjustedMin, Math.min(maxN, value));
+    const stepped = roundToStep(
+      rational(Math.round(bounded * 1000), 1000),
+      spec.step,
+    );
+    onSpecChange({ ...spec, value: stepped });
+  };
+  const setValueFromPointer = (clientX: number, svg: SVGSVGElement) => {
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return;
+    const point = svg.createSVGPoint();
+    point.x = clientX;
+    point.y = 0;
+    const local = point.matrixTransform(ctm.inverse());
+    const ratio = Math.max(0, Math.min(1, (local.x - left) / width));
+    setMeasuredValue(minN + ratio * span);
+  };
+  const nudgeMeasuredValue = (event: React.KeyboardEvent<SVGElement>) => {
+    if (!canAdjust) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    const direction = event.key === 'ArrowRight' ? 1 : -1;
+    setMeasuredValue(valN + rationalToNumber(spec.step) * direction);
+  };
+  const handlePointerDown = (event: React.PointerEvent<SVGElement>) => {
+    if (!canAdjust || event.button !== 0) return;
+    const svg = event.currentTarget.ownerSVGElement;
+    if (!svg) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setValueFromPointer(event.clientX, svg);
+  };
+  const handlePointerMove = (event: React.PointerEvent<SVGElement>) => {
+    if (!canAdjust || !event.currentTarget.hasPointerCapture(event.pointerId))
+      return;
+    const svg = event.currentTarget.ownerSVGElement;
+    if (svg) setValueFromPointer(event.clientX, svg);
+  };
+  const handlePointerUp = (event: React.PointerEvent<SVGElement>) => {
+    if (event.currentTarget.hasPointerCapture(event.pointerId))
+      event.currentTarget.releasePointerCapture(event.pointerId);
+  };
 
   return (
     <g data-manipulative="measurement">
@@ -110,6 +161,30 @@ export function MeasurementScale({
             height={32}
             rx={6}
             fill="#0284C7"
+          />
+          <circle
+            cx={left + ((valN - minN) / span) * width}
+            cy={baseY - 30}
+            r={10}
+            fill="#FFFFFF"
+            stroke="#0369A1"
+            strokeWidth={3}
+            role={canAdjust ? 'slider' : undefined}
+            aria-label="Move the ruler endpoint"
+            aria-valuemin={adjustedMin}
+            aria-valuemax={maxN}
+            aria-valuenow={valN}
+            aria-valuetext={`${formatRationalDisplay(spec.value)} ${spec.unit}`}
+            tabIndex={canAdjust ? 0 : undefined}
+            style={
+              canAdjust
+                ? { cursor: 'ew-resize', touchAction: 'none' }
+                : undefined
+            }
+            onKeyDown={nudgeMeasuredValue}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
           />
           {spec.showAnswer && (
             <text
@@ -317,6 +392,22 @@ export function MeasurementScale({
           <polygon
             points={`${left + ((valN - minN) / span) * width},${baseY - 16} ${left + ((valN - minN) / span) * width - 10},${baseY - 40} ${left + ((valN - minN) / span) * width + 10},${baseY - 40}`}
             fill="#E11D48"
+            role={canAdjust ? 'slider' : undefined}
+            aria-label="Move the scale marker"
+            aria-valuemin={minN}
+            aria-valuemax={maxN}
+            aria-valuenow={valN}
+            aria-valuetext={`${formatRationalDisplay(spec.value)} ${spec.unit}`}
+            tabIndex={canAdjust ? 0 : undefined}
+            style={
+              canAdjust
+                ? { cursor: 'ew-resize', touchAction: 'none' }
+                : undefined
+            }
+            onKeyDown={nudgeMeasuredValue}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
           />
         </g>
       )}

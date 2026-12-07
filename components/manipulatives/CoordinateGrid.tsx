@@ -34,40 +34,58 @@ export function CoordinateGrid({
   const mapY = (y: number) => top + (size * (spec.yMax - y)) / ySpan;
 
   const activePoints =
-    response?.kind === 'points'
+    spec.mode !== 'explore' && response?.kind === 'points'
       ? response.values.map((p, idx) => ({ id: `resp-${idx}`, point: p }))
       : spec.points;
 
-  const placePoint = (e: React.PointerEvent<SVGRectElement>) => {
-    if (disabled) return;
-    const svg = e.currentTarget.ownerSVGElement;
-    if (!svg) return;
+  const pointAtPointer = (
+    clientX: number,
+    clientY: number,
+    svg: SVGSVGElement,
+  ) => {
     const ctm = svg.getScreenCTM();
-    if (!ctm) return;
+    if (!ctm) return null;
     const pt = svg.createSVGPoint();
-    pt.x = e.clientX;
-    pt.y = e.clientY;
+    pt.x = clientX;
+    pt.y = clientY;
     const local = pt.matrixTransform(ctm.inverse());
     const rawX = spec.xMin + ((local.x - left) / size) * xSpan;
     const rawY = spec.yMax - ((local.y - top) / size) * ySpan;
     const sx = Math.max(spec.xMin, Math.min(spec.xMax, Math.round(rawX)));
     const sy = Math.max(spec.yMin, Math.min(spec.yMax, Math.round(rawY)));
+    return { x: sx, y: sy };
+  };
 
+  const setPoint = (index: number, point: { x: number; y: number }) => {
+    if (disabled) return;
     if (spec.mode === 'explore') {
       const updated =
         spec.points.length > 0
-          ? spec.points.map((p, i) =>
-              i === 0 ? { ...p, point: { x: sx, y: sy } } : p,
-            )
-          : [{ id: 'p1', point: { x: sx, y: sy } }];
+          ? spec.points.map((p, i) => (i === index ? { ...p, point } : p))
+          : [{ id: 'p1', point }];
       onSpecChange({ ...spec, points: updated });
     } else {
+      const existing = response?.kind === 'points' ? response.values : [];
+      const values =
+        existing.length > 0
+          ? existing.map((current, pointIndex) =>
+              pointIndex === index ? point : current,
+            )
+          : [point];
       onChange({
         kind: 'points',
-        values: [{ x: sx, y: sy }],
+        values,
         ordered: true,
       });
     }
+  };
+
+  const placePoint = (e: React.PointerEvent<SVGRectElement>, index = 0) => {
+    if (disabled) return;
+    const svg = e.currentTarget.ownerSVGElement;
+    if (!svg) return;
+    const point = pointAtPointer(e.clientX, e.clientY, svg);
+    if (point) setPoint(index, point);
   };
 
   const handlePointerDown = (e: React.PointerEvent<SVGRectElement>) => {
@@ -228,16 +246,76 @@ export function CoordinateGrid({
           strokeWidth={2}
         />
       )}
-      {activePoints.map((pt) => (
+      {activePoints.map((pt, ptIndex) => (
         <g key={pt.id}>
           <circle
             cx={mapX(pt.point.x)}
             cy={mapY(pt.point.y)}
             r={7}
-            pointerEvents="none"
             fill="#0284C7"
             stroke="#FFFFFF"
             strokeWidth={2}
+            role={spec.mode === 'explore' ? 'slider' : undefined}
+            aria-label={`Move point ${pt.id}`}
+            aria-valuemin={spec.xMin}
+            aria-valuemax={spec.xMax}
+            aria-valuenow={pt.point.x}
+            aria-valuetext={`Point ${pt.id}: ${pt.point.x}, ${pt.point.y}`}
+            tabIndex={spec.mode === 'explore' && !disabled ? 0 : undefined}
+            onKeyDown={(event) => {
+              if (spec.mode !== 'explore' || disabled) return;
+              const dx =
+                event.key === 'ArrowLeft'
+                  ? -1
+                  : event.key === 'ArrowRight'
+                    ? 1
+                    : 0;
+              const dy =
+                event.key === 'ArrowDown'
+                  ? -1
+                  : event.key === 'ArrowUp'
+                    ? 1
+                    : 0;
+              if (!dx && !dy) return;
+              event.preventDefault();
+              event.stopPropagation();
+              setPoint(ptIndex, {
+                x: Math.max(spec.xMin, Math.min(spec.xMax, pt.point.x + dx)),
+                y: Math.max(spec.yMin, Math.min(spec.yMax, pt.point.y + dy)),
+              });
+            }}
+            onPointerDown={(event) => {
+              if (spec.mode !== 'explore' || disabled) return;
+              event.stopPropagation();
+              event.currentTarget.setPointerCapture(event.pointerId);
+              const svg = event.currentTarget.ownerSVGElement;
+              const point = svg
+                ? pointAtPointer(event.clientX, event.clientY, svg)
+                : null;
+              if (point) setPoint(ptIndex, point);
+            }}
+            onPointerMove={(event) => {
+              if (
+                spec.mode !== 'explore' ||
+                disabled ||
+                !event.currentTarget.hasPointerCapture(event.pointerId)
+              )
+                return;
+              const svg = event.currentTarget.ownerSVGElement;
+              const point = svg
+                ? pointAtPointer(event.clientX, event.clientY, svg)
+                : null;
+              if (point) setPoint(ptIndex, point);
+            }}
+            onPointerUp={(event) => {
+              if (event.currentTarget.hasPointerCapture(event.pointerId))
+                event.currentTarget.releasePointerCapture(event.pointerId);
+            }}
+            style={
+              spec.mode === 'explore'
+                ? { cursor: 'grab', touchAction: 'none' }
+                : undefined
+            }
           />
           {spec.showAnswer && (
             <text

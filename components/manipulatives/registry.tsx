@@ -5,13 +5,14 @@ import {
   rational,
   rationalToNumber,
 } from '../../lib/math/rational';
+import { getColumnRegroupingSteps } from '../../lib/math/column-regrouping';
 import type {
   AnswerValue,
   InteractiveManipulativeSpec,
   Rational,
 } from '../../lib/curriculum/types';
 import { ArrayModel } from './ArrayModel';
-import { BaseTenBlocks } from './BaseTenBlocks';
+import { BaseTenBlocks, computeBaseTenBuckets } from './BaseTenBlocks';
 import { ChartCanvas } from './ChartCanvas';
 import { ClockFace } from './ClockFace';
 import { ColumnCalculation } from './ColumnCalculation';
@@ -45,6 +46,23 @@ export const DEFAULT_MANIPULATIVE_VIEWPORT: ManipulativeViewport = {
   width: 1120,
   height: 560,
 };
+
+const PLACE_VALUE_NAMES = [
+  'ones',
+  'tens',
+  'hundreds',
+  'thousands',
+  'ten-thousands',
+  'hundred-thousands',
+  'millions',
+] as const;
+
+function baseTenExchangeLabel(power: number): string {
+  const larger = PLACE_VALUE_NAMES[power];
+  const smaller = PLACE_VALUE_NAMES[power - 1];
+  if (!larger || !smaller) return 'Exchange one block';
+  return `Exchange one ${larger.replace(/s$/, '')} for 10 ${smaller}`;
+}
 
 export function createManipulativeRegistry(
   components: ManipulativeRegistry,
@@ -556,22 +574,30 @@ export function ManipulativeControls({
 
     case 'base-ten': {
       if (!canEditSpec) return null;
+      const exchangeBucket = computeBaseTenBuckets(
+        spec.value,
+        spec.largestPower,
+        spec.regroupedPowers,
+      ).find((bucket) => bucket.power >= 1 && bucket.count > 0);
+      const exchangePower = exchangeBucket?.power ?? 0;
+      const canExchange = exchangeBucket !== undefined;
       return (
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <button
             type="button"
+            disabled={!canExchange}
             onClick={() => {
-              const p = Math.max(1, spec.largestPower);
-              if (spec.regroupedPowers.includes(p)) return;
+              if (!canExchange) return;
               onSpecChange({
                 ...spec,
-                regroupedPowers: [...spec.regroupedPowers, p],
+                regroupedPowers: [...spec.regroupedPowers, exchangePower],
               });
             }}
-            className="min-h-[44px] rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-100"
+            className="min-h-[44px] rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Exchange 10^{spec.largestPower} → 10×10^
-            {Math.max(0, spec.largestPower - 1)}
+            {canExchange
+              ? baseTenExchangeLabel(exchangePower)
+              : 'No block can be exchanged'}
           </button>
           {spec.regroupedPowers.length > 0 && (
             <button
@@ -769,7 +795,14 @@ export function ManipulativeExplorerControls({
         </div>
       );
     }
-    case 'base-ten':
+    case 'base-ten': {
+      const exchangeBucket = computeBaseTenBuckets(
+        spec.value,
+        spec.largestPower,
+        spec.regroupedPowers,
+      ).find((bucket) => bucket.power >= 1 && bucket.count > 0);
+      const exchangePower = exchangeBucket?.power ?? 0;
+      const canExchange = exchangeBucket !== undefined;
       return (
         <div
           className="flex flex-wrap items-end gap-3"
@@ -790,17 +823,19 @@ export function ManipulativeExplorerControls({
           )}
           <button
             type="button"
+            disabled={!canExchange}
             onClick={() => {
-              const power = Math.max(1, spec.largestPower);
-              if (!spec.regroupedPowers.includes(power))
-                set({
-                  ...spec,
-                  regroupedPowers: [...spec.regroupedPowers, power],
-                });
+              if (!canExchange) return;
+              set({
+                ...spec,
+                regroupedPowers: [...spec.regroupedPowers, exchangePower],
+              });
             }}
-            className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700"
+            className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Exchange one block
+            {canExchange
+              ? baseTenExchangeLabel(exchangePower)
+              : 'No block can be exchanged'}
           </button>
           {spec.regroupedPowers.length > 0 && (
             <button
@@ -817,11 +852,19 @@ export function ManipulativeExplorerControls({
             </button>
           )}
           <p className="pb-3 text-xs text-slate-600">
-            The blocks update to keep the represented value visible.
+            An exchange keeps the represented number the same while changing the
+            block groups.
           </p>
         </div>
       );
-    case 'column':
+    }
+    case 'column': {
+      const regroupingSteps = getColumnRegroupingSteps(spec.op, spec.operands);
+      const completedSteps = Math.min(
+        regroupingSteps.length,
+        Math.max(0, spec.visibleStep),
+      );
+      const nextStep = regroupingSteps[completedSteps] ?? regroupingSteps[0];
       return (
         <div
           className="flex flex-wrap items-end gap-3"
@@ -838,6 +881,7 @@ export function ManipulativeExplorerControls({
                 try {
                   set({
                     ...spec,
+                    visibleStep: 0,
                     operands: spec.operands.map((current, currentIndex) =>
                       currentIndex === index
                         ? decimalStringToRational(String(value))
@@ -850,12 +894,57 @@ export function ManipulativeExplorerControls({
               },
             ),
           )}
+          {regroupingSteps.length > 0 && (
+            <div
+              className="flex flex-wrap items-center gap-2"
+              role="group"
+              aria-label="Column regrouping practice"
+            >
+              <button
+                type="button"
+                disabled={completedSteps >= regroupingSteps.length}
+                onClick={() =>
+                  set({ ...spec, visibleStep: completedSteps + 1 })
+                }
+                className="min-h-[44px] rounded-lg border border-sky-700 bg-sky-700 px-3 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Show next {nextStep?.kind}
+              </button>
+              <button
+                type="button"
+                disabled={completedSteps === 0}
+                onClick={() =>
+                  set({ ...spec, visibleStep: completedSteps - 1 })
+                }
+                className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Undo regroup
+              </button>
+              <button
+                type="button"
+                disabled={completedSteps === 0}
+                onClick={() => set({ ...spec, visibleStep: 0 })}
+                className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Reset working
+              </button>
+              <p
+                className="basis-full text-xs text-slate-600"
+                aria-live="polite"
+              >
+                {completedSteps === 0
+                  ? `${regroupingSteps.length} regrouping step${regroupingSteps.length === 1 ? '' : 's'} available. Show one when you're ready.`
+                  : `Step ${completedSteps} of ${regroupingSteps.length}: ${regroupingSteps[completedSteps - 1].text}`}
+              </p>
+            </div>
+          )}
           <p className="pb-3 text-xs text-slate-600">
-            The column calculation and intermediate products change with the
-            operands.
+            Change the operands, then practise each carry or exchange. The final
+            answer stays hidden until you submit.
           </p>
         </div>
       );
+    }
     case 'arrays':
       return (
         <div
@@ -1071,8 +1160,29 @@ export function ManipulativeExplorerControls({
               set({ ...spec, totalMinutes: Math.round(value) })
             }
           />
+          <button
+            type="button"
+            aria-pressed={spec.showDigital}
+            onClick={() => set({ ...spec, showDigital: !spec.showDigital })}
+            className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700"
+          >
+            {spec.showDigital ? 'Hide digital display' : 'Show digital display'}
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              set({
+                ...spec,
+                format: spec.format === '12-hour' ? '24-hour' : '12-hour',
+              })
+            }
+            className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700"
+          >
+            Switch to {spec.format === '12-hour' ? '24-hour' : '12-hour'} time
+          </button>
           <p className="pb-3 text-xs text-slate-600">
-            The hour hand, minute hand and digital display stay synchronised.
+            Rotate the hand or move the slider. The hour hand and optional
+            digital display stay synchronised.
           </p>
         </div>
       );
@@ -1175,6 +1285,62 @@ export function ManipulativeExplorerControls({
               <option value="unit-cubes">Unit cubes</option>
             </select>
           </label>
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Build and unfold the solid"
+          >
+            <button
+              type="button"
+              disabled={spec.dimensions.height >= 8}
+              onClick={() =>
+                set({
+                  ...spec,
+                  dimensions: {
+                    ...spec.dimensions,
+                    height: Math.min(8, spec.dimensions.height + 1),
+                  },
+                })
+              }
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Add one layer of unit cubes
+            </button>
+            <button
+              type="button"
+              disabled={spec.dimensions.height <= 1}
+              onClick={() =>
+                set({
+                  ...spec,
+                  dimensions: {
+                    ...spec.dimensions,
+                    height: Math.max(1, spec.dimensions.height - 1),
+                  },
+                })
+              }
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Remove one layer of unit cubes
+            </button>
+            <button
+              type="button"
+              onClick={() => set({ ...spec, view: 'net' })}
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700"
+            >
+              Unfold to net
+            </button>
+            <button
+              type="button"
+              onClick={() => set({ ...spec, view: 'solid' })}
+              className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700"
+            >
+              Fold into solid
+            </button>
+          </div>
+          <p className="basis-full text-xs text-slate-600">
+            Change the height one cube layer at a time; the volume model updates
+            with the solid.
+          </p>
         </div>
       );
     case 'polygon': {
@@ -1268,6 +1434,60 @@ export function ManipulativeExplorerControls({
       );
     case 'coordinates': {
       const point = spec.points[0]?.point ?? { x: 0, y: 0 };
+      const mirrorX =
+        spec.mirror?.axis === 'x'
+          ? spec.mirror.at
+          : Math.floor((spec.xMin + spec.xMax) / 2);
+      const mirrorY =
+        spec.mirror?.axis === 'y'
+          ? spec.mirror.at
+          : Math.floor((spec.yMin + spec.yMax) / 2);
+      const translateShape = (dx: number, dy: number) => {
+        const points = spec.points.map((entry) => ({
+          ...entry,
+          point: { x: entry.point.x + dx, y: entry.point.y + dy },
+        }));
+        if (
+          points.some(
+            (entry) =>
+              entry.point.x < spec.xMin ||
+              entry.point.x > spec.xMax ||
+              entry.point.y < spec.yMin ||
+              entry.point.y > spec.yMax,
+          )
+        )
+          return;
+        set({ ...spec, points });
+      };
+      const canReflectVertical =
+        spec.points.length > 0 &&
+        spec.points.every(
+          (entry) =>
+            2 * mirrorX - entry.point.x >= spec.xMin &&
+            2 * mirrorX - entry.point.x <= spec.xMax,
+        );
+      const canReflectHorizontal =
+        spec.points.length > 0 &&
+        spec.points.every(
+          (entry) =>
+            2 * mirrorY - entry.point.y >= spec.yMin &&
+            2 * mirrorY - entry.point.y <= spec.yMax,
+        );
+      const transformButton = (
+        label: string,
+        onClick: () => void,
+        unavailable = false,
+      ) => (
+        <button
+          key={label}
+          type="button"
+          disabled={unavailable}
+          onClick={onClick}
+          className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {label}
+        </button>
+      );
       return (
         <div
           className="flex flex-wrap items-end gap-3"
@@ -1297,8 +1517,87 @@ export function ManipulativeExplorerControls({
                 : [{ id: 'P', point: { ...point, y: Math.round(y) } }],
             }),
           )}
+          {field(
+            'Vertical mirror line x',
+            mirrorX,
+            spec.xMin,
+            spec.xMax,
+            1,
+            (x) => set({ ...spec, mirror: { axis: 'x', at: Math.round(x) } }),
+          )}
+          {field(
+            'Horizontal mirror line y',
+            mirrorY,
+            spec.yMin,
+            spec.yMax,
+            1,
+            (y) => set({ ...spec, mirror: { axis: 'y', at: Math.round(y) } }),
+          )}
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Transform coordinate shape"
+          >
+            {transformButton(
+              'Translate left',
+              () => translateShape(-1, 0),
+              spec.points.length === 0 ||
+                spec.points.some((entry) => entry.point.x <= spec.xMin),
+            )}
+            {transformButton(
+              'Translate right',
+              () => translateShape(1, 0),
+              spec.points.length === 0 ||
+                spec.points.some((entry) => entry.point.x >= spec.xMax),
+            )}
+            {transformButton(
+              'Translate up',
+              () => translateShape(0, 1),
+              spec.points.length === 0 ||
+                spec.points.some((entry) => entry.point.y >= spec.yMax),
+            )}
+            {transformButton(
+              'Translate down',
+              () => translateShape(0, -1),
+              spec.points.length === 0 ||
+                spec.points.some((entry) => entry.point.y <= spec.yMin),
+            )}
+            {transformButton(
+              `Reflect across vertical line x = ${mirrorX}`,
+              () =>
+                set({
+                  ...spec,
+                  points: spec.points.map((entry) => ({
+                    ...entry,
+                    point: {
+                      ...entry.point,
+                      x: 2 * mirrorX - entry.point.x,
+                    },
+                  })),
+                  mirror: { axis: 'x', at: mirrorX },
+                }),
+              !canReflectVertical,
+            )}
+            {transformButton(
+              `Reflect across horizontal line y = ${mirrorY}`,
+              () =>
+                set({
+                  ...spec,
+                  points: spec.points.map((entry) => ({
+                    ...entry,
+                    point: {
+                      ...entry.point,
+                      y: 2 * mirrorY - entry.point.y,
+                    },
+                  })),
+                  mirror: { axis: 'y', at: mirrorY },
+                }),
+              !canReflectHorizontal,
+            )}
+          </div>
           <p className="pb-3 text-xs text-slate-600">
-            The point moves on the grid; values stay inside the labelled axes.
+            Drag a point or translate and reflect the shape. Moves stop at the
+            labelled grid boundaries.
           </p>
         </div>
       );

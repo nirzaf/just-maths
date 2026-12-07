@@ -53,6 +53,7 @@ export function ProtractorModel({
   const cls = classifyAngle(displayedSweep);
   const canRotateArm =
     !disabled && (spec.mode === 'explore' || spec.purpose === 'draw');
+  const canMoveVertex = !disabled && spec.mode === 'explore';
   const armRadians = ((spec.baseDeg + displayedSweep) * Math.PI) / 180;
   const armHandle = {
     x: cx + Math.cos(armRadians) * rayLen,
@@ -74,6 +75,29 @@ export function ProtractorModel({
     );
     if (spec.mode === 'explore') onSpecChange({ ...spec, sweepDeg });
     else onChange({ kind: 'angle', degrees: sweepDeg });
+  };
+  const moveVertex = (event: React.PointerEvent<SVGCircleElement>) => {
+    if (!canMoveVertex) return;
+    const svg = event.currentTarget.ownerSVGElement;
+    const ctm = svg?.getScreenCTM();
+    if (!svg || !ctm) return;
+    const pointer = svg.createSVGPoint();
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    const local = pointer.matrixTransform(ctm.inverse());
+    onSpecChange({
+      ...spec,
+      vertex: {
+        x: Math.max(
+          viewport.x + 120,
+          Math.min(viewport.x + viewport.width - 120, local.x),
+        ),
+        y: Math.max(
+          viewport.y + 120,
+          Math.min(viewport.y + viewport.height - 90, local.y),
+        ),
+      },
+    });
   };
 
   return (
@@ -182,7 +206,6 @@ export function ProtractorModel({
           }}
         />
       )}
-      <circle cx={cx} cy={cy} r={6} fill="#0F172A" />
       {spec.showInstrument && (
         <ProtractorSVG
           cx={cx}
@@ -192,6 +215,68 @@ export function ProtractorModel({
           opacity={0.92}
         />
       )}
+      <circle
+        cx={cx}
+        cy={cy}
+        r={canMoveVertex ? 11 : 6}
+        fill={canMoveVertex ? '#FFFFFF' : '#0F172A'}
+        stroke={canMoveVertex ? '#0F172A' : undefined}
+        strokeWidth={canMoveVertex ? 3 : undefined}
+        role={canMoveVertex ? 'slider' : undefined}
+        aria-label="Move protractor vertex"
+        aria-valuemin={0}
+        aria-valuemax={1280}
+        aria-valuenow={spec.vertex.x}
+        aria-valuetext={`Vertex at ${Math.round(spec.vertex.x)}, ${Math.round(spec.vertex.y)}`}
+        tabIndex={canMoveVertex ? 0 : undefined}
+        style={
+          canMoveVertex ? { cursor: 'move', touchAction: 'none' } : undefined
+        }
+        onKeyDown={(event) => {
+          if (!canMoveVertex) return;
+          const step = event.shiftKey ? 10 : 1;
+          const dx =
+            event.key === 'ArrowLeft'
+              ? -step
+              : event.key === 'ArrowRight'
+                ? step
+                : 0;
+          const dy =
+            event.key === 'ArrowUp'
+              ? -step
+              : event.key === 'ArrowDown'
+                ? step
+                : 0;
+          if (!dx && !dy) return;
+          event.preventDefault();
+          onSpecChange({
+            ...spec,
+            vertex: {
+              x: Math.max(
+                viewport.x + 120,
+                Math.min(viewport.x + viewport.width - 120, spec.vertex.x + dx),
+              ),
+              y: Math.max(
+                viewport.y + 120,
+                Math.min(viewport.y + viewport.height - 90, spec.vertex.y + dy),
+              ),
+            },
+          });
+        }}
+        onPointerDown={(event) => {
+          if (!canMoveVertex) return;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          moveVertex(event);
+        }}
+        onPointerMove={(event) => {
+          if (event.currentTarget.hasPointerCapture(event.pointerId))
+            moveVertex(event);
+        }}
+        onPointerUp={(event) => {
+          if (event.currentTarget.hasPointerCapture(event.pointerId))
+            event.currentTarget.releasePointerCapture(event.pointerId);
+        }}
+      />
       {spec.showNumericAngle &&
         spec.showAnswer &&
         !(spec.purpose === 'draw' && spec.mode !== 'explore' && !response) && (

@@ -17,6 +17,7 @@ import {
   solvePower,
   solveSubtractionCheck,
 } from './arithmetic';
+import { getColumnRegroupingSteps } from './column-regrouping';
 
 test('arithmetic, inverse, estimate, subtractionCheck, and groupComparison', () => {
   assert.deepEqual(
@@ -86,6 +87,56 @@ test('arithmetic, inverse, estimate, subtractionCheck, and groupComparison', () 
         { kind: 'text', value: 'first' },
       ],
     },
+  );
+});
+
+test('column regrouping explains carries and chained borrowing without a result reveal', () => {
+  const carries = getColumnRegroupingSteps('add', [
+    { n: 134, d: 1 },
+    { n: 89, d: 1 },
+  ]);
+  assert.deepEqual(
+    carries.map(({ kind, targetExponent, value }) => ({
+      kind,
+      targetExponent,
+      value,
+    })),
+    [
+      { kind: 'carry', targetExponent: 1, value: 1 },
+      { kind: 'carry', targetExponent: 2, value: 1 },
+    ],
+  );
+  assert.match(carries[0].text, /Regroup 13 ones as 1 ten and 3 ones/);
+
+  const borrows = getColumnRegroupingSteps('subtract', [
+    { n: 1000, d: 1 },
+    { n: 1, d: 1 },
+  ]);
+  assert.deepEqual(
+    borrows.map(({ targetExponent, adjustedDigits }) => ({
+      targetExponent,
+      adjustedDigits,
+    })),
+    [
+      { targetExponent: 2, adjustedDigits: [0, 0, 10, 0, 0] },
+      { targetExponent: 1, adjustedDigits: [0, 10, 9, 0, 0] },
+      { targetExponent: 0, adjustedDigits: [10, 9, 9, 0, 0] },
+    ],
+  );
+  assert.equal(borrows[0].text, 'Exchange 1 thousand for 10 hundreds.');
+  assert.equal(
+    getColumnRegroupingSteps('subtract', [
+      { n: 3, d: 1 },
+      { n: 5, d: 1 },
+    ]).length,
+    0,
+  );
+  assert.equal(
+    getColumnRegroupingSteps('add', [
+      { n: 1, d: 2 },
+      { n: 1, d: 2 },
+    ]).length,
+    0,
   );
 });
 

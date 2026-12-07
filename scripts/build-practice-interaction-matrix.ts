@@ -11,25 +11,31 @@ import { createStimulusForProblem } from '../lib/practice/stimulus';
 
 const INTERACTIONS: Readonly<Record<string, string>> = {
   'place-value':
-    'Change the represented number and select place-value columns.',
+    'Drag digits between place-value columns and change the represented number.',
   'number-line': 'Move a marker with pointer input or keyboard controls.',
-  'base-ten': 'Change the represented value and regroup blocks.',
+  'base-ten':
+    'Change the represented value and exchange blocks while preserving value.',
   roman: 'Edit the numeral and inspect its symbol tiles.',
   sequence: 'Change a term and inspect the sequence jumps.',
-  column: 'Edit operands and inspect the calculation model.',
+  column: 'Edit operands and reveal, undo, and reset carry or borrow steps.',
   money: 'Change an item price and inspect the running total.',
   arrays: 'Change row and column counts to rebuild equal groups.',
   'factor-grid': 'Toggle grid numbers and inspect factor or multiple marks.',
-  solid: 'Change solid dimensions and switch its model view.',
+  solid:
+    'Add or remove cube layers, rotate the solid, and fold or unfold its net.',
   'fraction-bars': 'Change a numerator or partition count.',
   'hundred-grid': 'Toggle squares to change the shaded proportion.',
-  measurement: 'Move the measurement marker along the scale.',
+  measurement:
+    'Drag the ruler endpoint or scale marker within its valid bounds.',
   rectilinear: 'Change side lengths and inspect the shape perimeter.',
-  clock: 'Move the clock hands to change the time.',
+  clock:
+    'Rotate the minute hand directly or with keyboard and synchronise the hour hand.',
   timetable: 'Toggle timetable cells and inspect the selected journey.',
-  protractor: 'Move the angle arm with pointer input or keyboard controls.',
+  protractor:
+    'Rotate the angle arm and reposition the vertex with pointer or keyboard.',
   polygon: 'Move a vertex and inspect the updated shape.',
-  coordinates: 'Move or place a point on the coordinate grid.',
+  coordinates:
+    'Drag points, translate shapes, and reflect across configurable mirror lines.',
   table: 'Edit a table cell and inspect the updated totals.',
   chart: 'Edit a chart point or add a data point.',
 };
@@ -82,9 +88,9 @@ async function main() {
   const document = [
     '# Practice Lab interaction coverage',
     '',
-    'This generated matrix maps all 147 Year 5 learning objectives to the SVG model used in guided practice and the control that changes it. Objectives that do not author a stimulus use a deterministic model derived from the question stem; answers remain hidden while exploring.',
+    'This generated matrix maps all 147 Year 5 learning objectives to the SVG model used in guided practice and its topic-specific learner action. Objectives that do not author a stimulus use a deterministic model derived from the question stem; final answers remain hidden while exploring.',
     '',
-    'The Playwright suite `tests/e2e/manipulatives.pw.ts` visits every objective, changes its model through the learner-facing controls, and checks that the SVG updates. Separate browser cases cover pointer dragging, keyboard input, and a narrow viewport. `lib/practice/stimulus.test.ts` checks every objective for a guided model with no answer reveal.',
+    'The Playwright suite `tests/e2e/manipulatives.pw.ts` visits every objective, changes its model through learner-facing controls, and checks the SVG updates. Topic-level browser cases exercise drag, rotation, keyboard access, regrouping, undo, reset, valid boundaries, and touch. `lib/practice/stimulus.test.ts` checks every objective for a guided model with no answer reveal.',
     '',
     '| Objective | Lesson | Learning objective | Model | Verified interaction | Browser coverage |',
     '| --- | --- | --- | --- | --- | --- |',

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import type { SolidName } from '../../lib/curriculum/types';
 import { POLYHEDRAL_MESHES, polyhedralCounts } from '../../lib/math/geometry';
 import { NET_TEMPLATES } from '../../lib/math/nets';
@@ -32,6 +32,9 @@ export function SolidModel({
   renderMode,
 }: ManipulativeProps<'solid'>) {
   const [yawDeg, setYawDeg] = useState(30);
+  const rotationDrag = useRef<{ pointerId: number; lastX: number } | null>(
+    null,
+  );
   const effectiveYaw = renderMode === 'export' ? 30 : yawDeg;
 
   if (spec.view === 'net') {
@@ -396,7 +399,48 @@ export function SolidModel({
             return { x: cx + p.x * scale, y: cy + p.y * scale };
           });
           return (
-            <g>
+            <g
+              onPointerDown={(event) => {
+                if (disabled || renderMode !== 'live' || event.button !== 0)
+                  return;
+                rotationDrag.current = {
+                  pointerId: event.pointerId,
+                  lastX: event.clientX,
+                };
+                event.currentTarget.setPointerCapture(event.pointerId);
+              }}
+              onPointerMove={(event) => {
+                const drag = rotationDrag.current;
+                if (
+                  disabled ||
+                  renderMode !== 'live' ||
+                  !drag ||
+                  drag.pointerId !== event.pointerId ||
+                  !event.currentTarget.hasPointerCapture(event.pointerId)
+                )
+                  return;
+                const delta = event.clientX - drag.lastX;
+                if (Math.abs(delta) >= 2)
+                  setYawDeg((yaw) => (yaw + delta * 0.75 + 360) % 360);
+                rotationDrag.current = {
+                  pointerId: event.pointerId,
+                  lastX: event.clientX,
+                };
+              }}
+              onPointerUp={(event) => {
+                if (event.currentTarget.hasPointerCapture(event.pointerId))
+                  event.currentTarget.releasePointerCapture(event.pointerId);
+                rotationDrag.current = null;
+              }}
+              onPointerCancel={() => {
+                rotationDrag.current = null;
+              }}
+              style={
+                !disabled && renderMode === 'live'
+                  ? { cursor: 'grab', touchAction: 'none' }
+                  : undefined
+              }
+            >
               {mesh.faces.map((face, fi) => (
                 <polygon
                   key={fi}
@@ -416,6 +460,14 @@ export function SolidModel({
               {!disabled && renderMode === 'live' && (
                 <g
                   onClick={() => setYawDeg((y) => (y + 15) % 360)}
+                  role="button"
+                  aria-label="Rotate solid 15 degrees"
+                  tabIndex={0}
+                  onKeyDown={(event) => {
+                    if (event.key !== 'Enter' && event.key !== ' ') return;
+                    event.preventDefault();
+                    setYawDeg((y) => (y + 15) % 360);
+                  }}
                   style={{ cursor: 'pointer' }}
                 >
                   <rect

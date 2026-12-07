@@ -1,4 +1,10 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import {
+  expect,
+  test,
+  type Browser,
+  type Locator,
+  type Page,
+} from '@playwright/test';
 import { generatedLessonSummaries } from '../../lib/curriculum/index.generated';
 
 interface ManipulativeTarget {
@@ -6,7 +12,14 @@ interface ManipulativeTarget {
   objectiveId: string;
   kind: string;
   action:
-    'number' | 'range' | 'factor' | 'timetable' | 'solid' | 'table' | 'chart';
+    | 'number'
+    | 'range'
+    | 'factor'
+    | 'exchange'
+    | 'timetable'
+    | 'solid'
+    | 'table'
+    | 'chart';
   label?: string;
 }
 
@@ -22,8 +35,7 @@ const TARGETS: readonly ManipulativeTarget[] = [
     lessonId: 'L02',
     objectiveId: 'L02-C',
     kind: 'base-ten',
-    action: 'number',
-    label: 'Number represented',
+    action: 'exchange',
   },
   {
     lessonId: 'L02',
@@ -150,6 +162,25 @@ async function moveToObjective(
   throw new Error(
     `Could not find ${objectiveId} in ${lessonId} guided practice.`,
   );
+}
+
+async function withPracticePage<T>(
+  browser: Browser,
+  lessonId: string,
+  objectiveId: string | null,
+  run: (page: Page) => Promise<T>,
+): Promise<T> {
+  const context = await browser.newContext({
+    baseURL: 'http://127.0.0.1:4173',
+  });
+  try {
+    const page = await context.newPage();
+    if (objectiveId) await moveToObjective(page, lessonId, objectiveId);
+    else await openPracticePage(page, lessonId);
+    return await run(page);
+  } finally {
+    await context.close();
+  }
 }
 
 async function openPracticePage(page: Page, lessonId: string) {
@@ -319,60 +350,122 @@ async function changeAnyModelControl(controls: Locator, modelKind: string) {
 }
 
 test('every registered manipulative changes its mathematical SVG model in a real browser', async ({
-  page,
+  browser,
 }) => {
   test.setTimeout(300_000);
   const covered = new Set<string>();
 
   for (const target of TARGETS) {
-    await moveToObjective(page, target.lessonId, target.objectiveId);
-    await page.getByRole('button', { name: 'Explore model' }).click();
-    const controls = page.locator(`[data-model-controls="${target.kind}"]`);
-    await expect(controls).toBeVisible();
-    const svgModel = page.locator(`[data-manipulative="${target.kind}"]`);
-    await expect(svgModel).toBeVisible();
-    const before = await svgModel.evaluate((element) => element.outerHTML);
+    await withPracticePage(
+      browser,
+      target.lessonId,
+      target.objectiveId,
+      async (page) => {
+        await page.getByRole('button', { name: 'Explore model' }).click();
+        const controls = page.locator(`[data-model-controls="${target.kind}"]`);
+        await expect(controls).toBeVisible();
+        const svgModel = page.locator(`[data-manipulative="${target.kind}"]`);
+        await expect(svgModel).toBeVisible();
+        const before = await svgModel.evaluate((element) => element.outerHTML);
 
-    if (target.action === 'number') {
-      const input =
-        target.kind === 'sequence'
-          ? controls.getByLabel(/^Term/)
-          : controls.getByLabel(target.label!);
-      await changeNumberField(input);
-    } else if (target.action === 'range') {
-      await changeRange(controls.locator('input[type="range"]'));
-    } else if (target.action === 'factor') {
-      await svgModel.getByRole('checkbox').first().click();
-    } else if (target.action === 'timetable') {
-      await controls.locator('button[aria-pressed="false"]').first().click();
-    } else if (target.action === 'solid') {
-      await controls.getByLabel('View').selectOption('unit-cubes');
-      await changeNumberField(controls.getByLabel(target.label!));
-    } else if (target.action === 'table') {
-      const input = controls.getByLabel(target.label!);
-      if (await input.count()) {
-        await changeNumberField(input);
-      } else {
-        await controls
-          .getByRole('button', { name: 'Open first cell to edit' })
-          .click();
-        await changeNumberField(controls.getByLabel(target.label!));
-      }
-    } else {
-      const input = controls.getByLabel('First point y');
-      if (await input.count()) {
-        await changeNumberField(input);
-      } else {
-        await controls
-          .getByRole('button', { name: 'Add a data point' })
-          .click();
-        await changeNumberField(controls.getByLabel('First point y'));
-      }
-    }
+        if (target.action === 'number') {
+          const input =
+            target.kind === 'sequence'
+              ? controls.getByLabel(/^Term/)
+              : controls.getByLabel(target.label!);
+          await changeNumberField(input);
+        } else if (target.action === 'exchange') {
+          const value = controls.getByLabel('Number represented');
+          await value.fill('125');
+          const representedValue = await value.inputValue();
+          const exchange = controls.getByRole('button', {
+            name: /Exchange one hundred for 10 tens/,
+          });
+          await expect(exchange).toBeEnabled();
+          await exchange.click();
+          await expect(value).toHaveValue(representedValue);
+        } else if (target.action === 'range') {
+          await changeRange(controls.locator('input[type="range"]'));
+        } else if (target.action === 'factor') {
+          await svgModel.getByRole('checkbox').first().click();
+        } else if (target.action === 'timetable') {
+          await controls
+            .locator('button[aria-pressed="false"]')
+            .first()
+            .click();
+        } else if (target.action === 'solid') {
+          const view = controls.getByLabel('View');
+          await view.selectOption('solid');
+          const solidFace = svgModel.locator('polygon').first();
+          if (await solidFace.count()) {
+            const faceBefore = await solidFace.getAttribute('points');
+            const faceBox = await solidFace.boundingBox();
+            if (!faceBox) throw new Error('Solid face is not visible.');
+            await page.mouse.move(
+              faceBox.x + faceBox.width / 2,
+              faceBox.y + faceBox.height / 2,
+            );
+            await page.mouse.down();
+            await page.mouse.move(
+              faceBox.x + faceBox.width / 2 + 54,
+              faceBox.y + faceBox.height / 2,
+              { steps: 5 },
+            );
+            await page.mouse.up();
+            await expect
+              .poll(() => solidFace.getAttribute('points'))
+              .not.toBe(faceBefore);
+          }
+          const rotate = page.getByRole('button', {
+            name: 'Rotate solid 15 degrees',
+          });
+          if (await rotate.count()) await rotate.click();
+          const height = controls.getByLabel('Height in cubes');
+          const initialHeight = Number(await height.inputValue());
+          if (initialHeight < Number(await height.getAttribute('max'))) {
+            await controls
+              .getByRole('button', { name: 'Add one layer of unit cubes' })
+              .click();
+            await expect(height).toHaveValue(String(initialHeight + 1));
+            await controls
+              .getByRole('button', { name: 'Remove one layer of unit cubes' })
+              .click();
+          }
+          await controls.getByRole('button', { name: 'Unfold to net' }).click();
+          await expect(view).toHaveValue('net');
+          await controls
+            .getByRole('button', { name: 'Fold into solid' })
+            .click();
+          await expect(view).toHaveValue('solid');
+          await view.selectOption('unit-cubes');
+          await changeNumberField(controls.getByLabel(target.label!));
+        } else if (target.action === 'table') {
+          const input = controls.getByLabel(target.label!);
+          if (await input.count()) {
+            await changeNumberField(input);
+          } else {
+            await controls
+              .getByRole('button', { name: 'Open first cell to edit' })
+              .click();
+            await changeNumberField(controls.getByLabel(target.label!));
+          }
+        } else {
+          const input = controls.getByLabel('First point y');
+          if (await input.count()) {
+            await changeNumberField(input);
+          } else {
+            await controls
+              .getByRole('button', { name: 'Add a data point' })
+              .click();
+            await changeNumberField(controls.getByLabel('First point y'));
+          }
+        }
 
-    await expect
-      .poll(() => svgModel.evaluate((element) => element.outerHTML))
-      .not.toBe(before);
+        await expect
+          .poll(() => svgModel.evaluate((element) => element.outerHTML))
+          .not.toBe(before);
+      },
+    );
     covered.add(target.kind);
   }
 
@@ -380,7 +473,7 @@ test('every registered manipulative changes its mathematical SVG model in a real
 });
 
 test('all 147 learning objectives have a model that changes through its learner controls', async ({
-  page,
+  browser,
 }) => {
   test.setTimeout(900_000);
   const objectiveIds = generatedLessonSummaries.flatMap(
@@ -390,102 +483,320 @@ test('all 147 learning objectives have a model that changes through its learner 
   const visited = new Set<string>();
 
   for (const lesson of generatedLessonSummaries) {
-    await openPracticePage(page, lesson.id);
+    await withPracticePage(browser, lesson.id, null, async (page) => {
+      for (let index = 0; index < lesson.objectiveIds.length; index += 1) {
+        const objectiveId = lesson.objectiveIds[index];
+        await expect(
+          page.getByText(objectiveId, { exact: true }),
+        ).toBeVisible();
+        await page.getByRole('button', { name: 'Explore model' }).click();
+        const svgModel = page.locator('[data-manipulative]').first();
+        await expect(svgModel).toBeVisible();
+        const modelKind = await svgModel.getAttribute('data-manipulative');
+        if (!modelKind)
+          throw new Error(`${objectiveId} has no registered model kind.`);
+        const controls = page.locator(`[data-model-controls="${modelKind}"]`);
+        await expect(controls).toBeVisible();
+        const before = await svgModel.evaluate((element) => element.outerHTML);
+        await changeAnyModelControl(controls, modelKind);
+        await expect
+          .poll(() => svgModel.evaluate((element) => element.outerHTML))
+          .not.toBe(before);
+        visited.add(objectiveId);
 
-    for (let index = 0; index < lesson.objectiveIds.length; index += 1) {
-      const objectiveId = lesson.objectiveIds[index];
-      await expect(page.getByText(objectiveId, { exact: true })).toBeVisible();
-      await page.getByRole('button', { name: 'Explore model' }).click();
-      const svgModel = page.locator('[data-manipulative]').first();
-      await expect(svgModel).toBeVisible();
-      const modelKind = await svgModel.getAttribute('data-manipulative');
-      if (!modelKind)
-        throw new Error(`${objectiveId} has no registered model kind.`);
-      const controls = page.locator(`[data-model-controls="${modelKind}"]`);
-      await expect(controls).toBeVisible();
-      const before = await svgModel.evaluate((element) => element.outerHTML);
-      await changeAnyModelControl(controls, modelKind);
-      await expect
-        .poll(() => svgModel.evaluate((element) => element.outerHTML))
-        .not.toBe(before);
-      visited.add(objectiveId);
-
-      await page.getByRole('button', { name: 'Answer', exact: true }).click();
-      if (index < lesson.objectiveIds.length - 1) {
-        await submitPracticeResponse(page);
+        await page.getByRole('button', { name: 'Answer', exact: true }).click();
+        if (index < lesson.objectiveIds.length - 1) {
+          await submitPracticeResponse(page);
+        }
       }
-    }
 
-    console.log(`Validated ${lesson.id}: ${lesson.objectiveIds.join(', ')}.`);
+      console.log(`Validated ${lesson.id}: ${lesson.objectiveIds.join(', ')}.`);
+    });
   }
 
   expect(visited.size).toBe(147);
 });
 
 test('coordinate and angle models support pointer dragging and keyboard access', async ({
+  browser,
+}) => {
+  await withPracticePage(browser, 'L41', 'L41-A', async (page) => {
+    await page.getByRole('button', { name: 'Explore model' }).click();
+    const grid = page.locator('[data-manipulative="coordinates"] rect').first();
+    const gridBox = await grid.boundingBox();
+    if (!gridBox) throw new Error('Coordinate grid is not visible.');
+    const point = page
+      .locator('[data-manipulative="coordinates"] circle')
+      .first();
+    const before = await point.getAttribute('cx');
+    await page.mouse.move(
+      gridBox.x + gridBox.width * 0.7,
+      gridBox.y + gridBox.height * 0.4,
+    );
+    await page.mouse.down();
+    await page.mouse.move(
+      gridBox.x + gridBox.width * 0.75,
+      gridBox.y + gridBox.height * 0.35,
+      { steps: 4 },
+    );
+    await page.mouse.up();
+    await expect.poll(() => point.getAttribute('cx')).not.toBe(before);
+  });
+
+  await withPracticePage(browser, 'L35', 'L35-B', async (page) => {
+    await page.getByRole('button', { name: 'Explore model' }).click();
+    const arm = page.getByRole('slider', { name: 'Rotate angle arm' });
+    const armBox = await arm.boundingBox();
+    if (!armBox) throw new Error('Angle arm handle is not visible.');
+    const armBefore = await arm.getAttribute('aria-valuenow');
+    await page.mouse.move(
+      armBox.x + armBox.width / 2,
+      armBox.y + armBox.height / 2,
+    );
+    await page.mouse.down();
+    await page.mouse.move(
+      armBox.x + armBox.width / 2 + 42,
+      armBox.y + armBox.height / 2 - 36,
+      { steps: 4 },
+    );
+    await page.mouse.up();
+    await expect
+      .poll(() => arm.getAttribute('aria-valuenow'))
+      .not.toBe(armBefore);
+    await arm.focus();
+    await arm.press('ArrowRight');
+    const vertex = page.getByRole('slider', { name: 'Move protractor vertex' });
+    const vertexBefore = await vertex.getAttribute('aria-valuenow');
+    await vertex.focus();
+    await vertex.press('ArrowRight');
+    await expect
+      .poll(() => vertex.getAttribute('aria-valuenow'))
+      .not.toBe(vertexBefore);
+  });
+});
+
+test('place-value digits drag between columns and model changes support undo and reset', async ({
   page,
 }) => {
-  await moveToObjective(page, 'L41', 'L41-A');
+  await moveToObjective(page, 'L01', 'L01-A');
   await page.getByRole('button', { name: 'Explore model' }).click();
-  const grid = page.locator('[data-manipulative="coordinates"] rect').first();
-  const gridBox = await grid.boundingBox();
-  if (!gridBox) throw new Error('Coordinate grid is not visible.');
-  const point = page
-    .locator('[data-manipulative="coordinates"] circle')
-    .first();
-  const before = await point.getAttribute('cx');
-  await page.mouse.move(
-    gridBox.x + gridBox.width * 0.7,
-    gridBox.y + gridBox.height * 0.4,
+  const controls = page.locator('[data-model-controls="place-value"]');
+  const model = page.locator('[data-manipulative="place-value"]');
+  const number = controls.getByLabel('Change the number');
+  const originalValue = await number.inputValue();
+  const columns = await model
+    .locator('[data-place-exponent]')
+    .evaluateAll((elements) =>
+      elements.map((element) => ({
+        exponent: element.getAttribute('data-place-exponent'),
+        digit: element.querySelectorAll('text')[1]?.textContent?.trim(),
+      })),
+    );
+  const pair = columns.find((column, index) =>
+    columns.slice(index + 1).some((other) => other.digit !== column.digit),
   );
-  await page.mouse.down();
-  await page.mouse.move(
-    gridBox.x + gridBox.width * 0.75,
-    gridBox.y + gridBox.height * 0.35,
-    { steps: 4 },
+  if (!pair) throw new Error('Place-value model has no distinct digits.');
+  const source = model.locator(`[data-place-exponent="${pair.exponent}"]`);
+  const sourceIndex = columns.findIndex(
+    (column) => column.exponent === pair.exponent,
   );
-  await page.mouse.up();
-  await expect.poll(() => point.getAttribute('cx')).not.toBe(before);
+  const destinationData = columns
+    .slice(sourceIndex + 1)
+    .find((other) => other.digit !== pair.digit);
+  if (!destinationData)
+    throw new Error('No place-value destination has a different digit.');
+  const destination = model.locator(
+    `[data-place-exponent="${destinationData.exponent}"]`,
+  );
+  const sourceBox = await source.boundingBox();
+  const destinationBox = await destination.boundingBox();
+  if (!sourceBox || !destinationBox)
+    throw new Error('Place-value columns are not visible.');
 
-  await moveToObjective(page, 'L35', 'L35-B');
-  await page.getByRole('button', { name: 'Explore model' }).click();
-  const arm = page.getByRole('slider', { name: 'Rotate angle arm' });
-  const armBox = await arm.boundingBox();
-  if (!armBox) throw new Error('Angle arm handle is not visible.');
-  const armBefore = await arm.getAttribute('aria-valuenow');
   await page.mouse.move(
-    armBox.x + armBox.width / 2,
-    armBox.y + armBox.height / 2,
+    sourceBox.x + sourceBox.width / 2,
+    sourceBox.y + sourceBox.height / 2,
   );
   await page.mouse.down();
   await page.mouse.move(
-    armBox.x + armBox.width / 2 + 42,
-    armBox.y + armBox.height / 2 - 36,
-    { steps: 4 },
+    destinationBox.x + destinationBox.width / 2,
+    destinationBox.y + destinationBox.height / 2,
+    { steps: 6 },
   );
   await page.mouse.up();
-  await expect
-    .poll(() => arm.getAttribute('aria-valuenow'))
-    .not.toBe(armBefore);
-  await arm.focus();
-  await arm.press('ArrowRight');
+  await expect(number).not.toHaveValue(originalValue);
+
+  await page.getByRole('button', { name: 'Undo model' }).click();
+  await expect(number).toHaveValue(originalValue);
+  await changeNumberField(number);
+  await page.getByRole('button', { name: 'Reset activity' }).click();
+  await expect(number).toHaveValue(originalValue);
+});
+
+test('clock and ruler respond to direct dragging, keyboard input, and scale boundaries', async ({
+  browser,
+}) => {
+  await withPracticePage(browser, 'L34', 'L34-A', async (page) => {
+    await page.getByRole('button', { name: 'Explore model' }).click();
+    const minuteHand = page.getByRole('slider', {
+      name: 'Move the minute hand',
+      exact: true,
+    });
+    const clockBefore = Number(await minuteHand.getAttribute('aria-valuenow'));
+    const points = await minuteHand.evaluate((element) => {
+      const line = element as SVGLineElement;
+      const svg = line.ownerSVGElement!;
+      const matrix = svg.getScreenCTM()!;
+      const outer = svg.querySelector('[data-manipulative="clock"] circle')!;
+      const cx = Number(outer.getAttribute('cx'));
+      const cy = Number(outer.getAttribute('cy'));
+      const radius = Number(outer.getAttribute('r')) * 0.78;
+      const toScreen = (x: number, y: number) => {
+        const point = svg.createSVGPoint();
+        point.x = x;
+        point.y = y;
+        const screen = point.matrixTransform(matrix);
+        return { x: screen.x, y: screen.y };
+      };
+      return {
+        start: toScreen(
+          Number(line.getAttribute('x2')),
+          Number(line.getAttribute('y2')),
+        ),
+        target: toScreen(cx + radius, cy),
+      };
+    });
+    await page.mouse.move(points.start.x, points.start.y);
+    await page.mouse.down();
+    await page.mouse.move(points.target.x, points.target.y, { steps: 8 });
+    await page.mouse.up();
+    await expect
+      .poll(() => minuteHand.getAttribute('aria-valuenow'))
+      .not.toBe(String(clockBefore));
+    const afterDrag = Number(await minuteHand.getAttribute('aria-valuenow'));
+    await minuteHand.focus();
+    await minuteHand.press('ArrowRight');
+    await expect(minuteHand).toHaveAttribute(
+      'aria-valuenow',
+      String(Math.min(2879, afterDrag + 1)),
+    );
+  });
+  await withPracticePage(browser, 'L27', 'L27-A', async (page) => {
+    await page.getByRole('button', { name: 'Explore model' }).click();
+    const rulerEnd = page.getByRole('slider', {
+      name: 'Move the ruler endpoint',
+    });
+    const rulerBox = await rulerEnd.boundingBox();
+    if (!rulerBox) throw new Error('Ruler endpoint is not visible.');
+    await page.mouse.move(rulerBox.x + rulerBox.width / 2, rulerBox.y + 5);
+    await page.mouse.down();
+    await page.mouse.move(rulerBox.x + rulerBox.width + 350, rulerBox.y + 5, {
+      steps: 4,
+    });
+    await page.mouse.up();
+    await expect(rulerEnd).toHaveAttribute('aria-valuenow', '50');
+  });
+});
+
+test('coordinate models reflect and translate points while column work reveals only regrouping steps', async ({
+  browser,
+}) => {
+  await withPracticePage(browser, 'L43', 'L43-A', async (page) => {
+    await page.getByRole('button', { name: 'Explore model' }).click();
+    const point = page.getByRole('slider', { name: 'Move point P' });
+    const beforeReflection = await point.getAttribute('aria-valuetext');
+    const reflect = page.getByRole('button', {
+      name: /^Reflect across vertical line x = /,
+    });
+    await expect(reflect).toBeEnabled();
+    await reflect.click();
+    await expect
+      .poll(() => point.getAttribute('aria-valuetext'))
+      .not.toBe(beforeReflection);
+  });
+
+  await withPracticePage(browser, 'L44', 'L44-B', async (page) => {
+    await page.getByRole('button', { name: 'Explore model' }).click();
+    const coordControls = page.locator('[data-model-controls="coordinates"]');
+    const coordModel = page.locator('[data-manipulative="coordinates"]');
+    const coordBefore = await coordModel.evaluate(
+      (element) => element.outerHTML,
+    );
+    await coordControls
+      .getByRole('button', { name: 'Translate right' })
+      .click();
+    await expect
+      .poll(() => coordModel.evaluate((element) => element.outerHTML))
+      .not.toBe(coordBefore);
+  });
+
+  await withPracticePage(browser, 'L08', 'L08-A', async (page) => {
+    await page.getByRole('button', { name: 'Explore model' }).click();
+    const columnControls = page.locator('[data-model-controls="column"]');
+    const columnModel = page.locator('[data-manipulative="column"]');
+    await columnControls.getByLabel('Operand 1').fill('999999');
+    await columnControls.getByLabel('Operand 2').fill('1');
+    const beforeCarry = await columnModel.evaluate(
+      (element) => element.outerHTML,
+    );
+    const showCarry = page.getByRole('button', { name: 'Show next carry' });
+    await expect(showCarry).toBeEnabled();
+    await showCarry.click();
+    await expect
+      .poll(() => columnModel.evaluate((element) => element.outerHTML))
+      .not.toBe(beforeCarry);
+    await expect(columnControls).toContainText('Step 1 of');
+    await expect(columnModel).not.toContainText('1,000,000');
+    await page.getByRole('button', { name: 'Undo regroup' }).click();
+    await expect(columnControls).toContainText("Show one when you're ready.");
+  });
+
+  await withPracticePage(browser, 'L09', 'L09-A', async (page) => {
+    await page.getByRole('button', { name: 'Explore model' }).click();
+    const columnControls = page.locator('[data-model-controls="column"]');
+    await columnControls.getByLabel('Operand 1').fill('1000');
+    await columnControls.getByLabel('Operand 2').fill('1');
+    const showBorrow = page.getByRole('button', { name: 'Show next borrow' });
+    await expect(showBorrow).toBeEnabled();
+    await showBorrow.click();
+    await expect(columnControls).toContainText(
+      'Exchange 1 thousand for 10 hundreds.',
+    );
+    await page.getByRole('button', { name: 'Reset working' }).click();
+    await expect(columnControls).toContainText("Show one when you're ready.");
+  });
 });
 
 test('Practice Lab remains usable on a narrow touch viewport', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await moveToObjective(page, 'L17', 'L17-A');
-  await page.getByRole('button', { name: 'Explore model' }).click();
-  await expect(
-    page.locator('[data-model-controls="fraction-bars"]'),
-  ).toBeVisible();
-  await expect(
-    page.locator('[data-manipulative="fraction-bars"]'),
-  ).toBeVisible();
-  const pageWidth = await page.evaluate(
-    () => document.documentElement.scrollWidth,
-  );
-  const viewportWidth = await page.evaluate(() => window.innerWidth);
-  expect(pageWidth).toBeLessThanOrEqual(viewportWidth + 2);
+  const browser = page.context().browser();
+  if (!browser) throw new Error('Playwright browser context is unavailable.');
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    baseURL: 'http://127.0.0.1:4173',
+  });
+  const touchPage = await context.newPage();
+  try {
+    await moveToObjective(touchPage, 'L17', 'L17-A');
+    await touchPage.getByRole('button', { name: 'Explore model' }).click();
+    const controls = touchPage.locator('[data-model-controls="fraction-bars"]');
+    await expect(controls).toBeVisible();
+    const numerator = controls.getByLabel('Bar 1 numerator');
+    const initialNumerator = await numerator.inputValue();
+    await touchPage
+      .locator('[data-manipulative="fraction-bars"] rect[role="button"]')
+      .first()
+      .tap();
+    await expect(numerator).not.toHaveValue(initialNumerator);
+    const pageWidth = await touchPage.evaluate(
+      () => document.documentElement.scrollWidth,
+    );
+    const viewportWidth = await touchPage.evaluate(() => window.innerWidth);
+    expect(pageWidth).toBeLessThanOrEqual(viewportWidth + 2);
+  } finally {
+    await context.close();
+  }
 });

@@ -75,15 +75,19 @@ export function QuestionView({
     useState<InteractiveManipulativeSpec | null>(initialSpec);
   const [exploring, setExploring] = useState(false);
   const [undoDrafts, setUndoDrafts] = useState<string[]>([]);
+  const [undoSpecs, setUndoSpecs] = useState<InteractiveManipulativeSpec[]>([]);
   const latestDraft = useRef(rawDraft);
+  const latestSpec = useRef<InteractiveManipulativeSpec | null>(initialSpec);
 
   useEffect(() => {
     const next =
       question.stimulus ??
       createStimulusForProblem(question.model, `prac-${question.id}-model`);
     setLocalSpec(next);
+    latestSpec.current = next;
     setExploring(false);
     setUndoDrafts([]);
+    setUndoSpecs([]);
     latestDraft.current = '';
   }, [question.id, question.model, question.stimulus]);
 
@@ -98,16 +102,28 @@ export function QuestionView({
     onChangeDraft(serializeAnswerValue(val));
   };
 
+  const handleSpecChange = (next: InteractiveManipulativeSpec) => {
+    const previous = latestSpec.current;
+    if (exploring && previous && previous !== next) {
+      setUndoSpecs((current) => [...current, previous].slice(-12));
+    }
+    latestSpec.current = next;
+    setLocalSpec(next);
+  };
+
   const setExplorationMode = (next: boolean) => {
     setExploring(next);
+    setUndoSpecs([]);
     setLocalSpec((current) => {
       if (!current) return current;
       const original =
         question.stimulus ??
         createStimulusForProblem(question.model, `prac-${question.id}-model`);
-      return next
+      const updated: InteractiveManipulativeSpec = next
         ? { ...current, mode: 'explore', showAnswer: false }
         : { ...original, mode: 'guided', showAnswer: false };
+      latestSpec.current = updated;
+      return updated;
     });
   };
 
@@ -115,12 +131,15 @@ export function QuestionView({
     const original =
       question.stimulus ??
       createStimulusForProblem(question.model, `prac-${question.id}-model`);
-    setLocalSpec({
+    const updated: InteractiveManipulativeSpec = {
       ...original,
       mode: exploring ? 'explore' : 'guided',
       showAnswer: false,
-    });
+    };
+    latestSpec.current = updated;
+    setLocalSpec(updated);
     setUndoDrafts([]);
+    setUndoSpecs([]);
     latestDraft.current = '';
     onChangeDraft('');
   };
@@ -131,6 +150,14 @@ export function QuestionView({
     setUndoDrafts((current) => current.slice(0, -1));
     latestDraft.current = previous;
     onChangeDraft(previous);
+  };
+
+  const undoModel = () => {
+    const previous = undoSpecs.at(-1);
+    if (!previous) return;
+    latestSpec.current = previous;
+    setLocalSpec(previous);
+    setUndoSpecs((current) => current.slice(0, -1));
   };
 
   const renderInput = () => {
@@ -449,6 +476,16 @@ export function QuestionView({
                   Undo answer
                 </button>
               )}
+              {exploring && (
+                <button
+                  type="button"
+                  disabled={disabled || undoSpecs.length === 0}
+                  onClick={undoModel}
+                  className="min-h-[40px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 disabled:opacity-50"
+                >
+                  Undo model
+                </button>
+              )}
               <button
                 type="button"
                 disabled={disabled}
@@ -474,7 +511,7 @@ export function QuestionView({
               spec={localSpec}
               response={response}
               onChange={handleManipulativeChange}
-              onSpecChange={setLocalSpec}
+              onSpecChange={handleSpecChange}
               disabled={disabled}
               idPrefix={idPrefix}
               reducedMotion={reducedMotion}
@@ -485,14 +522,14 @@ export function QuestionView({
             {exploring ? (
               <ManipulativeExplorerControls
                 spec={localSpec}
-                onSpecChange={setLocalSpec}
+                onSpecChange={handleSpecChange}
               />
             ) : (
               <ManipulativeControls
                 spec={localSpec}
                 response={response}
                 onChange={handleManipulativeChange}
-                onSpecChange={setLocalSpec}
+                onSpecChange={handleSpecChange}
                 disabled={disabled}
               />
             )}

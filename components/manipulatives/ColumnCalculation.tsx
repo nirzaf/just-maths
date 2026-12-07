@@ -7,6 +7,7 @@ import {
   rationalToNumber,
   subtract,
 } from '../../lib/math/rational';
+import { getColumnRegroupingSteps } from '../../lib/math/column-regrouping';
 import type { ManipulativeProps } from './types';
 
 export function ColumnCalculation({
@@ -24,6 +25,13 @@ export function ColumnCalculation({
           : '÷';
 
   const formattedOperands = spec.operands.map((r) => formatRationalDisplay(r));
+  const regroupingSteps = getColumnRegroupingSteps(spec.op, spec.operands);
+  const visibleRegroupingSteps =
+    spec.mode === 'explore'
+      ? regroupingSteps.slice(0, spec.visibleStep)
+      : spec.showAnswer
+        ? regroupingSteps
+        : [];
   const result = (() => {
     if (spec.operands.length === 0) return null;
     if (spec.op === 'add') {
@@ -192,6 +200,62 @@ export function ColumnCalculation({
               </g>
             );
           })}
+          {visibleRegroupingSteps.length > 0 && (
+            <g aria-label="Regrouping changes">
+              {(() => {
+                const lastStep = visibleRegroupingSteps.at(-1);
+                if (lastStep?.kind === 'borrow' && lastStep.adjustedDigits) {
+                  return (
+                    <g>
+                      <text
+                        x={rightX - (maxChars + 1) * cellW}
+                        y={startY + 14}
+                        fill="#0369A1"
+                        fontSize={12}
+                        fontWeight={700}
+                        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+                      >
+                        After exchange
+                      </text>
+                      {lastStep.adjustedDigits.map((digit, exponent) => (
+                        <text
+                          key={exponent}
+                          x={rightX - exponent * cellW}
+                          y={startY + 14}
+                          textAnchor="middle"
+                          fill="#0369A1"
+                          fontSize={18}
+                          fontWeight={800}
+                          fontFamily="'IBM Plex Mono', monospace"
+                        >
+                          {digit}
+                        </text>
+                      ))}
+                    </g>
+                  );
+                }
+                const latestCarryByPlace = new Map<number, number>();
+                for (const step of visibleRegroupingSteps) {
+                  if (step.kind === 'carry')
+                    latestCarryByPlace.set(step.targetExponent, step.value);
+                }
+                return Array.from(latestCarryByPlace, ([exponent, value]) => (
+                  <text
+                    key={exponent}
+                    x={rightX - exponent * cellW}
+                    y={startY + 14}
+                    textAnchor="middle"
+                    fill="#0369A1"
+                    fontSize={16}
+                    fontWeight={800}
+                    fontFamily="'IBM Plex Mono', monospace"
+                  >
+                    ↑{value}
+                  </text>
+                ));
+              })()}
+            </g>
+          )}
           <line
             x1={rightX - (maxChars + 1.5) * cellW}
             y1={startY + 16 + formattedOperands.length * rowH}

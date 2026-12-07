@@ -118,6 +118,42 @@
   `1632219d-c3f2-4fc5-9143-aa1031a1c65b`. Verification: 82 unit tests, typecheck,
   lint, format check, and Cloudflare production build passed.
 
+## Scripted narration model — 7 December 2026
+
+- The current `OPENAI_AUDIO_MODEL` default is `gpt-audio-1.5` using Chat
+  Completions. OpenAI's current model page and audio guide confirm support for
+  Chat Completions audio output; its request supports WAV and the `marin` voice.
+- Narration requests use British English teacher direction and the authored cue
+  as the complete script. Every WAV is independently transcribed with
+  `gpt-transcribe`; a mismatch is rejected before caching. When OpenAI audio
+  fails the script check, the service tries Kokoro `bf_emma`, then `af_heart`
+  only if its own independent transcript also passes.
+- `OPENAI_API_KEY` and the prewarm key remain server-side Cloudflare secrets.
+  The SHA-256 cache identity includes the script, model, voice, locale, style,
+  lesson and cue versions. Narrated exports fail with an explicit error if an
+  approved cue is missing; they do not silently create a silent file.
+- The existing production QA record above covers all 887 prepared cues and
+  preview exports for all 48 lessons. The interactive Practice Lab changes
+  were tested separately against the production build.
+- Official references: [GPT-Audio-1.5 model page](https://developers.openai.com/api/docs/models/gpt-audio-1.5),
+  [Audio in Chat Completions](https://developers.openai.com/api/docs/guides/audio-chat-completions),
+  and [Chat Completions API reference](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create).
+
+## Interactive Practice Lab — 7 December 2026
+
+- Reused the existing SVG manipulatives for direct digit swaps, base-ten block
+  exchanges, fraction shading, drag-adjusted clock hands and measurement scales,
+  coordinate moves/reflections/translations, protractor positioning, solid
+  rotation and layer/net controls. Added model undo and progressive carry and
+  borrow steps without exposing the final answer.
+- Fixed the shaded fraction overlay so touch input reaches its interactive SVG
+  section. Added a generated coverage matrix with one browser-verified model
+  change for every one of the 147 learning objectives.
+- Verification: all 89 unit tests, 48-lesson/147-objective Playwright sweep,
+  interactions for all 21 manipulatives, keyboard/mouse/touch checks, narrated
+  export fail-safe, format, lint, typecheck, production build and Cloudflare
+  dry-run passed.
+
 ## TASK-004 — Implement number and sequence solvers
 
 - Added British-English number words, place value, comparison/order, rounding

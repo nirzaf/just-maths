@@ -127,6 +127,7 @@ export function FractionBars({
                       height={barH - 1}
                       fill={bi % 2 === 0 ? '#0284C7' : '#059669'}
                       opacity={0.78}
+                      pointerEvents="none"
                     />
                   )}
                   {isWholeBoundary && segEndPx > 0 && (
