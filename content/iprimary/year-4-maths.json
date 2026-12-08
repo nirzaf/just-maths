@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "subject",
+  "id": "maths",
+  "yearId": "year-4",
+  "title": "Maths",
+  "order": 0,
+  "accent": "prussian",
+  "icon": "calculator",
+  "status": "planned",
+  "units": []
+}

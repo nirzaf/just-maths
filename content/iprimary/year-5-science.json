@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "subject",
+  "id": "science",
+  "yearId": "year-5",
+  "title": "Science",
+  "order": 1,
+  "accent": "orange",
+  "icon": "flask",
+  "status": "planned",
+  "units": []
+}

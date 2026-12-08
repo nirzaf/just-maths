@@ -71,3 +71,14 @@ Keep the credential values in GitHub Secrets; never put them in the repository.
 - `/assessment/$unitId` — Unit assessments (`U01`–`U16`), `diagnostic`, `term-1`, `term-2`, `term-3`, and `year`
 - `/progress` — 147-objective mastery dashboard, JSON export/import, and local reset
 - `/lessons/$slug` — 301-equivalent replace redirects for legacy topic URLs
+
+## iPrimary content schema (foundation)
+
+The new Years 4–5 catalogue is not routed to learners yet. Existing Grade 5 Maths remains unchanged. The four Maths and Science entries in `content/iprimary/` are marked `planned` until original lessons and media are ready. English, Computing, Global Citizenship and other subjects can be added as data when approved.
+
+- Add a `kind: year` JSON document and a `kind: subject` document that references it with `yearId`. Start from the existing files in `content/iprimary`. Files are discovered automatically. Subjects contain ordered units; units contain ordered lessons.
+- A lesson has a globally unique stable `id`, `contentVersion`, `assessmentVersion`, child-friendly objectives and ordered blocks. Keep IDs unchanged through edits. Bump `contentVersion` for learner-visible edits, and bump `assessmentVersion` only when required mastery checks change materially. The future progress adapter will use that distinction; no learner storage is added here.
+- Include one or more blocks of each kind: `video`, `text`, `callout`, `worked_example`, `vocabulary`, and `practice`. Every lesson has a narration transcript with timed sections pointing at readable block IDs, optional same-origin recorded audio, and `requiredChecks` referencing question IDs. The schema validates multiple choice, true/false, text input, matching and ordering. See `lib/iprimary/schema.ts` and the complete fixture in `lib/iprimary/schema.test.ts`.
+- Leave `mapping: "needs_review"` while the Pearson year mapping is unverified. To mark it verified, provide an independently checked `curriculumRef` with the objective code, edition and exact source locator. Author original content in British English; cite rather than reproduce Pearson material or branding.
+- For missing video, set the video source to `kind: placeholder` with a clear label. Still supply the intended caption track and matching timed transcript. To replace it, copy the finished video under `public/learning/` and change the source to `kind: recorded` with its `/learning/…` path. Update captions and transcript together if timing changes. Put optional narration audio and posters in the same directory. The validator rejects external media and missing declared files.
+- Run `bun run learning:check` for file and field diagnostics. The new check also runs through `bun run curriculum:check`, the existing build preflight and CI.
