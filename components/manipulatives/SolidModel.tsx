@@ -118,7 +118,7 @@ export function SolidModel({
         <text
           x={viewport.x + 24}
           y={viewport.y + 34}
-          fill="#0F172A"
+          fill="#2B2E44"
           fontSize={22}
           fontWeight={700}
           fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -142,7 +142,7 @@ export function SolidModel({
                   .join(' ')}
                 fill="#BAE6FD"
                 fillOpacity={0.82}
-                stroke="#0369A1"
+                stroke="#003049"
                 strokeWidth={2.5}
                 strokeLinejoin="round"
               />
@@ -150,7 +150,7 @@ export function SolidModel({
                 x={center.x}
                 y={center.y + 5}
                 textAnchor="middle"
-                fill="#0F172A"
+                fill="#2B2E44"
                 fontSize={15}
                 fontWeight={800}
                 fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -196,7 +196,7 @@ export function SolidModel({
           <text
             x={viewport.x + 24}
             y={viewport.y + 34}
-            fill="#0F172A"
+            fill="#2B2E44"
             fontSize={22}
             fontWeight={700}
             fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -226,15 +226,15 @@ export function SolidModel({
               <g key={face.id}>
                 <polygon
                   points={ptsStr}
-                  fill="#E0F2FE"
-                  stroke="#0284C7"
+                  fill="#F9EFCD"
+                  stroke="#245570"
                   strokeWidth={2.5}
                 />
                 <text
                   x={cx}
                   y={cy + 6}
                   textAnchor="middle"
-                  fill="#0F172A"
+                  fill="#2B2E44"
                   fontSize={16}
                   fontWeight={800}
                   fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -268,7 +268,7 @@ export function SolidModel({
         <text
           x={viewport.x + 24}
           y={viewport.y + 34}
-          fill="#0F172A"
+          fill="#2B2E44"
           fontSize={22}
           fontWeight={700}
           fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -282,8 +282,8 @@ export function SolidModel({
             y={oy + (maxY - c.y - 1) * cellPx}
             width={cellPx}
             height={cellPx}
-            fill="#E0F2FE"
-            stroke="#0284C7"
+            fill="#F9EFCD"
+            stroke="#245570"
             strokeWidth={2.5}
           />
         ))}
@@ -307,7 +307,7 @@ export function SolidModel({
           <text
             x={viewport.x + 24}
             y={viewport.y + 34}
-            fill="#0F172A"
+            fill="#2B2E44"
             fontSize={22}
             fontWeight={700}
             fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -320,7 +320,7 @@ export function SolidModel({
             width={280}
             height={110}
             rx={14}
-            fill="#F8FAFC"
+            fill="#F9F7ED"
             stroke="#94A3B8"
             strokeDasharray="8 6"
             strokeWidth={2}
@@ -329,7 +329,7 @@ export function SolidModel({
             x={cx}
             y={cy - 18}
             textAnchor="middle"
-            fill="#475569"
+            fill="#5C5668"
             fontSize={22}
             fontWeight={700}
             fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -354,19 +354,19 @@ export function SolidModel({
               <polygon
                 points={`${sx},${sy - cubeSize * 0.42} ${sx + cubeSize * 0.85},${sy} ${sx},${sy + cubeSize * 0.42} ${sx - cubeSize * 0.85},${sy}`}
                 fill="#7DD3FC"
-                stroke="#0369A1"
+                stroke="#003049"
                 strokeWidth={1.2}
               />
               <polygon
                 points={`${sx - cubeSize * 0.85},${sy} ${sx},${sy + cubeSize * 0.42} ${sx},${sy + cubeSize * 1.34} ${sx - cubeSize * 0.85},${sy + cubeSize * 0.92}`}
-                fill="#0284C7"
-                stroke="#0369A1"
+                fill="#245570"
+                stroke="#003049"
                 strokeWidth={1.2}
               />
               <polygon
                 points={`${sx},${sy + cubeSize * 0.42} ${sx + cubeSize * 0.85},${sy} ${sx + cubeSize * 0.85},${sy + cubeSize * 0.92} ${sx},${sy + cubeSize * 1.34}`}
                 fill="#38BDF8"
-                stroke="#0369A1"
+                stroke="#003049"
                 strokeWidth={1.2}
               />
             </g>,
@@ -382,7 +382,7 @@ export function SolidModel({
         <text
           x={viewport.x + 24}
           y={viewport.y + 34}
-          fill="#0F172A"
+          fill="#2B2E44"
           fontSize={22}
           fontWeight={700}
           fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -394,7 +394,7 @@ export function SolidModel({
           <text
             x={viewport.x + 24}
             y={viewport.y + 84}
-            fill="#0369A1"
+            fill="#003049"
             fontSize={18}
             fontWeight={700}
             fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -406,7 +406,7 @@ export function SolidModel({
           <text
             x={viewport.x + 24}
             y={viewport.y + viewport.height - 20}
-            fill="#0F172A"
+            fill="#2B2E44"
             fontSize={20}
             fontWeight={700}
             fontFamily="'IBM Plex Mono', monospace"
@@ -429,7 +429,7 @@ export function SolidModel({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -446,8 +446,8 @@ export function SolidModel({
                 cx={cx}
                 cy={cy}
                 r={120}
-                fill="#E0F2FE"
-                stroke="#0284C7"
+                fill="#F9EFCD"
+                stroke="#245570"
                 strokeWidth={3}
               />
               <ellipse
@@ -456,7 +456,7 @@ export function SolidModel({
                 rx={120}
                 ry={34}
                 fill="none"
-                stroke="#0284C7"
+                stroke="#245570"
                 strokeDasharray="6 4"
                 strokeWidth={2}
               />
@@ -466,8 +466,8 @@ export function SolidModel({
             <g>
               <path
                 d={`M ${cx - 90} ${cy - 90} L ${cx - 90} ${cy + 90} A 90 28 0 0 0 ${cx + 90} ${cy + 90} L ${cx + 90} ${cy - 90} Z`}
-                fill="#E0F2FE"
-                stroke="#0284C7"
+                fill="#F9EFCD"
+                stroke="#245570"
                 strokeWidth={3}
               />
               <ellipse
@@ -476,7 +476,7 @@ export function SolidModel({
                 rx={90}
                 ry={28}
                 fill="#BAE6FD"
-                stroke="#0284C7"
+                stroke="#245570"
                 strokeWidth={3}
               />
             </g>
@@ -485,8 +485,8 @@ export function SolidModel({
             <g>
               <path
                 d={`M ${cx} ${cy - 120} L ${cx - 96} ${cy + 90} A 96 28 0 0 0 ${cx + 96} ${cy + 90} Z`}
-                fill="#E0F2FE"
-                stroke="#0284C7"
+                fill="#F9EFCD"
+                stroke="#245570"
                 strokeWidth={3}
               />
               <ellipse
@@ -495,7 +495,7 @@ export function SolidModel({
                 rx={96}
                 ry={28}
                 fill="none"
-                stroke="#0284C7"
+                stroke="#245570"
                 strokeDasharray="6 4"
                 strokeWidth={2}
               />
@@ -505,7 +505,7 @@ export function SolidModel({
             <text
               x={viewport.x + 24}
               y={viewport.y + viewport.height - 20}
-              fill="#0F172A"
+              fill="#2B2E44"
               fontSize={19}
               fontWeight={700}
               fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -583,9 +583,9 @@ export function SolidModel({
                   points={face
                     .map((vi) => `${proj[vi].x},${proj[vi].y}`)
                     .join(' ')}
-                  fill="#0284C7"
+                  fill="#245570"
                   fillOpacity={0.14}
-                  stroke="#0F172A"
+                  stroke="#2B2E44"
                   strokeWidth={2.5}
                   strokeLinejoin="round"
                 />
@@ -612,14 +612,14 @@ export function SolidModel({
                     width={146}
                     height={44}
                     rx={8}
-                    fill="#F1F5F9"
+                    fill="#F4EFDA"
                     stroke="#CBD5E1"
                   />
                   <text
                     x={viewport.x + viewport.width - 97}
                     y={viewport.y + 43}
                     textAnchor="middle"
-                    fill="#0F172A"
+                    fill="#2B2E44"
                     fontSize={14}
                     fontWeight={700}
                     fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -632,7 +632,7 @@ export function SolidModel({
                 <text
                   x={viewport.x + 24}
                   y={viewport.y + viewport.height - 20}
-                  fill="#0F172A"
+                  fill="#2B2E44"
                   fontSize={19}
                   fontWeight={700}
                   fontFamily="'IBM Plex Mono', monospace"

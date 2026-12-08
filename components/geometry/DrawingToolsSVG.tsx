@@ -21,7 +21,7 @@ export function AngleRaySVG({
   cy,
   angleDeg,
   length,
-  color = '#1E3A8A',
+  color = '#003049',
   strokeWidth = 4.5,
   dashed = false,
   showArrow = true,
@@ -97,7 +97,7 @@ export function RulerSVG({
         y1={0}
         x2={tx}
         y2={tickH * tickDir}
-        stroke="#475569"
+        stroke="#5C5668"
         strokeWidth={isCm ? 1.5 : 0.9}
       />,
     );
@@ -109,7 +109,7 @@ export function RulerSVG({
           x={tx}
           y={flipBelow ? 28 : -20}
           textAnchor="middle"
-          fill="#334155"
+          fill="#49465B"
           fontSize={10}
           fontWeight={600}
           fontFamily="'IBM Plex Mono', ui-monospace, monospace"

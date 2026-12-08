@@ -96,7 +96,7 @@ export function ChartCanvas({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -107,7 +107,7 @@ export function ChartCanvas({
         <text
           x={viewport.x + 24}
           y={viewport.y + 60}
-          fill="#0369A1"
+          fill="#003049"
           fontSize={16}
           fontWeight={800}
           fontFamily="'IBM Plex Mono', monospace"
@@ -122,7 +122,7 @@ export function ChartCanvas({
           <text
             x={left}
             y={top - 12}
-            fill="#0284C7"
+            fill="#245570"
             fontSize={16}
             fontWeight={700}
             fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -140,7 +140,7 @@ export function ChartCanvas({
                   x={left - 12}
                   y={ry + 22}
                   textAnchor="end"
-                  fill="#0F172A"
+                  fill="#2B2E44"
                   fontSize={15}
                   fontWeight={700}
                   fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -153,7 +153,7 @@ export function ChartCanvas({
                     cx={left + 28 + si * 40}
                     cy={ry + 16}
                     r={14}
-                    fill="#0284C7"
+                    fill="#245570"
                   />
                 ))}
                 {hasHalf && (
@@ -172,7 +172,7 @@ export function ChartCanvas({
                       cx={left + 28 + fullCount * 40}
                       cy={ry + 16}
                       r={14}
-                      fill="#0284C7"
+                      fill="#245570"
                       clipPath={`url(#${clipId})`}
                     />
                     <circle
@@ -190,7 +190,7 @@ export function ChartCanvas({
                     x={left + plotW - 10}
                     y={ry + 22}
                     textAnchor="end"
-                    fill="#334155"
+                    fill="#49465B"
                     fontSize={15}
                     fontWeight={700}
                     fontFamily="'IBM Plex Mono', monospace"
@@ -217,14 +217,14 @@ export function ChartCanvas({
                     y1={py}
                     x2={left + plotW}
                     y2={py}
-                    stroke="#E2E8F0"
+                    stroke="#E0D9C3"
                     strokeWidth={1}
                   />
                   <text
                     x={left - 12}
                     y={py + 5}
                     textAnchor="end"
-                    fill="#475569"
+                    fill="#5C5668"
                     fontSize={13}
                     fontFamily="'IBM Plex Mono', monospace"
                   >
@@ -246,7 +246,7 @@ export function ChartCanvas({
                   x={px}
                   y={top + plotH + 24}
                   textAnchor="middle"
-                  fill="#475569"
+                  fill="#5C5668"
                   fontSize={13}
                   fontFamily="'IBM Plex Mono', monospace"
                 >
@@ -260,7 +260,7 @@ export function ChartCanvas({
             y1={top}
             x2={left}
             y2={top + plotH}
-            stroke="#0F172A"
+            stroke="#2B2E44"
             strokeWidth={2.5}
           />
           <line
@@ -268,7 +268,7 @@ export function ChartCanvas({
             y1={top + plotH}
             x2={left + plotW}
             y2={top + plotH}
-            stroke="#0F172A"
+            stroke="#2B2E44"
             strokeWidth={2.5}
           />
 
@@ -290,7 +290,7 @@ export function ChartCanvas({
                     width={barW}
                     height={Math.abs(yZero - yVal)}
                     rx={4}
-                    fill="#0284C7"
+                    fill="#245570"
                     opacity={0.85}
                   />
                 );
@@ -300,7 +300,7 @@ export function ChartCanvas({
 
           {spec.chartType === 'line' &&
             spec.series.map((s, si) => {
-              const color = si === 0 ? '#0284C7' : '#D97706';
+              const color = si === 0 ? '#245570' : '#D97706';
               const d = s.points
                 .map(
                   (pt, i) =>
@@ -416,7 +416,7 @@ export function ChartCanvas({
             x={left + plotW / 2}
             y={top + plotH + 50}
             textAnchor="middle"
-            fill="#334155"
+            fill="#49465B"
             fontSize={15}
             fontWeight={700}
             fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -428,7 +428,7 @@ export function ChartCanvas({
             y={top + plotH / 2}
             textAnchor="middle"
             transform={`rotate(-90 ${left - 72} ${top + plotH / 2})`}
-            fill="#334155"
+            fill="#49465B"
             fontSize={15}
             fontWeight={700}
             fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"

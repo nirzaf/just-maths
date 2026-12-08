@@ -30,7 +30,7 @@ export function ArrayModel({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -45,7 +45,7 @@ export function ArrayModel({
             width={340}
             height={140}
             rx={14}
-            fill="#F8FAFC"
+            fill="#F9F7ED"
             stroke="#94A3B8"
             strokeDasharray="8 6"
             strokeWidth={2}
@@ -54,7 +54,7 @@ export function ArrayModel({
             x={startX + 170}
             y={startY + 78}
             textAnchor="middle"
-            fill="#475569"
+            fill="#5C5668"
             fontSize={22}
             fontWeight={700}
             fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -110,7 +110,7 @@ export function ArrayModel({
                     width={Math.max(8, cellW - 4)}
                     height={Math.max(8, cellH - 4)}
                     rx={4}
-                    fill="#0284C7"
+                    fill="#245570"
                     opacity={0.85}
                   />
                 ))}
@@ -124,15 +124,15 @@ export function ArrayModel({
                 width={380}
                 height={180}
                 rx={12}
-                fill="#E0F2FE"
-                stroke="#0284C7"
+                fill="#F9EFCD"
+                stroke="#245570"
                 strokeWidth={2.5}
               />
               <text
                 x={startX + 190}
                 y={startY + 98}
                 textAnchor="middle"
-                fill="#0369A1"
+                fill="#003049"
                 fontSize={26}
                 fontWeight={800}
                 fontFamily="'IBM Plex Mono', monospace"
@@ -144,7 +144,7 @@ export function ArrayModel({
           <text
             x={startX}
             y={startY - 14}
-            fill="#334155"
+            fill="#49465B"
             fontSize={16}
             fontWeight={700}
             fontFamily="'IBM Plex Mono', monospace"
@@ -180,7 +180,7 @@ export function ArrayModel({
         <text
           x={viewport.x + 24}
           y={viewport.y + viewport.height - 20}
-          fill="#0F172A"
+          fill="#2B2E44"
           fontSize={20}
           fontWeight={700}
           fontFamily="'IBM Plex Mono', monospace"

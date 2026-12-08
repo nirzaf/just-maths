@@ -135,7 +135,7 @@ export function Scene4MeasuringAngles({
         height={476}
         rx={18}
         fill="#FFFFFF"
-        stroke="#E2E8F0"
+        stroke="#E0D9C3"
         strokeWidth={1.8}
       />
 
@@ -162,7 +162,7 @@ export function Scene4MeasuringAngles({
           <path
             d={describeAngleArc(vx, vy, 102, baseAngle, sweepDeg)}
             fill="none"
-            stroke={demo.scale === 'outer' ? '#D97706' : '#0284C7'}
+            stroke={demo.scale === 'outer' ? '#D97706' : '#245570'}
             strokeWidth={3.5}
           />
         )}
@@ -173,7 +173,7 @@ export function Scene4MeasuringAngles({
           cy={vy}
           angleDeg={baseAngle}
           length={285}
-          color="#1E3A8A"
+          color="#003049"
           strokeWidth={5}
         />
         <AngleRaySVG
@@ -181,7 +181,7 @@ export function Scene4MeasuringAngles({
           cy={vy}
           angleDeg={secondRayMathDeg}
           length={285}
-          color="#1E3A8A"
+          color="#003049"
           strokeWidth={5}
         />
         <VertexDotSVG
@@ -275,7 +275,7 @@ export function Scene4MeasuringAngles({
       <text
         x={884}
         y={182}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={26}
         fontWeight={700}
         fontFamily="'Outfit', system-ui, sans-serif"
@@ -340,14 +340,14 @@ export function Scene4MeasuringAngles({
                 width={306}
                 height={44}
                 rx={10}
-                fill={isCurrent ? '#E0F2FE' : isDone ? '#F0FDF4' : '#F8FAFC'}
-                stroke={isCurrent ? '#0284C7' : isDone ? '#86EFAC' : '#E2E8F0'}
+                fill={isCurrent ? '#F9EFCD' : isDone ? '#F0FDF4' : '#F9F7ED'}
+                stroke={isCurrent ? '#245570' : isDone ? '#86EFAC' : '#E0D9C3'}
                 strokeWidth={isCurrent ? 2 : 1.3}
               />
               <text
                 x={14}
                 y={27}
-                fill={isCurrent ? '#0369A1' : isDone ? '#166534' : '#475569'}
+                fill={isCurrent ? '#003049' : isDone ? '#166534' : '#5C5668'}
                 fontSize={13.5}
                 fontWeight={isCurrent ? 700 : 500}
                 fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"

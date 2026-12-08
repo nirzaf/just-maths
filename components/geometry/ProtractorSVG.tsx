@@ -74,12 +74,12 @@ export function ProtractorSVG({
 
     const strokeColor = ticksEmphasized
       ? isMajor
-        ? '#0284C7'
+        ? '#245570'
         : '#0EA5E9'
       : isMajor
-        ? '#0F172A'
+        ? '#2B2E44'
         : isMid
-          ? '#334155'
+          ? '#49465B'
           : '#64748B';
 
     ticks.push(
@@ -106,7 +106,7 @@ export function ProtractorSVG({
           y1={innerTickOuter.y}
           x2={innerTickInner.x}
           y2={innerTickInner.y}
-          stroke={innerEmphasized ? '#0284C7' : '#0369A1'}
+          stroke={innerEmphasized ? '#245570' : '#003049'}
           strokeWidth={1.1}
           opacity={0.75}
         />,
@@ -146,7 +146,7 @@ export function ProtractorSVG({
                 ? '#B45309'
                 : outerEmphasized
                   ? '#B45309'
-                  : '#0F172A'
+                  : '#2B2E44'
             }
             fontSize={R * 0.056}
             fontWeight={
@@ -175,8 +175,8 @@ export function ProtractorSVG({
               cx={0}
               cy={0}
               r={14}
-              fill="#E0F2FE"
-              stroke="#0284C7"
+              fill="#F9EFCD"
+              stroke="#245570"
               strokeWidth={2.2}
             />
           )}
@@ -187,10 +187,10 @@ export function ProtractorSVG({
             dominantBaseline="central"
             fill={
               zeroHighlightInner
-                ? '#0369A1'
+                ? '#003049'
                 : innerEmphasized
-                  ? '#0284C7'
-                  : '#0369A1'
+                  ? '#245570'
+                  : '#003049'
             }
             fontSize={R * 0.05}
             fontWeight={
@@ -216,7 +216,7 @@ export function ProtractorSVG({
     const markerR = highlightScale === 'outer' ? outerLabelR : innerLabelR;
     const pt = polarToCartesian(0, 0, markerR, highlightAngleDeg);
     const rimPt = polarToCartesian(0, 0, R, highlightAngleDeg);
-    const accent = highlightScale === 'outer' ? '#D97706' : '#0284C7';
+    const accent = highlightScale === 'outer' ? '#D97706' : '#245570';
     readingMarker = (
       <g>
         <line
@@ -273,7 +273,7 @@ export function ProtractorSVG({
         d={bodyPath}
         fill="rgba(224, 242, 254, 0.44)"
         fillRule="evenodd"
-        stroke="#0284C7"
+        stroke="#245570"
         strokeWidth={2}
       />
 
@@ -299,14 +299,14 @@ export function ProtractorSVG({
       <path
         d={`M ${-scaleDividerR} 0 A ${scaleDividerR} ${scaleDividerR} 0 0 1 ${scaleDividerR} 0`}
         fill="none"
-        stroke="#0284C7"
+        stroke="#245570"
         strokeWidth={0.85}
         opacity={0.45}
       />
       <path
         d={`M ${-innerRimR} 0 A ${innerRimR} ${innerRimR} 0 0 1 ${innerRimR} 0`}
         fill="none"
-        stroke="#0284C7"
+        stroke="#245570"
         strokeWidth={1.1}
         opacity={0.6}
       />
@@ -317,7 +317,7 @@ export function ProtractorSVG({
         y1={0}
         x2={0}
         y2={-innerRimR}
-        stroke="#0284C7"
+        stroke="#245570"
         strokeWidth={1}
         strokeDasharray="4 4"
         opacity={0.55}
@@ -334,7 +334,7 @@ export function ProtractorSVG({
         y1={0}
         x2={showBaselineExtension ? R + 24 : R - 4}
         y2={0}
-        stroke={highlightPart === 'baseline' ? '#D97706' : '#0F172A'}
+        stroke={highlightPart === 'baseline' ? '#D97706' : '#2B2E44'}
         strokeWidth={highlightPart === 'baseline' ? 4 : 1.8}
         strokeLinecap="round"
       />

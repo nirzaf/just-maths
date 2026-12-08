@@ -171,7 +171,7 @@ export function NumberLine({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -183,7 +183,7 @@ export function NumberLine({
         y1={axisY}
         x2={left + width}
         y2={axisY}
-        stroke="#0F172A"
+        stroke="#2B2E44"
         strokeWidth={3.5}
         strokeLinecap="round"
       />
@@ -193,7 +193,7 @@ export function NumberLine({
           y1={axisY - 46}
           x2={mapX({ n: 0, d: 1 })}
           y2={axisY + 46}
-          stroke="#0284C7"
+          stroke="#245570"
           strokeWidth={2.5}
           strokeDasharray="6 4"
         />
@@ -207,7 +207,7 @@ export function NumberLine({
               y1={axisY - (showLabel ? 14 : 8)}
               x2={tick.x}
               y2={axisY + (showLabel ? 14 : 8)}
-              stroke="#334155"
+              stroke="#49465B"
               strokeWidth={showLabel ? 2.2 : 1.3}
             />
             {showLabel && (
@@ -215,7 +215,7 @@ export function NumberLine({
                 x={tick.x}
                 y={axisY + 38}
                 textAnchor="middle"
-                fill="#334155"
+                fill="#49465B"
                 fontSize={16}
                 fontWeight={600}
                 fontFamily="'IBM Plex Mono', monospace"
@@ -228,7 +228,7 @@ export function NumberLine({
       })}
       {displayedPoints.map((pt, idx) => {
         const px = mapX(pt.value);
-        const color = idx === 0 ? '#0284C7' : '#D97706';
+        const color = idx === 0 ? '#245570' : '#D97706';
         return (
           <g key={pt.id}>
             <circle
@@ -344,7 +344,7 @@ export function NumberLine({
           x={left + width / 2}
           y={axisY + 72}
           textAnchor="middle"
-          fill="#0369A1"
+          fill="#003049"
           fontSize={20}
           fontWeight={800}
           fontFamily="'IBM Plex Mono', monospace"

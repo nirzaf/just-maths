@@ -112,7 +112,7 @@ export function ProtractorModel({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -158,7 +158,7 @@ export function ProtractorModel({
         cy={cy}
         angleDeg={spec.baseDeg}
         length={rayLen}
-        color="#1E3A8A"
+        color="#003049"
       />
       <AngleRaySVG
         cx={cx}
@@ -224,8 +224,8 @@ export function ProtractorModel({
         cx={cx}
         cy={cy}
         r={canMoveVertex ? 11 : 6}
-        fill={canMoveVertex ? '#FFFFFF' : '#0F172A'}
-        stroke={canMoveVertex ? '#0F172A' : undefined}
+        fill={canMoveVertex ? '#FFFFFF' : '#2B2E44'}
+        stroke={canMoveVertex ? '#2B2E44' : undefined}
         strokeWidth={canMoveVertex ? 3 : undefined}
         role={canMoveVertex ? 'slider' : undefined}
         aria-label={canMoveVertex ? 'Move protractor vertex' : undefined}

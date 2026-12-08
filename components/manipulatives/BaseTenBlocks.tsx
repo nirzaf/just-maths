@@ -75,7 +75,7 @@ export function BaseTenBlocks({
       <text
         x={viewport.x + padX}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -92,7 +92,7 @@ export function BaseTenBlocks({
           b.power >= 3
             ? '#7C3AED'
             : b.power === 2
-              ? '#0284C7'
+              ? '#245570'
               : b.power === 1
                 ? '#059669'
                 : '#D97706';
@@ -113,7 +113,7 @@ export function BaseTenBlocks({
               x={bx + colW / 2}
               y={startY + 28}
               textAnchor="middle"
-              fill="#334155"
+              fill="#49465B"
               fontSize={16}
               fontWeight={700}
               fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -154,7 +154,7 @@ export function BaseTenBlocks({
                   x={bx + colW / 2}
                   y={startY + 158}
                   textAnchor="middle"
-                  fill="#0F172A"
+                  fill="#2B2E44"
                   fontSize={20}
                   fontWeight={700}
                   fontFamily="'IBM Plex Mono', monospace"
@@ -167,7 +167,7 @@ export function BaseTenBlocks({
               x={bx + colW / 2}
               y={startY + boxH - 16}
               textAnchor="middle"
-              fill="#0F172A"
+              fill="#2B2E44"
               fontSize={16}
               fontWeight={700}
               fontFamily="'IBM Plex Mono', monospace"
@@ -228,7 +228,7 @@ export function BaseTenBlocks({
                 x={(sourceX + targetX) / 2}
                 y={startY + 40}
                 textAnchor="middle"
-                fill="#0369A1"
+                fill="#003049"
                 fontSize={13}
                 fontWeight={800}
                 fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -242,7 +242,7 @@ export function BaseTenBlocks({
         <text
           x={viewport.x + padX}
           y={viewport.y + viewport.height - 16}
-          fill="#0284C7"
+          fill="#245570"
           fontSize={18}
           fontWeight={700}
           fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"

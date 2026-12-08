@@ -28,18 +28,18 @@ export function TimetableView({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
       >
         {spec.label}
       </text>
-      <rect x={left} y={top} width={tableW} height={rowH} fill="#E2E8F0" />
+      <rect x={left} y={top} width={tableW} height={rowH} fill="#E0D9C3" />
       <text
         x={left + 16}
         y={top + rowH / 2 + 6}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={16}
         fontWeight={800}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -63,14 +63,14 @@ export function TimetableView({
               y={top}
               width={colW}
               height={rowH}
-              fill={highlighted ? '#0284C7' : '#E2E8F0'}
+              fill={highlighted ? '#245570' : '#E0D9C3'}
               stroke="#CBD5E1"
             />
             <text
               x={x + colW / 2}
               y={top + rowH / 2 + 6}
               textAnchor="middle"
-              fill={highlighted ? '#FFFFFF' : '#0F172A'}
+              fill={highlighted ? '#FFFFFF' : '#2B2E44'}
               fontSize={16}
               fontWeight={800}
               fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -89,13 +89,13 @@ export function TimetableView({
               y={y}
               width={colW}
               height={rowH}
-              fill="#F8FAFC"
+              fill="#F9F7ED"
               stroke="#CBD5E1"
             />
             <text
               x={left + 16}
               y={y + rowH / 2 + 6}
-              fill="#0F172A"
+              fill="#2B2E44"
               fontSize={15}
               fontWeight={700}
               fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -140,14 +140,14 @@ export function TimetableView({
                     y={y}
                     width={colW}
                     height={rowH}
-                    fill={highlighted ? '#E0F2FE' : '#FFFFFF'}
+                    fill={highlighted ? '#F9EFCD' : '#FFFFFF'}
                     stroke="#CBD5E1"
                   />
                   <text
                     x={x + colW / 2}
                     y={y + rowH / 2 + 6}
                     textAnchor="middle"
-                    fill={min === null ? '#64748B' : '#0F172A'}
+                    fill={min === null ? '#64748B' : '#2B2E44'}
                     fontSize={16}
                     fontWeight={600}
                     fontFamily="'IBM Plex Mono', monospace"
@@ -186,7 +186,7 @@ export function TimetableView({
             <text
               x={left}
               y={viewport.y + viewport.height - 16}
-              fill="#0369A1"
+              fill="#003049"
               fontSize={18}
               fontWeight={800}
               fontFamily="'IBM Plex Mono', monospace"

@@ -136,7 +136,7 @@ function LessonRoutePage() {
 
 function LessonUnavailable({ title }: { title: string }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4 py-16 text-slate-900">
+    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-16 text-slate-900">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
         <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700">
           Lesson content in progress
@@ -159,7 +159,7 @@ function LessonUnavailable({ title }: { title: string }) {
 
 function MissingLesson() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4 py-16 text-slate-900">
+    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-16 text-slate-900">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
         <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-700">
           404 · Lesson not found

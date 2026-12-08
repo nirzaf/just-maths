@@ -119,7 +119,7 @@ export function ColumnCalculation({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -133,7 +133,7 @@ export function ColumnCalculation({
         height={viewport.height - 130}
         rx={16}
         fill="#FFFFFF"
-        stroke="#E2E8F0"
+        stroke="#E0D9C3"
         strokeWidth={2}
       />
 
@@ -143,7 +143,7 @@ export function ColumnCalculation({
             x={viewport.x + 220}
             y={startY + 70}
             textAnchor="end"
-            fill="#0F172A"
+            fill="#2B2E44"
             fontSize={36}
             fontWeight={700}
             fontFamily="'IBM Plex Mono', monospace"
@@ -153,13 +153,13 @@ export function ColumnCalculation({
           <path
             d={`M ${viewport.x + 236} ${startY + 80} L ${viewport.x + 236} ${startY + 32} L ${viewport.x + 480} ${startY + 32}`}
             fill="none"
-            stroke="#0F172A"
+            stroke="#2B2E44"
             strokeWidth={3}
           />
           <text
             x={viewport.x + 252}
             y={startY + 70}
-            fill="#0F172A"
+            fill="#2B2E44"
             fontSize={36}
             fontWeight={700}
             fontFamily="'IBM Plex Mono', monospace"
@@ -170,7 +170,7 @@ export function ColumnCalculation({
             <text
               x={viewport.x + 252}
               y={startY + 130}
-              fill="#0284C7"
+              fill="#245570"
               fontSize={24}
               fontWeight={700}
               fontFamily="'IBM Plex Mono', monospace"
@@ -190,7 +190,7 @@ export function ColumnCalculation({
                   <text
                     x={rightX - (maxChars + 1) * cellW}
                     y={y}
-                    fill="#0284C7"
+                    fill="#245570"
                     fontSize={32}
                     fontWeight={700}
                     fontFamily="'IBM Plex Mono', monospace"
@@ -207,7 +207,7 @@ export function ColumnCalculation({
                       x={x}
                       y={y}
                       textAnchor="middle"
-                      fill="#0F172A"
+                      fill="#2B2E44"
                       fontSize={34}
                       fontWeight={700}
                       fontFamily="'IBM Plex Mono', monospace"
@@ -229,7 +229,7 @@ export function ColumnCalculation({
                       <text
                         x={rightX - (maxChars + 1) * cellW}
                         y={startY + 14}
-                        fill="#0369A1"
+                        fill="#003049"
                         fontSize={12}
                         fontWeight={700}
                         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -242,7 +242,7 @@ export function ColumnCalculation({
                           x={rightX - exponent * cellW}
                           y={startY + 14}
                           textAnchor="middle"
-                          fill="#0369A1"
+                          fill="#003049"
                           fontSize={18}
                           fontWeight={800}
                           fontFamily="'IBM Plex Mono', monospace"
@@ -264,7 +264,7 @@ export function ColumnCalculation({
                     x={rightX - exponent * cellW}
                     y={startY + 14}
                     textAnchor="middle"
-                    fill="#0369A1"
+                    fill="#003049"
                     fontSize={16}
                     fontWeight={800}
                     fontFamily="'IBM Plex Mono', monospace"
@@ -321,7 +321,7 @@ export function ColumnCalculation({
                           x={targetX}
                           y={startY + 72}
                           textAnchor="middle"
-                          fill="#0369A1"
+                          fill="#003049"
                           fontSize={13}
                           fontWeight={800}
                           fontFamily="'IBM Plex Mono', monospace"
@@ -339,7 +339,7 @@ export function ColumnCalculation({
             y1={startY + 16 + formattedOperands.length * rowH}
             x2={rightX + cellW * 0.6}
             y2={startY + 16 + formattedOperands.length * rowH}
-            stroke="#0F172A"
+            stroke="#2B2E44"
             strokeWidth={3}
           />
           {spec.showAnswer &&
@@ -349,7 +349,7 @@ export function ColumnCalculation({
                 x={rightX + cellW * 0.3}
                 y={startY + 60 + (formattedOperands.length + pi) * rowH}
                 textAnchor="end"
-                fill="#475569"
+                fill="#5C5668"
                 fontSize={24}
                 fontWeight={600}
                 fontFamily="'IBM Plex Mono', monospace"
@@ -366,7 +366,7 @@ export function ColumnCalculation({
                 (formattedOperands.length + partialRows.length) * rowH
               }
               textAnchor="end"
-              fill="#0284C7"
+              fill="#245570"
               fontSize={36}
               fontWeight={800}
               fontFamily="'IBM Plex Mono', monospace"

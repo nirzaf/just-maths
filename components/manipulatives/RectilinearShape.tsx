@@ -51,7 +51,7 @@ export function RectilinearShape({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -114,9 +114,9 @@ export function RectilinearShape({
       ))}
       <polygon
         points={polyPoints}
-        fill="#0284C7"
+        fill="#245570"
         fillOpacity={0.2}
-        stroke="#0F172A"
+        stroke="#2B2E44"
         strokeWidth={3}
         strokeLinejoin="round"
       />
@@ -124,7 +124,7 @@ export function RectilinearShape({
         <text
           x={viewport.x + 24}
           y={viewport.y + viewport.height - 20}
-          fill="#0F172A"
+          fill="#2B2E44"
           fontSize={19}
           fontWeight={700}
           fontFamily="'IBM Plex Mono', monospace"

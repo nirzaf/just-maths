@@ -110,7 +110,7 @@ export function CoordinateGrid({
         x={viewport.x + 24}
         y={viewport.y + 34}
         pointerEvents="none"
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -153,7 +153,7 @@ export function CoordinateGrid({
                 x2={px}
                 y2={top + size}
                 pointerEvents="none"
-                stroke="#E2E8F0"
+                stroke="#E0D9C3"
                 strokeWidth={1}
               />
               <text
@@ -161,7 +161,7 @@ export function CoordinateGrid({
                 y={top + size + 22}
                 pointerEvents="none"
                 textAnchor="middle"
-                fill="#475569"
+                fill="#5C5668"
                 fontSize={13}
                 fontWeight={600}
                 fontFamily="'IBM Plex Mono', monospace"
@@ -183,7 +183,7 @@ export function CoordinateGrid({
                 x2={left + size}
                 y2={py}
                 pointerEvents="none"
-                stroke="#E2E8F0"
+                stroke="#E0D9C3"
                 strokeWidth={1}
               />
               <text
@@ -191,7 +191,7 @@ export function CoordinateGrid({
                 y={py + 4}
                 pointerEvents="none"
                 textAnchor="end"
-                fill="#475569"
+                fill="#5C5668"
                 fontSize={13}
                 fontWeight={600}
                 fontFamily="'IBM Plex Mono', monospace"
@@ -209,7 +209,7 @@ export function CoordinateGrid({
           x2={left + size}
           y2={mapY(0)}
           pointerEvents="none"
-          stroke="#0F172A"
+          stroke="#2B2E44"
           strokeWidth={2.5}
         />
       )}
@@ -220,7 +220,7 @@ export function CoordinateGrid({
           x2={mapX(0)}
           y2={top + size}
           pointerEvents="none"
-          stroke="#0F172A"
+          stroke="#2B2E44"
           strokeWidth={2.5}
         />
       )}
@@ -242,9 +242,9 @@ export function CoordinateGrid({
             .map((p) => `${mapX(p.point.x)},${mapY(p.point.y)}`)
             .join(' ')}
           pointerEvents="none"
-          fill="#0284C7"
+          fill="#245570"
           fillOpacity={0.14}
-          stroke="#0284C7"
+          stroke="#245570"
           strokeWidth={2}
         />
       )}
@@ -254,7 +254,7 @@ export function CoordinateGrid({
             cx={mapX(pt.point.x)}
             cy={mapY(pt.point.y)}
             r={7}
-            fill="#0284C7"
+            fill="#245570"
             stroke="#FFFFFF"
             strokeWidth={2}
             role={spec.mode === 'explore' ? 'slider' : undefined}
@@ -330,7 +330,7 @@ export function CoordinateGrid({
             <text
               x={mapX(pt.point.x) + 10}
               y={mapY(pt.point.y) - 8}
-              fill="#0F172A"
+              fill="#2B2E44"
               fontSize={14}
               fontWeight={700}
               fontFamily="'IBM Plex Mono', monospace"

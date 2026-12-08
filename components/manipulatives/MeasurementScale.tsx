@@ -107,7 +107,7 @@ export function MeasurementScale({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -136,14 +136,14 @@ export function MeasurementScale({
                   y1={baseY}
                   x2={tx}
                   y2={baseY + 26}
-                  stroke="#0F172A"
+                  stroke="#2B2E44"
                   strokeWidth={2}
                 />
                 <text
                   x={tx}
                   y={baseY + 52}
                   textAnchor="middle"
-                  fill="#0F172A"
+                  fill="#2B2E44"
                   fontSize={14}
                   fontWeight={600}
                   fontFamily="'IBM Plex Mono', monospace"
@@ -160,14 +160,14 @@ export function MeasurementScale({
             width={Math.max(4, ((valN - startN) / span) * width)}
             height={32}
             rx={6}
-            fill="#0284C7"
+            fill="#245570"
           />
           <circle
             cx={left + ((valN - minN) / span) * width}
             cy={baseY - 30}
             r={10}
             fill="#FFFFFF"
-            stroke="#0369A1"
+            stroke="#003049"
             strokeWidth={3}
             role={canAdjust ? 'slider' : undefined}
             aria-label="Move the ruler endpoint"
@@ -190,7 +190,7 @@ export function MeasurementScale({
             <text
               x={left}
               y={baseY + 130}
-              fill="#0284C7"
+              fill="#245570"
               fontSize={20}
               fontWeight={700}
               fontFamily="'IBM Plex Mono', monospace"
@@ -221,8 +221,8 @@ export function MeasurementScale({
                   width={36}
                   height={tubeH}
                   rx={18}
-                  fill="#F1F5F9"
-                  stroke="#334155"
+                  fill="#F4EFDA"
+                  stroke="#49465B"
                   strokeWidth={2}
                 />
                 <rect
@@ -238,7 +238,7 @@ export function MeasurementScale({
                   cy={tubeTop + tubeH + 14}
                   r={24}
                   fill="#E11D48"
-                  stroke="#334155"
+                  stroke="#49465B"
                   strokeWidth={2}
                 />
                 {minN <= 0 && maxN >= 0 && (
@@ -248,14 +248,14 @@ export function MeasurementScale({
                       y1={zeroY}
                       x2={tubeX + 54}
                       y2={zeroY}
-                      stroke="#0284C7"
+                      stroke="#245570"
                       strokeWidth={2.5}
                     />
                     <text
                       x={tubeX - 28}
                       y={zeroY + 5}
                       textAnchor="end"
-                      fill="#0284C7"
+                      fill="#245570"
                       fontSize={16}
                       fontWeight={700}
                       fontFamily="'IBM Plex Mono', monospace"
@@ -273,13 +273,13 @@ export function MeasurementScale({
                         y1={ty}
                         x2={tubeX + 52}
                         y2={ty}
-                        stroke="#334155"
+                        stroke="#49465B"
                         strokeWidth={1.5}
                       />
                       <text
                         x={tubeX + 60}
                         y={ty + 5}
-                        fill="#334155"
+                        fill="#49465B"
                         fontSize={14}
                         fontFamily="'IBM Plex Mono', monospace"
                       >
@@ -319,7 +319,7 @@ export function MeasurementScale({
                   width={vw}
                   height={vh}
                   fill="none"
-                  stroke="#0F172A"
+                  stroke="#2B2E44"
                   strokeWidth={3}
                 />
                 {ticks.map((t, i) => {
@@ -331,13 +331,13 @@ export function MeasurementScale({
                         y1={ty}
                         x2={vx + vw}
                         y2={ty}
-                        stroke="#0F172A"
+                        stroke="#2B2E44"
                         strokeWidth={2}
                       />
                       <text
                         x={vx + vw + 14}
                         y={ty + 5}
-                        fill="#0F172A"
+                        fill="#2B2E44"
                         fontSize={14}
                         fontWeight={600}
                         fontFamily="'IBM Plex Mono', monospace"
@@ -360,7 +360,7 @@ export function MeasurementScale({
             y1={baseY}
             x2={left + width}
             y2={baseY}
-            stroke="#0F172A"
+            stroke="#2B2E44"
             strokeWidth={3.5}
           />
           {ticks.map((t, i) => {
@@ -372,14 +372,14 @@ export function MeasurementScale({
                   y1={baseY - 14}
                   x2={tx}
                   y2={baseY + 14}
-                  stroke="#0F172A"
+                  stroke="#2B2E44"
                   strokeWidth={2}
                 />
                 <text
                   x={tx}
                   y={baseY + 38}
                   textAnchor="middle"
-                  fill="#334155"
+                  fill="#49465B"
                   fontSize={14}
                   fontWeight={600}
                   fontFamily="'IBM Plex Mono', monospace"
@@ -416,7 +416,7 @@ export function MeasurementScale({
         <text
           x={viewport.x + 24}
           y={viewport.y + viewport.height - 20}
-          fill="#0284C7"
+          fill="#245570"
           fontSize={20}
           fontWeight={700}
           fontFamily="'IBM Plex Mono', monospace"

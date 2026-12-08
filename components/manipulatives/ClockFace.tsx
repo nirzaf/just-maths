@@ -83,7 +83,7 @@ export function ClockFace({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -95,7 +95,7 @@ export function ClockFace({
         cy={cy}
         r={r}
         fill="#FFFFFF"
-        stroke="#0F172A"
+        stroke="#2B2E44"
         strokeWidth={4}
       />
       {Array.from({ length: 60 }, (_, m) => {
@@ -109,7 +109,7 @@ export function ClockFace({
             y1={p1.y}
             x2={p2.x}
             y2={p2.y}
-            stroke={isHour ? '#0F172A' : '#94A3B8'}
+            stroke={isHour ? '#2B2E44' : '#94A3B8'}
             strokeWidth={isHour ? 3 : 1.2}
           />
         );
@@ -123,7 +123,7 @@ export function ClockFace({
             x={pt.x}
             y={pt.y + 7}
             textAnchor="middle"
-            fill="#0F172A"
+            fill="#2B2E44"
             fontSize={20}
             fontWeight={700}
             fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -137,7 +137,7 @@ export function ClockFace({
         y1={cy}
         x2={hourTip.x}
         y2={hourTip.y}
-        stroke="#0F172A"
+        stroke="#2B2E44"
         strokeWidth={7}
         strokeLinecap="round"
       />
@@ -146,7 +146,7 @@ export function ClockFace({
         y1={cy}
         x2={minuteTip.x}
         y2={minuteTip.y}
-        stroke="#0284C7"
+        stroke="#245570"
         strokeWidth={4.5}
         strokeLinecap="round"
       />
@@ -221,7 +221,7 @@ export function ClockFace({
           }}
         />
       )}
-      <circle cx={cx} cy={cy} r={7} fill="#0284C7" />
+      <circle cx={cx} cy={cy} r={7} fill="#245570" />
       {(spec.showDigital || spec.showAnswer) && (
         <g>
           <rect
@@ -230,7 +230,7 @@ export function ClockFace({
             width={220}
             height={88}
             rx={14}
-            fill="#0F172A"
+            fill="#2B2E44"
           />
           <text
             x={cx + r + 166}

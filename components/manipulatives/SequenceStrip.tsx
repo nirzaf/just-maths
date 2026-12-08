@@ -33,7 +33,7 @@ export function SequenceStrip({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -52,14 +52,14 @@ export function SequenceStrip({
               height={cardH}
               rx={12}
               fill={isNull ? '#FEF3C7' : '#FFFFFF'}
-              stroke={isNull ? '#D97706' : '#0284C7'}
+              stroke={isNull ? '#D97706' : '#245570'}
               strokeWidth={2.5}
             />
             <text
               x={cx + cardW / 2}
               y={cardY + 54}
               textAnchor="middle"
-              fill={isNull ? '#B45309' : '#0F172A'}
+              fill={isNull ? '#B45309' : '#2B2E44'}
               fontSize={28}
               fontWeight={800}
               fontFamily="'IBM Plex Mono', monospace"

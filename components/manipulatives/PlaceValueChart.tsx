@@ -107,7 +107,7 @@ export function PlaceValueChart({
       <text
         x={viewport.x + padX}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -201,8 +201,8 @@ export function PlaceValueChart({
               width={Math.max(20, colW - 8)}
               height={boxH}
               rx={12}
-              fill={isHighlighted ? '#E0F2FE' : '#FFFFFF'}
-              stroke={isHighlighted ? '#0284C7' : '#CBD5E1'}
+              fill={isHighlighted ? '#F9EFCD' : '#FFFFFF'}
+              stroke={isHighlighted ? '#245570' : '#CBD5E1'}
               strokeWidth={isHighlighted ? 3 : 1.5}
             />
             <rect
@@ -211,14 +211,14 @@ export function PlaceValueChart({
               width={Math.max(20, colW - 8)}
               height={46}
               rx={10}
-              fill={isHighlighted ? '#0284C7' : '#F1F5F9'}
+              fill={isHighlighted ? '#245570' : '#F4EFDA'}
             />
             <text
               id={`${idPrefix}-place-${exp}`}
               x={cx + colW / 2}
               y={startY + 29}
               textAnchor="middle"
-              fill={isHighlighted ? '#FFFFFF' : '#334155'}
+              fill={isHighlighted ? '#FFFFFF' : '#49465B'}
               fontSize={Math.min(16, colW * 0.16)}
               fontWeight={700}
               fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -230,7 +230,7 @@ export function PlaceValueChart({
               x={cx + colW / 2}
               y={startY + 126}
               textAnchor="middle"
-              fill="#0F172A"
+              fill="#2B2E44"
               fontSize={Math.min(54, colW * 0.48)}
               fontWeight={800}
               fontFamily="'IBM Plex Mono', monospace"
@@ -245,7 +245,7 @@ export function PlaceValueChart({
                   x={cx + colW / 2}
                   y={startY + boxH - 22}
                   textAnchor="middle"
-                  fill={isHighlighted ? '#0369A1' : '#64748B'}
+                  fill={isHighlighted ? '#003049' : '#64748B'}
                   fontSize={16}
                   fontWeight={600}
                   fontFamily="'IBM Plex Mono', monospace"
@@ -255,7 +255,7 @@ export function PlaceValueChart({
               </>
             )}
             {exp === 0 && cols[idx + 1] === -1 && (
-              <circle cx={cx + colW} cy={startY + 124} r={7} fill="#0284C7" />
+              <circle cx={cx + colW} cy={startY + 124} r={7} fill="#245570" />
             )}
           </g>
         );
@@ -264,7 +264,7 @@ export function PlaceValueChart({
         <text
           x={viewport.x + padX}
           y={startY + boxH + 46}
-          fill="#334155"
+          fill="#49465B"
           fontSize={20}
           fontWeight={600}
           fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"

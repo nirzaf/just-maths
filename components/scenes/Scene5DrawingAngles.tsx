@@ -147,7 +147,7 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
         height={476}
         rx={18}
         fill="#FFFFFF"
-        stroke="#E2E8F0"
+        stroke="#E0D9C3"
         strokeWidth={1.8}
       />
 
@@ -175,7 +175,7 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
           <path
             d={describeAngleArc(vx, vy, 92, 0, targetDeg)}
             fill="none"
-            stroke={isSecond ? '#D97706' : '#0284C7'}
+            stroke={isSecond ? '#D97706' : '#245570'}
             strokeWidth={4}
           />
           <text
@@ -183,7 +183,7 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
             y={labelPos.y}
             textAnchor="middle"
             dominantBaseline="central"
-            fill={isSecond ? '#B45309' : '#0369A1'}
+            fill={isSecond ? '#B45309' : '#003049'}
             fontSize={26}
             fontWeight={700}
             fontFamily="'IBM Plex Mono', ui-monospace, monospace"
@@ -211,7 +211,7 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
         cy={vy}
         angleDeg={0}
         length={baseRayLen}
-        color="#1E3A8A"
+        color="#003049"
         strokeWidth={5}
       />
 
@@ -222,7 +222,7 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
           cy={vy}
           angleDeg={targetDeg}
           length={secondRayLen}
-          color="#1E3A8A"
+          color="#003049"
           strokeWidth={5}
         />
       )}
@@ -322,7 +322,7 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
       <text
         x={882}
         y={176}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={25}
         fontWeight={700}
         fontFamily="'Outfit', system-ui, sans-serif"
@@ -342,14 +342,14 @@ export function Scene5DrawingAngles({ localTime }: SceneProps) {
                 width={310}
                 height={35}
                 rx={8}
-                fill={isCurrent ? '#E0F2FE' : isDone ? '#F0FDF4' : '#F8FAFC'}
-                stroke={isCurrent ? '#0284C7' : isDone ? '#86EFAC' : '#E2E8F0'}
+                fill={isCurrent ? '#F9EFCD' : isDone ? '#F0FDF4' : '#F9F7ED'}
+                stroke={isCurrent ? '#245570' : isDone ? '#86EFAC' : '#E0D9C3'}
                 strokeWidth={isCurrent ? 1.8 : 1.1}
               />
               <text
                 x={12}
                 y={22}
-                fill={isCurrent ? '#0369A1' : isDone ? '#166534' : '#475569'}
+                fill={isCurrent ? '#003049' : isDone ? '#166534' : '#5C5668'}
                 fontSize={13}
                 fontWeight={isCurrent ? 700 : 500}
                 fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"

@@ -105,7 +105,7 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
         height={476}
         rx={18}
         fill="#FFFFFF"
-        stroke="#E2E8F0"
+        stroke="#E0D9C3"
         strokeWidth={1.8}
       />
 
@@ -158,7 +158,7 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
       <text
         x={888}
         y={190}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={26}
         fontWeight={700}
         fontFamily="'Outfit', system-ui, sans-serif"
@@ -169,7 +169,7 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
       <text
         x={888}
         y={224}
-        fill="#334155"
+        fill="#49465B"
         fontSize={16}
         fontWeight={500}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -215,11 +215,11 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
           width={142}
           height={122}
           rx={12}
-          fill="#F8FAFC"
+          fill="#F9F7ED"
           stroke={
             step.part === 'inner' || step.part === 'zeros'
-              ? '#0284C7'
-              : '#E2E8F0'
+              ? '#245570'
+              : '#E0D9C3'
           }
           strokeWidth={1.8}
         />
@@ -227,7 +227,7 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
           x={71}
           y={24}
           textAnchor="middle"
-          fill="#0369A1"
+          fill="#003049"
           fontSize={13}
           fontWeight={700}
           fontFamily="'Outfit', system-ui, sans-serif"
@@ -239,7 +239,7 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
           cy={76}
           angleDeg={0}
           length={78}
-          color="#1E3A8A"
+          color="#003049"
           strokeWidth={3.5}
         />
         <AngleRaySVG
@@ -247,7 +247,7 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
           cy={76}
           angleDeg={55}
           length={66}
-          color="#0284C7"
+          color="#245570"
           strokeWidth={3.5}
         />
         <VertexDotSVG cx={34} cy={76} radius={4.5} />
@@ -255,7 +255,7 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
           x={71}
           y={108}
           textAnchor="middle"
-          fill="#0284C7"
+          fill="#245570"
           fontSize={12.5}
           fontWeight={700}
           fontFamily="'IBM Plex Mono', ui-monospace, monospace"
@@ -269,11 +269,11 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
           width={142}
           height={122}
           rx={12}
-          fill="#F8FAFC"
+          fill="#F9F7ED"
           stroke={
             step.part === 'outer' || step.part === 'zeros'
               ? '#D97706'
-              : '#E2E8F0'
+              : '#E0D9C3'
           }
           strokeWidth={1.8}
         />
@@ -293,7 +293,7 @@ export function Scene3ProtractorAnatomy({ localTime }: SceneProps) {
           cy={76}
           angleDeg={180}
           length={78}
-          color="#1E3A8A"
+          color="#003049"
           strokeWidth={3.5}
         />
         <AngleRaySVG

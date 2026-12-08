@@ -71,7 +71,7 @@ export function Scene6ReflexAngles({
         height={476}
         rx={18}
         fill="#FFFFFF"
-        stroke="#E2E8F0"
+        stroke="#E0D9C3"
         strokeWidth={1.8}
       />
 
@@ -111,7 +111,7 @@ export function Scene6ReflexAngles({
         <path
           d={describeAngleArc(vx, vy, 82, 0, smallerDeg)}
           fill="none"
-          stroke={smallerMeasured ? '#0284C7' : '#94A3B8'}
+          stroke={smallerMeasured ? '#245570' : '#94A3B8'}
           strokeWidth={3}
           strokeDasharray={smallerMeasured ? undefined : '5 4'}
         />
@@ -122,7 +122,7 @@ export function Scene6ReflexAngles({
           cy={vy}
           angleDeg={0}
           length={245}
-          color="#1E3A8A"
+          color="#003049"
           strokeWidth={5.2}
         />
         <AngleRaySVG
@@ -130,7 +130,7 @@ export function Scene6ReflexAngles({
           cy={vy}
           angleDeg={smallerDeg}
           length={245}
-          color="#1E3A8A"
+          color="#003049"
           strokeWidth={5.2}
         />
         <VertexDotSVG cx={vx} cy={vy} radius={7.5} />
@@ -157,15 +157,15 @@ export function Scene6ReflexAngles({
             width={72}
             height={34}
             rx={8}
-            fill="#E0F2FE"
-            stroke="#0284C7"
+            fill="#F9EFCD"
+            stroke="#245570"
             strokeWidth={1.6}
           />
           <text
             x={smallLabelPt.x}
             y={smallLabelPt.y + 5}
             textAnchor="middle"
-            fill="#0369A1"
+            fill="#003049"
             fontSize={19}
             fontWeight={700}
             fontFamily="'IBM Plex Mono', ui-monospace, monospace"
@@ -183,7 +183,7 @@ export function Scene6ReflexAngles({
           width={124}
           height={44}
           rx={10}
-          fill={stepResult > 0.3 ? '#FFF1F2' : '#F8FAFC'}
+          fill={stepResult > 0.3 ? '#FFF1F2' : '#F9F7ED'}
           stroke="#E11D48"
           strokeWidth={2}
         />
@@ -224,7 +224,7 @@ export function Scene6ReflexAngles({
       <text
         x={858}
         y={186}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={26}
         fontWeight={700}
         fontFamily="'Outfit', system-ui, sans-serif"
@@ -235,7 +235,7 @@ export function Scene6ReflexAngles({
       <text
         x={858}
         y={220}
-        fill="#475569"
+        fill="#5C5668"
         fontSize={15.5}
         fontWeight={500}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -265,7 +265,7 @@ export function Scene6ReflexAngles({
         <text
           x={878}
           y={316}
-          fill="#0369A1"
+          fill="#003049"
           fontSize={13}
           fontWeight={700}
           fontFamily="'Outfit', system-ui, sans-serif"
@@ -275,7 +275,7 @@ export function Scene6ReflexAngles({
         <text
           x={878}
           y={338}
-          fill="#0F172A"
+          fill="#2B2E44"
           fontSize={17}
           fontWeight={700}
           fontFamily="'IBM Plex Mono', ui-monospace, monospace"
@@ -309,7 +309,7 @@ export function Scene6ReflexAngles({
         <text
           x={878}
           y={422}
-          fill="#0F172A"
+          fill="#2B2E44"
           fontSize={25}
           fontWeight={700}
           fontFamily="'IBM Plex Mono', ui-monospace, monospace"

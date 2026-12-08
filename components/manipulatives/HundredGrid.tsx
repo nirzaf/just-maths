@@ -63,7 +63,7 @@ export function HundredGrid({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -83,7 +83,7 @@ export function HundredGrid({
             y={y}
             width={cell}
             height={cell}
-            fill={active ? '#0284C7' : '#FFFFFF'}
+            fill={active ? '#245570' : '#FFFFFF'}
             stroke="#64748B"
             strokeWidth={1}
             role="checkbox"
@@ -110,7 +110,7 @@ export function HundredGrid({
         width={size}
         height={size}
         fill="none"
-        stroke="#0F172A"
+        stroke="#2B2E44"
         strokeWidth={2.5}
       />
       {spec.showAnswer && (
@@ -118,7 +118,7 @@ export function HundredGrid({
           <text
             x={left + size + 48}
             y={top + 80}
-            fill="#0F172A"
+            fill="#2B2E44"
             fontSize={24}
             fontWeight={800}
             fontFamily="'IBM Plex Mono', monospace"
@@ -128,7 +128,7 @@ export function HundredGrid({
           <text
             x={left + size + 48}
             y={top + 124}
-            fill="#0284C7"
+            fill="#245570"
             fontSize={24}
             fontWeight={800}
             fontFamily="'IBM Plex Mono', monospace"

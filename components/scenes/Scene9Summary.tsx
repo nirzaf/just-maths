@@ -30,7 +30,7 @@ const GOLDEN_RULES = [
     num: '2',
     title: 'Align',
     detail: 'Line up the baseline flush with one arm of the angle.',
-    accent: '#0284C7',
+    accent: '#245570',
     bg: '#F0F9FF',
     border: '#7DD3FC',
   },
@@ -54,7 +54,7 @@ export function Scene9Summary({ localTime }: SceneProps) {
         x={640}
         y={132}
         textAnchor="middle"
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={30}
         fontWeight={700}
         fontFamily="'Outfit', system-ui, sans-serif"
@@ -84,7 +84,7 @@ export function Scene9Summary({ localTime }: SceneProps) {
                 height={180}
                 rx={14}
                 fill="#FFFFFF"
-                stroke="#E2E8F0"
+                stroke="#E0D9C3"
                 strokeWidth={1.6}
               />
               {item.sampleDeg > 0 && (
@@ -115,7 +115,7 @@ export function Scene9Summary({ localTime }: SceneProps) {
                 cy={cy}
                 angleDeg={0}
                 length={r}
-                color="#1E3A8A"
+                color="#003049"
                 strokeWidth={3}
                 showArrow={false}
               />
@@ -134,7 +134,7 @@ export function Scene9Summary({ localTime }: SceneProps) {
                 x={cx}
                 y={146}
                 textAnchor="middle"
-                fill="#0F172A"
+                fill="#2B2E44"
                 fontSize={14.5}
                 fontWeight={700}
                 fontFamily="'Outfit', system-ui, sans-serif"
@@ -182,7 +182,7 @@ export function Scene9Summary({ localTime }: SceneProps) {
           x={576}
           y={38}
           textAnchor="middle"
-          fill="#0F172A"
+          fill="#2B2E44"
           fontSize={22}
           fontWeight={700}
           fontFamily="'Outfit', system-ui, sans-serif"
@@ -220,7 +220,7 @@ export function Scene9Summary({ localTime }: SceneProps) {
               <text
                 x={64}
                 y={45}
-                fill="#0F172A"
+                fill="#2B2E44"
                 fontSize={23}
                 fontWeight={700}
                 fontFamily="'Outfit', system-ui, sans-serif"
@@ -230,7 +230,7 @@ export function Scene9Summary({ localTime }: SceneProps) {
               <text
                 x={22}
                 y={84}
-                fill="#334155"
+                fill="#49465B"
                 fontSize={14.5}
                 fontWeight={500}
                 fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"

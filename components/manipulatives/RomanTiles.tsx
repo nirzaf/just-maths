@@ -44,7 +44,7 @@ export function RomanTiles({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -85,16 +85,16 @@ export function RomanTiles({
                   height={98}
                   rx={12}
                   fill={
-                    selected ? '#0284C7' : isSubtractive ? '#FEF3C7' : '#FFFFFF'
+                    selected ? '#245570' : isSubtractive ? '#FEF3C7' : '#FFFFFF'
                   }
-                  stroke={isSubtractive ? '#D97706' : '#0284C7'}
+                  stroke={isSubtractive ? '#D97706' : '#245570'}
                   strokeWidth={2.5}
                 />
                 <text
                   x={tx + cardW / 2}
                   y={startY + 56}
                   textAnchor="middle"
-                  fill={selected ? '#FFFFFF' : '#0F172A'}
+                  fill={selected ? '#FFFFFF' : '#2B2E44'}
                   fontSize={30}
                   fontWeight={800}
                   fontFamily="'IBM Plex Mono', monospace"
@@ -106,7 +106,7 @@ export function RomanTiles({
                     x={tx + cardW / 2}
                     y={startY + 128}
                     textAnchor="middle"
-                    fill="#334155"
+                    fill="#49465B"
                     fontSize={16}
                     fontWeight={700}
                     fontFamily="'IBM Plex Mono', monospace"
@@ -122,7 +122,7 @@ export function RomanTiles({
               x={viewport.x + viewport.width / 2}
               y={startY + 188}
               textAnchor="middle"
-              fill="#0284C7"
+              fill="#245570"
               fontSize={24}
               fontWeight={800}
               fontFamily="'IBM Plex Mono', monospace"

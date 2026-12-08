@@ -27,7 +27,7 @@ export function ClockExampleSVG({ cx, cy, progress }: AnimatedExampleProps) {
         cy={cy}
         r={r}
         fill="#FFFFFF"
-        stroke="#334155"
+        stroke="#49465B"
         strokeWidth={3}
       />
       {Array.from({ length: 12 }).map((_, i) => {
@@ -54,7 +54,7 @@ export function ClockExampleSVG({ cx, cy, progress }: AnimatedExampleProps) {
       <path
         d={describeAngleArc(cx, cy, r * 0.45, hourDeg, sweepDeg)}
         fill="none"
-        stroke="#0284C7"
+        stroke="#245570"
         strokeWidth={2.5}
       />
       <line
@@ -62,7 +62,7 @@ export function ClockExampleSVG({ cx, cy, progress }: AnimatedExampleProps) {
         y1={cy}
         x2={hourTip.x}
         y2={hourTip.y}
-        stroke="#1E3A8A"
+        stroke="#003049"
         strokeWidth={4.5}
         strokeLinecap="round"
       />
@@ -71,7 +71,7 @@ export function ClockExampleSVG({ cx, cy, progress }: AnimatedExampleProps) {
         y1={cy}
         x2={minTip.x}
         y2={minTip.y}
-        stroke="#0284C7"
+        stroke="#245570"
         strokeWidth={3.2}
         strokeLinecap="round"
       />
@@ -97,7 +97,7 @@ export function OpenDoorExampleSVG({ cx, cy, progress }: AnimatedExampleProps) {
         y1={hingeY}
         x2={hingeX}
         y2={hingeY}
-        stroke="#334155"
+        stroke="#49465B"
         strokeWidth={8}
         strokeLinecap="round"
       />
@@ -106,7 +106,7 @@ export function OpenDoorExampleSVG({ cx, cy, progress }: AnimatedExampleProps) {
         y1={frameEnd.y}
         x2={frameEnd.x + 24}
         y2={frameEnd.y}
-        stroke="#334155"
+        stroke="#49465B"
         strokeWidth={8}
         strokeLinecap="round"
       />
@@ -192,7 +192,7 @@ export function ScissorsExampleSVG({ cx, cy, progress }: AnimatedExampleProps) {
         y1={cy}
         x2={b1.x}
         y2={b1.y}
-        stroke="#475569"
+        stroke="#5C5668"
         strokeWidth={6}
         strokeLinecap="round"
       />
@@ -211,7 +211,7 @@ export function ScissorsExampleSVG({ cx, cy, progress }: AnimatedExampleProps) {
         y1={cy}
         x2={h1.x}
         y2={h1.y}
-        stroke="#1E3A8A"
+        stroke="#003049"
         strokeWidth={4}
         strokeLinecap="round"
       />
@@ -220,7 +220,7 @@ export function ScissorsExampleSVG({ cx, cy, progress }: AnimatedExampleProps) {
         y1={cy}
         x2={h2.x}
         y2={h2.y}
-        stroke="#1E3A8A"
+        stroke="#003049"
         strokeWidth={4}
         strokeLinecap="round"
       />
@@ -229,7 +229,7 @@ export function ScissorsExampleSVG({ cx, cy, progress }: AnimatedExampleProps) {
         cy={h1.y}
         r={12}
         fill="none"
-        stroke="#0284C7"
+        stroke="#245570"
         strokeWidth={4.5}
       />
       <circle
@@ -237,7 +237,7 @@ export function ScissorsExampleSVG({ cx, cy, progress }: AnimatedExampleProps) {
         cy={h2.y}
         r={12}
         fill="none"
-        stroke="#0284C7"
+        stroke="#245570"
         strokeWidth={4.5}
       />
       {/* Pivot vertex */}
@@ -350,7 +350,7 @@ export function AngleTypeExampleVignette({
             y1={cy}
             x2={cx + 52}
             y2={cy}
-            stroke="#475569"
+            stroke="#5C5668"
             strokeWidth={7}
             strokeLinecap="round"
           />
@@ -359,7 +359,7 @@ export function AngleTypeExampleVignette({
             cy={cy - 12}
             r={10}
             fill="none"
-            stroke="#0284C7"
+            stroke="#245570"
             strokeWidth={3.5}
           />
           <circle
@@ -367,7 +367,7 @@ export function AngleTypeExampleVignette({
             cy={cy + 12}
             r={10}
             fill="none"
-            stroke="#0284C7"
+            stroke="#245570"
             strokeWidth={3.5}
           />
           <circle cx={cx - 10} cy={cy} r={5} fill="#E11D48" />
@@ -401,7 +401,7 @@ export function AngleTypeExampleVignette({
             y1={tipY}
             x2={p1.x}
             y2={p1.y}
-            stroke="#1E3A8A"
+            stroke="#003049"
             strokeWidth={2.5}
           />
           <line
@@ -409,7 +409,7 @@ export function AngleTypeExampleVignette({
             y1={tipY}
             x2={p2.x}
             y2={p2.y}
-            stroke="#1E3A8A"
+            stroke="#003049"
             strokeWidth={2.5}
           />
           <circle cx={tipX} cy={tipY} r={4.5} fill="#E11D48" />
@@ -487,7 +487,7 @@ export function AngleTypeExampleVignette({
               y1={cy - 14}
               x2={cx - 52 + i * 10.4}
               y2={cy - 14 + (i % 2 === 0 ? 11 : 6)}
-              stroke="#475569"
+              stroke="#5C5668"
               strokeWidth={1.3}
             />
           ))}
@@ -544,7 +544,7 @@ export function AngleTypeExampleVignette({
             y1={cy}
             x2={cx + 34}
             y2={cy}
-            stroke="#1E3A8A"
+            stroke="#003049"
             strokeWidth={4}
             strokeLinecap="round"
           />

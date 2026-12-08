@@ -78,7 +78,7 @@ export function ExploreLibrary() {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+      <section className="rounded-3xl border border-slate-200 border-t-4 border-t-brand-cinnabar bg-linear-to-br from-white to-sky-50 p-6 sm:p-8 shadow-xs space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2 max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-900 text-xs font-semibold">

@@ -52,14 +52,14 @@ export function Scene8KnowledgeCheck({
         height={476}
         rx={18}
         fill="#FFFFFF"
-        stroke="#E2E8F0"
+        stroke="#E0D9C3"
         strokeWidth={1.8}
       />
 
       <text
         x={92}
         y={146}
-        fill="#0284C7"
+        fill="#245570"
         fontSize={14}
         fontWeight={700}
         fontFamily="'Outfit', system-ui, sans-serif"
@@ -79,7 +79,7 @@ export function Scene8KnowledgeCheck({
           <path
             d={describeAngleArc(cx, cy, 108, 0, q.targetDeg)}
             fill="none"
-            stroke={q.id === 1 ? '#0284C7' : '#D97706'}
+            stroke={q.id === 1 ? '#245570' : '#D97706'}
             strokeWidth={4}
           />
           <AngleRaySVG
@@ -87,7 +87,7 @@ export function Scene8KnowledgeCheck({
             cy={cy}
             angleDeg={0}
             length={220}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={5}
           />
           <AngleRaySVG
@@ -95,7 +95,7 @@ export function Scene8KnowledgeCheck({
             cy={cy}
             angleDeg={q.targetDeg}
             length={220}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={5}
           />
           <VertexDotSVG cx={cx} cy={cy} radius={7.5} />
@@ -103,7 +103,7 @@ export function Scene8KnowledgeCheck({
             x={polarToCartesian(cx, cy, 145, q.targetDeg / 2).x}
             y={polarToCartesian(cx, cy, 145, q.targetDeg / 2).y}
             textAnchor="middle"
-            fill="#0F172A"
+            fill="#2B2E44"
             fontSize={30}
             fontWeight={700}
             fontFamily="'IBM Plex Mono', ui-monospace, monospace"
@@ -125,7 +125,7 @@ export function Scene8KnowledgeCheck({
             cy={cy}
             angleDeg={0}
             length={245}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={5}
           />
           <AngleRaySVG
@@ -133,7 +133,7 @@ export function Scene8KnowledgeCheck({
             cy={cy}
             angleDeg={70}
             length={245}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={5}
           />
           <VertexDotSVG cx={cx} cy={cy} radius={7} />
@@ -156,7 +156,7 @@ export function Scene8KnowledgeCheck({
             cy={cy}
             angleDeg={180}
             length={245}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={5}
           />
           <AngleRaySVG
@@ -164,7 +164,7 @@ export function Scene8KnowledgeCheck({
             cy={cy}
             angleDeg={65}
             length={245}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={5}
           />
           <VertexDotSVG cx={cx} cy={cy} radius={7} />
@@ -197,7 +197,7 @@ export function Scene8KnowledgeCheck({
             cy={cy}
             angleDeg={0}
             length={240}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={5}
           />
           <VertexDotSVG cx={cx} cy={cy} radius={7} />
@@ -263,7 +263,7 @@ export function Scene8KnowledgeCheck({
             cy={cy - 60}
             angleDeg={0}
             length={195}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={5}
           />
           <AngleRaySVG
@@ -271,14 +271,14 @@ export function Scene8KnowledgeCheck({
             cy={cy - 60}
             angleDeg={80}
             length={195}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={5}
           />
           <VertexDotSVG cx={cx} cy={cy - 60} radius={7} />
           <text
             x={cx + 58}
             y={cy - 102}
-            fill="#0369A1"
+            fill="#003049"
             fontSize={22}
             fontWeight={700}
             fontFamily="'IBM Plex Mono', ui-monospace, monospace"
@@ -324,7 +324,7 @@ export function Scene8KnowledgeCheck({
         x={1186}
         y={152}
         textAnchor="end"
-        fill={isRevealed ? '#047857' : '#0369A1'}
+        fill={isRevealed ? '#047857' : '#003049'}
         fontSize={13}
         fontWeight={700}
         fontFamily="'IBM Plex Mono', ui-monospace, monospace"
@@ -333,19 +333,19 @@ export function Scene8KnowledgeCheck({
           ? 'Answer revealed'
           : `Pause to answer (${thinkRemaining}s)`}
       </text>
-      <rect x={734} y={166} width={452} height={6} rx={3} fill="#F1F5F9" />
+      <rect x={734} y={166} width={452} height={6} rx={3} fill="#F4EFDA" />
       <rect
         x={734}
         y={166}
         width={Math.round(452 * Math.max(0, Math.min(1, thinkProgress)))}
         height={6}
         rx={3}
-        fill="#0284C7"
+        fill="#245570"
       />
       <text
         x={734}
         y={202}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={21}
         fontWeight={700}
         fontFamily="'Outfit', system-ui, sans-serif"
@@ -365,14 +365,14 @@ export function Scene8KnowledgeCheck({
             ? '#ECFDF5'
             : isSelected
               ? '#FFF1F2'
-              : '#F8FAFC'
-          : '#F8FAFC';
+              : '#F9F7ED'
+          : '#F9F7ED';
         const stroke = isRevealed
           ? isCorrect
             ? '#10B981'
             : isSelected
               ? '#FB7185'
-              : '#E2E8F0'
+              : '#E0D9C3'
           : '#CBD5E1';
         const textFill = isRevealed
           ? isCorrect
@@ -443,14 +443,14 @@ export function Scene8KnowledgeCheck({
         width={452}
         height={72}
         rx={12}
-        fill={isRevealed ? '#ECFDF5' : '#F8FAFC'}
-        stroke={isRevealed ? '#A7F3D0' : '#E2E8F0'}
+        fill={isRevealed ? '#ECFDF5' : '#F9F7ED'}
+        stroke={isRevealed ? '#A7F3D0' : '#E0D9C3'}
         strokeWidth={1.4}
       />
       <text
         x={748}
         y={516}
-        fill={isRevealed ? '#064E3B' : '#475569'}
+        fill={isRevealed ? '#064E3B' : '#5C5668'}
         fontSize={13.5}
         fontWeight={500}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"

@@ -18,6 +18,7 @@ const pageDescription =
 
 export const Route = createRootRoute({
   head: () => ({
+    links: [{ rel: 'icon', type: 'image/png', href: '/studytomy-logo.png' }],
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
@@ -40,7 +41,7 @@ function RootDocument() {
       </head>
       <body
         suppressHydrationWarning
-        className="font-sans bg-[#F8FAFC] text-slate-900 antialiased selection:bg-sky-200 selection:text-slate-900"
+        className="font-sans bg-slate-50 text-slate-900 antialiased selection:bg-sky-200 selection:text-slate-900"
       >
         <div id="app-shell-root" className="min-h-screen flex flex-col">
           <a
@@ -49,31 +50,41 @@ function RootDocument() {
           >
             Skip to main content
           </a>
-          <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+          <header className="sticky top-0 z-30 border-b border-brand-maize bg-brand-prussian text-white">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-14 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <Link
                 to="/"
-                className="font-display font-bold text-base text-slate-950 tracking-tight hover:text-sky-700"
+                className="inline-flex items-center gap-2 font-display font-bold text-base tracking-tight hover:text-brand-maize"
               >
+                <img
+                  src="/studytomy-logo.png"
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="size-9 shrink-0 rounded-lg bg-white p-0.5 object-contain"
+                />
                 Studytomy Grade 5 Maths
               </Link>
               <nav
                 aria-label="Primary navigation"
                 className="flex items-center gap-4 text-xs sm:text-sm font-semibold"
               >
-                <Link to="/" className="text-slate-700 hover:text-slate-950">
+                <Link
+                  to="/"
+                  className="text-brand-bone hover:text-white [&[aria-current=page]]:text-brand-maize"
+                >
                   Curriculum
                 </Link>
                 <Link
                   to="/assessment/$unitId"
                   params={{ unitId: 'diagnostic' }}
-                  className="text-slate-700 hover:text-slate-950"
+                  className="text-brand-bone hover:text-white [&[aria-current=page]]:text-brand-maize"
                 >
                   Diagnostic
                 </Link>
                 <Link
                   to="/progress"
-                  className="text-slate-700 hover:text-slate-950"
+                  className="text-brand-bone hover:text-white [&[aria-current=page]]:text-brand-maize"
                 >
                   Progress
                 </Link>

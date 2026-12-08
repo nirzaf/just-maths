@@ -80,27 +80,27 @@ export function StageSvg({
           height="32"
           patternUnits="userSpaceOnUse"
         >
-          <circle cx="2" cy="2" r="1.2" fill="#CBD5E1" opacity="0.55" />
+          <circle cx="2" cy="2" r="1.2" fill="#CFC6AD" opacity="0.55" />
         </pattern>
       </defs>
 
-      <rect x={0} y={0} width={1280} height={720} fill="#F8FAFC" />
+      <rect x={0} y={0} width={1280} height={720} fill="#F9F7ED" />
       <rect x={0} y={76} width={1280} height={544} fill={`url(#${gridId})`} />
 
       {/* Header bar */}
-      <rect x={0} y={0} width={1280} height={76} fill="#FFFFFF" />
+      <rect x={0} y={0} width={1280} height={76} fill="#003049" />
       <line
         x1={0}
         y1={76}
         x2={1280}
         y2={76}
-        stroke="#E2E8F0"
+        stroke="#FCBF49"
         strokeWidth={1.5}
       />
       <text
         x={40}
         y={32}
-        fill="#0284C7"
+        fill="#FCBF49"
         fontSize={14}
         fontWeight={700}
         fontFamily="'Outfit', system-ui, sans-serif"
@@ -110,7 +110,7 @@ export function StageSvg({
       <text
         x={40}
         y={58}
-        fill="#0F172A"
+        fill="#FFFFFF"
         fontSize={22}
         fontWeight={800}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -121,7 +121,7 @@ export function StageSvg({
         x={1240}
         y={48}
         textAnchor="end"
-        fill="#475569"
+        fill="#EAE2B7"
         fontSize={18}
         fontWeight={700}
         fontFamily="'IBM Plex Mono', monospace"
@@ -137,13 +137,13 @@ export function StageSvg({
             width={218}
             height={22}
             rx={11}
-            fill="#DBEAFE"
+            fill="#F9EFCD"
           />
           <text
             x={1131}
             y={27}
             textAnchor="middle"
-            fill="#1E3A8A"
+            fill="#003049"
             fontSize={11}
             fontWeight={700}
             fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -167,12 +167,12 @@ export function StageSvg({
       {/* Caption bar */}
       {captionsEnabled && (
         <g>
-          <rect x={0} y={620} width={1280} height={100} fill="#0F172A" />
+          <rect x={0} y={620} width={1280} height={100} fill="#2B2E44" />
           <text
             x={640}
             y={662}
             textAnchor="middle"
-            fill="#F8FAFC"
+            fill="#F9F7ED"
             fontSize={20}
             fontWeight={600}
             fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"

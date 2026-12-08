@@ -27,7 +27,7 @@ export function DataTable({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -38,7 +38,7 @@ export function DataTable({
         <text
           x={viewport.x + 24}
           y={viewport.y + 60}
-          fill="#0369A1"
+          fill="#003049"
           fontSize={16}
           fontWeight={800}
           fontFamily="'IBM Plex Mono', monospace"
@@ -53,7 +53,7 @@ export function DataTable({
         y={top}
         width={colW}
         height={rowH}
-        fill="#E2E8F0"
+        fill="#E0D9C3"
         stroke="#CBD5E1"
       />
       {columnLabels.map((label, c) => (
@@ -63,14 +63,14 @@ export function DataTable({
             y={top}
             width={colW}
             height={rowH}
-            fill="#E2E8F0"
+            fill="#E0D9C3"
             stroke="#CBD5E1"
           />
           <text
             x={left + (c + 1.5) * colW}
             y={top + rowH / 2 + 6}
             textAnchor="middle"
-            fill="#0F172A"
+            fill="#2B2E44"
             fontSize={15}
             fontWeight={800}
             fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -84,14 +84,14 @@ export function DataTable({
         y={top}
         width={colW}
         height={rowH}
-        fill="#DBEAFE"
+        fill="#F9EFCD"
         stroke="#CBD5E1"
       />
       <text
         x={left + (cols - 0.5) * colW}
         y={top + rowH / 2 + 6}
         textAnchor="middle"
-        fill="#1E3A8A"
+        fill="#003049"
         fontSize={15}
         fontWeight={800}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -109,13 +109,13 @@ export function DataTable({
               y={y}
               width={colW}
               height={rowH}
-              fill="#F8FAFC"
+              fill="#F9F7ED"
               stroke="#CBD5E1"
             />
             <text
               x={left + 12}
               y={y + rowH / 2 + 6}
-              fill="#0F172A"
+              fill="#2B2E44"
               fontSize={15}
               fontWeight={700}
               fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -176,7 +176,7 @@ export function DataTable({
                     y={y + rowH / 2 + 6}
                     pointerEvents="none"
                     textAnchor="middle"
-                    fill={cell === null ? '#64748B' : '#0F172A'}
+                    fill={cell === null ? '#64748B' : '#2B2E44'}
                     fontSize={17}
                     fontWeight={700}
                     fontFamily="'IBM Plex Mono', monospace"
@@ -191,7 +191,7 @@ export function DataTable({
               y={y}
               width={colW}
               height={rowH}
-              fill="#EFF6FF"
+              fill="#FFF8E5"
               stroke="#CBD5E1"
               role={
                 rt !== null && spec.mode !== 'explore' ? 'button' : undefined
@@ -223,7 +223,7 @@ export function DataTable({
               y={y + rowH / 2 + 6}
               pointerEvents="none"
               textAnchor="middle"
-              fill="#1E3A8A"
+              fill="#003049"
               fontSize={17}
               fontWeight={700}
               fontFamily="'IBM Plex Mono', monospace"
@@ -244,13 +244,13 @@ export function DataTable({
               y={y}
               width={colW}
               height={rowH}
-              fill="#DBEAFE"
+              fill="#F9EFCD"
               stroke="#CBD5E1"
             />
             <text
               x={left + 12}
               y={y + rowH / 2 + 6}
-              fill="#1E3A8A"
+              fill="#003049"
               fontSize={15}
               fontWeight={800}
               fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -264,7 +264,7 @@ export function DataTable({
                   y={y}
                   width={colW}
                   height={rowH}
-                  fill="#EFF6FF"
+                  fill="#FFF8E5"
                   stroke="#CBD5E1"
                   role={
                     ct !== null && spec.mode !== 'explore'
@@ -298,7 +298,7 @@ export function DataTable({
                   y={y + rowH / 2 + 6}
                   pointerEvents="none"
                   textAnchor="middle"
-                  fill="#1E3A8A"
+                  fill="#003049"
                   fontSize={17}
                   fontWeight={700}
                   fontFamily="'IBM Plex Mono', monospace"

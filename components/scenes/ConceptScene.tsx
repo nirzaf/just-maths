@@ -157,11 +157,11 @@ export function ConceptScene({
         stroke="#CBD5E1"
         strokeWidth={1.5}
       />
-      <rect x={844} y={96} width={400} height={46} rx={14} fill="#F1F5F9" />
+      <rect x={844} y={96} width={400} height={46} rx={14} fill="#F4EFDA" />
       <text
         x={864}
         y={125}
-        fill="#0284C7"
+        fill="#245570"
         fontSize={15}
         fontWeight={800}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -171,7 +171,7 @@ export function ConceptScene({
       <text
         x={864}
         y={170}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={20}
         fontWeight={800}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -181,7 +181,7 @@ export function ConceptScene({
       <text
         x={864}
         y={204}
-        fill="#334155"
+        fill="#49465B"
         fontSize={16}
         fontWeight={500}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"

@@ -43,7 +43,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
           x={640}
           y={132}
           textAnchor="middle"
-          fill="#0F172A"
+          fill="#2B2E44"
           fontSize={30}
           fontWeight={700}
           fontFamily="'Outfit', system-ui, sans-serif"
@@ -54,7 +54,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
           x={640}
           y={166}
           textAnchor="middle"
-          fill="#475569"
+          fill="#5C5668"
           fontSize={18}
           fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
         >
@@ -73,7 +73,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
                 height={330}
                 rx={16}
                 fill="#FFFFFF"
-                stroke={isFocused ? '#0284C7' : '#E2E8F0'}
+                stroke={isFocused ? '#245570' : '#E0D9C3'}
                 strokeWidth={isFocused ? 2.4 : 1.6}
               />
               {idx === 0 && (
@@ -93,7 +93,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
                 x={card.x}
                 y={476}
                 textAnchor="middle"
-                fill="#0F172A"
+                fill="#2B2E44"
                 fontSize={21}
                 fontWeight={700}
                 fontFamily="'Outfit', system-ui, sans-serif"
@@ -139,7 +139,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
           x={640}
           y={130}
           textAnchor="middle"
-          fill="#0F172A"
+          fill="#2B2E44"
           fontSize={30}
           fontWeight={700}
           fontFamily="'Outfit', system-ui, sans-serif"
@@ -157,7 +157,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             <path
               d={describeAngleArc(cx, cy, 94, 0, sweepDeg)}
               fill="none"
-              stroke="#0284C7"
+              stroke="#245570"
               strokeWidth={4}
             />
           </g>
@@ -169,7 +169,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
           cy={cy}
           angleDeg={0}
           length={ray1Len}
-          color="#1E3A8A"
+          color="#003049"
           strokeWidth={5.5}
         />
         <AngleRaySVG
@@ -177,7 +177,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
           cy={cy}
           angleDeg={sweepDeg}
           length={ray2Len}
-          color="#1E3A8A"
+          color="#003049"
           strokeWidth={5.5}
         />
 
@@ -239,7 +239,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             y1={arm2Mid.y - 12}
             x2={arm2Mid.x - 74}
             y2={arm2Mid.y - 60}
-            stroke="#1E3A8A"
+            stroke="#003049"
             strokeWidth={2.2}
           />
           <rect
@@ -248,7 +248,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             width={175}
             height={58}
             rx={10}
-            fill="#EFF6FF"
+            fill="#FFF8E5"
             stroke="#93C5FD"
             strokeWidth={1.6}
           />
@@ -256,7 +256,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             x={arm2Mid.x - 158}
             y={arm2Mid.y - 82}
             textAnchor="middle"
-            fill="#1E3A8A"
+            fill="#003049"
             fontSize={20}
             fontWeight={700}
             fontFamily="'Outfit', system-ui, sans-serif"
@@ -278,7 +278,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             x={cx + 225}
             y={cy + 34}
             textAnchor="middle"
-            fill="#1E3A8A"
+            fill="#003049"
             fontSize={18}
             fontWeight={700}
             fontFamily="'Outfit', system-ui, sans-serif"
@@ -292,7 +292,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
           <text
             x={arcLabelPos.x + 28}
             y={arcLabelPos.y - 4}
-            fill="#0284C7"
+            fill="#245570"
             fontSize={24}
             fontWeight={700}
             fontFamily="'IBM Plex Mono', ui-monospace, monospace"
@@ -302,7 +302,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
           <text
             x={arcLabelPos.x + 28}
             y={arcLabelPos.y + 20}
-            fill="#0369A1"
+            fill="#003049"
             fontSize={16}
             fontWeight={600}
             fontFamily="'Outfit', system-ui, sans-serif"
@@ -327,15 +327,15 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             cx={1005}
             cy={292}
             r={48}
-            fill="#E0F2FE"
-            stroke="#0284C7"
+            fill="#F9EFCD"
+            stroke="#245570"
             strokeWidth={2.5}
           />
           <text
             x={1005}
             y={308}
             textAnchor="middle"
-            fill="#0369A1"
+            fill="#003049"
             fontSize={52}
             fontWeight={700}
             fontFamily="'IBM Plex Mono', ui-monospace, monospace"
@@ -346,7 +346,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             x={1005}
             y={378}
             textAnchor="middle"
-            fill="#0F172A"
+            fill="#2B2E44"
             fontSize={24}
             fontWeight={700}
             fontFamily="'Outfit', system-ui, sans-serif"
@@ -357,7 +357,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             x={1005}
             y={414}
             textAnchor="middle"
-            fill="#475569"
+            fill="#5C5668"
             fontSize={16.5}
             fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
           >
@@ -367,7 +367,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             x={1005}
             y={442}
             textAnchor="middle"
-            fill="#475569"
+            fill="#5C5668"
             fontSize={16.5}
             fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
           >
@@ -377,7 +377,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
             x={1005}
             y={482}
             textAnchor="middle"
-            fill="#0284C7"
+            fill="#245570"
             fontSize={15}
             fontWeight={600}
             fontFamily="'IBM Plex Mono', ui-monospace, monospace"
@@ -401,7 +401,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         x={640}
         y={130}
         textAnchor="middle"
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={30}
         fontWeight={700}
         fontFamily="'Outfit', system-ui, sans-serif"
@@ -412,7 +412,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         x={640}
         y={164}
         textAnchor="middle"
-        fill="#475569"
+        fill="#5C5668"
         fontSize={18}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
       >
@@ -427,14 +427,14 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         height={355}
         rx={18}
         fill="#FFFFFF"
-        stroke="#E2E8F0"
+        stroke="#E0D9C3"
         strokeWidth={1.8}
       />
       <text
         x={320}
         y={248}
         textAnchor="middle"
-        fill="#334155"
+        fill="#49465B"
         fontSize={19}
         fontWeight={700}
         fontFamily="'Outfit', system-ui, sans-serif"
@@ -448,7 +448,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
       <path
         d={describeAngleArc(210, 480, 78, 0, fixedDeg)}
         fill="none"
-        stroke="#0284C7"
+        stroke="#245570"
         strokeWidth={3.5}
       />
       <AngleRaySVG
@@ -456,7 +456,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         cy={480}
         angleDeg={0}
         length={145}
-        color="#1E3A8A"
+        color="#003049"
         strokeWidth={5}
       />
       <AngleRaySVG
@@ -464,14 +464,14 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         cy={480}
         angleDeg={fixedDeg}
         length={145}
-        color="#1E3A8A"
+        color="#003049"
         strokeWidth={5}
       />
       <VertexDotSVG cx={210} cy={480} radius={7} />
       <text
         x={312}
         y={456}
-        fill="#0284C7"
+        fill="#245570"
         fontSize={26}
         fontWeight={700}
         fontFamily="'IBM Plex Mono', ui-monospace, monospace"
@@ -519,14 +519,14 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         height={355}
         rx={18}
         fill="#FFFFFF"
-        stroke="#0284C7"
+        stroke="#245570"
         strokeWidth={2}
       />
       <text
         x={960}
         y={248}
         textAnchor="middle"
-        fill="#0369A1"
+        fill="#003049"
         fontSize={19}
         fontWeight={700}
         fontFamily="'Outfit', system-ui, sans-serif"
@@ -540,7 +540,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
       <path
         d={describeAngleArc(815, 480, 78, 0, fixedDeg)}
         fill="none"
-        stroke="#0284C7"
+        stroke="#245570"
         strokeWidth={3.5}
       />
       <AngleRaySVG
@@ -548,7 +548,7 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         cy={480}
         angleDeg={0}
         length={dynamicLen}
-        color="#1E3A8A"
+        color="#003049"
         strokeWidth={5}
       />
       <AngleRaySVG
@@ -556,14 +556,14 @@ export function Scene1WhatIsAngle({ localTime }: SceneProps) {
         cy={480}
         angleDeg={fixedDeg}
         length={dynamicLen}
-        color="#1E3A8A"
+        color="#003049"
         strokeWidth={5}
       />
       <VertexDotSVG cx={815} cy={480} radius={7} />
       <text
         x={918}
         y={456}
-        fill="#0284C7"
+        fill="#245570"
         fontSize={26}
         fontWeight={700}
         fontFamily="'IBM Plex Mono', ui-monospace, monospace"

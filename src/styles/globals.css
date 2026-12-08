@@ -2,12 +2,50 @@
 @import 'tw-animate-css';
 
 :root {
+  /* Studytomy identity. Warm accents sit on Prussian Blue or serve as decoration. */
+  --studytomy-prussian: #003049;
+  --studytomy-cinnabar: #d62828;
+  --studytomy-orange: #f77f00;
+  --studytomy-maize: #fcbf49;
+  --studytomy-bone: #eae2b7;
+  --studytomy-dark-slate: #2b2e44;
+  --studytomy-paper: #f9f7ed;
   --font-outfit: 'Outfit Variable';
   --font-jakarta: 'Plus Jakarta Sans Variable';
   --font-ibm-mono: 'IBM Plex Mono';
 }
 
 @theme inline {
+  /* Remap the existing neutral and action scales across all route components.
+     Keep green, amber and rose scales for distinct feedback states. */
+  --color-slate-50: var(--studytomy-paper);
+  --color-slate-100: #f4efda;
+  --color-slate-200: #e0d9c3;
+  --color-slate-300: #cfc6ad;
+  --color-slate-400: #767177;
+  --color-slate-500: #6a636b;
+  --color-slate-600: #5c5668;
+  --color-slate-700: #49465b;
+  --color-slate-800: #182b40;
+  --color-slate-900: var(--studytomy-dark-slate);
+  --color-slate-950: var(--studytomy-prussian);
+  --color-sky-50: #fff8e5;
+  --color-sky-100: #f9efcd;
+  --color-sky-200: var(--studytomy-bone);
+  --color-sky-300: var(--studytomy-maize);
+  --color-sky-400: var(--studytomy-maize);
+  --color-sky-500: #45718a;
+  --color-sky-600: #245570;
+  --color-sky-700: var(--studytomy-prussian);
+  --color-sky-800: #00263c;
+  --color-sky-900: #00263c;
+  --color-sky-950: #001e30;
+  --color-brand-prussian: var(--studytomy-prussian);
+  --color-brand-cinnabar: var(--studytomy-cinnabar);
+  --color-brand-orange: var(--studytomy-orange);
+  --color-brand-maize: var(--studytomy-maize);
+  --color-brand-bone: var(--studytomy-bone);
+  --color-brand-dark-slate: var(--studytomy-dark-slate);
   --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, monospace;
@@ -31,7 +69,7 @@
 .drafting-grid {
   background-image: radial-gradient(
     circle at 1px 1px,
-    rgba(148, 163, 184, 0.25) 1px,
+    rgb(43 46 68 / 16%) 1px,
     transparent 0
   );
   background-size: 20px 20px;
@@ -54,8 +92,14 @@
 
 /* Accessible focus rings */
 :focus-visible {
-  outline: 2px solid #0284c7;
+  outline: 2px solid var(--studytomy-prussian);
+  box-shadow: 0 0 0 2px white;
   outline-offset: 2px;
+}
+
+header :focus-visible {
+  outline-color: var(--studytomy-maize);
+  box-shadow: 0 0 0 2px var(--studytomy-prussian);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -112,7 +112,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
         x={640}
         y={132}
         textAnchor="middle"
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={27}
         fontWeight={700}
         fontFamily="'Outfit', system-ui, sans-serif"
@@ -167,7 +167,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={0}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <AngleRaySVG
@@ -175,7 +175,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={60}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <VertexDotSVG cx={lx} cy={cy} radius={7} highlight />
@@ -203,7 +203,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={0}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <AngleRaySVG
@@ -211,7 +211,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={60}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <VertexDotSVG cx={rx} cy={cy} radius={7} />
@@ -244,7 +244,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={0}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <AngleRaySVG
@@ -252,7 +252,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={70}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <VertexDotSVG cx={lx} cy={cy} radius={7} />
@@ -281,7 +281,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={0}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <AngleRaySVG
@@ -289,7 +289,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={70}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <VertexDotSVG cx={rx} cy={cy} radius={7} />
@@ -327,7 +327,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={0}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <AngleRaySVG
@@ -335,7 +335,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={60}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <VertexDotSVG cx={lx} cy={cy} radius={7} />
@@ -368,7 +368,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={0}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <AngleRaySVG
@@ -376,7 +376,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={60}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <VertexDotSVG cx={rx} cy={cy} radius={7} />
@@ -410,7 +410,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={0}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <AngleRaySVG
@@ -418,7 +418,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={50}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <VertexDotSVG cx={lx} cy={cy} radius={7} />
@@ -466,7 +466,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={0}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <AngleRaySVG
@@ -474,7 +474,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={50}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <VertexDotSVG cx={rx} cy={cy} radius={7} />
@@ -532,7 +532,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={445}
             angleDeg={0}
             length={95}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <AngleRaySVG
@@ -540,7 +540,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={445}
             angleDeg={50}
             length={95}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <VertexDotSVG cx={140} cy={445} radius={6} />
@@ -566,7 +566,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={445}
             angleDeg={0}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <AngleRaySVG
@@ -574,7 +574,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={445}
             angleDeg={50}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <VertexDotSVG cx={350} cy={445} radius={6} />
@@ -600,7 +600,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={445}
             angleDeg={0}
             length={95}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <AngleRaySVG
@@ -608,7 +608,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={445}
             angleDeg={50}
             length={95}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <VertexDotSVG cx={730} cy={445} radius={6} />
@@ -644,7 +644,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={445}
             angleDeg={0}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <AngleRaySVG
@@ -652,7 +652,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={445}
             angleDeg={50}
             length={210}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={4.5}
           />
           <VertexDotSVG cx={945} cy={445} radius={6} />
@@ -699,7 +699,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={0}
             length={185}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={5}
           />
           <AngleRaySVG
@@ -707,7 +707,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={130}
             length={185}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={5}
           />
           <VertexDotSVG cx={lx} cy={cy} radius={7} />
@@ -758,7 +758,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={0}
             length={185}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={5}
           />
           <AngleRaySVG
@@ -766,7 +766,7 @@ export function Scene7CommonMistakes({ localTime }: SceneProps) {
             cy={cy}
             angleDeg={130}
             length={185}
-            color="#1E3A8A"
+            color="#003049"
             strokeWidth={5}
           />
           <VertexDotSVG cx={rx} cy={cy} radius={7} />

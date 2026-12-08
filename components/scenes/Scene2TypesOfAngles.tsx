@@ -66,7 +66,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
         height={476}
         rx={18}
         fill="#FFFFFF"
-        stroke="#E2E8F0"
+        stroke="#E0D9C3"
         strokeWidth={1.8}
       />
 
@@ -76,7 +76,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
         cy={cy}
         r={rayLen}
         fill="none"
-        stroke="#E2E8F0"
+        stroke="#E0D9C3"
         strokeWidth={1.5}
         strokeDasharray="6 6"
       />
@@ -85,7 +85,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
         y1={cy}
         x2={cx + rayLen + 16}
         y2={cy}
-        stroke="#F1F5F9"
+        stroke="#F4EFDA"
         strokeWidth={1.5}
       />
       <line
@@ -93,7 +93,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
         y1={cy - rayLen - 16}
         x2={cx}
         y2={cy + rayLen + 16}
-        stroke="#F1F5F9"
+        stroke="#F4EFDA"
         strokeWidth={1.5}
       />
 
@@ -144,7 +144,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
         cy={cy}
         angleDeg={0}
         length={rayLen}
-        color="#1E3A8A"
+        color="#003049"
         strokeWidth={5.5}
       />
 
@@ -168,7 +168,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
         width={152}
         height={74}
         rx={12}
-        fill="#F8FAFC"
+        fill="#F9F7ED"
         stroke="#CBD5E1"
         strokeWidth={1.5}
       />
@@ -228,7 +228,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
       <text
         x={792}
         y={236}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={20}
         fontWeight={600}
         fontFamily="'IBM Plex Mono', ui-monospace, monospace"
@@ -243,8 +243,8 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
         width={382}
         height={192}
         rx={14}
-        fill="#F8FAFC"
-        stroke="#E2E8F0"
+        fill="#F9F7ED"
+        stroke="#E0D9C3"
         strokeWidth={1.5}
       />
       <text
@@ -288,7 +288,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
                 width={49}
                 height={64}
                 rx={8}
-                fill={isActive ? item.color : isVisited ? '#F1F5F9' : '#FFFFFF'}
+                fill={isActive ? item.color : isVisited ? '#F4EFDA' : '#FFFFFF'}
                 stroke={isActive ? item.color : '#CBD5E1'}
                 strokeWidth={1.5}
               />
@@ -296,7 +296,7 @@ export function Scene2TypesOfAngles({ localTime }: SceneProps) {
                 x={24.5}
                 y={26}
                 textAnchor="middle"
-                fill={isActive ? '#FFFFFF' : '#334155'}
+                fill={isActive ? '#FFFFFF' : '#49465B'}
                 fontSize={13}
                 fontWeight={700}
                 fontFamily="'IBM Plex Mono', ui-monospace, monospace"

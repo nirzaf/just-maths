@@ -88,7 +88,7 @@ export function PolygonModel({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -97,9 +97,9 @@ export function PolygonModel({
       </text>
       <polygon
         points={mapped.map((p) => `${p.x},${p.y}`).join(' ')}
-        fill="#0284C7"
+        fill="#245570"
         fillOpacity={0.14}
-        stroke="#0F172A"
+        stroke="#2B2E44"
         strokeWidth={3.5}
         strokeLinejoin="round"
         style={
@@ -137,7 +137,7 @@ export function PolygonModel({
               cx={p.x}
               cy={p.y}
               r={spec.mode === 'explore' ? 9 : 5.5}
-              fill="#0284C7"
+              fill="#245570"
               stroke={spec.mode === 'explore' ? '#FFFFFF' : undefined}
               strokeWidth={spec.mode === 'explore' ? 2 : undefined}
               tabIndex={spec.mode === 'explore' && !disabled ? 0 : undefined}
@@ -196,7 +196,7 @@ export function PolygonModel({
               <text
                 x={p.x - 14}
                 y={p.y - 12}
-                fill="#0F172A"
+                fill="#2B2E44"
                 fontSize={16}
                 fontWeight={800}
                 fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -209,7 +209,7 @@ export function PolygonModel({
                 x={(p.x + next.x) / 2}
                 y={(p.y + next.y) / 2 - 8}
                 textAnchor="middle"
-                fill="#334155"
+                fill="#49465B"
                 fontSize={14}
                 fontWeight={700}
                 fontFamily="'IBM Plex Mono', monospace"

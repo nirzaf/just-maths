@@ -57,7 +57,7 @@ export function FractionBars({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -70,7 +70,7 @@ export function FractionBars({
           <text
             x={viewport.x + 24}
             y={viewport.y + 60}
-            fill="#0369A1"
+            fill="#003049"
             fontSize={16}
             fontWeight={800}
             fontFamily="'IBM Plex Mono', monospace"
@@ -157,7 +157,7 @@ export function FractionBars({
                       y={y + 0.5}
                       width={Math.max(0, partW * fillRatio - 1)}
                       height={barH - 1}
-                      fill={bi % 2 === 0 ? '#0284C7' : '#059669'}
+                      fill={bi % 2 === 0 ? '#245570' : '#059669'}
                       opacity={0.78}
                       pointerEvents="none"
                       style={
@@ -175,7 +175,7 @@ export function FractionBars({
                       y1={y - 6}
                       x2={sx + partW}
                       y2={y + barH + 6}
-                      stroke="#0F172A"
+                      stroke="#2B2E44"
                       strokeWidth={2.5}
                     />
                   )}
@@ -188,14 +188,14 @@ export function FractionBars({
               width={wholesCount * wholePx}
               height={barH}
               fill="none"
-              stroke="#0F172A"
+              stroke="#2B2E44"
               strokeWidth={2}
             />
             {spec.showAnswer && (
               <text
                 x={startX + wholesCount * wholePx + 18}
                 y={y + barH / 2 + 6}
-                fill="#0F172A"
+                fill="#2B2E44"
                 fontSize={18}
                 fontWeight={700}
                 fontFamily="'IBM Plex Mono', monospace"

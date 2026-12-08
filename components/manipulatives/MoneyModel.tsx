@@ -36,7 +36,7 @@ export function MoneyModel({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -61,7 +61,7 @@ export function MoneyModel({
             <text
               x={cx + 16}
               y={startY + 34}
-              fill="#475569"
+              fill="#5C5668"
               fontSize={15}
               fontWeight={700}
               fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -71,7 +71,7 @@ export function MoneyModel({
             <text
               x={cx + 16}
               y={startY + 76}
-              fill="#0F172A"
+              fill="#2B2E44"
               fontSize={22}
               fontWeight={800}
               fontFamily="'IBM Plex Mono', monospace"
@@ -81,7 +81,7 @@ export function MoneyModel({
             <text
               x={cx + 16}
               y={startY + 108}
-              fill="#0284C7"
+              fill="#245570"
               fontSize={15}
               fontWeight={600}
               fontFamily="'IBM Plex Mono', monospace"
@@ -120,7 +120,7 @@ export function MoneyModel({
         <text
           x={startX}
           y={viewport.y + viewport.height - 24}
-          fill="#0F172A"
+          fill="#2B2E44"
           fontSize={22}
           fontWeight={800}
           fontFamily="'IBM Plex Mono', monospace"

@@ -56,7 +56,7 @@ export function FactorGrid({
       <text
         x={viewport.x + 24}
         y={viewport.y + 34}
-        fill="#0F172A"
+        fill="#2B2E44"
         fontSize={22}
         fontWeight={700}
         fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -92,8 +92,8 @@ export function FactorGrid({
               width={cellW - 4}
               height={cellH - 4}
               rx={6}
-              fill={active ? '#0284C7' : '#FFFFFF'}
-              stroke={active ? '#0369A1' : '#CBD5E1'}
+              fill={active ? '#245570' : '#FFFFFF'}
+              stroke={active ? '#003049' : '#CBD5E1'}
               strokeWidth={active ? 2.2 : 1}
             />
             <text
@@ -115,7 +115,7 @@ export function FactorGrid({
           <text
             x={gridX + cols * cellW + 24}
             y={gridY + 24}
-            fill="#475569"
+            fill="#5C5668"
             fontSize={14}
             fontWeight={600}
             fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -132,14 +132,14 @@ export function FactorGrid({
               width={90}
               height={44}
               rx={8}
-              fill="#F1F5F9"
+              fill="#F4EFDA"
               stroke="#CBD5E1"
             />
             <text
               x={gridX + cols * cellW + 69}
               y={gridY + 67}
               textAnchor="middle"
-              fill="#0F172A"
+              fill="#2B2E44"
               fontSize={14}
               fontWeight={700}
               fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
@@ -157,14 +157,14 @@ export function FactorGrid({
               width={90}
               height={44}
               rx={8}
-              fill="#F1F5F9"
+              fill="#F4EFDA"
               stroke="#CBD5E1"
             />
             <text
               x={gridX + cols * cellW + 169}
               y={gridY + 67}
               textAnchor="middle"
-              fill="#0F172A"
+              fill="#2B2E44"
               fontSize={14}
               fontWeight={700}
               fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"

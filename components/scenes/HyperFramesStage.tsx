@@ -38,7 +38,7 @@ export function HyperFramesStage({
 
   return (
     <div
-      className="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#F8FAFC] border border-slate-200 shadow-sm select-none"
+      className="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-sm select-none"
       data-testid="hyperframes-stage"
       data-lesson-id={lesson.id}
       data-scene-id={scene.id}
