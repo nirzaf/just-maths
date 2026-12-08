@@ -60,7 +60,7 @@ export const genL01A = createObjectiveGenerator({
         ],
         solution: [
           {
-            text: `Read the thousands period (${Math.floor(val / 1000)}) and then the ones period (${val % 1000}).`,
+            text: `Split the digits into groups of three from the right. Read the thousands group first if there is one. ${formatted} is written “${numberToEnGbWords(val)}”.`,
             equation: `${formatted}`,
           },
         ],

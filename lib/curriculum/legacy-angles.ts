@@ -573,7 +573,7 @@ export const LEGACY_ANGLES_NARRATION_CUES: LegacyNarrationCue[] = [
     sceneId: 'scene-8',
     startSec: 346,
     endSec: 354,
-    text: 'Question 5: How do we draw a 75-degree angle? Align the protractor, mark 75 degrees on the acute inner scale, and connect with a ruler.',
+    text: 'Question 5: How do we draw a 75-degree angle? Align the protractor, mark seventy-five degrees on the scale that starts at zero on the first ray, and connect with a ruler.',
     sfx: 'pencil',
   },
   {
@@ -581,7 +581,7 @@ export const LEGACY_ANGLES_NARRATION_CUES: LegacyNarrationCue[] = [
     sceneId: 'scene-8',
     startSec: 354,
     endSec: 361,
-    text: 'Question 6: Now draw a 140-degree angle. Count past 90 to 140 on the inner scale, make your mark, and join the ray.',
+    text: 'Question 6: Now draw a 140-degree angle. Start at zero on the first ray. Mark one hundred and forty degrees and draw the second ray through the mark.',
     sfx: 'pencil',
   },
   {
@@ -597,7 +597,7 @@ export const LEGACY_ANGLES_NARRATION_CUES: LegacyNarrationCue[] = [
     sceneId: 'scene-9',
     startSec: 368,
     endSec: 379,
-    text: 'Fantastic work! Today you mastered all seven angle types — from zero and acute to right, obtuse, straight, reflex, and a full 360-degree turn.',
+    text: 'An angle measures turn, not arm length. A right angle is ninety degrees. A full turn is three hundred and sixty degrees.',
     sfx: 'chime',
   },
   {
@@ -669,12 +669,12 @@ const SCENE8_SPLIT_TEXTS: Readonly<
   's8-5': {
     prompt: 'Question 5: How do we draw a 75-degree angle?',
     solution:
-      'Align the protractor, mark 75 degrees on the acute inner scale, and connect with a ruler.',
+      'Align the protractor, mark seventy-five degrees on the scale that starts at zero on the first ray, and connect with a ruler.',
   },
   's8-6': {
     prompt: 'Question 6: Now plan how to draw a 140-degree angle.',
     solution:
-      'Count past 90 to 140 on the inner scale, make your mark, and join the ray.',
+      'Start at zero on the first ray. Mark one hundred and forty degrees and draw the second ray through the mark.',
   },
   's8-7': {
     prompt:

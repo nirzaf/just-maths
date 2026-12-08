@@ -73,7 +73,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Column subtraction lets us calculate exact distances, budgets, and remainders.',
+      'You saved 402 riyals and spent 187. How much is left? The zero makes this a good exchange problem.',
+    priorKnowledge:
+      'One hundred can be exchanged for ten tens, and one ten for ten ones.',
+    learnerAims: [
+      'I can subtract whole numbers using columns.',
+      'I can explain how to exchange across an empty column.',
+    ],
+    modelSteps: [
+      'Line up the numbers and start with the ones.',
+      'When you do not have enough, exchange from the next place that can give some value; show each exchange.',
+      'Subtract each column, then add the difference back to check.',
+    ],
+    recapPoints: [
+      'Subtract matching place values.',
+      'An exchange changes the parts, not the total value.',
+      'Add the difference back to check.',
+    ],
     modelSummary:
       'When a column has too few on top, exchange 1 ten from the left column first.',
     extensionNote:
@@ -142,7 +158,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Real problems rarely stop at one calculation — shops, trips, and budgets need multi-step thinking.',
+      'Your class collected stickers on Monday and Tuesday, then gave some away. How many are left?',
+    priorKnowledge:
+      'Adding combines amounts. Subtracting finds what remains or how far apart two amounts are.',
+    learnerAims: [
+      'I can choose the operations for a two-step problem.',
+      'I can write and check an answer with the right unit.',
+    ],
+    modelSteps: [
+      'Underline the question and name the quantity it asks for.',
+      'Find any missing intermediate total before you do the final operation.',
+      'Read the question again and check that the final number answers it, with the right unit.',
+    ],
+    recapPoints: [
+      'Work out what the question asks.',
+      'Find the missing middle amount first.',
+      'Check the final answer and its unit.',
+    ],
     modelSummary:
       'Break multi-step stories into clear intermediate values and check every step backwards.',
     extensionNote:

@@ -131,7 +131,19 @@ function buildPreservedL35(): LessonDefinition {
     startMs: s.startSec * 1000,
     endMs: s.endSec * 1000,
     objectiveIds: summary.objectiveIds,
-    blocks: [{ kind: 'paragraph' as const, text: s.objective }],
+    blocks:
+      s.number === 9
+        ? [
+            {
+              kind: 'list' as const,
+              items: [
+                'An angle measures turn, not arm length.',
+                'A right angle is 90°. A full turn is 360°.',
+                'Centre the protractor, align the baseline and read from zero.',
+              ],
+            },
+          ]
+        : [{ kind: 'paragraph' as const, text: s.objective }],
     visual: {
       renderer: 'legacy-angles' as const,
       sceneNumber: (idx + 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9,

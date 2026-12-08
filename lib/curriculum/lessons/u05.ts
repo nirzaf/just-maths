@@ -72,7 +72,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Factor pairs explain how chairs can be arranged into neat rectangular rows without leftovers.',
+      'You have 24 counters. Could you make equal rows of six? Could you make equal rows of five?',
+    priorKnowledge:
+      'Multiplication groups equal amounts. Division checks whether a grouping leaves a remainder.',
+    learnerAims: [
+      'I can list factors and multiples of a whole number.',
+      'I can find a factor or multiple shared by two numbers.',
+    ],
+    modelSteps: [
+      'For factors, find whole-number pairs that multiply to the target.',
+      'For multiples, count in steps of the number.',
+      'For a common factor or multiple, check it belongs to both lists.',
+    ],
+    recapPoints: [
+      'Factors divide exactly.',
+      'Multiples are made by multiplying.',
+      'Common means shared by both numbers.',
+    ],
     modelSummary:
       'Every factor pair multiplies back to the original number; multiples climb indefinitely.',
     extensionNote:
@@ -141,7 +157,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Primes act as the multiplication atoms of mathematics, while squares and cubes build area and volume.',
+      'Can twelve tiles make a filled square? Can sixteen? Use rows to see what changes.',
+    priorKnowledge:
+      'Recall factor pairs. An equal pair can make a square array.',
+    learnerAims: [
+      'I can tell whether a number is prime.',
+      'I can recognise and calculate square and cube numbers.',
+    ],
+    modelSteps: [
+      'For a prime, check that the number is greater than one and has only the factors one and itself.',
+      'For a square, multiply a whole number by itself.',
+      'For a cube, multiply three copies of the same whole number.',
+    ],
+    recapPoints: [
+      'One is not prime.',
+      'A square uses two equal factors.',
+      'A cube uses three equal factors.',
+    ],
     modelSummary: '2 is the only even prime; 1 is neither prime nor composite.',
     extensionNote:
       'Remember 51 = 3 × 17, 57 = 3 × 19, 87 = 3 × 29, and 91 = 7 × 13.',
