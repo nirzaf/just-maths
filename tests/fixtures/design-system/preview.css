@@ -25,7 +25,7 @@
   background: white;
 }
 .ls-preview-hero p:first-of-type {
-  color: var(--ls-highlight);
+  color: var(--studytomy-accent-soft, #fff0e8);
   font-weight: 700;
 }
 .ls-preview h1 {

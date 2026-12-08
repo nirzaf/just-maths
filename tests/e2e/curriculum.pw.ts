@@ -125,14 +125,63 @@ test.describe('Grade 5 Curriculum end-to-end journeys', () => {
 
     // Progress dashboard renders 147 objectives
     await page.goto('/progress');
-    await expect(
-      page.getByRole('heading', { name: /All 147 Learning Objectives/i }),
-    ).toBeVisible();
+    await page
+      .getByText('All 147 learning objectives', { exact: true })
+      .click();
+    await expect(page.getByRole('table')).toBeVisible();
 
     // Invalid route displays 404 UI cleanly
     await page.goto('/lesson/L99');
-    await expect(page.getByText(/404 · Not Found/i)).toBeVisible();
+    await expect(
+      page.getByText('Page not found', { exact: true }),
+    ).toBeVisible();
 
     expect(pageErrors).toEqual([]);
   });
+});
+
+test('official navigation and the assessment keep learner controls clear', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/learn');
+  const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+  await expect(page.locator('.study-header')).toHaveCSS(
+    'background-color',
+    'rgb(0, 47, 73)',
+  );
+  await expect(
+    nav.getByRole('link', { name: 'Learning library' }),
+  ).toHaveAttribute('aria-current', 'page');
+  for (const link of await nav.getByRole('link').all()) {
+    expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(48);
+  }
+  await nav.getByRole('link', { name: 'Assessments' }).click();
+  await expect(
+    page.getByRole('heading', { name: /Diagnostic Assessment/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('progressbar', { name: 'Questions answered' }),
+  ).toHaveAttribute('value', '0');
+  await expect(page.getByRole('button', { name: 'Explore model' })).toHaveCount(
+    0,
+  );
+  await expect(page.getByRole('button', { name: /Hint/ })).toHaveCount(0);
+});
+
+test('empty curriculum results can be reset without losing catalogue access', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const search = page.getByRole('searchbox', {
+    name: 'Search units or lessons',
+  });
+  await expect(search).toBeEnabled();
+  await search.fill('unmatched sample search');
+  await expect(page.getByText('No matching units or lessons.')).toBeVisible();
+  await page.getByRole('button', { name: 'Clear search and filters' }).click();
+  await expect(search).toHaveValue('');
+  await expect(
+    page.getByRole('link', { name: 'Whole numbers', exact: true }),
+  ).toBeVisible();
 });

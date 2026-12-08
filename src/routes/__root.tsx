@@ -12,9 +12,9 @@ import {
   Scripts,
 } from '@tanstack/react-router';
 
-const pageTitle = 'Grade 5 Edexcel Maths | Studytomy Portal';
+const pageTitle = 'Studytomy | Learning Library and Practice';
 const pageDescription =
-  'Grade 5 Pearson Edexcel iPrimary mathematics lessons, animated videos, SVG manipulatives, mastery practice labs, and assessments.';
+  'Explore Year 4 and Year 5 lessons, interactive Maths practice, and assessments.';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -50,56 +50,42 @@ function RootDocument() {
           >
             Skip to main content
           </a>
-          <header className="sticky top-0 z-30 border-b border-brand-maize bg-brand-prussian text-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-14 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <header className="study-header z-30 border-b border-white/15 lg:sticky lg:top-0">
+            <div className="mx-auto flex max-w-[1440px] flex-col gap-1 px-4 py-2 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
               <Link
-                to="/"
-                className="inline-flex items-center gap-2 font-display font-bold text-base tracking-tight hover:text-brand-maize"
+                to="/learn"
+                className="inline-flex w-fit items-center gap-3 font-display text-xl font-bold tracking-tight"
               >
                 <img
                   src="/studytomy-logo.png"
                   alt=""
-                  width={36}
-                  height={36}
-                  className="size-9 shrink-0 rounded-lg bg-white p-0.5 object-contain"
+                  width={40}
+                  height={40}
+                  className="size-10 shrink-0 rounded-lg bg-white object-contain"
                 />
-                Studytomy Grade 5 Maths
+                Studytomy
               </Link>
               <nav
                 aria-label="Primary navigation"
-                className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm font-semibold"
+                className="study-navigation grid grid-cols-2 gap-1 text-sm font-semibold sm:flex sm:flex-wrap"
               >
-                <Link
-                  to="/"
-                  className="text-brand-bone hover:text-white [&[aria-current=page]]:text-brand-maize"
-                >
-                  Curriculum
-                </Link>
-                <Link
-                  to="/learn"
-                  className="inline-flex min-h-12 items-center text-brand-bone hover:text-white [&[aria-current=page]]:text-brand-maize"
-                >
-                  Learning library
+                <Link to="/learn">Learning library</Link>
+                <Link to="/" activeOptions={{ exact: true }}>
+                  Maths curriculum
                 </Link>
                 <Link
                   to="/assessment/$unitId"
                   params={{ unitId: 'diagnostic' }}
-                  className="text-brand-bone hover:text-white [&[aria-current=page]]:text-brand-maize"
                 >
-                  Diagnostic
+                  Assessments
                 </Link>
-                <Link
-                  to="/progress"
-                  className="text-brand-bone hover:text-white [&[aria-current=page]]:text-brand-maize"
-                >
-                  Progress
-                </Link>
+                <Link to="/progress">My progress</Link>
               </nav>
             </div>
           </header>
           <main
             id="main-content"
-            className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6"
+            className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 sm:py-7"
           >
             <Outlet />
           </main>
@@ -114,21 +100,18 @@ export function NotFound() {
   return (
     <div className="min-h-[60vh] flex items-center justify-center px-6 py-12 text-slate-900">
       <div className="max-w-md w-full rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm space-y-4">
-        <p className="text-xs font-mono font-semibold uppercase tracking-wider text-sky-600">
-          404 · Not Found
-        </p>
+        <p className="text-sm font-semibold text-sky-600">Page not found</p>
         <h1 className="text-2xl font-bold font-display text-slate-900">
           Let’s find another topic
         </h1>
         <p className="text-sm text-slate-600">
-          The requested unit, lesson, or assessment is not in the Grade 5
-          curriculum.
+          This address does not match a lesson, unit or assessment.
         </p>
         <Link
-          to="/"
-          className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition-colors"
+          to="/learn"
+          className="inline-flex min-h-12 items-center justify-center rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition-colors"
         >
-          Browse Curriculum
+          Browse the learning library
         </Link>
       </div>
     </div>

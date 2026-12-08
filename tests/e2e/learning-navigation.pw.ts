@@ -111,7 +111,7 @@ test('a single fixture JSON adds a real subject through lesson navigation', asyn
       main.getByText('Tell a complete path from one with a gap.'),
     ).toBeVisible();
     await expect(
-      main.getByRole('heading', { name: 'Follow a path' }),
+      main.getByRole('heading', { name: 'Follow a path', level: 1 }),
     ).toBeFocused();
     await main.getByRole('link', { name: 'Next: Follow a second path' }).tap();
     await main.getByRole('link', { name: 'Next: Follow a route' }).tap();

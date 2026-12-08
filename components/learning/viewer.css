@@ -31,7 +31,7 @@ video.ls-media {
 }
 .ls-viewer-controls .ls-button[aria-pressed='true'][data-variant='secondary'],
 .ls-transcript .ls-button[aria-pressed='true'] {
-  background: #fff0ca;
+  background: var(--studytomy-accent-soft, #fff0e8);
   box-shadow: inset 0 -3px 0 var(--ls-ink);
 }
 .ls-speed {
@@ -71,7 +71,7 @@ video.ls-media {
 }
 .ls-transcript li[aria-current='true'] {
   border-inline-color: var(--ls-ink);
-  background: #fff4d6;
+  background: var(--studytomy-accent-soft, #fff0e8);
 }
 .ls-reading-block {
   display: grid;
@@ -87,4 +87,11 @@ video.ls-media {
 }
 .ls-vocabulary dd .ls-button {
   margin-block-start: var(--ls-space-2);
+}
+
+.ls-reading-block > :is(p, ol, dl) {
+  max-inline-size: 70ch;
+}
+.ls-reading-block h3 {
+  text-wrap: balance;
 }

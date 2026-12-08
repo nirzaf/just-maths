@@ -95,22 +95,27 @@ export function LearningNavigationPage({
     ready && currentPath === '' ? learningProgress.continuation() : undefined;
   return (
     <LearningSurface className="ls-library">
-      <nav aria-label="Breadcrumb">
-        <ol className="ls-breadcrumbs">
-          {view.breadcrumbs.map((item, index) => (
-            <li key={item.path}>
-              {index > 0 && <ChevronRight aria-hidden="true" />}
-              {index === view.breadcrumbs.length - 1 ? (
-                <span aria-current="page">{item.label}</span>
-              ) : (
-                <LibraryLink className="ls-route-link" path={item.path}>
-                  {item.label}
-                </LibraryLink>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
+      {view.breadcrumbs.length > 1 && (
+        <nav aria-label="Breadcrumb">
+          <ol className="ls-breadcrumbs">
+            {view.breadcrumbs.map((item, index) => (
+              <li
+                key={item.path}
+                data-current={index === view.breadcrumbs.length - 1}
+              >
+                {index > 0 && <ChevronRight aria-hidden="true" />}
+                {index === view.breadcrumbs.length - 1 ? (
+                  <span aria-current="page">{item.label}</span>
+                ) : (
+                  <LibraryLink className="ls-route-link" path={item.path}>
+                    {item.label}
+                  </LibraryLink>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
       <div className="ls-library-hero">
         <p>{view.eyebrow}</p>
         <h1 tabIndex={-1}>{view.title}</h1>
@@ -118,7 +123,7 @@ export function LearningNavigationPage({
       </div>
 
       {continuation && (
-        <LearningCard>
+        <LearningCard className="ls-continue-card">
           <h2>Continue learning</h2>
           <LibraryLink className="ls-route-link" path={continuation.path}>
             {continuation.title}

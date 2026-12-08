@@ -14,6 +14,18 @@ test.describe('Isolated WebM lesson video export', () => {
 
     const modal = page.getByTestId('video-export-modal');
     await expect(async () => {
+      const settings = page
+        .locator('details')
+        .filter({ hasText: 'Narration and export settings' });
+      if (
+        !(await settings.evaluate(
+          (node) => node instanceof HTMLDetailsElement && node.open,
+        ))
+      ) {
+        await settings
+          .getByText('Narration and export settings', { exact: true })
+          .click();
+      }
       await page.getByRole('button', { name: 'Export WebM' }).click();
       await expect(modal).toBeVisible({ timeout: 1500 });
     }).toPass({ timeout: 15_000 });
@@ -66,6 +78,18 @@ test.describe('Isolated WebM lesson video export', () => {
 
     const modal = page.getByTestId('video-export-modal');
     await expect(async () => {
+      const settings = page
+        .locator('details')
+        .filter({ hasText: 'Narration and export settings' });
+      if (
+        !(await settings.evaluate(
+          (node) => node instanceof HTMLDetailsElement && node.open,
+        ))
+      ) {
+        await settings
+          .getByText('Narration and export settings', { exact: true })
+          .click();
+      }
       await page.getByRole('button', { name: 'Export WebM' }).click();
       await expect(modal).toBeVisible({ timeout: 1500 });
     }).toPass({ timeout: 15_000 });

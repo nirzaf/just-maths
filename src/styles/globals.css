@@ -1,51 +1,61 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+/* Logo-derived brand and semantic application colours. Diagram palettes remain local. */
 :root {
-  /* Studytomy identity. Warm accents sit on Prussian Blue or serve as decoration. */
-  --studytomy-prussian: #003049;
-  --studytomy-cinnabar: #d62828;
-  --studytomy-orange: #f77f00;
-  --studytomy-maize: #fcbf49;
-  --studytomy-bone: #eae2b7;
-  --studytomy-dark-slate: #2b2e44;
-  --studytomy-paper: #f9f7ed;
+  --studytomy-primary: #01304c;
+  --studytomy-navy: #002f49;
+  --studytomy-orange: #e85e23;
+  --studytomy-red: #d52927;
+  --studytomy-burgundy: #8f2b33;
+  --studytomy-white: #ffffff;
+  --studytomy-background: #f5f8fa;
+  --studytomy-secondary: #e5edf2;
+  --studytomy-text: #172b3a;
+  --studytomy-muted: #526778;
+  --studytomy-border: #cbd8e0;
+  --studytomy-control: #667c8b;
+  --studytomy-accent-soft: #fff0e8;
+  --studytomy-accent: #b54708;
+  --studytomy-hover: #002338;
+  --studytomy-success: #15803d;
+  --studytomy-success-bg: #f0fdf4;
+  --studytomy-error: #b91c1c;
+  --studytomy-error-bg: #fef2f2;
+  --studytomy-info: #1d4ed8;
+  --studytomy-info-bg: #eff6ff;
   --font-outfit: 'Outfit Variable';
   --font-jakarta: 'Plus Jakarta Sans Variable';
   --font-ibm-mono: 'IBM Plex Mono';
 }
 
 @theme inline {
-  /* Remap the existing neutral and action scales across all route components.
-     Keep green, amber and rose scales for distinct feedback states. */
-  --color-slate-50: var(--studytomy-paper);
-  --color-slate-100: #f4efda;
-  --color-slate-200: #e0d9c3;
-  --color-slate-300: #cfc6ad;
-  --color-slate-400: #767177;
-  --color-slate-500: #6a636b;
-  --color-slate-600: #5c5668;
-  --color-slate-700: #49465b;
-  --color-slate-800: #182b40;
-  --color-slate-900: var(--studytomy-dark-slate);
-  --color-slate-950: var(--studytomy-prussian);
-  --color-sky-50: #fff8e5;
-  --color-sky-100: #f9efcd;
-  --color-sky-200: var(--studytomy-bone);
-  --color-sky-300: var(--studytomy-maize);
-  --color-sky-400: var(--studytomy-maize);
+  --color-slate-50: var(--studytomy-background);
+  --color-slate-100: var(--studytomy-secondary);
+  --color-slate-200: var(--studytomy-border);
+  --color-slate-300: #a9bac5;
+  --color-slate-400: var(--studytomy-control);
+  --color-slate-500: var(--studytomy-muted);
+  --color-slate-600: var(--studytomy-muted);
+  --color-slate-700: #405767;
+  --color-slate-800: #243e4e;
+  --color-slate-900: var(--studytomy-text);
+  --color-slate-950: var(--studytomy-primary);
+  --color-sky-50: var(--studytomy-accent-soft);
+  --color-sky-100: var(--studytomy-secondary);
+  --color-sky-200: var(--studytomy-border);
+  --color-sky-300: #ffba99;
+  --color-sky-400: #99bdd0;
   --color-sky-500: #45718a;
-  --color-sky-600: #245570;
-  --color-sky-700: var(--studytomy-prussian);
-  --color-sky-800: #00263c;
-  --color-sky-900: #00263c;
-  --color-sky-950: #001e30;
-  --color-brand-prussian: var(--studytomy-prussian);
-  --color-brand-cinnabar: var(--studytomy-cinnabar);
+  --color-sky-600: var(--studytomy-accent);
+  --color-sky-700: var(--studytomy-primary);
+  --color-sky-800: var(--studytomy-hover);
+  --color-sky-900: var(--studytomy-primary);
+  --color-sky-950: var(--studytomy-navy);
+  --color-brand-prussian: var(--studytomy-primary);
+  --color-brand-cinnabar: var(--studytomy-red);
   --color-brand-orange: var(--studytomy-orange);
-  --color-brand-maize: var(--studytomy-maize);
-  --color-brand-bone: var(--studytomy-bone);
-  --color-brand-dark-slate: var(--studytomy-dark-slate);
+  --color-brand-accent: var(--studytomy-accent);
   --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, monospace;
@@ -92,14 +102,14 @@
 
 /* Accessible focus rings */
 :focus-visible {
-  outline: 2px solid var(--studytomy-prussian);
+  outline: 2px solid var(--studytomy-primary);
   box-shadow: 0 0 0 2px white;
   outline-offset: 2px;
 }
 
-header :focus-visible {
-  outline-color: var(--studytomy-maize);
-  box-shadow: 0 0 0 2px var(--studytomy-prussian);
+.study-header :focus-visible {
+  outline-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--studytomy-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -109,5 +119,79 @@ header :focus-visible {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
   }
+}
+
+.study-header {
+  background: var(--studytomy-navy);
+  color: var(--studytomy-white);
+}
+.study-header a {
+  min-block-size: 48px;
+}
+.study-navigation a {
+  display: flex;
+  align-items: center;
+  position: relative;
+  border-radius: 0.75rem;
+  padding-inline: 0.75rem;
+  color: var(--studytomy-white);
+  transition: background-color 140ms ease-out;
+}
+.study-navigation a:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.study-navigation a[aria-current='page'] {
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 -3px var(--studytomy-orange);
+  font-weight: 750;
+}
+.study-stage-question {
+  font-size: max(18px, 1.125rem);
+  line-height: 1.6;
+}
+.study-essential-controls {
+  min-inline-size: 0;
+}
+.study-essential-controls :is(button, input:not([type='hidden']), select) {
+  min-block-size: 48px;
+}
+.study-question-layout {
+  display: grid;
+  gap: 1rem;
+}
+.study-question-layout > * {
+  min-inline-size: 0;
+}
+@media (min-width: 64rem) {
+  .study-question-layout[data-workspace='true'] {
+    grid-template-columns: minmax(0, 13fr) minmax(16rem, 7fr);
+    align-items: start;
+  }
+  .study-question-layout > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.study-progress {
+  display: block;
+  appearance: none;
+  overflow: hidden;
+  height: 0.75rem;
+  border: 1px solid var(--studytomy-border);
+  border-radius: 999px;
+  color: var(--studytomy-primary);
+  background: var(--studytomy-background);
+}
+.study-progress::-webkit-progress-bar {
+  background: transparent;
+}
+.study-progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: currentColor;
+}
+.study-progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: currentColor;
 }

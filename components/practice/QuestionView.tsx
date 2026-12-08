@@ -204,9 +204,11 @@ export interface QuestionViewProps {
   rawDraft: string;
   onChangeDraft: (nextRaw: string) => void;
   onExplorationChange?: (exploring: boolean) => void;
+  allowExploration?: boolean;
   disabled: boolean;
   idPrefix: string;
   reducedMotion?: boolean;
+  answerActions?: React.ReactNode;
   onSubmitEnter?: () => void;
 }
 
@@ -215,10 +217,12 @@ export function QuestionView({
   rawDraft,
   onChangeDraft,
   onExplorationChange,
+  allowExploration = true,
   disabled,
   idPrefix,
   reducedMotion = false,
   onSubmitEnter,
+  answerActions,
 }: QuestionViewProps) {
   const initialSpec = withPolygonViewBounds(
     question.stimulus ??
@@ -665,36 +669,41 @@ export function QuestionView({
   };
 
   return (
-    <div className="space-y-4">
-      <p className="text-base font-medium text-slate-950 leading-relaxed">
+    <div
+      className="study-question-layout study-essential-controls"
+      data-workspace={Boolean(localSpec)}
+    >
+      <p className="study-stage-question font-semibold text-slate-950">
         {question.prompt}
       </p>
 
       {localSpec && (
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div
-              className="inline-flex rounded-lg border border-slate-200 bg-white p-1"
-              role="group"
-              aria-label="Practice activity mode"
-            >
-              <button
-                type="button"
-                aria-pressed={!exploring}
-                onClick={() => setExplorationMode(false)}
-                className={`min-h-[40px] rounded-md px-3 text-sm font-semibold ${!exploring ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-50'}`}
+            {allowExploration && (
+              <div
+                className="inline-flex rounded-xl border border-slate-200 bg-white p-1"
+                role="group"
+                aria-label="Practice activity mode"
               >
-                Answer
-              </button>
-              <button
-                type="button"
-                aria-pressed={exploring}
-                onClick={() => setExplorationMode(true)}
-                className={`min-h-[40px] rounded-md px-3 text-sm font-semibold ${exploring ? 'bg-sky-700 text-white' : 'text-slate-700 hover:bg-slate-50'}`}
-              >
-                Explore model
-              </button>
-            </div>
+                <button
+                  type="button"
+                  aria-pressed={!exploring}
+                  onClick={() => setExplorationMode(false)}
+                  className={`min-h-[40px] rounded-md px-3 text-sm font-semibold ${!exploring ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-50'}`}
+                >
+                  Answer
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={exploring}
+                  onClick={() => setExplorationMode(true)}
+                  className={`min-h-[40px] rounded-md px-3 text-sm font-semibold ${exploring ? 'bg-sky-50 text-brand-accent ring-1 ring-brand-accent' : 'text-slate-700 hover:bg-slate-50'}`}
+                >
+                  Explore model
+                </button>
+              </div>
+            )}
             <div className="flex flex-wrap gap-2">
               {!exploring && (
                 <button
@@ -729,7 +738,9 @@ export function QuestionView({
           <p className="text-xs text-slate-600" aria-live="polite">
             {exploring
               ? 'Exploration mode: change the model and watch its mathematical value update. Your answer is not graded until you switch back to Answer.'
-              : 'Answer mode: use the diagram or answer controls, then check your answer.'}
+              : allowExploration
+                ? 'Answer mode: use the diagram or answer controls, then check your answer.'
+                : 'Use the model or the answer field to record your response.'}
           </p>
           <svg
             viewBox="0 0 1280 720"
@@ -776,7 +787,16 @@ export function QuestionView({
         </div>
       )}
 
-      {renderInput()}
+      <div
+        className={
+          localSpec
+            ? 'space-y-4 rounded-xl border border-slate-200 bg-white p-3 sm:p-4'
+            : undefined
+        }
+      >
+        {renderInput()}
+        {answerActions}
+      </div>
     </div>
   );
 }

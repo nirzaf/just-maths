@@ -22,7 +22,7 @@ export function UnitOverview({ unit }: { unit: Unit }) {
     .filter((l): l is NonNullable<typeof l> => Boolean(l));
 
   return (
-    <div className="space-y-6">
+    <div className="study-essential-controls space-y-5">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1.5">
@@ -40,7 +40,7 @@ export function UnitOverview({ unit }: { unit: Unit }) {
                 {unit.id}
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-950 font-display">
+            <h1 className="text-[1.75rem] sm:text-4xl font-bold text-slate-950 font-display">
               {unit.title}
             </h1>
             {unit.prerequisiteUnitIds.length > 0 && (
@@ -108,7 +108,7 @@ export function UnitOverview({ unit }: { unit: Unit }) {
                 <h2 className="text-lg font-bold text-slate-950 font-display">
                   {lesson.title}
                 </h2>
-                <p className="text-sm text-slate-600">
+                <p className="text-base leading-relaxed text-slate-600">
                   {lesson.shortDescription}
                 </p>
                 <div className="flex flex-wrap gap-1.5 pt-1">
