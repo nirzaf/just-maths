@@ -45,6 +45,23 @@ bun run build
 bun run test:e2e
 ```
 
+## Cloudflare CI/CD
+
+The `cloudflare-deploy.yml` GitHub Actions workflow runs on pull requests to
+`main` and on pushes to `main`. It runs the project checks and browser suite,
+builds and dry-runs Cloudflare output, then deploys that same build on `main`.
+Pull requests do not receive Cloudflare credentials.
+
+The workflow reads these GitHub Actions repository secrets:
+
+- `CLOUDFLARE_API_TOKEN` — a least-privilege token with the Cloudflare Worker
+  deployment permissions required by this account and its custom domain.
+- `CLOUDFLARE_ACCOUNT_ID` — the account containing the `ai-studio-applet`
+  Worker.
+
+The workflow uses the project's `cf` CLI and committed `cloudflare.config.ts`.
+Keep the credential values in GitHub Secrets; never put them in the repository.
+
 ## Main Routes
 
 - `/` — 8-strand / 16-unit dashboard, search, and mastery overview
