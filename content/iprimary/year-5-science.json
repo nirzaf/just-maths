@@ -51,7 +51,7 @@
               },
               {
                 "id": "scene-3",
-                "textBlockId": "test-example",
+                "textBlockId": "worked-second",
                 "startMs": 22198,
                 "endMs": 29798,
                 "text": "Measure from the foot of the ramp to where the front of the block stops. Record the distance in centimetres and repeat on each surface."
@@ -62,6 +62,13 @@
                 "startMs": 31073,
                 "endMs": 42127,
                 "text": "In our example, the block went about forty centimetres on card, but only about twenty on felt. Felt slowed this block more. Your result may be different with other materials."
+              },
+              {
+                "id": "scene-5",
+                "textBlockId": "three-point-recap",
+                "startMs": 43407,
+                "endMs": 58752,
+                "text": "Friction is a force between touching surfaces. It opposes sliding. In this fair test, change only the surface. Keep the block, starting point and ramp the same. Measure the same way every time. Repeat each test and compare the results."
               }
             ]
           },
@@ -96,6 +103,11 @@
                   "startMs": 31073,
                   "endMs": 42127,
                   "text": "In our example, the block went about forty centimetres on card, but only about twenty on felt. Felt slowed this block more. Your result may be different with other materials."
+                },
+                {
+                  "startMs": 43407,
+                  "endMs": 58752,
+                  "text": "Friction is a force between touching surfaces. It opposes sliding. In this fair test, change only the surface. Keep the block, starting point and ramp the same. Measure the same way every time. Repeat each test and compare the results."
                 }
               ]
             },
@@ -104,6 +116,7 @@
               "kind": "text",
               "title": "Why a sliding block slows down",
               "paragraphs": [
+                "Slide a block across your desk and let go. It slows even when your hand is no longer touching it.",
                 "Slide a small wooden block to the right along a desk. After you let go, the block slows down and stops.",
                 "The bottom of the block and the desk are touching. The desk’s friction acts on the block to the left, against the slide. A force has a direction, so an arrow can show which way it acts."
               ]
@@ -149,6 +162,29 @@
               ]
             },
             {
+              "id": "worked-second",
+              "kind": "worked_example",
+              "title": "Read the stopping distance",
+              "prompt": "The front of the block stops 20 cm from the foot of the ramp. How should you record it?",
+              "steps": [
+                {
+                  "id": "step-1",
+                  "title": "Step 1",
+                  "explanation": "Line up the ruler’s zero with the foot of the ramp."
+                },
+                {
+                  "id": "step-2",
+                  "title": "Step 2",
+                  "explanation": "Read the distance to the front of the stopped block. It is 20 centimetres."
+                },
+                {
+                  "id": "step-3",
+                  "title": "Step 3",
+                  "explanation": "Write 20 in the distance column labelled cm. Keep the same measuring points each trial."
+                }
+              ]
+            },
+            {
               "id": "read-results",
               "kind": "text",
               "title": "Say what your results show",
@@ -190,6 +226,16 @@
               "title": "Try it yourself",
               "questions": [
                 {
+                  "id": "read-distance",
+                  "kind": "fill_blank",
+                  "prompt": "The block stops 16 cm past the foot of the ramp. What number should you record in your distance column, labelled cm?",
+                  "hint": "The column heading already tells you the unit. Enter just the number.",
+                  "workedSolution": "Write 16. The measurement is 16 centimetres from the foot of the ramp to the front of the stopped block.",
+                  "correctFeedback": "Yes, 16. The column heading shows that it means 16 centimetres.",
+                  "acceptedAnswers": ["16", "sixteen", "16 cm"],
+                  "comparison": "case_insensitive_text"
+                },
+                {
                   "id": "friction-direction",
                   "kind": "multiple_choice",
                   "prompt": "A block slides to the right across a desk. Which way does friction from the desk act on the block?",
@@ -211,29 +257,6 @@
                     }
                   ],
                   "answerId": "left"
-                },
-                {
-                  "id": "ramp-height",
-                  "kind": "true_false",
-                  "prompt": "To find out which flat surface slows the block more, make the ramp higher for the felt trials.",
-                  "hint": "Would changing the height change how fast the block reaches the flat surface?",
-                  "workedSolution": "False. Keep the ramp height the same so that the surface is the only change being tested.",
-                  "correctFeedback": "Exactly. A higher ramp could speed up the block and spoil the comparison.",
-                  "answer": false
-                },
-                {
-                  "id": "read-distance",
-                  "kind": "fill_blank",
-                  "prompt": "The block stops 16 cm past the foot of the ramp. What number should you record in your distance column, labelled cm?",
-                  "hint": "The column heading already tells you the unit. Enter just the number.",
-                  "workedSolution": "Write 16. The measurement is 16 centimetres from the foot of the ramp to the front of the stopped block.",
-                  "correctFeedback": "Yes, 16. The column heading shows that it means 16 centimetres.",
-                  "acceptedAnswers": [
-                    "16",
-                    "sixteen",
-                    "16 cm"
-                  ],
-                  "comparison": "case_insensitive_text"
                 },
                 {
                   "id": "test-roles",
@@ -286,6 +309,15 @@
                   ]
                 },
                 {
+                  "id": "ramp-height",
+                  "kind": "true_false",
+                  "prompt": "To find out which flat surface slows the block more, make the ramp higher for the felt trials.",
+                  "hint": "Would changing the height change how fast the block reaches the flat surface?",
+                  "workedSolution": "False. Keep the ramp height the same so that the surface is the only change being tested.",
+                  "correctFeedback": "Exactly. A higher ramp could speed up the block and spoil the comparison.",
+                  "answer": false
+                },
+                {
                   "id": "test-sequence",
                   "kind": "ordering",
                   "prompt": "Put the steps in order for one test, from first to last.",
@@ -310,13 +342,18 @@
                       "label": "Place the block at the marked line"
                     }
                   ],
-                  "answerIds": [
-                    "place",
-                    "release",
-                    "stop",
-                    "measure"
-                  ]
+                  "answerIds": ["place", "release", "stop", "measure"]
                 }
+              ]
+            },
+            {
+              "id": "three-point-recap",
+              "kind": "text",
+              "title": "Three things to remember",
+              "paragraphs": [
+                "Friction is a force between touching surfaces. It opposes sliding.",
+                "In this fair test, change only the surface. Keep the block, starting point and ramp the same.",
+                "Measure the same way every time. Repeat each test and compare the results."
               ]
             }
           ],

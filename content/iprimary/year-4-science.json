@@ -29,10 +29,6 @@
             {
               "id": "name-four-changes",
               "text": "Name melting, freezing, evaporation and condensation using the starting and ending states."
-            },
-            {
-              "id": "explain-cold-glass",
-              "text": "Explain why water drops form on the outside of a cold glass."
             }
           ],
           "narration": {
@@ -55,7 +51,7 @@
               },
               {
                 "id": "scene-3",
-                "textBlockId": "liquid-gas",
+                "textBlockId": "worked-second",
                 "startMs": 17907,
                 "endMs": 26713,
                 "text": "A puddle can shrink without boiling. Some liquid water changes into invisible water vapour and mixes with the air. This is evaporation."
@@ -73,6 +69,13 @@
                 "startMs": 36907,
                 "endMs": 42480,
                 "text": "To name a change, ask: What state did the water start in? What state is it in now?"
+              },
+              {
+                "id": "scene-6",
+                "textBlockId": "three-point-recap",
+                "startMs": 43740,
+                "endMs": 59642,
+                "text": "Ice is solid water. Liquid water can flow. Water vapour is an invisible gas. Melting changes solid to liquid. Freezing changes liquid to solid. Evaporation changes liquid to gas. Condensation changes gas to liquid."
               }
             ]
           },
@@ -112,6 +115,11 @@
                   "startMs": 36907,
                   "endMs": 42480,
                   "text": "To name a change, ask: What state did the water start in? What state is it in now?"
+                },
+                {
+                  "startMs": 43740,
+                  "endMs": 59642,
+                  "text": "Ice is solid water. Liquid water can flow. Water vapour is an invisible gas. Melting changes solid to liquid. Freezing changes liquid to solid. Evaporation changes liquid to gas. Condensation changes gas to liquid."
                 }
               ]
             },
@@ -120,6 +128,7 @@
               "kind": "text",
               "title": "Start with three states",
               "paragraphs": [
+                "Watch an ice cube shrink in your drink. The water is still there, but it has changed state.",
                 "Solid water is ice. An ice cube keeps its own shape until it melts. Liquid water flows and takes the shape of its container.",
                 "Water vapour is water in its gas state. It is invisible and mixes with the air around us."
               ]
@@ -169,6 +178,29 @@
                   "id": "name-result",
                   "title": "Name the ending state",
                   "explanation": "Drops appear outside the glass. Gas changed into liquid: that is condensation."
+                }
+              ]
+            },
+            {
+              "id": "worked-second",
+              "kind": "worked_example",
+              "title": "A shrinking puddle",
+              "prompt": "If no water runs away, how could a shallow puddle get smaller?",
+              "steps": [
+                {
+                  "id": "step-1",
+                  "title": "Step 1",
+                  "explanation": "The puddle starts as liquid water."
+                },
+                {
+                  "id": "step-2",
+                  "title": "Step 2",
+                  "explanation": "Some water at the surface becomes invisible water vapour and mixes with the air. The puddle does not have to boil."
+                },
+                {
+                  "id": "step-3",
+                  "title": "Step 3",
+                  "explanation": "Liquid changing to gas at the surface is evaporation."
                 }
               ]
             },
@@ -233,24 +265,13 @@
                   "answerId": "melting"
                 },
                 {
-                  "id": "puddle-without-boiling",
-                  "kind": "true_false",
-                  "prompt": "True or false: A puddle must boil before any of its water can evaporate.",
-                  "hint": "Think about a puddle getting smaller on an ordinary day.",
-                  "workedSolution": "False. Evaporation can happen at the surface of a liquid without boiling.",
-                  "correctFeedback": "Evaporation can happen without boiling.",
-                  "answer": false
-                },
-                {
                   "id": "name-freezing",
                   "kind": "fill_blank",
                   "prompt": "Fill the gap: when liquid water changes into solid ice, the change is called ____.",
                   "hint": "The new solid is ice. Which word describes how it formed?",
                   "workedSolution": "When liquid water cools enough to become solid ice, it freezes. The process is called freezing.",
                   "correctFeedback": "Freezing changes water from liquid to solid.",
-                  "acceptedAnswers": [
-                    "freezing"
-                  ],
+                  "acceptedAnswers": ["freezing"],
                   "comparison": "case_insensitive_text"
                 },
                 {
@@ -292,6 +313,15 @@
                   ]
                 },
                 {
+                  "id": "puddle-without-boiling",
+                  "kind": "true_false",
+                  "prompt": "True or false: A puddle must boil before any of its water can evaporate.",
+                  "hint": "Think about a puddle getting smaller on an ordinary day.",
+                  "workedSolution": "False. Evaporation can happen at the surface of a liquid without boiling.",
+                  "correctFeedback": "Evaporation can happen without boiling.",
+                  "answer": false
+                },
+                {
                   "id": "order-glass-drops",
                   "kind": "ordering",
                   "prompt": "Put these events in order to explain drops on the outside of a cold glass.",
@@ -312,12 +342,18 @@
                       "label": "Water vapour cools near the glass"
                     }
                   ],
-                  "answerIds": [
-                    "vapour-in-air",
-                    "vapour-cools",
-                    "liquid-drops"
-                  ]
+                  "answerIds": ["vapour-in-air", "vapour-cools", "liquid-drops"]
                 }
+              ]
+            },
+            {
+              "id": "three-point-recap",
+              "kind": "text",
+              "title": "Three things to remember",
+              "paragraphs": [
+                "Ice is solid water. Liquid water can flow. Water vapour is an invisible gas.",
+                "Melting changes solid to liquid. Freezing changes liquid to solid.",
+                "Evaporation changes liquid to gas. Condensation changes gas to liquid."
               ]
             }
           ],

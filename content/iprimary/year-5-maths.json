@@ -58,17 +58,24 @@
               },
               {
                 "id": "scene-4",
-                "textBlockId": "example",
+                "textBlockId": "worked-second",
                 "startMs": 24198,
                 "endMs": 31614,
                 "text": "To draw forty degrees, start with a ray. Line up the protractor and mark forty on the scale that starts at your ray."
               },
               {
                 "id": "scene-5",
-                "textBlockId": "example",
+                "textBlockId": "worked-second",
                 "startMs": 32865,
                 "endMs": 40757,
                 "text": "Lift the protractor and draw a ray from the vertex through your mark. Forty degrees is less than ninety, so the angle is acute."
+              },
+              {
+                "id": "scene-6",
+                "textBlockId": "three-point-recap",
+                "startMs": 42032,
+                "endMs": 55746,
+                "text": "An angle measures turn, not the lengths of the drawn rays. Centre the protractor on the vertex and line up the baseline. Read from the zero that meets the first ray. An acute angle is greater than zero and less than ninety degrees."
               }
             ]
           },
@@ -108,6 +115,11 @@
                   "startMs": 32865,
                   "endMs": 40757,
                   "text": "Lift the protractor and draw a ray from the vertex through your mark. Forty degrees is less than ninety, so the angle is acute."
+                },
+                {
+                  "startMs": 42032,
+                  "endMs": 55746,
+                  "text": "An angle measures turn, not the lengths of the drawn rays. Centre the protractor on the vertex and line up the baseline. Read from the zero that meets the first ray. An acute angle is greater than zero and less than ninety degrees."
                 }
               ]
             },
@@ -116,6 +128,7 @@
               "kind": "text",
               "title": "What does an angle measure?",
               "paragraphs": [
+                "Open a door a little, then swing it wider. It is the same door, but it has turned further.",
                 "Imagine opening a door a little. The opening gets bigger when the door turns further, not when the door is made longer. An angle measures that turn.",
                 "Two arms meet at a point called the vertex. An acute angle is greater than 0° and smaller than a right angle (90°)."
               ]
@@ -141,8 +154,8 @@
             {
               "id": "example",
               "kind": "worked_example",
-              "title": "Worked example: from a 40° reading to a 40° drawing",
-              "prompt": "An angle opens from a right-pointing ray. Its second ray crosses the 40 and 140 marks. Which measurement matches the turn? Then draw a copy from a new starting ray.",
+              "title": "Read a 40° angle",
+              "prompt": "The other ray crosses the 40° and 140° marks. The starting ray points right. Which reading is correct?",
               "steps": [
                 {
                   "id": "estimate",
@@ -153,16 +166,29 @@
                   "id": "read",
                   "title": "Read the matching scale",
                   "explanation": "Begin at the right-hand zero and read up to the second ray. That scale reads 40°, not 140°."
+                }
+              ]
+            },
+            {
+              "id": "worked-second",
+              "kind": "worked_example",
+              "title": "Draw a 40° angle",
+              "prompt": "Draw a 40° angle with the first ray pointing right.",
+              "steps": [
+                {
+                  "id": "step-1",
+                  "title": "Step 1",
+                  "explanation": "Draw a ray. Centre the protractor at its starting point. Line up its baseline with the ray."
                 },
                 {
-                  "id": "mark",
-                  "title": "Make a new starting ray and a mark",
-                  "explanation": "Draw a ray pointing right. Put the protractor centre at its starting point, align the baseline, and make a pencil mark at 40° on the right-zero scale."
+                  "id": "step-2",
+                  "title": "Step 2",
+                  "explanation": "Start from the zero on the right. Put a dot at 40°."
                 },
                 {
-                  "id": "join",
-                  "title": "Join the vertex and check",
-                  "explanation": "Remove the protractor. Draw a ray from the starting point through the mark. Label the new angle 40°. It is acute, just like the original."
+                  "id": "step-3",
+                  "title": "Step 3",
+                  "explanation": "Take the protractor away. Draw the second ray through the dot. The opening is less than a right angle."
                 }
               ]
             },
@@ -198,38 +224,6 @@
               "kind": "practice",
               "title": "Try it: read and draw an angle",
               "questions": [
-                {
-                  "id": "read-the-matching-scale",
-                  "kind": "multiple_choice",
-                  "prompt": "The starting ray lines up with the zero on the right. At the other ray, the right-zero scale reads 35° and the left-zero scale reads 145°. What is the angle?",
-                  "options": [
-                    {
-                      "id": "obtuse",
-                      "label": "145°"
-                    },
-                    {
-                      "id": "acute",
-                      "label": "35°"
-                    },
-                    {
-                      "id": "right",
-                      "label": "90°"
-                    }
-                  ],
-                  "answerId": "acute",
-                  "hint": "Trace the numbers from the zero that sits on the starting ray.",
-                  "workedSolution": "The starting ray lines up with the right-hand zero. Use that scale all the way to the other ray, where it reads 35°.",
-                  "correctFeedback": "35° uses the right-zero scale. It also fits an opening smaller than a right angle."
-                },
-                {
-                  "id": "longer-arm-same-angle",
-                  "kind": "true_false",
-                  "prompt": "Lengthening one arm without turning it makes the angle bigger.",
-                  "answer": false,
-                  "hint": "Ask whether you changed the direction of the arm or only its length.",
-                  "workedSolution": "The angle measures the turn from one ray to the other. If neither ray changes direction, the turn stays the same.",
-                  "correctFeedback": "Exactly. A longer line does not change the angle."
-                },
                 {
                   "id": "classify-fifty",
                   "kind": "fill_blank",
@@ -294,6 +288,38 @@
                   "correctFeedback": "Those three jobs are the key to lining up and reading a protractor."
                 },
                 {
+                  "id": "longer-arm-same-angle",
+                  "kind": "true_false",
+                  "prompt": "Lengthening one arm without turning it makes the angle bigger.",
+                  "answer": false,
+                  "hint": "Ask whether you changed the direction of the arm or only its length.",
+                  "workedSolution": "The angle measures the turn from one ray to the other. If neither ray changes direction, the turn stays the same.",
+                  "correctFeedback": "Exactly. A longer line does not change the angle."
+                },
+                {
+                  "id": "read-the-matching-scale",
+                  "kind": "multiple_choice",
+                  "prompt": "The starting ray lines up with the zero on the right. At the other ray, the right-zero scale reads 35° and the left-zero scale reads 145°. What is the angle?",
+                  "options": [
+                    {
+                      "id": "obtuse",
+                      "label": "145°"
+                    },
+                    {
+                      "id": "acute",
+                      "label": "35°"
+                    },
+                    {
+                      "id": "right",
+                      "label": "90°"
+                    }
+                  ],
+                  "answerId": "acute",
+                  "hint": "Trace the numbers from the zero that sits on the starting ray.",
+                  "workedSolution": "The starting ray lines up with the right-hand zero. Use that scale all the way to the other ray, where it reads 35°.",
+                  "correctFeedback": "35° uses the right-zero scale. It also fits an opening smaller than a right angle."
+                },
+                {
                   "id": "order-the-drawing",
                   "kind": "ordering",
                   "prompt": "Put the steps for drawing an acute angle in order.",
@@ -325,6 +351,16 @@
                   "workedSolution": "First draw the starting ray. Then line up the protractor, mark the chosen tick, and lift the tool before drawing from the vertex through the mark.",
                   "correctFeedback": "That order gives you both the right position and the right direction."
                 }
+              ]
+            },
+            {
+              "id": "three-point-recap",
+              "kind": "text",
+              "title": "Three things to remember",
+              "paragraphs": [
+                "An angle measures turn, not the lengths of the drawn rays.",
+                "Centre the protractor on the vertex and line up the baseline.",
+                "Read from the zero that meets the first ray. An acute angle is greater than zero and less than ninety degrees."
               ]
             }
           ],
