@@ -64,6 +64,7 @@ Keep the credential values in GitHub Secrets; never put them in the repository.
 
 ## Main Routes
 
+- `/learn` — [Years 4 and 5 learning library](docs/learning-navigation.md)
 - `/` — 8-strand / 16-unit dashboard, search, and mastery overview
 - `/unit/$unitId` — Unit overview and 3-lesson progression (`U01`–`U16`)
 - `/lesson/$lessonId` — Interactive 9-scene Lesson Studio (`L01`–`L48`, preserving `L35` Angles), gates, fullscreen modal, and isolated WebM export
@@ -71,3 +72,14 @@ Keep the credential values in GitHub Secrets; never put them in the repository.
 - `/assessment/$unitId` — Unit assessments (`U01`–`U16`), `diagnostic`, `term-1`, `term-2`, `term-3`, and `year`
 - `/progress` — 147-objective mastery dashboard, JSON export/import, and local reset
 - `/lessons/$slug` — 301-equivalent replace redirects for legacy topic URLs
+
+## iPrimary content schema (foundation)
+
+Browse the Years 4–5 catalogue at `/learn`. The Year 5 Maths subject links to all 48 existing lessons and their Practice Labs, grouped by unit. The existing Grade 5 Maths pages retain their original URLs. The catalogue includes [four original Maths and Science sample lessons](docs/sample-lessons.md). The samples are not official Pearson materials; their exact mappings remain `needs_review`. English, Computing, Global Citizenship and other subjects can be added as data when approved.
+
+- Add a `kind: year` JSON document and a `kind: subject` document that references it with `yearId`. Start from the existing files in `content/iprimary`. Files are discovered automatically. Subjects contain ordered units; units contain ordered lessons.
+- A lesson has a globally unique stable `id`, `contentVersion`, `assessmentVersion`, child-friendly objectives and ordered blocks. Keep IDs unchanged through edits. Bump `contentVersion` for learner-visible edits, and bump `assessmentVersion` only when required mastery checks change materially. The device-local progress adapter uses that distinction to preserve earned checks across wording edits and reset positions when media changes.
+- Include one or more blocks of each kind: `video`, `text`, `callout`, `worked_example`, `vocabulary`, and `practice`. Every lesson has a narration transcript with timed sections pointing at readable block IDs, optional same-origin recorded audio, and `requiredChecks` referencing question IDs. The schema validates multiple choice, true/false, text input, matching and ordering. See `lib/iprimary/schema.ts` and the complete fixture in `lib/iprimary/schema.test.ts`.
+- Leave `mapping: "needs_review"` while the Pearson year mapping is unverified. To mark it verified, provide an independently checked `curriculumRef` with the objective code, edition and exact source locator. Author original content in British English; cite rather than reproduce Pearson material or branding.
+- For missing video, set the video source to `kind: placeholder` with a clear label. Still supply the intended caption track and matching timed transcript. To replace it, copy the finished video under `public/learning/` and change the source to `kind: recorded` with its `/learning/…` path. Update captions and transcript together if timing changes. Put optional narration audio and posters in the same directory. The validator rejects external media and missing declared files.
+- Run `bun run learning:check` for file and field diagnostics. The new check also runs through `bun run curriculum:check`, the existing build preflight and CI.

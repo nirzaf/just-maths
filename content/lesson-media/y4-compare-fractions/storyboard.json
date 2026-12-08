@@ -1,0 +1,33 @@
+{
+  "lessonId": "y4-compare-fractions",
+  "scenes": [
+    {
+      "title": "Start with equal wholes",
+      "line": "Same length. Same number of equal parts.",
+      "narration": "Start with two paper strips of the same length. Divide each strip into eight equal pieces, so each small piece is one eighth.",
+      "textBlockId": "same-whole",
+      "artwork": "01.svg"
+    },
+    {
+      "title": "Read the two numbers",
+      "line": "Top tells how many. Bottom tells the size of each part.",
+      "narration": "The denominator tells us the number of equal parts in one whole. The numerator counts the parts we have.",
+      "textBlockId": "fraction-rule",
+      "artwork": "02.svg"
+    },
+    {
+      "title": "Compare three eighths and five eighths",
+      "line": "Three eighths is less than five eighths.",
+      "narration": "Both strips have eighths of the same size. Five pieces cover more than three pieces, so five eighths is greater than three eighths.",
+      "textBlockId": "worked-eighths",
+      "artwork": "03.svg"
+    },
+    {
+      "title": "Put eighths in order",
+      "line": "One eighth, four eighths, seven eighths.",
+      "narration": "When all the pieces are the same size, order the fractions by the number of pieces. One eighth comes before four eighths, then seven eighths.",
+      "textBlockId": "fraction-rule",
+      "artwork": "04.svg"
+    }
+  ]
+}

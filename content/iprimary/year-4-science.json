@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "kind": "subject",
+  "id": "science",
+  "yearId": "year-4",
+  "title": "Science",
+  "order": 1,
+  "accent": "orange",
+  "icon": "flask",
+  "status": "available",
+  "units": [
+    {
+      "id": "states-of-matter",
+      "title": "States of matter",
+      "order": 1,
+      "lessons": [
+        {
+          "id": "y4-water-states",
+          "title": "How water changes state",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "objectives": [
+            {
+              "id": "identify-water-states",
+              "text": "Identify water as a solid, a liquid or a gas."
+            },
+            {
+              "id": "name-four-changes",
+              "text": "Name melting, freezing, evaporation and condensation using the starting and ending states."
+            },
+            {
+              "id": "explain-cold-glass",
+              "text": "Explain why water drops form on the outside of a cold glass."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "recordedAudio": "/learning/y4-water-states/narration.m4a",
+            "sections": [
+              {
+                "id": "scene-1",
+                "textBlockId": "identify-states",
+                "startMs": 240,
+                "endMs": 7898,
+                "text": "Water can be solid ice, a liquid, or an invisible gas called water vapour. The substance is still water."
+              },
+              {
+                "id": "scene-2",
+                "textBlockId": "solid-liquid",
+                "startMs": 9157,
+                "endMs": 16643,
+                "text": "Ice that warms enough melts into liquid water. When liquid water cools enough, it freezes into solid ice."
+              },
+              {
+                "id": "scene-3",
+                "textBlockId": "liquid-gas",
+                "startMs": 17907,
+                "endMs": 26713,
+                "text": "A puddle can shrink without boiling. Some liquid water changes into invisible water vapour and mixes with the air. This is evaporation."
+              },
+              {
+                "id": "scene-4",
+                "textBlockId": "glass-example",
+                "startMs": 27990,
+                "endMs": 35646,
+                "text": "Look at a cold glass. Water vapour in the nearby air cools and forms liquid drops on the outside. That is condensation."
+              },
+              {
+                "id": "scene-5",
+                "textBlockId": "name-change",
+                "startMs": 36907,
+                "endMs": 42480,
+                "text": "To name a change, ask: What state did the water start in? What state is it in now?"
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch water change state",
+              "source": {
+                "kind": "recorded",
+                "src": "/learning/y4-water-states/lesson.mp4"
+              },
+              "captionTrack": "/learning/y4-water-states/captions.vtt",
+              "poster": "/learning/y4-water-states/poster.webp",
+              "transcript": [
+                {
+                  "startMs": 240,
+                  "endMs": 7898,
+                  "text": "Water can be solid ice, a liquid, or an invisible gas called water vapour. The substance is still water."
+                },
+                {
+                  "startMs": 9157,
+                  "endMs": 16643,
+                  "text": "Ice that warms enough melts into liquid water. When liquid water cools enough, it freezes into solid ice."
+                },
+                {
+                  "startMs": 17907,
+                  "endMs": 26713,
+                  "text": "A puddle can shrink without boiling. Some liquid water changes into invisible water vapour and mixes with the air. This is evaporation."
+                },
+                {
+                  "startMs": 27990,
+                  "endMs": 35646,
+                  "text": "Look at a cold glass. Water vapour in the nearby air cools and forms liquid drops on the outside. That is condensation."
+                },
+                {
+                  "startMs": 36907,
+                  "endMs": 42480,
+                  "text": "To name a change, ask: What state did the water start in? What state is it in now?"
+                }
+              ]
+            },
+            {
+              "id": "identify-states",
+              "kind": "text",
+              "title": "Start with three states",
+              "paragraphs": [
+                "Solid water is ice. An ice cube keeps its own shape until it melts. Liquid water flows and takes the shape of its container.",
+                "Water vapour is water in its gas state. It is invisible and mixes with the air around us."
+              ]
+            },
+            {
+              "id": "solid-liquid",
+              "kind": "text",
+              "title": "Between solid and liquid",
+              "paragraphs": [
+                "Ice melts when it warms enough. It changes from solid ice into liquid water.",
+                "Liquid water freezes when it cools enough. It changes from liquid water into solid ice."
+              ]
+            },
+            {
+              "id": "liquid-gas",
+              "kind": "text",
+              "title": "Between liquid and gas",
+              "paragraphs": [
+                "Evaporation happens at the surface of liquid water. It changes into water vapour and mixes with the air, so a puddle can get smaller even without boiling.",
+                "When water vapour cools enough, some of it condenses into drops of liquid water."
+              ]
+            },
+            {
+              "id": "name-change",
+              "kind": "callout",
+              "title": "Follow the water",
+              "tone": "tip",
+              "text": "First name the starting state. Then name the ending state. Liquid to gas is evaporation; gas to liquid is condensation."
+            },
+            {
+              "id": "glass-example",
+              "kind": "worked_example",
+              "title": "Why is the outside of the glass wet?",
+              "prompt": "Imagine a cold glass on a table. The outside starts dry, but drops form there later. Explain where the drops came from.",
+              "steps": [
+                {
+                  "id": "trace-start",
+                  "title": "Find the starting state",
+                  "explanation": "There is invisible water vapour in the air next to the glass. The water starts as a gas."
+                },
+                {
+                  "id": "cool-the-air",
+                  "title": "Think about cooling",
+                  "explanation": "The cold surface cools the nearby air. Some of its water vapour changes state."
+                },
+                {
+                  "id": "name-result",
+                  "title": "Name the ending state",
+                  "explanation": "Drops appear outside the glass. Gas changed into liquid: that is condensation."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "water-vapour",
+                  "term": "Water vapour",
+                  "definition": "Water in its invisible gas state."
+                },
+                {
+                  "id": "melting",
+                  "term": "Melting",
+                  "definition": "A solid changes into a liquid."
+                },
+                {
+                  "id": "freezing",
+                  "term": "Freezing",
+                  "definition": "A liquid changes into a solid."
+                },
+                {
+                  "id": "evaporation",
+                  "term": "Evaporation",
+                  "definition": "A liquid changes into a gas at its surface."
+                },
+                {
+                  "id": "condensation",
+                  "term": "Condensation",
+                  "definition": "A gas changes into a liquid."
+                }
+              ]
+            },
+            {
+              "id": "check",
+              "kind": "practice",
+              "title": "Check your understanding",
+              "questions": [
+                {
+                  "id": "identify-melting",
+                  "kind": "multiple_choice",
+                  "prompt": "An ice cube becomes a small pool of water. What change took place?",
+                  "hint": "The water started as a solid. What state is the pool?",
+                  "workedSolution": "The starting state was solid and the ending state was liquid. A solid changing into a liquid is melting.",
+                  "correctFeedback": "Melting changes ice from a solid into liquid water.",
+                  "options": [
+                    {
+                      "id": "freezing",
+                      "label": "Freezing"
+                    },
+                    {
+                      "id": "melting",
+                      "label": "Melting"
+                    },
+                    {
+                      "id": "condensation",
+                      "label": "Condensation"
+                    }
+                  ],
+                  "answerId": "melting"
+                },
+                {
+                  "id": "puddle-without-boiling",
+                  "kind": "true_false",
+                  "prompt": "True or false: A puddle must boil before any of its water can evaporate.",
+                  "hint": "Think about a puddle getting smaller on an ordinary day.",
+                  "workedSolution": "False. Evaporation can happen at the surface of a liquid without boiling.",
+                  "correctFeedback": "Evaporation can happen without boiling.",
+                  "answer": false
+                },
+                {
+                  "id": "name-freezing",
+                  "kind": "fill_blank",
+                  "prompt": "Fill the gap: when liquid water changes into solid ice, the change is called ____.",
+                  "hint": "The new solid is ice. Which word describes how it formed?",
+                  "workedSolution": "When liquid water cools enough to become solid ice, it freezes. The process is called freezing.",
+                  "correctFeedback": "Freezing changes water from liquid to solid.",
+                  "acceptedAnswers": [
+                    "freezing"
+                  ],
+                  "comparison": "case_insensitive_text"
+                },
+                {
+                  "id": "match-changes",
+                  "kind": "matching",
+                  "prompt": "Match each change to its starting and ending states.",
+                  "hint": "Evaporation makes water vapour. Condensation makes liquid drops.",
+                  "workedSolution": "Evaporation starts with liquid and ends with gas. Condensation starts with gas and ends with liquid.",
+                  "correctFeedback": "Those two changes go in opposite directions.",
+                  "left": [
+                    {
+                      "id": "evaporation",
+                      "label": "Evaporation"
+                    },
+                    {
+                      "id": "condensation",
+                      "label": "Condensation"
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "to-liquid",
+                      "label": "Gas to liquid"
+                    },
+                    {
+                      "id": "to-gas",
+                      "label": "Liquid to gas"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "leftId": "evaporation",
+                      "rightId": "to-gas"
+                    },
+                    {
+                      "leftId": "condensation",
+                      "rightId": "to-liquid"
+                    }
+                  ]
+                },
+                {
+                  "id": "order-glass-drops",
+                  "kind": "ordering",
+                  "prompt": "Put these events in order to explain drops on the outside of a cold glass.",
+                  "hint": "Start with water as a gas in the air. End with visible liquid drops.",
+                  "workedSolution": "Water vapour is in the air. It cools near the glass. As some of it condenses, liquid drops appear outside the glass.",
+                  "correctFeedback": "You traced the water from an invisible gas to visible drops.",
+                  "items": [
+                    {
+                      "id": "liquid-drops",
+                      "label": "Liquid drops appear on the outside"
+                    },
+                    {
+                      "id": "vapour-in-air",
+                      "label": "Water vapour is in the air"
+                    },
+                    {
+                      "id": "vapour-cools",
+                      "label": "Water vapour cools near the glass"
+                    }
+                  ],
+                  "answerIds": [
+                    "vapour-in-air",
+                    "vapour-cools",
+                    "liquid-drops"
+                  ]
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "identify-melting",
+            "puddle-without-boiling",
+            "name-freezing",
+            "match-changes",
+            "order-glass-drops"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "lessonId": "y5-friction",
+  "scenes": [
+    {
+      "title": "What slows the block?",
+      "line": "Friction acts where surfaces touch.",
+      "narration": "Slide a small block across a desk and let go. The desk and block rub against each other. Friction acts against the sliding and slows the block down.",
+      "textBlockId": "explain-friction",
+      "artwork": "01.svg"
+    },
+    {
+      "title": "Change only the surface",
+      "line": "Same block. Same ramp. Same starting line.",
+      "narration": "For a fair test, release the same block without pushing it. Keep the low ramp and starting line the same. Change only the flat surface below the ramp.",
+      "textBlockId": "plan-test",
+      "artwork": "02.svg"
+    },
+    {
+      "title": "Measure, then repeat",
+      "line": "Start measuring at the foot of the ramp.",
+      "narration": "Measure from the foot of the ramp to where the front of the block stops. Record the distance in centimetres and repeat on each surface.",
+      "textBlockId": "test-example",
+      "artwork": "03.svg"
+    },
+    {
+      "title": "What do the results show?",
+      "line": "The block stopped sooner on felt in this test.",
+      "narration": "In our example, the block went about forty centimetres on card, but only about twenty on felt. Felt slowed this block more. Your result may be different with other materials.",
+      "textBlockId": "read-results",
+      "artwork": "04.svg"
+    }
+  ]
+}
