@@ -26,15 +26,22 @@
       "title": "Make a mark",
       "line": "To draw the angle, mark the forty-degree tick.",
       "narration": "To draw forty degrees, start with a ray. Line up the protractor and mark forty on the scale that starts at your ray.",
-      "textBlockId": "example",
+      "textBlockId": "worked-second",
       "artwork": "04.svg"
     },
     {
       "title": "Join and check",
       "line": "A forty-degree angle is smaller than a right angle.",
       "narration": "Lift the protractor and draw a ray from the vertex through your mark. Forty degrees is less than ninety, so the angle is acute.",
-      "textBlockId": "example",
+      "textBlockId": "worked-second",
       "artwork": "05.svg"
+    },
+    {
+      "title": "Three things to remember",
+      "line": "Say them in your own words.",
+      "narration": "An angle measures turn, not the lengths of the drawn rays. Centre the protractor on the vertex and line up the baseline. Read from the zero that meets the first ray. An acute angle is greater than zero and less than ninety degrees.",
+      "textBlockId": "three-point-recap",
+      "artwork": "recap.svg"
     }
   ]
 }

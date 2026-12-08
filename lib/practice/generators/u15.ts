@@ -228,7 +228,7 @@ export const genL46A = createObjectiveGenerator({
       ],
       solution: [
         {
-          text: `Service ${svc.id} reaches ${query === 'departure' ? data.stops[0] : data.stops[3]} at ${formatTime24h(timeMin)}.`,
+          text: `Service ${svc.id} ${query === 'departure' ? `leaves ${data.stops[0]}` : `arrives at ${data.stops[3]}`} at ${formatTime24h(timeMin)}.`,
           equation: formatTime24h(timeMin),
         },
       ],

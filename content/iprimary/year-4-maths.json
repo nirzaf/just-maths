@@ -58,10 +58,17 @@
               },
               {
                 "id": "scene-4",
-                "textBlockId": "fraction-rule",
+                "textBlockId": "worked-second",
                 "startMs": 26532,
                 "endMs": 34962,
                 "text": "When all the pieces are the same size, order the fractions by the number of pieces. One eighth comes before four eighths, then seven eighths."
+              },
+              {
+                "id": "scene-5",
+                "textBlockId": "three-point-recap",
+                "startMs": 36240,
+                "endMs": 49188,
+                "text": "The denominator tells how many equal parts make one whole. With the same denominator, a greater numerator gives a greater fraction. To compare physical lengths, check the sizes of the original wholes."
               }
             ]
           },
@@ -95,6 +102,11 @@
                   "startMs": 26532,
                   "endMs": 34962,
                   "text": "When all the pieces are the same size, order the fractions by the number of pieces. One eighth comes before four eighths, then seven eighths."
+                },
+                {
+                  "startMs": 36240,
+                  "endMs": 49188,
+                  "text": "The denominator tells how many equal parts make one whole. With the same denominator, a greater numerator gives a greater fraction. To compare physical lengths, check the sizes of the original wholes."
                 }
               ],
               "poster": "/learning/y4-compare-fractions/poster.webp"
@@ -104,6 +116,7 @@
               "kind": "text",
               "title": "Start with equal-sized wholes",
               "paragraphs": [
+                "You and a friend start with equal lengths of ribbon. You use three eighths and your friend uses five eighths. Who uses more?",
                 "Imagine two paper strips that are the same length. If we divide each strip into eight equal pieces, each piece is one eighth of its strip.",
                 "Check that the two whole strips are the same length before you compare shaded lengths. One eighth of a long strip is longer than one eighth of a short strip."
               ]
@@ -113,9 +126,9 @@
               "kind": "text",
               "title": "Compare the number of pieces",
               "paragraphs": [
-                "Read the bottom number first. It is the denominator, the number of equal parts in the whole. If the denominators are the same and the wholes are equal-sized, the pieces are the same size.",
-                "Read the top number next. It is the numerator, the number of pieces you are counting. More pieces of the same size give a greater fraction.",
-                "To put these fractions in order, compare their numerators. One piece is fewer than four pieces, and four is fewer than seven: 1/8 < 4/8 < 7/8."
+                "The denominator is the bottom number. It tells you how many equal parts make one whole.",
+                "The numerator is the top number. It counts those parts. With the same denominator, the greater numerator gives the greater fraction.",
+                "When you compare real lengths, check the wholes first. A quarter of one ribbon might be longer than a quarter of another."
               ]
             },
             {
@@ -145,6 +158,29 @@
                   "id": "record-comparison",
                   "title": "Write the comparison",
                   "explanation": "The second strip has more shaded: 5/8 > 3/8. The open side of the greater-than sign faces 5/8."
+                }
+              ]
+            },
+            {
+              "id": "worked-second",
+              "kind": "worked_example",
+              "title": "Order three fractions",
+              "prompt": "Put 7/8, 1/8 and 4/8 in order from smallest to greatest.",
+              "steps": [
+                {
+                  "id": "step-1",
+                  "title": "Step 1",
+                  "explanation": "They are all eighths."
+                },
+                {
+                  "id": "step-2",
+                  "title": "Step 2",
+                  "explanation": "Order the numerators: 1, 4 and 7."
+                },
+                {
+                  "id": "step-3",
+                  "title": "Step 3",
+                  "explanation": "Write 1/8 < 4/8 < 7/8."
                 }
               ]
             },
@@ -181,48 +217,13 @@
               "title": "Try comparing fractions",
               "questions": [
                 {
-                  "id": "find-longer",
-                  "kind": "multiple_choice",
-                  "prompt": "Two ribbons started the same length. Which piece is longer: 4/6 of one ribbon or 5/6 of the other?",
-                  "hint": "Both pieces are measured in sixths. Which piece has more sixths?",
-                  "workedSolution": "Each piece is made of sixths of the same size. Five sixths cover more of a ribbon than four sixths, so 5/6 > 4/6.",
-                  "correctFeedback": "Yes. Five same-sized sixths are more than four.",
-                  "options": [
-                    {
-                      "id": "four-sixths",
-                      "label": "4/6"
-                    },
-                    {
-                      "id": "five-sixths",
-                      "label": "5/6"
-                    },
-                    {
-                      "id": "same-length",
-                      "label": "They are the same length"
-                    }
-                  ],
-                  "answerId": "five-sixths"
-                },
-                {
-                  "id": "check-the-whole",
-                  "kind": "true_false",
-                  "prompt": "True or false: 3/4 of a short ribbon must be longer than 2/4 of a much longer ribbon.",
-                  "hint": "Picture folding each ribbon into four. Would a quarter of each ribbon have the same length?",
-                  "workedSolution": "False. Quarters of the shorter ribbon are smaller. If the ribbons are 8 cm and 20 cm long, 3/4 of the short one is 6 cm and 2/4 of the long one is 10 cm.",
-                  "correctFeedback": "Correct. First check that the two wholes are the same size.",
-                  "answer": false
-                },
-                {
                   "id": "read-top",
                   "kind": "fill_blank",
                   "prompt": "A strip is divided into nine equal parts. Six are shaded. What is the numerator? Type just that number.",
                   "hint": "The numerator counts the shaded parts, not all the parts.",
                   "workedSolution": "The fraction is 6/9. The numerator is 6 because six parts are shaded; the denominator is 9 because there are nine equal parts in the whole.",
                   "correctFeedback": "Yes. The numerator is 6, the number of shaded parts.",
-                  "acceptedAnswers": [
-                    "6",
-                    "six"
-                  ],
+                  "acceptedAnswers": ["6", "six"],
                   "comparison": "case_insensitive_text"
                 },
                 {
@@ -276,6 +277,29 @@
                   ]
                 },
                 {
+                  "id": "find-longer",
+                  "kind": "multiple_choice",
+                  "prompt": "Two ribbons started the same length. Which piece is longer: 4/6 of one ribbon or 5/6 of the other?",
+                  "hint": "Both pieces are measured in sixths. Which piece has more sixths?",
+                  "workedSolution": "Each piece is made of sixths of the same size. Five sixths cover more of a ribbon than four sixths, so 5/6 > 4/6.",
+                  "correctFeedback": "Yes. Five same-sized sixths are more than four.",
+                  "options": [
+                    {
+                      "id": "four-sixths",
+                      "label": "4/6"
+                    },
+                    {
+                      "id": "five-sixths",
+                      "label": "5/6"
+                    },
+                    {
+                      "id": "same-length",
+                      "label": "They are the same length"
+                    }
+                  ],
+                  "answerId": "five-sixths"
+                },
+                {
                   "id": "order-tenths",
                   "kind": "ordering",
                   "prompt": "Order these fractions from smallest to greatest. They refer to strips of the same length.",
@@ -296,12 +320,27 @@
                       "label": "5/10"
                     }
                   ],
-                  "answerIds": [
-                    "two-tenths",
-                    "five-tenths",
-                    "eight-tenths"
-                  ]
+                  "answerIds": ["two-tenths", "five-tenths", "eight-tenths"]
+                },
+                {
+                  "id": "check-the-whole",
+                  "kind": "true_false",
+                  "prompt": "True or false: 3/4 of a short ribbon must be longer than 2/4 of a much longer ribbon.",
+                  "hint": "Picture folding each ribbon into four. Would a quarter of each ribbon have the same length?",
+                  "workedSolution": "False. Quarters of the shorter ribbon are smaller. If the ribbons are 8 cm and 20 cm long, 3/4 of the short one is 6 cm and 2/4 of the long one is 10 cm.",
+                  "correctFeedback": "Correct. First check that the two wholes are the same size.",
+                  "answer": false
                 }
+              ]
+            },
+            {
+              "id": "three-point-recap",
+              "kind": "text",
+              "title": "Three things to remember",
+              "paragraphs": [
+                "The denominator tells how many equal parts make one whole.",
+                "With the same denominator, a greater numerator gives a greater fraction.",
+                "To compare physical lengths, check the sizes of the original wholes."
               ]
             }
           ],

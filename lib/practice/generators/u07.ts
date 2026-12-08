@@ -189,8 +189,15 @@ export const genL18B = createObjectiveGenerator({
       makeRational(rng.int(1, 2), 3),
       makeRational(rng.int(1, 11), 12),
     ];
-    void denom;
     const direction = ctx.index % 2 === 0 ? 'ascending' : 'descending';
+    const twelfths = fracs.map((f) => (f.n * denom) / f.d);
+    const ordered = [...fracs]
+      .sort(
+        (a, b) =>
+          (a.n * b.d - b.n * a.d) * (direction === 'ascending' ? 1 : -1),
+      )
+      .map((f) => `${f.n}/${f.d}`)
+      .join(', ');
     return {
       prompt: `Order these fractions in ${direction} order (comma-separated): ${fracs.map((f) => `${f.n}/${f.d}`).join(', ')}.`,
       model: { solver: 'order', args: { values: fracs, direction } },
@@ -200,8 +207,8 @@ export const genL18B = createObjectiveGenerator({
       ],
       solution: [
         {
-          text: 'Convert all fractions to twelfths to sort accurately.',
-          equation: null,
+          text: `The fractions have ${twelfths.join(', ')} twelfths in the order shown. Compare those numerators. The answer is ${ordered}.`,
+          equation: ordered,
         },
       ],
     };

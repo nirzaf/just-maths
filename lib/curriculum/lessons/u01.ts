@@ -74,7 +74,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Airports and stadiums count hundreds of thousands of travellers every month.',
+      'At a football match, the crowd counter says 40,215. What job is the zero doing?',
+    priorKnowledge:
+      'Think of 215 as 200, 10 and 5. The same place-value pattern continues to the left.',
+    learnerAims: [
+      'I can say and write a whole number up to one million.',
+      'I can write a number as a sum of its place values.',
+    ],
+    modelSteps: [
+      'Line up the digits, starting with the ones on the right.',
+      'Read the thousands group, then the last three digits.',
+      'Write what each non-zero digit is worth, then add the parts to check.',
+    ],
+    recapPoints: [
+      'Each column to the left is worth ten times as much.',
+      'A zero keeps an empty place.',
+      'Add the parts to check your number.',
+    ],
     modelSummary:
       'Each move one column to the left multiplies place value by 10.',
     extensionNote:
@@ -145,7 +161,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Comparing city populations and stadium capacities helps us rank real quantities fairly.',
+      'Two school fairs count their visitors. Which had more: 8,205 or 8,250?',
+    priorKnowledge:
+      'Digits in the same place are worth the same number of ones, tens or hundreds per digit.',
+    learnerAims: [
+      'I can compare two whole numbers using <, > or =.',
+      'I can put whole numbers in increasing or decreasing order.',
+    ],
+    modelSteps: [
+      'First compare the number of digits, ignoring any leading zeros.',
+      'If the digit counts match, compare the columns from left to right.',
+      'Stop at the first difference. For an ordered list, repeat this check with each number.',
+    ],
+    recapPoints: [
+      'More digits means a larger whole number when there are no leading zeros.',
+      'With the same number of digits, the first difference decides.',
+      'Put the open side of the inequality sign towards the larger number.',
+    ],
     modelSummary:
       'When two numbers have the same digits on the left, the first differing column decides.',
     extensionNote:
@@ -215,7 +247,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'News reports round attendance and budgets so readers grasp big totals immediately.',
+      'A charity has raised 347 pounds. Would you describe it as about 300 or about 400 pounds?',
+    priorKnowledge:
+      'On a number line, a number sits between two neighbouring multiples.',
+    learnerAims: [
+      'I can round a whole number to a stated place.',
+      'I can find whole numbers that round to a given value.',
+    ],
+    modelSteps: [
+      'Find the two multiples of the rounding unit on either side.',
+      'Pick the nearer multiple; at the halfway point round to the greater one.',
+      'For a group that rounds to the same value, test its two boundary numbers.',
+    ],
+    recapPoints: [
+      'Name the place you are rounding to.',
+      'At the halfway point, round up for these whole numbers.',
+      'Check both ends of a rounding range.',
+    ],
     modelSummary:
       'Every rounding step creates an interval from half a step below to just under half a step above.',
     extensionNote:

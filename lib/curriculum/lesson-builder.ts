@@ -60,6 +60,10 @@ export interface LessonAuthorSpec {
   vocabulary: readonly { term: string; definition: string }[];
   manipulatives: readonly InteractiveManipulativeSpec[];
   hookText: string;
+  priorKnowledge?: string;
+  learnerAims?: readonly [string, string?];
+  modelSteps?: readonly [string, string, string];
+  recapPoints?: readonly [string, string, string];
   modelSummary: string;
   extensionNote: string;
 }
@@ -212,6 +216,7 @@ export function buildStandardLesson(spec: LessonAuthorSpec): LessonDefinition {
 
   const cues: TimelineCue[] = [];
   const scenesList: SceneSpec[] = [];
+  const workedModels: InteractiveManipulativeSpec[] = [];
   let cursor = 0;
 
   for (let i = 0; i < 9; i += 1) {
@@ -222,11 +227,33 @@ export function buildStandardLesson(spec: LessonAuthorSpec): LessonDefinition {
     const midMs = startMs + Math.floor(dur / 2);
     const sceneId = `${spec.id}-s${i + 1}`;
     const role = SCENE_ROLES[i];
-    const manip =
+    const topicModel =
       spec.manipulatives[i % spec.manipulatives.length] ?? baseManip;
     const exA = workedExamples[0]?.question;
-    const exB = workedExamples[1]?.question ?? workedExamples[0]?.question;
+    const complementaryExample = spec.learnerAims
+      ? workedExamples.find(
+          (example) => example.objectiveId === spec.objectives[1]?.id,
+        )
+      : undefined;
+    const exB =
+      complementaryExample?.question ?? workedExamples[1]?.question ?? exA;
+    const exampleModel =
+      role === 'worked-a'
+        ? exA.stimulus
+        : role === 'worked-b'
+          ? exB.stimulus
+          : null;
+    const manip = exampleModel
+      ? { ...exampleModel, id: `${spec.id.toLowerCase()}-${role}-model` }
+      : topicModel;
+    if (exampleModel) workedModels.push(manip);
     const misc = misconceptions[0];
+    const aims = spec.learnerAims ?? [firstObj.text];
+    const recap = spec.recapPoints ?? [
+      spec.modelSummary,
+      misc.correction,
+      'Try another question and explain how you know.',
+    ];
 
     let cue1Text = '';
     let cue2Text = '';
@@ -234,22 +261,35 @@ export function buildStandardLesson(spec: LessonAuthorSpec): LessonDefinition {
 
     switch (role) {
       case 'hook':
-        cue1Text = `Welcome to our lesson on ${summary.title.toLowerCase()}. ${spec.hookText}`;
-        cue2Text = `By the end of this lesson, we will ${firstObj.text.toLowerCase()}`;
-        blocks.push({ kind: 'paragraph', text: spec.hookText });
+        cue1Text = spec.hookText;
+        cue2Text = aims.filter((aim): aim is string => Boolean(aim)).join(' ');
+        blocks.push(
+          { kind: 'paragraph', text: spec.hookText },
+          {
+            kind: 'list',
+            items: aims.filter((aim): aim is string => Boolean(aim)),
+          },
+        );
         break;
       case 'prerequisite':
-        cue1Text = `Before we start, let us connect this topic to what you already know in Grade 5.`;
+        cue1Text = spec.priorKnowledge ?? 'Start with what you already know.';
         cue2Text = `Keep ${spec.vocabulary[0]?.term ?? 'key terms'} in mind: ${spec.vocabulary[0]?.definition ?? ''}`;
         blocks.push({
-          kind: 'list',
-          items: spec.objectives.map((o) => `${o.id}: ${o.text}`),
+          kind: 'paragraph',
+          text: cue1Text,
         });
         break;
       case 'model':
-        cue1Text = `Look closely at the visual model. ${spec.modelSummary}`;
-        cue2Text = `Notice how each part links cleanly to the mathematical rule.`;
-        blocks.push({ kind: 'paragraph', text: spec.modelSummary });
+        cue1Text = spec.modelSteps?.[0] ?? spec.modelSummary;
+        cue2Text = spec.modelSteps
+          ? spec.modelSteps.slice(1).join(' ')
+          : 'Use the model to explain the rule in your own words.';
+        blocks.push(
+          spec.modelSteps
+            ? { kind: 'list', items: spec.modelSteps }
+            : { kind: 'paragraph', text: spec.modelSummary },
+        );
+
         break;
       case 'worked-a':
         cue1Text = `Example one: ${exA.prompt}`;
@@ -257,8 +297,10 @@ export function buildStandardLesson(spec: LessonAuthorSpec): LessonDefinition {
           exA.solution.map((s) => s.text).join(' ') ||
           'Follow each step carefully in order.';
         blocks.push({ kind: 'paragraph', text: exA.prompt });
-        if (exA.solution[0]?.equation) {
-          blocks.push({ kind: 'equation', text: exA.solution[0].equation });
+        for (const step of exA.solution) {
+          blocks.push({ kind: 'paragraph', text: step.text });
+          if (step.equation)
+            blocks.push({ kind: 'equation', text: step.equation });
         }
         break;
       case 'worked-b':
@@ -267,8 +309,10 @@ export function buildStandardLesson(spec: LessonAuthorSpec): LessonDefinition {
           exB.solution.map((s) => s.text).join(' ') ||
           'Check that our final value and unit make sense.';
         blocks.push({ kind: 'paragraph', text: exB.prompt });
-        if (exB.solution[0]?.equation) {
-          blocks.push({ kind: 'equation', text: exB.solution[0].equation });
+        for (const step of exB.solution) {
+          blocks.push({ kind: 'paragraph', text: step.text });
+          if (step.equation)
+            blocks.push({ kind: 'equation', text: step.equation });
         }
         break;
       case 'explore':
@@ -297,9 +341,9 @@ export function buildStandardLesson(spec: LessonAuthorSpec): LessonDefinition {
         });
         break;
       case 'summary':
-        cue1Text = `Well done! Today we mastered ${summary.title}.`;
-        cue2Text = `Head over to the Practice Lab to build speed, fluency, and reasoning.`;
-        blocks.push({ kind: 'paragraph', text: spec.extensionNote });
+        cue1Text = recap[0];
+        cue2Text = recap.slice(1).join(' ');
+        blocks.push({ kind: 'list', items: recap });
         break;
     }
 
@@ -370,7 +414,7 @@ export function buildStandardLesson(spec: LessonAuthorSpec): LessonDefinition {
     gates,
     workedExamples,
     practiceGeneratorIds: objectives.map((o) => o.generatorId),
-    manipulatives: spec.manipulatives,
+    manipulatives: [...spec.manipulatives, ...workedModels],
     misconceptions,
     transcript: cues.map((c) => ({ kind: 'paragraph', text: c.text })),
     extensionNotes: [{ kind: 'paragraph', text: spec.extensionNote }],

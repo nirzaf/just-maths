@@ -74,7 +74,24 @@ export const lessons: readonly LessonDefinition[] = [
         ],
       },
     ],
-    hookText: 'Submarines dive below sea level and winter air drops below 0°C.',
+    hookText:
+      'A thermometer says minus two degrees before school and three degrees at lunchtime. How many degrees did it rise?',
+    priorKnowledge:
+      'On a number line, moving right makes the number greater and moving left makes it smaller.',
+    learnerAims: [
+      'I can order positive and negative integers on a number line.',
+      'I can count the distance between integers on either side of zero.',
+    ],
+    modelSteps: [
+      'Mark zero and use equal gaps on both sides.',
+      'Plot negative numbers to the left and positive numbers to the right.',
+      'Count the jumps between the two marks, not the marks themselves.',
+    ],
+    recapPoints: [
+      'Zero separates positive and negative numbers.',
+      'Farther right means greater.',
+      'Distance counts jumps, including jumps through zero.',
+    ],
     modelSummary:
       'Zero acts as a mirror gateway separating positive counts from negative counts.',
     extensionNote:
@@ -139,7 +156,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Historic clocks, chapter headings, and monuments still display Roman numerals up to M.',
+      'You spot IV on a clock face. It is not a letter code: it shows a number.',
+    priorKnowledge:
+      'You can build a number by adding symbol values, just as you add place-value parts.',
+    learnerAims: [
+      'I can read and write common Roman numerals.',
+      'I can explain when to subtract a smaller symbol.',
+    ],
+    modelSteps: [
+      'Learn the values of the individual symbols first.',
+      'Usually add the symbols. For a standard smaller-before-larger pair, subtract the smaller.',
+      'Check that the pair is allowed; use IV and IX, not any pair you like.',
+    ],
+    recapPoints: [
+      'Learn the symbol values.',
+      'Most symbols add when read in order.',
+      'Subtract only in standard pairs such as IV or IX.',
+    ],
     modelSummary:
       'Encode hundreds, tens, and ones separately using standard I, V, X, L, C, D, M tiles.',
     extensionNote: 'Notice why 99 is written XCIX (90 + 9) rather than IC.',
@@ -200,7 +233,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Savings plans and countdown timers follow predictable constant-step sequences.',
+      'A row of seats is numbered 3, 7, 11, 15. What number would come next?',
+    priorKnowledge:
+      'Subtraction tells you how far apart two neighbouring numbers are.',
+    learnerAims: [
+      'I can find the rule in a sequence with equal steps.',
+      'I can use that rule to find a missing term.',
+    ],
+    modelSteps: [
+      'Subtract the first term from the second to find the step.',
+      'Check that the same step works for another pair.',
+      'Add the step to move forward. To move backwards, undo it.',
+    ],
+    recapPoints: [
+      'Compare neighbouring terms.',
+      'Check that the step stays the same.',
+      'Undo the step to find a term before one you know.',
+    ],
     modelSummary:
       'The step between any two adjacent terms stays identical throughout the sequence.',
     extensionNote:

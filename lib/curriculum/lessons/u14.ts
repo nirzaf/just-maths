@@ -78,7 +78,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Mirrors flip shapes cleanly while keeping every vertex the exact same perpendicular distance away.',
+      'Look at a letter in a mirror. What changes, and what stays the same distance from the mirror?',
+    priorKnowledge:
+      'A line of symmetry can split a shape into parts that match when folded.',
+    learnerAims: [
+      'I can reflect points and shapes across a mirror line.',
+      'I can check that each reflected point is the same distance from the line.',
+    ],
+    modelSteps: [
+      'Choose a corner and count straight across to the mirror line at a right angle.',
+      'Continue the same distance on the other side and plot its image.',
+      'Repeat for every corner. Join the reflected points in the same order.',
+    ],
+    recapPoints: [
+      'Measure at a right angle to the mirror line.',
+      'Matching points are the same distance from the line.',
+      'A point on the mirror line stays where it is.',
+    ],
     modelSummary:
       'Every vertex and its reflected image sit equidistant on opposite sides of the mirror line.',
     extensionNote:
@@ -152,7 +168,22 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Sliding sprites smoothly across a screen translates every corner by the exact same vector.',
+      "Slide a chess piece's paper outline across a board without turning it. How would you describe the move?",
+    priorKnowledge: 'A position on a grid can change across, up or both.',
+    learnerAims: [
+      'I can describe a translation using horizontal and vertical moves.',
+      'I can translate every point of a shape without turning or resizing it.',
+    ],
+    modelSteps: [
+      'Read the horizontal and vertical parts of the move.',
+      'Move one corner by that amount, then repeat the same move for all the other corners.',
+      'Join the new corners in the same order. Check that the shape and its facing direction are unchanged.',
+    ],
+    recapPoints: [
+      'A translation is a slide.',
+      'Move every point the same way.',
+      'The shape does not turn, flip or resize.',
+    ],
     modelSummary:
       'Translation slides without flipping or rotating: add (dx, dy) to each vertex.',
     extensionNote:

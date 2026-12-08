@@ -86,7 +86,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Framing a picture or fencing a garden measures the perimeter completely around the outside.',
+      'You want to put ribbon around an L-shaped card. How can you find the length you need when one side is not labelled?',
+    priorKnowledge:
+      'Perimeter is the distance all the way around the outside of a shape.',
+    learnerAims: [
+      'I can find missing sides of a rectilinear shape.',
+      'I can calculate the perimeter of a rectilinear shape.',
+    ],
+    modelSteps: [
+      'Trace the outside edges and mark the missing lengths.',
+      'Compare the full horizontal or vertical length with the parts that make it up.',
+      'Add each outside edge once and use a length unit such as centimetres.',
+    ],
+    recapPoints: [
+      'Perimeter measures the outside edge.',
+      'Parallel side lengths can help you find missing parts.',
+      'Use centimetres, not square centimetres.',
+    ],
     modelSummary:
       'Perimeter adds every exterior edge; keep track of unlabelled steps on composite shapes.',
     extensionNote:
@@ -163,7 +179,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Tiling floors and measuring playgrounds depend on covering surface cleanly with square units.',
+      'A tiled floor has two rectangular parts. How many square tiles will cover it without gaps?',
+    priorKnowledge:
+      'Array rows and columns help you count squares in a rectangle.',
+    learnerAims: [
+      'I can find the area of a rectangle.',
+      'I can find the area of a shape by splitting it into rectangles.',
+    ],
+    modelSteps: [
+      'Make sure all the lengths use the same unit.',
+      'Split the shape into rectangles that do not overlap, then multiply length by width for each.',
+      'Add the areas and write the answer in square units.',
+    ],
+    recapPoints: [
+      'Area measures the surface covered.',
+      'Split a shape without double counting.',
+      'Use square units, such as square centimetres.',
+    ],
     modelSummary: 'Area multiplies two perpendicular dimensions (units²).',
     extensionNote:
       'Notice that two shapes can share the exact same perimeter while covering very different areas!',
@@ -233,7 +265,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Packing shipping crates and filling fish tanks fills width, depth, and height simultaneously.',
+      'A box is filled with centimetre cubes. Can you work out the total without counting each cube?',
+    priorKnowledge:
+      'The length times the width tells how many unit cubes fit in one layer.',
+    learnerAims: [
+      'I can calculate the volume of a cuboid.',
+      'I can relate cubic centimetres to millilitres.',
+    ],
+    modelSteps: [
+      'Find the number of cubes in one layer.',
+      'Multiply by the number of equal layers to find the total volume in cubic units.',
+      'For capacity, one cubic centimetre holds one millilitre. Use the inside dimensions of a container.',
+    ],
+    recapPoints: [
+      'Volume counts cubic units.',
+      'Length times width times height gives the volume of a cuboid.',
+      'One cubic centimetre corresponds to one millilitre.',
+    ],
     modelSummary:
       'Multiply width × depth × height and remember hidden interior layers.',
     extensionNote:
@@ -302,7 +350,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Flight boards and school timetables rely on 60-minute hours and clear 12h/24h conversions.',
+      'A film starts at 14:45 and runs for 50 minutes. What time does it finish?',
+    priorKnowledge:
+      'A clock has 60 minutes in an hour. The 24-hour clock labels each hour in a day.',
+    learnerAims: [
+      'I can read and convert 12-hour and 24-hour times.',
+      'I can calculate an elapsed time or finishing time.',
+    ],
+    modelSteps: [
+      'Write both times in the same format.',
+      'Count to the next full hour, then count any full hours and remaining minutes.',
+      'Add the jumps. If you need the finishing time, move the clock forward by that duration.',
+    ],
+    recapPoints: [
+      'There are 60 minutes in an hour.',
+      'Noon is 12:00 and midnight is 00:00.',
+      'Count time with jumps, not decimal subtraction.',
+    ],
     modelSummary:
       'Time uses base-60 minutes; never borrow 100 when bridging an hour!',
     extensionNote:

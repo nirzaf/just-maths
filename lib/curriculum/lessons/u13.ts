@@ -75,7 +75,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Maps, board games, and robotics pin exact locations using (x, y) ordered coordinate pairs.',
+      'Imagine a treasure map with a numbered grid. How can you describe exactly where the treasure is?',
+    priorKnowledge:
+      'The axes meet at the origin. Horizontal means across and vertical means up or down.',
+    learnerAims: [
+      'I can read a point as an ordered pair.',
+      'I can plot a point in the first quadrant.',
+    ],
+    modelSteps: [
+      'Start at the origin and read the first number along the horizontal axis.',
+      'Use the second number on the vertical axis.',
+      'Place the dot where the two readings meet and write the pair in the same order.',
+    ],
+    recapPoints: [
+      'The first coordinate is across.',
+      'The second coordinate is up.',
+      'A pair changes if you swap its numbers.',
+    ],
     modelSummary:
       'x comes before y alphabetically — along the horizontal axis first, up the vertical axis second.',
     extensionNote:
@@ -151,7 +167,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Game developers specify entire rectangles simply from one corner, a width, and a height.',
+      'You know three corners of a rectangular garden on a map. Can you find the missing fourth corner?',
+    priorKnowledge:
+      'For a horizontal side, the vertical coordinate stays the same. For a vertical side, the horizontal coordinate stays the same.',
+    learnerAims: [
+      'I can use coordinates to draw a shape.',
+      'I can find a missing corner by checking the sides.',
+    ],
+    modelSteps: [
+      'Plot the points that you have.',
+      'Trace the sides and find which coordinate must stay the same.',
+      'Use both neighbouring sides to locate the missing point and check the shape.',
+    ],
+    recapPoints: [
+      'Plot the known corners first.',
+      'Use matching coordinates for horizontal and vertical sides.',
+      'Check the missing point against both neighbours.',
+    ],
     modelSummary: 'Horizontal segments share y; vertical segments share x.',
     extensionNote:
       'Use coordinate differences to verify perimeter and area directly without counting squares!',

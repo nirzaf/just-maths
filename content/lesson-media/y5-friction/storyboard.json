@@ -19,7 +19,7 @@
       "title": "Measure, then repeat",
       "line": "Start measuring at the foot of the ramp.",
       "narration": "Measure from the foot of the ramp to where the front of the block stops. Record the distance in centimetres and repeat on each surface.",
-      "textBlockId": "test-example",
+      "textBlockId": "worked-second",
       "artwork": "03.svg"
     },
     {
@@ -28,6 +28,13 @@
       "narration": "In our example, the block went about forty centimetres on card, but only about twenty on felt. Felt slowed this block more. Your result may be different with other materials.",
       "textBlockId": "read-results",
       "artwork": "04.svg"
+    },
+    {
+      "title": "Three things to remember",
+      "line": "Say them in your own words.",
+      "narration": "Friction is a force between touching surfaces. It opposes sliding. In this fair test, change only the surface. Keep the block, starting point and ramp the same. Measure the same way every time. Repeat each test and compare the results.",
+      "textBlockId": "three-point-recap",
+      "artwork": "recap.svg"
     }
   ]
 }

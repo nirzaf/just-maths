@@ -77,7 +77,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Metric conversions depend completely on shifting digits cleanly by 10, 100, and 1,000.',
+      'A sports club orders 10 packets of 36 cones. How many cones arrive?',
+    priorKnowledge:
+      'In place value, the next column to the left is worth ten times as much.',
+    learnerAims: [
+      'I can multiply a whole number or decimal by 10, 100 or 1,000.',
+      'I can divide by a power of ten and explain the place-value changes.',
+    ],
+    modelSteps: [
+      'Say how many factors of ten you are using.',
+      'When you multiply, move each digit that many places left; to divide, move right.',
+      'Use zeros to show empty places where needed, and check with the opposite operation.',
+    ],
+    recapPoints: [
+      'Each step left makes a digit worth ten times as much.',
+      'Each step right makes it worth one tenth as much.',
+      'Zeros can hold empty places; they are not the rule.',
+    ],
     modelSummary:
       'Digits glide left (×) or right (÷) while the decimal point stays fixed.',
     extensionNote:
@@ -147,7 +163,22 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Formal multiplication scales from single-digit multipliers up to 2-digit area models.',
+      'Each coach has 48 seats. How can you find the total seats on 23 coaches?',
+    priorKnowledge: 'Use multiplication facts and partition 23 into 20 and 3.',
+    learnerAims: [
+      'I can multiply a multi-digit number by a one-digit number.',
+      'I can use partial products to multiply by a two-digit number.',
+    ],
+    modelSteps: [
+      'Line up digits by place value.',
+      'Multiply by the ones first. Then multiply by the tens, keeping the place values.',
+      'Add the partial products and compare with an estimate.',
+    ],
+    recapPoints: [
+      'Multiply one place at a time.',
+      'The tens digit represents groups of ten.',
+      'Add the partial products and estimate to check.',
+    ],
     modelSummary:
       'Align partial products carefully and never omit the tens-row zero.',
     extensionNote:
@@ -211,7 +242,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Short division shares thousands cleanly in one compact written layout.',
+      'Four teams share 95 cones equally. How many does each team get, and how many are left?',
+    priorKnowledge:
+      'Multiplication can tell you how many equal groups fit. For example, four times five is twenty.',
+    learnerAims: [
+      'I can use short division to find a whole-number quotient.',
+      'I can find and check a remainder.',
+    ],
+    modelSteps: [
+      'Start at the largest place. Divide by the divisor.',
+      'Exchange any left-over value into the next column and combine it with the next digit.',
+      'At the ones place, record the remainder. Check quotient times divisor plus remainder.',
+    ],
+    recapPoints: [
+      'Divide from left to right.',
+      'Exchange left-over value into the next place.',
+      'The final remainder must be less than the divisor.',
+    ],
     modelSummary:
       'Work left to right, writing 0 whenever a digit cannot make a full group.',
     extensionNote:
@@ -283,7 +330,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Real life decides what happens to remainders — buses round up, full trays round down, ribbons split into fractions.',
+      'Twenty-nine pupils need taxis that each hold four. What should you do with the pupil left over?',
+    priorKnowledge:
+      'Division tells you how many full groups you have and what is left.',
+    learnerAims: [
+      'I can decide what to do with a remainder in a word problem.',
+      'I can use the correct order of operations in a calculation.',
+    ],
+    modelSteps: [
+      'Work out the whole groups and the remainder.',
+      'Use the question to decide: keep it, ignore it or round the number of groups up.',
+      'For a mixed calculation, do brackets first, then multiplication or division, then addition or subtraction.',
+    ],
+    recapPoints: [
+      'Read what the answer counts.',
+      'Round up only when the left-over amount needs another group.',
+      'For equal-priority operations, work left to right.',
+    ],
     modelSummary:
       'Context dictates whether a remainder adds one, drops off, or becomes a fraction.',
     extensionNote:

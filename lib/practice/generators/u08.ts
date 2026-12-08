@@ -14,7 +14,10 @@ export const genL23A = createObjectiveGenerator({
       [-2]: 'hundredths',
       [-3]: 'thousandths',
     };
-    const decStr = `${whole}.${String(thousandths).padStart(3, '0')}`;
+    const digits = String(thousandths).padStart(3, '0');
+    const decStr = `${whole}.${digits}`;
+    const digit = Number(digits[-exp - 1]);
+    const value = (digit / 10 ** -exp).toFixed(-exp);
     return {
       prompt: `In ${decStr}, what is the value (as a decimal or fraction) of the digit in the ${names[exp]} place?`,
       model: {
@@ -40,8 +43,8 @@ export const genL23A = createObjectiveGenerator({
       ],
       solution: [
         {
-          text: `Look at the ${names[exp]} column of ${decStr}.`,
-          equation: null,
+          text: `The digit in the ${names[exp]} column of ${decStr} is ${digit}. Its value is ${value}.`,
+          equation: value,
         },
       ],
     };
@@ -56,6 +59,10 @@ export const genL23B = createObjectiveGenerator({
       .shuffle([base, base + 12, base + 120, base - 45])
       .map((m) => makeRational(m, 1000));
     const direction = ctx.index % 2 === 0 ? 'ascending' : 'descending';
+    const ordered = [...vals]
+      .sort((a, b) => compare(a, b) * (direction === 'ascending' ? 1 : -1))
+      .map((v) => (v.n / v.d).toFixed(3))
+      .join(', ');
     return {
       prompt: `Order these decimals (${direction}, comma-separated): ${vals.map((v) => (v.n / v.d).toFixed(3)).join(', ')}.`,
       model: { solver: 'order', args: { values: vals, direction } },
@@ -65,8 +72,8 @@ export const genL23B = createObjectiveGenerator({
       ],
       solution: [
         {
-          text: 'Compare column by column from left to right after lining up decimal points.',
-          equation: null,
+          text: `Line up the decimal points, then compare the digits from left to right. The order is ${ordered}.`,
+          equation: ordered,
         },
       ],
     };
@@ -119,7 +126,7 @@ export const genL24A = createObjectiveGenerator({
       ],
       solution: [
         {
-          text: `Keep decimal points aligned column-for-column.`,
+          text: `Line up the decimal points and ${op === 'add' ? 'add' : 'subtract'} matching places. The answer is ${((op === 'add' ? aMilli + bMilli : aMilli - bMilli) / 1000).toFixed(3)}.`,
           equation: null,
         },
       ],
@@ -132,12 +139,19 @@ export const genL24B = createObjectiveGenerator({
   build: (ctx, rng) => {
     const milli = rng.int(1_110, 9_890);
     const roundToTenth = ctx.index % 2 === 0;
+    const hundredths = Math.round(milli / 10);
+    const shown = (hundredths / 100).toFixed(2);
+    const unitInHundredths = roundToTenth ? 10 : 100;
+    const rounded = (
+      (Math.round(hundredths / unitInHundredths) * unitInHundredths) /
+      100
+    ).toFixed(roundToTenth ? 1 : 0);
     const step = roundToTenth ? makeRational(1, 10) : makeRational(1, 1);
     return {
-      prompt: `Round ${(milli / 1000).toFixed(2)} to the nearest ${roundToTenth ? 'tenth (1 decimal place)' : 'whole number'}.`,
+      prompt: `Round ${shown} to the nearest ${roundToTenth ? 'tenth (1 decimal place)' : 'whole number'}.`,
       model: {
         solver: 'round',
-        args: { value: makeRational(Math.round(milli / 10), 100), step },
+        args: { value: makeRational(hundredths, 100), step },
       },
       grading: { form: 'equivalent' },
       hints: [
@@ -148,7 +162,7 @@ export const genL24B = createObjectiveGenerator({
       ],
       solution: [
         {
-          text: `Round to the nearest ${roundToTenth ? '0.1' : '1'}.`,
+          text: `Look at the ${roundToTenth ? 'hundredths' : 'tenths'} digit. Rounded to the nearest ${roundToTenth ? 'tenth' : 'whole number'}, ${shown} is ${rounded}.`,
           equation: null,
         },
       ],

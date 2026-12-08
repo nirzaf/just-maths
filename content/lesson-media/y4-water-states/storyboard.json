@@ -19,7 +19,7 @@
       "title": "Where did the puddle go?",
       "line": "Evaporation: liquid to gas",
       "narration": "A puddle can shrink without boiling. Some liquid water changes into invisible water vapour and mixes with the air. This is evaporation.",
-      "textBlockId": "liquid-gas",
+      "textBlockId": "worked-second",
       "artwork": "03.svg"
     },
     {
@@ -35,6 +35,13 @@
       "narration": "To name a change, ask: What state did the water start in? What state is it in now?",
       "textBlockId": "name-change",
       "artwork": "05.svg"
+    },
+    {
+      "title": "Three things to remember",
+      "line": "Say them in your own words.",
+      "narration": "Ice is solid water. Liquid water can flow. Water vapour is an invisible gas. Melting changes solid to liquid. Freezing changes liquid to solid. Evaporation changes liquid to gas. Condensation changes gas to liquid.",
+      "textBlockId": "three-point-recap",
+      "artwork": "recap.svg"
     }
   ]
 }

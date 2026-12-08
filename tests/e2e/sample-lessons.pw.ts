@@ -37,8 +37,22 @@ for (const [index, sample] of samples.entries()) {
     await expect(
       viewer.getByRole('heading', { name: 'Read the lesson' }),
     ).toBeVisible();
-    await viewer.getByRole('button', { name: 'Show next step' }).click();
-    await expect(viewer.getByText(/^1 of [2-9] steps shown/)).toBeVisible();
+    const examples = viewer.locator('.ls-reading-block').filter({
+      has: page.getByRole('button', { name: 'Show next step', exact: true }),
+    });
+    await expect(examples).toHaveCount(2);
+    for (const example of await examples.all()) {
+      await expect(example.getByRole('status')).toHaveText(
+        /^0 of [2-9] steps shown\.$/,
+      );
+      await example.getByRole('button', { name: 'Show next step' }).click();
+      await expect(example.getByRole('status')).toHaveText(
+        /^1 of [2-9] steps shown\.$/,
+      );
+    }
+    await expect(
+      viewer.getByRole('heading', { name: 'Three things to remember' }),
+    ).toBeVisible();
     await viewer.getByRole('button', { name: 'Watch' }).click();
     const video = viewer.locator('video');
     await expect(

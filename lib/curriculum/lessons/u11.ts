@@ -131,7 +131,33 @@ function buildPreservedL35(): LessonDefinition {
     startMs: s.startSec * 1000,
     endMs: s.endSec * 1000,
     objectiveIds: summary.objectiveIds,
-    blocks: [{ kind: 'paragraph' as const, text: s.objective }],
+    blocks:
+      s.number === 1
+        ? [
+            {
+              kind: 'paragraph' as const,
+              text: 'Swing a door open a little, then wider. The door is the same length, but the turn changes.',
+            },
+            {
+              kind: 'list' as const,
+              items: [
+                'I can name common angle types and compare their turns.',
+                'I can line up a protractor to measure or draw an angle.',
+              ],
+            },
+          ]
+        : s.number === 9
+          ? [
+              {
+                kind: 'list' as const,
+                items: [
+                  'An angle measures turn, not arm length.',
+                  'A right angle is 90°. A full turn is 360°.',
+                  'Centre the protractor, align the baseline and read from zero.',
+                ],
+              },
+            ]
+          : [{ kind: 'paragraph' as const, text: s.objective }],
     visual: {
       renderer: 'legacy-angles' as const,
       sceneNumber: (idx + 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9,
@@ -267,7 +293,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Roof trusses, bridges, and clock faces rely on angle facts without even touching a protractor.',
+      'Two straight paths cross on a map. If one angle is 65 degrees, what can you find out about the angle beside it?',
+    priorKnowledge:
+      'A straight turn is 180 degrees. One complete turn is 360 degrees.',
+    learnerAims: [
+      'I can use 180 degrees to find a missing angle on a straight line.',
+      'I can use 360 degrees to find a missing angle around a point.',
+    ],
+    modelSteps: [
+      'Decide whether the marked angles fill a straight line or a full turn.',
+      'Add the angles that are given.',
+      'Subtract their total from 180 or 360. Add back to check.',
+    ],
+    recapPoints: [
+      'Angles on a straight line add to 180 degrees.',
+      'Angles around a point add to 360 degrees.',
+      'Choose the total before subtracting.',
+    ],
     modelSummary:
       'Right angle = 90°, straight line = 180°, full turn around a point = 360°.',
     extensionNote:

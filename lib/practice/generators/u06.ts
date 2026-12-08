@@ -56,6 +56,8 @@ export const genL13B = createObjectiveGenerator({
     const dec = makeRational(numer, 100);
     const op = ctx.index % 2 === 0 ? 'multiply' : 'divide';
     const bVal = makeRational(scale);
+    const result =
+      op === 'multiply' ? (numer * scale) / 100 : numer / (100 * scale);
     return {
       prompt: `Calculate ${(numer / 100).toFixed(2)} ${op === 'multiply' ? '×' : '÷'} ${formatWhole(scale)} (give an exact decimal or fraction).`,
       model: {
@@ -69,8 +71,8 @@ export const genL13B = createObjectiveGenerator({
       ],
       solution: [
         {
-          text: `Shift all digits ${Math.round(Math.log10(scale))} columns ${op === 'multiply' ? 'left' : 'right'}.`,
-          equation: null,
+          text: `Move each digit ${Math.round(Math.log10(scale))} places ${op === 'multiply' ? 'left' : 'right'}. The answer is ${result}.`,
+          equation: `${(numer / 100).toFixed(2)} ${op === 'multiply' ? '×' : '÷'} ${scale} = ${result}`,
         },
       ],
     };

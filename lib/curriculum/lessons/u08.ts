@@ -77,7 +77,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Athletic sprint times and precision masses measure down to thousandths of a second or kilogram.',
+      'One running time is 8.6 seconds and another is 8.605 seconds. Are they the same?',
+    priorKnowledge:
+      'After the decimal point, the places are tenths, hundredths and then thousandths.',
+    learnerAims: [
+      'I can identify the place value of a digit in a decimal.',
+      'I can compare decimals with up to three decimal places.',
+    ],
+    modelSteps: [
+      'Line up the decimal points.',
+      'Use trailing zeros if needed to compare the same places.',
+      'Compare from the left. The first different place decides the order.',
+    ],
+    recapPoints: [
+      'The third place is thousandths.',
+      'A zero added after the last decimal digit does not change the number.',
+      'Compare matching places, not the number of printed digits.',
+    ],
     modelSummary:
       'Align decimals by column; trailing zeros hold helpful place comparison.',
     extensionNote:
@@ -148,7 +164,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Adding receipts, athletics times, and weights depends on keeping decimal points aligned.',
+      'One piece of ribbon is 1.25 metres and another is 0.8 metres. How much ribbon do you have to the nearest tenth?',
+    priorKnowledge:
+      'Tenths add to tenths and hundredths add to hundredths. The decimal point helps you line them up.',
+    learnerAims: [
+      'I can add or subtract decimals by aligning the place values.',
+      'I can round a decimal to a stated place.',
+    ],
+    modelSteps: [
+      'Line up the decimal points, filling empty decimal places with zeros when useful.',
+      'Calculate by place value and check the size of the answer.',
+      'To round, look at the next digit to the right. Five or more rounds up.',
+    ],
+    recapPoints: [
+      'Line up decimal points before calculating.',
+      'Keep the exact answer until the end.',
+      'Look one place to the right to round.',
+    ],
     modelSummary:
       'Decimal points lock columns together just like whole-number column work.',
     extensionNote: 'Verify every decimal sum with a whole-number estimate!',
@@ -209,7 +241,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Battery meters, test scores, and shop discounts all turn proportions out of 100 into instant comparisons.',
+      'Your class shades 25 of the 100 squares on a chart. How can you write the shaded part as a fraction, a decimal and a percentage?',
+    priorKnowledge:
+      'Hundredths are equal parts of a whole split into one hundred.',
+    learnerAims: [
+      'I can write a percentage as a fraction out of 100.',
+      'I can convert between a fraction, a decimal and a percentage.',
+    ],
+    modelSteps: [
+      'Use a hundred-square grid to count the shaded hundredths.',
+      'Write the count over 100, then use the hundredths place to write the decimal.',
+      'Keep the same count and add the percent sign. Simplify the fraction if it helps.',
+    ],
+    recapPoints: [
+      'Per cent means out of 100.',
+      'The decimal shows the same share of one whole.',
+      'Zero point two five is one quarter and 25 per cent.',
+    ],
     modelSummary:
       'Fractions, decimals, and percentages are three languages for the exact same ratio.',
     extensionNote:
@@ -277,7 +325,22 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Shop discounts in QAR and school survey counts make percentages practical every single day.',
+      'A shop offers 25 per cent off a bag that costs 80 riyals. What is the discount, and what will you pay?',
+    priorKnowledge: 'One tenth is 10 per cent. One quarter is 25 per cent.',
+    learnerAims: [
+      'I can calculate a percentage of a whole-number amount.',
+      'I can find a sale price after a percentage discount.',
+    ],
+    modelSteps: [
+      'Choose a friendly fraction or find ten per cent to build the percentage.',
+      'Multiply or combine the parts to find the amount taken off.',
+      'Subtract the discount from the original price. Label the amount in riyals.',
+    ],
+    recapPoints: [
+      'First find the amount of the discount.',
+      'Subtract it to find the new price.',
+      'A discount should make the price smaller.',
+    ],
     modelSummary:
       'Anchor percentages like 10%, 25%, and 50% unlock almost any percentage problem cleanly.',
     extensionNote:

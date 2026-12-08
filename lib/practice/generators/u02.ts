@@ -1,3 +1,4 @@
+import { encodeRoman } from '../../math/number';
 import type { PracticeGenerator } from '../../curriculum/types';
 import {
   buildUniqueChoices,
@@ -155,8 +156,8 @@ export const genL05A = createObjectiveGenerator({
       ],
       solution: [
         {
-          text: `Encode hundreds, tens, and ones in order using standard Roman symbols for ${val}.`,
-          equation: null,
+          text: `Write the symbols for each place, largest place first. The Roman numeral for ${val} is ${encodeRoman(val)}.`,
+          equation: `${val} = ${encodeRoman(val)}`,
         },
       ],
     };
