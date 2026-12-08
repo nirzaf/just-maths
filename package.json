@@ -22,7 +22,8 @@
     "format:check": "prettier --check \"{components,hooks,lib,scripts,tests,src}/**/*.{ts,tsx,css}\" \"*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml}\" \"docs/**/*.md\" .prettierrc.json",
     "clean": "rm -rf .output .tanstack .vite .next",
     "deploy": "cf deploy",
-    "cf-typegen": "cf workers types"
+    "cf-typegen": "cf workers types",
+    "test:design": "playwright test --config playwright.design.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.0",
