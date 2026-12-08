@@ -87,7 +87,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Cutting a pizza into twice as many slices doubles numerator and denominator without changing how much you have.',
+      'You colour half a strip. Can a friend colour the same length using fourths instead?',
+    priorKnowledge:
+      'A fraction describes how many equal parts you have out of all the equal parts in a whole.',
+    learnerAims: [
+      'I can generate an equivalent fraction.',
+      'I can simplify a fraction without changing its value.',
+    ],
+    modelSteps: [
+      'Picture the same whole and the same shaded length.',
+      'Multiply the top and bottom by the same positive whole number. To simplify, divide both by a factor they share.',
+      'To simplify, divide both numbers by a common factor until no common factor greater than one remains.',
+    ],
+    recapPoints: [
+      'Equivalent fractions have the same value.',
+      'Change the numerator and denominator by the same factor.',
+      'A simplified fraction has no shared factor greater than one.',
+    ],
     modelSummary:
       'Multiply or divide top and bottom by the exact same non-zero whole number.',
     extensionNote:
@@ -157,7 +173,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Knowing whether 3/4 or 5/8 is larger settles recipe and distance comparisons immediately.',
+      'Two friends have equal-sized cereal bars. One eats two thirds and the other eats three quarters. Who eats more?',
+    priorKnowledge:
+      'You can rename a fraction using an equivalent fraction with the same value.',
+    learnerAims: [
+      'I can compare fractions with the same denominator.',
+      'I can order fractions by using equivalent fractions or a benchmark.',
+    ],
+    modelSteps: [
+      'Check whether the fractions have a common denominator.',
+      'If not, find equivalent fractions with a common denominator, or compare both with a known benchmark such as one half.',
+      'Compare the numerators after the parts have the same size, or use the benchmark to explain the order.',
+    ],
+    recapPoints: [
+      'Same denominator means compare numerators.',
+      'Equivalent fractions give equal-sized parts for a common denominator.',
+      'A benchmark only decides the order if the comparison separates the fractions.',
+    ],
     modelSummary:
       'Align denominators first — then larger numerators directly mean larger fractions.',
     extensionNote:
@@ -226,7 +258,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Bakers and builders move back and forth between mixed numbers like 2 3/4 and improper 11/4.',
+      'You have seven quarter-pizza slices. How many whole pizzas and extra slices is that?',
+    priorKnowledge:
+      'Four quarters make one whole. Every extra set of four quarters makes another whole.',
+    learnerAims: [
+      'I can change a mixed number to an improper fraction.',
+      'I can change an improper fraction to a mixed number.',
+    ],
+    modelSteps: [
+      'Look at the denominator to see how many parts make one whole.',
+      'To make an improper fraction, multiply the whole-number part by the denominator, then add the numerator.',
+      'To make a mixed number, divide the numerator by the denominator. Use the quotient for the wholes and the remainder for the numerator.',
+    ],
+    recapPoints: [
+      'The denominator tells how many parts make one whole.',
+      'A mixed number separates the wholes from the spare parts.',
+      'The two forms represent the same amount.',
+    ],
     modelSummary:
       'Wholes = numerator ÷ denominator; remainder sits over the same denominator.',
     extensionNote:
@@ -293,7 +341,22 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Sharing QAR prizes, track distances, and school funds uses bar-model division and multiplication.',
+      'There are 24 markers. You need three eighths of them for a poster. How many markers is that?',
+    priorKnowledge: 'Find one share by splitting the whole into equal groups.',
+    learnerAims: [
+      'I can find one fraction part of an amount.',
+      'I can find several parts of an amount and explain the result.',
+    ],
+    modelSteps: [
+      'Use the denominator to decide the number of equal groups.',
+      'Divide the whole amount by that number to find one group.',
+      'Multiply the size of one group by the numerator and label the answer.',
+    ],
+    recapPoints: [
+      'Divide by the denominator.',
+      'Multiply by the numerator.',
+      'Check that a fraction less than one gives less than the full positive amount.',
+    ],
     modelSummary: 'Divide by bottom, multiply by top.',
     extensionNote:
       'Check by multiplying your answer back — it must stay smaller than the whole if the fraction is proper.',
@@ -361,7 +424,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Never add denominators! You only combine pieces once they are the exact same size.',
+      'You use two eighths of a roll of tape in the morning and three eighths later. How much have you used?',
+    priorKnowledge:
+      'You can add counts of equal-sized pieces without changing the size of a piece.',
+    learnerAims: [
+      'I can add or subtract fractions with the same denominator.',
+      'I can use equivalent fractions before adding or subtracting when needed.',
+    ],
+    modelSteps: [
+      'Check whether the pieces have the same size: look at the denominators.',
+      'If needed, find equivalent fractions with the same denominator.',
+      'Add or subtract the numerators. Keep the common denominator and simplify if possible.',
+    ],
+    recapPoints: [
+      'Only combine equal-sized parts.',
+      'Keep the common denominator.',
+      'Check whether your answer can be simplified.',
+    ],
     modelSummary:
       'Make denominators match, operate on numerators, and simplify.',
     extensionNote:
@@ -429,7 +508,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Scaling recipes by 3 or 4 times multiplies every fractional ingredient by that whole number.',
+      'You pour one quarter of a litre into each of three bottles. How much have you poured altogether?',
+    priorKnowledge:
+      'Multiplication repeats the same amount a given number of times.',
+    learnerAims: [
+      'I can multiply a fraction by a whole number.',
+      'I can simplify the product and recognise when it is more than one.',
+    ],
+    modelSteps: [
+      'Write the repeated fraction as a sum.',
+      'Multiply the numerator by the number of copies. Keep the denominator.',
+      'Simplify the answer where possible. If there are enough parts, count the wholes.',
+    ],
+    recapPoints: [
+      'Multiply the count of parts.',
+      'The denominator keeps the part size fixed.',
+      'A fraction product can be greater than one.',
+    ],
     modelSummary:
       'Multiply only the numerator (or convert mixed numbers to improper fractions first).',
     extensionNote:

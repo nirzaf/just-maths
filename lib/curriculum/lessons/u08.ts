@@ -77,7 +77,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Athletic sprint times and precision masses measure down to thousandths of a second or kilogram.',
+      'One running time is 8.6 seconds and another is 8.605 seconds. Are they the same?',
+    priorKnowledge:
+      'After the decimal point, the places are tenths, hundredths and then thousandths.',
+    learnerAims: [
+      'I can identify the place value of a digit in a decimal.',
+      'I can compare decimals with up to three decimal places.',
+    ],
+    modelSteps: [
+      'Line up the decimal points.',
+      'Use trailing zeros if needed to compare the same places.',
+      'Compare from the left. The first different place decides the order.',
+    ],
+    recapPoints: [
+      'The third place is thousandths.',
+      'A zero added after the last decimal digit does not change the number.',
+      'Compare matching places, not the number of printed digits.',
+    ],
     modelSummary:
       'Align decimals by column; trailing zeros hold helpful place comparison.',
     extensionNote:
@@ -148,7 +164,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Adding receipts, athletics times, and weights depends on keeping decimal points aligned.',
+      'One piece of ribbon is 1.25 metres and another is 0.8 metres. How much ribbon do you have to the nearest tenth?',
+    priorKnowledge:
+      'Tenths add to tenths and hundredths add to hundredths. The decimal point helps you line them up.',
+    learnerAims: [
+      'I can add or subtract decimals by aligning the place values.',
+      'I can round a decimal to a stated place.',
+    ],
+    modelSteps: [
+      'Line up the decimal points, filling empty decimal places with zeros when useful.',
+      'Calculate by place value and check the size of the answer.',
+      'To round, look at the next digit to the right. Five or more rounds up.',
+    ],
+    recapPoints: [
+      'Line up decimal points before calculating.',
+      'Keep the exact answer until the end.',
+      'Look one place to the right to round.',
+    ],
     modelSummary:
       'Decimal points lock columns together just like whole-number column work.',
     extensionNote: 'Verify every decimal sum with a whole-number estimate!',
