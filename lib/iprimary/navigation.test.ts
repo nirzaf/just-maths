@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import year from '../../content/iprimary/year-4.json';
-import maths from '../../content/iprimary/year-4-maths.json';
+import sampleMaths from '../../content/iprimary/year-4-maths.json';
 import fixture from '../../tests/fixtures/learning-navigation/subject.json';
 import { makeCatalogue } from './catalogue';
 import { buildLearningNavigation } from './navigation';
 
+const maths = { ...sampleMaths, status: 'planned', units: [] };
 const context = [year, maths, fixture].map((value) => ({
   file: value.id,
   value,

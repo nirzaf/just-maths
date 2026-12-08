@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">A block slides right while friction acts left along the desk</title>
+  <defs>
+    <marker id="navy-arrow" viewBox="0 0 14 14" refX="10" refY="7" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L13 7L1 13Z" fill="#003049"/></marker>
+    <marker id="amber-arrow" viewBox="0 0 14 14" refX="10" refY="7" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L13 7L1 13Z" fill="#a54417"/></marker>
+  </defs>
+  <rect x="15" y="17" width="610" height="446" rx="36" fill="#fff8e7"/>
+  <path d="M77 346H563" stroke="#003049" stroke-width="8" stroke-linecap="round"/>
+  <path d="M105 359V373M141 359V373M177 359V373M213 359V373M249 359V373M285 359V373M321 359V373M357 359V373M393 359V373M429 359V373M465 359V373M501 359V373M537 359V373" stroke="#bcb398" stroke-width="3" stroke-linecap="round"/>
+  <rect x="258" y="251" width="127" height="91" rx="9" fill="#fcbf49" stroke="#003049" stroke-width="6"/>
+  <path d="M278 275H364M278 291H364" stroke="#8b4a20" stroke-width="3" stroke-linecap="round"/>
+  <path d="M271 192H489" stroke="#003049" stroke-width="7" stroke-linecap="round" marker-end="url(#navy-arrow)"/>
+  <path d="M304 318H128" stroke="#a54417" stroke-width="7" stroke-linecap="round" stroke-dasharray="12 7" marker-end="url(#amber-arrow)"/>
+  <g text-anchor="middle" font-family="sans-serif" font-weight="700">
+    <text x="378" y="158" font-size="32" fill="#003049">Slide</text>
+    <text x="157" y="285" font-size="28" fill="#a54417">Friction</text>
+    <text x="320" y="417" font-size="25" fill="#003049">Desk surface</text>
+  </g>
+</svg>

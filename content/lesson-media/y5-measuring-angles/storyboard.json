@@ -1,0 +1,40 @@
+{
+  "lessonId": "y5-measuring-angles",
+  "scenes": [
+    {
+      "title": "An angle is a turn",
+      "line": "The size of the turn matters, not the length of the arms.",
+      "narration": "An angle measures a turn between two rays. The point where they meet is the vertex.",
+      "textBlockId": "turns",
+      "artwork": "01.svg"
+    },
+    {
+      "title": "Line it up",
+      "line": "Centre on the vertex. Baseline along the starting ray.",
+      "narration": "Put the centre of the protractor on the vertex. Line up its straight baseline with the starting ray.",
+      "textBlockId": "measure",
+      "artwork": "02.svg"
+    },
+    {
+      "title": "Read from zero",
+      "line": "Use the numbers that start at the zero on your ray.",
+      "narration": "This starting ray points right. Read the scale with zero on the right. The other ray crosses at forty degrees, not one hundred and forty.",
+      "textBlockId": "measure",
+      "artwork": "03.svg"
+    },
+    {
+      "title": "Make a mark",
+      "line": "To draw the angle, mark the forty-degree tick.",
+      "narration": "To draw forty degrees, start with a ray. Line up the protractor and mark forty on the scale that starts at your ray.",
+      "textBlockId": "example",
+      "artwork": "04.svg"
+    },
+    {
+      "title": "Join and check",
+      "line": "A forty-degree angle is smaller than a right angle.",
+      "narration": "Lift the protractor and draw a ray from the vertex through your mark. Forty degrees is less than ninety, so the angle is acute.",
+      "textBlockId": "example",
+      "artwork": "05.svg"
+    }
+  ]
+}

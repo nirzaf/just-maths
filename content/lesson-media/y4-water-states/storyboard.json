@@ -1,0 +1,40 @@
+{
+  "lessonId": "y4-water-states",
+  "scenes": [
+    {
+      "title": "One substance, three states",
+      "line": "Ice, liquid water and water vapour",
+      "narration": "Water can be solid ice, a liquid, or an invisible gas called water vapour. The substance is still water.",
+      "textBlockId": "identify-states",
+      "artwork": "01.svg"
+    },
+    {
+      "title": "Melting and freezing",
+      "line": "Melting: solid to liquid",
+      "narration": "Ice that warms enough melts into liquid water. When liquid water cools enough, it freezes into solid ice.",
+      "textBlockId": "solid-liquid",
+      "artwork": "02.svg"
+    },
+    {
+      "title": "Where did the puddle go?",
+      "line": "Evaporation: liquid to gas",
+      "narration": "A puddle can shrink without boiling. Some liquid water changes into invisible water vapour and mixes with the air. This is evaporation.",
+      "textBlockId": "liquid-gas",
+      "artwork": "03.svg"
+    },
+    {
+      "title": "Drops outside the glass",
+      "line": "Condensation: gas to liquid",
+      "narration": "Look at a cold glass. Water vapour in the nearby air cools and forms liquid drops on the outside. That is condensation.",
+      "textBlockId": "glass-example",
+      "artwork": "04.svg"
+    },
+    {
+      "title": "Name the change",
+      "line": "Compare the starting and ending states",
+      "narration": "To name a change, ask: What state did the water start in? What state is it in now?",
+      "textBlockId": "name-change",
+      "artwork": "05.svg"
+    }
+  ]
+}

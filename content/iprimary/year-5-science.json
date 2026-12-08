@@ -7,6 +7,328 @@
   "order": 1,
   "accent": "orange",
   "icon": "flask",
-  "status": "planned",
-  "units": []
+  "status": "available",
+  "units": [
+    {
+      "id": "forces",
+      "title": "Forces and motion",
+      "order": 1,
+      "lessons": [
+        {
+          "id": "y5-friction",
+          "title": "Friction: test two surfaces",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "objectives": [
+            {
+              "id": "explain-friction",
+              "text": "Show which way friction acts on a sliding object."
+            },
+            {
+              "id": "plan-a-fair-test",
+              "text": "Plan a fair test of two surfaces and describe what the results show."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "recordedAudio": "/learning/y5-friction/narration.m4a",
+            "sections": [
+              {
+                "id": "scene-1",
+                "textBlockId": "explain-friction",
+                "startMs": 240,
+                "endMs": 9760,
+                "text": "Slide a small block across a desk and let go. The desk and block rub against each other. Friction acts against the sliding and slows the block down."
+              },
+              {
+                "id": "scene-2",
+                "textBlockId": "plan-test",
+                "startMs": 11032,
+                "endMs": 20925,
+                "text": "For a fair test, release the same block without pushing it. Keep the low ramp and starting line the same. Change only the flat surface below the ramp."
+              },
+              {
+                "id": "scene-3",
+                "textBlockId": "test-example",
+                "startMs": 22198,
+                "endMs": 29798,
+                "text": "Measure from the foot of the ramp to where the front of the block stops. Record the distance in centimetres and repeat on each surface."
+              },
+              {
+                "id": "scene-4",
+                "textBlockId": "read-results",
+                "startMs": 31073,
+                "endMs": 42127,
+                "text": "In our example, the block went about forty centimetres on card, but only about twenty on felt. Felt slowed this block more. Your result may be different with other materials."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Why does the block stop?",
+              "source": {
+                "kind": "recorded",
+                "src": "/learning/y5-friction/lesson.mp4"
+              },
+              "captionTrack": "/learning/y5-friction/captions.vtt",
+              "poster": "/learning/y5-friction/poster.webp",
+              "transcript": [
+                {
+                  "startMs": 240,
+                  "endMs": 9760,
+                  "text": "Slide a small block across a desk and let go. The desk and block rub against each other. Friction acts against the sliding and slows the block down."
+                },
+                {
+                  "startMs": 11032,
+                  "endMs": 20925,
+                  "text": "For a fair test, release the same block without pushing it. Keep the low ramp and starting line the same. Change only the flat surface below the ramp."
+                },
+                {
+                  "startMs": 22198,
+                  "endMs": 29798,
+                  "text": "Measure from the foot of the ramp to where the front of the block stops. Record the distance in centimetres and repeat on each surface."
+                },
+                {
+                  "startMs": 31073,
+                  "endMs": 42127,
+                  "text": "In our example, the block went about forty centimetres on card, but only about twenty on felt. Felt slowed this block more. Your result may be different with other materials."
+                }
+              ]
+            },
+            {
+              "id": "explain-friction",
+              "kind": "text",
+              "title": "Why a sliding block slows down",
+              "paragraphs": [
+                "Slide a small wooden block to the right along a desk. After you let go, the block slows down and stops.",
+                "The bottom of the block and the desk are touching. The desk’s friction acts on the block to the left, against the slide. A force has a direction, so an arrow can show which way it acts."
+              ]
+            },
+            {
+              "id": "plan-test",
+              "kind": "text",
+              "title": "Plan a fair surface test",
+              "paragraphs": [
+                "1. Ask an adult to steady a low ramp on a clear tabletop, well away from the edge. Use a small wooden block. Leave room for it to stop safely.",
+                "2. Release the block without pushing it. Keep the block, ramp height and marked starting line the same. Change only the flat surface after the ramp: try card and felt, one at a time. Make sure both lie flat and do not move.",
+                "3. Measure from the foot of the ramp to where the front of the block has stopped. Record the distance in centimetres. Repeat each test three times. If the block reaches the end of the surface, use a longer surface and start that comparison again."
+              ]
+            },
+            {
+              "id": "keep-it-fair",
+              "kind": "callout",
+              "title": "A rule for comparing the results",
+              "tone": "remember",
+              "text": "Change only the flat surface. A push or a higher ramp can affect the distance too, and then you cannot tell what made the difference."
+            },
+            {
+              "id": "test-example",
+              "kind": "worked_example",
+              "title": "An example with card and felt",
+              "prompt": "We measured how far a wooden block travelled along each flat surface after leaving the same ramp.",
+              "steps": [
+                {
+                  "id": "set-up",
+                  "title": "Set up the two trials",
+                  "explanation": "Use the same block, ramp and starting line each time. Release without a push. Only change the flat surface."
+                },
+                {
+                  "id": "record",
+                  "title": "Record three distances for each",
+                  "explanation": "Card: 40 cm, 42 cm and 41 cm. Felt: 18 cm, 20 cm and 19 cm. These are example results."
+                },
+                {
+                  "id": "compare",
+                  "title": "Compare the two groups",
+                  "explanation": "Every felt distance in this test was less than every card distance. The same block stopped sooner on felt."
+                }
+              ]
+            },
+            {
+              "id": "read-results",
+              "kind": "text",
+              "title": "Say what your results show",
+              "paragraphs": [
+                "For this block and these surfaces, the results suggest that friction slowed the block more on felt. This is not a rule about every rough or smooth surface: friction depends on which two surfaces are touching.",
+                "Trials on the same surface may give slightly different results. Repeating the test helps you see whether the same pattern keeps happening."
+              ]
+            },
+            {
+              "id": "terms",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "friction",
+                  "term": "Friction",
+                  "definition": "A force between touching surfaces that acts against sliding."
+                },
+                {
+                  "id": "surface",
+                  "term": "Surface",
+                  "definition": "The outside or top layer of an object that another object can touch."
+                },
+                {
+                  "id": "fair-test",
+                  "term": "Fair test",
+                  "definition": "A comparison in which we change only the thing we want to test."
+                },
+                {
+                  "id": "trial",
+                  "term": "Trial",
+                  "definition": "One go at a test, from start to finish."
+                }
+              ]
+            },
+            {
+              "id": "check",
+              "kind": "practice",
+              "title": "Try it yourself",
+              "questions": [
+                {
+                  "id": "friction-direction",
+                  "kind": "multiple_choice",
+                  "prompt": "A block slides to the right across a desk. Which way does friction from the desk act on the block?",
+                  "hint": "Friction acts against the slide. Which way is opposite to right?",
+                  "workedSolution": "The block is sliding right, so friction from the desk acts to the left.",
+                  "correctFeedback": "Yes. The desk’s friction acts to the left, against the block’s slide.",
+                  "options": [
+                    {
+                      "id": "right",
+                      "label": "To the right"
+                    },
+                    {
+                      "id": "left",
+                      "label": "To the left"
+                    },
+                    {
+                      "id": "up",
+                      "label": "Straight up"
+                    }
+                  ],
+                  "answerId": "left"
+                },
+                {
+                  "id": "ramp-height",
+                  "kind": "true_false",
+                  "prompt": "To find out which flat surface slows the block more, make the ramp higher for the felt trials.",
+                  "hint": "Would changing the height change how fast the block reaches the flat surface?",
+                  "workedSolution": "False. Keep the ramp height the same so that the surface is the only change being tested.",
+                  "correctFeedback": "Exactly. A higher ramp could speed up the block and spoil the comparison.",
+                  "answer": false
+                },
+                {
+                  "id": "read-distance",
+                  "kind": "fill_blank",
+                  "prompt": "The block stops 16 cm past the foot of the ramp. What number should you record in your distance column, labelled cm?",
+                  "hint": "The column heading already tells you the unit. Enter just the number.",
+                  "workedSolution": "Write 16. The measurement is 16 centimetres from the foot of the ramp to the front of the stopped block.",
+                  "correctFeedback": "Yes, 16. The column heading shows that it means 16 centimetres.",
+                  "acceptedAnswers": [
+                    "16",
+                    "sixteen",
+                    "16 cm"
+                  ],
+                  "comparison": "case_insensitive_text"
+                },
+                {
+                  "id": "test-roles",
+                  "kind": "matching",
+                  "prompt": "Match each part of the test to its job.",
+                  "hint": "Ask: what changes, what do we keep the same, and what do we measure?",
+                  "workedSolution": "Change the flat surface, keep the same block and measure the stopping distance.",
+                  "correctFeedback": "That’s right. You have identified the one change, a control and the measurement.",
+                  "left": [
+                    {
+                      "id": "same-block",
+                      "label": "The block"
+                    },
+                    {
+                      "id": "flat-surface",
+                      "label": "Card or felt"
+                    },
+                    {
+                      "id": "distance",
+                      "label": "How far the block travels after the ramp"
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "measure",
+                      "label": "Measure this"
+                    },
+                    {
+                      "id": "control",
+                      "label": "Keep this the same"
+                    },
+                    {
+                      "id": "change",
+                      "label": "Change this"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "leftId": "same-block",
+                      "rightId": "control"
+                    },
+                    {
+                      "leftId": "flat-surface",
+                      "rightId": "change"
+                    },
+                    {
+                      "leftId": "distance",
+                      "rightId": "measure"
+                    }
+                  ]
+                },
+                {
+                  "id": "test-sequence",
+                  "kind": "ordering",
+                  "prompt": "Put the steps in order for one test, from first to last.",
+                  "hint": "First get the block ready. You can only measure its stopping distance after it has moved and stopped.",
+                  "workedSolution": "Place it at the marked line, release without pushing, wait until it stops, then measure the distance.",
+                  "correctFeedback": "Yes. Starting, releasing, stopping and measuring are in the right order.",
+                  "items": [
+                    {
+                      "id": "measure",
+                      "label": "Measure the distance"
+                    },
+                    {
+                      "id": "stop",
+                      "label": "Wait for the block to stop"
+                    },
+                    {
+                      "id": "release",
+                      "label": "Release the block without pushing"
+                    },
+                    {
+                      "id": "place",
+                      "label": "Place the block at the marked line"
+                    }
+                  ],
+                  "answerIds": [
+                    "place",
+                    "release",
+                    "stop",
+                    "measure"
+                  ]
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "friction-direction",
+            "ramp-height",
+            "read-distance",
+            "test-roles",
+            "test-sequence"
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Measure from the foot of the ramp to the leading edge of the stopped block</title>
+  <rect x="15" y="17" width="610" height="446" rx="36" fill="#fff8e7"/>
+  <path d="M62 280H581" stroke="#003049" stroke-width="7" stroke-linecap="round"/>
+  <path d="M78 276V169L234 276Z" stroke="#003049" stroke-width="6" stroke-linejoin="round" fill="#e5ded0"/>
+  <path d="M239 272H572" stroke="#327c75" stroke-width="9" stroke-linecap="round"/>
+  <rect x="446" y="214" width="79" height="52" rx="6" stroke="#003049" stroke-width="5" fill="#fcbf49"/>
+  <path d="M234 280V357M525 265V357" stroke="#a54417" stroke-dasharray="6 6" stroke-width="4"/>
+  <path d="M236 339H523M243 331L234 339L243 347M516 331L525 339L516 347" fill="none" stroke="#a54417" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="276" y="379" width="207" height="48" rx="12" fill="#003049"/>
+  <g font-family="sans-serif" font-weight="700" text-anchor="middle">
+    <text x="191" y="109" font-size="27" fill="#003049">Foot of ramp</text>
+    <path d="M201 122L231 247" stroke="#003049" stroke-width="3" stroke-linecap="round"/>
+    <text x="479" y="133" font-size="23" fill="#003049">Front of block</text>
+    <path d="M489 148L524 199" stroke="#003049" stroke-width="3" stroke-linecap="round"/>
+    <text x="379" y="411" font-size="24" fill="#fff8e7">Distance (cm)</text>
+  </g>
+</svg>

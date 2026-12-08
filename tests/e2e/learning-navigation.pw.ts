@@ -22,10 +22,12 @@ test('learn is discoverable, works with keyboard, and preserves Grade 5 Maths', 
   await expect(title).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(
-    main.getByRole('link', { name: 'Maths Coming soon' }),
+    main.getByRole('link', { name: /^Maths 0 of 1 lessons complete$/ }),
   ).toBeFocused();
-  await main.getByRole('link', { name: 'Maths Coming soon' }).press('Enter');
-  await expect(main.getByText('This subject is coming soon.')).toBeVisible();
+  await main
+    .getByRole('link', { name: /^Maths 0 of 1 lessons complete$/ })
+    .press('Enter');
+  await expect(main.getByRole('link', { name: /^Angles/ })).toBeVisible();
   await expect(
     main
       .getByRole('navigation', { name: 'Breadcrumb' })
