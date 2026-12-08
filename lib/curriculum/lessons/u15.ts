@@ -104,7 +104,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Schools and sports leagues organise attendance and travel surveys cleanly in two-way tables.',
+      'Your class votes for fruit or crackers. Can one table show both the snack chosen and the class group?',
+    priorKnowledge:
+      'A row or column label tells you what the numbers in it count.',
+    learnerAims: [
+      'I can read a cell in a two-way table.',
+      'I can work out a missing value using a row or column total.',
+    ],
+    modelSteps: [
+      'Find the correct row and column and read their meeting point.',
+      'If a value is missing, subtract the numbers you know from the total.',
+      'Use another row or column total to check if one is available.',
+    ],
+    recapPoints: [
+      'Read both headings before choosing a cell.',
+      'A missing part equals its total minus the known parts.',
+      'Row and column totals should agree overall.',
+    ],
     modelSummary:
       'Every row adds to its right total, and every column adds to its bottom total.',
     extensionNote:
@@ -174,7 +190,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Planning metro and bus journeys avoids missed connections and waiting on the wrong platform.',
+      'Two buses will get you to the library, but only one arrives before it closes. Which can you take?',
+    priorKnowledge:
+      'Use the 24-hour clock and remember there are 60 minutes in an hour.',
+    learnerAims: [
+      'I can use a timetable to choose a journey.',
+      'I can calculate the journey time or waiting time.',
+    ],
+    modelSteps: [
+      'Find the right stop or station, then follow one journey in the same row or column.',
+      'Check that its arrival meets the deadline and its departure is possible.',
+      'Count from departure to arrival in hours and minutes, including any waiting time asked for.',
+    ],
+    recapPoints: [
+      'Follow one service along the correct row or column.',
+      'Check both departure and arrival.',
+      'Count through full hours when finding elapsed time.',
+    ],
     modelSummary: 'Columns represent single journeys; rows represent stations.',
     extensionNote:
       'Notice how express service S2 skips Museum (blank entry) to reach Harbour faster!',

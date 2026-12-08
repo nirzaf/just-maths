@@ -241,7 +241,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Battery meters, test scores, and shop discounts all turn proportions out of 100 into instant comparisons.',
+      'Your class shades 25 of the 100 squares on a chart. How can you write the shaded part as a fraction, a decimal and a percentage?',
+    priorKnowledge:
+      'Hundredths are equal parts of a whole split into one hundred.',
+    learnerAims: [
+      'I can write a percentage as a fraction out of 100.',
+      'I can convert between a fraction, a decimal and a percentage.',
+    ],
+    modelSteps: [
+      'Use a hundred-square grid to count the shaded hundredths.',
+      'Write the count over 100, then use the hundredths place to write the decimal.',
+      'Keep the same count and add the percent sign. Simplify the fraction if it helps.',
+    ],
+    recapPoints: [
+      'Per cent means out of 100.',
+      'The decimal shows the same share of one whole.',
+      'Zero point two five is one quarter and 25 per cent.',
+    ],
     modelSummary:
       'Fractions, decimals, and percentages are three languages for the exact same ratio.',
     extensionNote:
@@ -309,7 +325,22 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Shop discounts in QAR and school survey counts make percentages practical every single day.',
+      'A shop offers 25 per cent off a bag that costs 80 riyals. What is the discount, and what will you pay?',
+    priorKnowledge: 'One tenth is 10 per cent. One quarter is 25 per cent.',
+    learnerAims: [
+      'I can calculate a percentage of a whole-number amount.',
+      'I can find a sale price after a percentage discount.',
+    ],
+    modelSteps: [
+      'Choose a friendly fraction or find ten per cent to build the percentage.',
+      'Multiply or combine the parts to find the amount taken off.',
+      'Subtract the discount from the original price. Label the amount in riyals.',
+    ],
+    recapPoints: [
+      'First find the amount of the discount.',
+      'Subtract it to find the new price.',
+      'A discount should make the price smaller.',
+    ],
     modelSummary:
       'Anchor percentages like 10%, 25%, and 50% unlock almost any percentage problem cleanly.',
     extensionNote:

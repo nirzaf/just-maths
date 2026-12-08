@@ -341,7 +341,7 @@ export const LEGACY_ANGLES_NARRATION_CUES: LegacyNarrationCue[] = [
     sceneId: 'scene-1',
     startSec: 0,
     endSec: 11,
-    text: 'Welcome to Exploring Angles! Angles are everywhere around us — in clock hands turning, an open door, scissors opening, and a laptop screen.',
+    text: 'Swing a door open a little, then wider. The door stays the same length. The turn changes. Today we measure and draw angles.',
     sfx: 'chime',
   },
   {
@@ -437,7 +437,7 @@ export const LEGACY_ANGLES_NARRATION_CUES: LegacyNarrationCue[] = [
     sceneId: 'scene-3',
     startSec: 118,
     endSec: 130,
-    text: 'Why two scales? Because angles can face right or left! If the starting arm points right, use the inner scale. If it points left, use the outer scale — always start at zero.',
+    text: 'Why two scales? Because angles can face right or left! On this protractor, the inner scale starts on the right and the outer scale starts on the left. Follow the scale with zero on the first ray.',
     sfx: 'chime',
   },
   {

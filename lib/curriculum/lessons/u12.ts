@@ -86,7 +86,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Architects rely on triangles for rigid strength and quadrilaterals for parallel wall framing.',
+      'Look at a bicycle frame and a window frame. What can the different sides and corners tell you about their shapes?',
+    priorKnowledge:
+      'Count sides and recognise a right angle before naming a shape.',
+    learnerAims: [
+      'I can classify common triangles and quadrilaterals from their properties.',
+      'I can spot parallel and perpendicular lines.',
+    ],
+    modelSteps: [
+      'Count the straight sides and mark any sides of equal length.',
+      'Check corners for right angles. Then check which pairs of lines are parallel or perpendicular.',
+      'Name the shape from the evidence, even when the picture is turned.',
+    ],
+    recapPoints: [
+      'A triangle has three sides and a quadrilateral has four.',
+      'Parallel lines stay the same distance apart.',
+      'Perpendicular lines meet at a right angle.',
+    ],
     modelSummary:
       'Classify polygons by side equality, angle equality, parallel pairs, and perpendicularity.',
     extensionNote:
@@ -162,7 +178,22 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Honeycomb hexagons and square tiles showcase regular polygons and mirror symmetry.',
+      'A tiled path uses squares and hexagons. How can you tell which tiles are regular and which have a line of symmetry?',
+    priorKnowledge: 'Polygons are closed shapes with straight sides.',
+    learnerAims: [
+      'I can name a polygon by its number of sides.',
+      'I can test whether a polygon is regular or has line symmetry.',
+    ],
+    modelSteps: [
+      'Count the sides to name the polygon.',
+      'Check whether all sides and all angles are equal before calling it regular.',
+      'Imagine folding along a line. If all parts line up, it is a line of symmetry.',
+    ],
+    recapPoints: [
+      'Count sides to name a polygon.',
+      'Regular means equal sides and equal angles.',
+      'A line of symmetry gives matching mirror halves.',
+    ],
     modelSummary: 'Regularity demands both equal sides AND equal angles.',
     extensionNote:
       'A regular n-sided polygon always has exactly n lines of reflective symmetry.',
@@ -228,9 +259,25 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Packaging designers track every face, edge, and vertex before manufacturing boxes.',
+      'Pick up a cereal box. Which parts are flat faces, which are edges, and which are corners?',
+    priorKnowledge:
+      'A solid is three-dimensional. A flat picture can show more than one of its faces.',
+    learnerAims: [
+      'I can count faces, edges and vertices on a solid.',
+      'I can tell flat faces apart from curved surfaces.',
+    ],
+    modelSteps: [
+      'Look for the flat faces. Some solids also have curved surfaces.',
+      'Follow where faces join to find edges; mark the corners so you count them once.',
+      'Check unseen parts by turning the model or imagining the other side.',
+    ],
+    recapPoints: [
+      'A face is flat in this lesson.',
+      'An edge is where surfaces join.',
+      'A vertex is one corner; vertices is the plural.',
+    ],
     modelSummary:
-      'Euler’s rule F + V − E = 2 double-checks every polyhedron count.',
+      'For solid shapes such as cubes, prisms and pyramids, add the faces and vertices, then subtract the edges. The answer should be 2.',
     extensionNote:
       'Check F + V − E = 2 on a tetrahedron (4 + 4 − 6 = 2) and square pyramid (5 + 5 − 8 = 2)!',
   }),
@@ -307,7 +354,22 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Cardboard boxes start flat on printing presses before folding cleanly along scored hinge lines.',
+      'If you open a cardboard box carefully and lay it flat, what shapes make up the pattern?',
+    priorKnowledge: 'Each flat face of a solid appears once in its net.',
+    learnerAims: [
+      'I can identify a net that folds into a named solid.',
+      'I can explain why an arrangement cannot fold into that solid.',
+    ],
+    modelSteps: [
+      'Count the faces and check their shapes.',
+      'Imagine folding along the joined edges; each pair of meeting edges must fit.',
+      'Check for overlaps or gaps before you choose a solid.',
+    ],
+    recapPoints: [
+      'A net folds from flat into a solid.',
+      'Match the edges that will meet.',
+      'Count faces, but also check for overlap.',
+    ],
     modelSummary:
       'Valid nets have matching hinged edge lengths and fold to six distinct face normals.',
     extensionNote:

@@ -216,6 +216,7 @@ export function buildStandardLesson(spec: LessonAuthorSpec): LessonDefinition {
 
   const cues: TimelineCue[] = [];
   const scenesList: SceneSpec[] = [];
+  const workedModels: InteractiveManipulativeSpec[] = [];
   let cursor = 0;
 
   for (let i = 0; i < 9; i += 1) {
@@ -226,7 +227,7 @@ export function buildStandardLesson(spec: LessonAuthorSpec): LessonDefinition {
     const midMs = startMs + Math.floor(dur / 2);
     const sceneId = `${spec.id}-s${i + 1}`;
     const role = SCENE_ROLES[i];
-    const manip =
+    const topicModel =
       spec.manipulatives[i % spec.manipulatives.length] ?? baseManip;
     const exA = workedExamples[0]?.question;
     const complementaryExample = spec.learnerAims
@@ -236,6 +237,16 @@ export function buildStandardLesson(spec: LessonAuthorSpec): LessonDefinition {
       : undefined;
     const exB =
       complementaryExample?.question ?? workedExamples[1]?.question ?? exA;
+    const exampleModel =
+      role === 'worked-a'
+        ? exA.stimulus
+        : role === 'worked-b'
+          ? exB.stimulus
+          : null;
+    const manip = exampleModel
+      ? { ...exampleModel, id: `${spec.id.toLowerCase()}-${role}-model` }
+      : topicModel;
+    if (exampleModel) workedModels.push(manip);
     const misc = misconceptions[0];
     const aims = spec.learnerAims ?? [firstObj.text];
     const recap = spec.recapPoints ?? [
@@ -403,7 +414,7 @@ export function buildStandardLesson(spec: LessonAuthorSpec): LessonDefinition {
     gates,
     workedExamples,
     practiceGeneratorIds: objectives.map((o) => o.generatorId),
-    manipulatives: spec.manipulatives,
+    manipulatives: [...spec.manipulatives, ...workedModels],
     misconceptions,
     transcript: cues.map((c) => ({ kind: 'paragraph', text: c.text })),
     extensionNotes: [{ kind: 'paragraph', text: spec.extensionNote }],

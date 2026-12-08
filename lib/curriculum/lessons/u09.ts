@@ -73,7 +73,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'From millimetres on a ruler to kilometres on highway signs, metric prefixes follow clean powers of ten.',
+      'A desk is 120 centimetres long. Would it fit along a wall with 1.5 metres of space?',
+    priorKnowledge:
+      'One metre is 100 centimetres. Unit labels tell you the size of each step.',
+    learnerAims: [
+      'I can convert between millimetres, centimetres, metres and kilometres.',
+      'I can compare lengths by putting them in the same unit.',
+    ],
+    modelSteps: [
+      'Identify the unit you have and the unit you want.',
+      'Use the matching conversion factor. A smaller unit needs a larger count for the same length.',
+      'Check the unit on the answer and convert both lengths before comparing.',
+    ],
+    recapPoints: [
+      'Ten millimetres make a centimetre.',
+      'One hundred centimetres make a metre.',
+      'One thousand metres make a kilometre.',
+    ],
     modelSummary:
       'Smaller units produce larger numbers (multiply); larger units produce smaller numbers (divide).',
     extensionNote:
@@ -141,7 +157,22 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Recipes and science flasks combine grams, kilograms, millilitres, and litres constantly.',
+      'One jug says 1.5 litres and another says 1,200 millilitres. Which holds more?',
+    priorKnowledge: 'A kilogram is 1,000 grams. A litre is 1,000 millilitres.',
+    learnerAims: [
+      'I can convert between kilograms and grams, and litres and millilitres.',
+      'I can read a measuring scale and record the correct unit.',
+    ],
+    modelSteps: [
+      'Check whether you are measuring mass or capacity.',
+      'To change to grams or millilitres, multiply by 1,000; to change back, divide by 1,000.',
+      'On a scale, use the numbered marks to work out the size of one gap, then read the pointer.',
+    ],
+    recapPoints: [
+      'Mass and capacity use different units.',
+      'A kilo and a litre each divide into 1,000 of their smaller units.',
+      'Count the gaps between numbered marks, not the marks.',
+    ],
     modelSummary: 'Kilo- and milli- both pivot around 1,000.',
     extensionNote:
       'Read dial intervals carefully by dividing the main gap by the number of equal spaces.',
@@ -208,7 +239,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Road signs, recipes, and sports rules often bridge imperial miles, pints, or pounds with metric units.',
+      'A walking route sign says five miles. About how many kilometres should you expect to walk?',
+    priorKnowledge:
+      'A conversion describes the same distance, mass or capacity in a different unit.',
+    learnerAims: [
+      'I can estimate kilometres from miles using a known equivalence.',
+      'I can tell when a conversion is an estimate rather than exact.',
+    ],
+    modelSteps: [
+      'Choose the conversion that matches the quantity, such as about eight kilometres for five miles.',
+      'If the number of groups changes, scale both sides by the same amount.',
+      'Say about for an approximate conversion, and keep the correct unit on the answer.',
+    ],
+    recapPoints: [
+      'Five miles is about eight kilometres.',
+      'Scale the quantities on both sides by the same factor.',
+      'Do not report a rounded rule as an exact measurement.',
+    ],
     modelSummary:
       'Check whether the unit gets larger or smaller, then multiply or divide by the conversion factor.',
     extensionNote:
@@ -274,7 +321,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Smart shopping in QAR means checking itemised bills and change quickly at the till.',
+      'A pencil case costs 12.50 riyals and a ruler costs 4.75 riyals. You pay 20 riyals in cash. What change should you get?',
+    priorKnowledge:
+      'Line up decimal points to add or subtract money. A riyal has a hundred dirhams.',
+    learnerAims: [
+      'I can add prices to find a total cost.',
+      'I can work out the change from a payment.',
+    ],
+    modelSteps: [
+      'Write all prices to two decimal places.',
+      'Add the prices to find the total, then subtract it from the amount paid.',
+      'Check by adding the cost and the change. You should get the amount paid.',
+    ],
+    recapPoints: [
+      'Line up decimal points.',
+      'Change is the payment minus the cost.',
+      'Use the currency label and two decimal places.',
+    ],
     modelSummary:
       'Sum price × quantity first; subtract from tendered QAR keeping two decimal places.',
     extensionNote:

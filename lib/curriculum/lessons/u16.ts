@@ -91,7 +91,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Weather charts, plant growth logs, and heart monitors track change continuously using line graphs.',
+      'You record the temperature each hour. A line graph can show when it rose or stayed the same.',
+    priorKnowledge:
+      'An axis shows a scale. Equal tick gaps must stand for equal amounts.',
+    learnerAims: [
+      'I can read values from a line graph.',
+      'I can plot readings in order and describe a change.',
+    ],
+    modelSteps: [
+      'Read the labels, the units and the scale on both axes.',
+      'Plot each time and its reading. Join neighbouring points in time order if appropriate.',
+      'Compare the readings to say whether they rose, fell or stayed the same.',
+    ],
+    recapPoints: [
+      'Read the scale before reading a point.',
+      'Plot time and value together.',
+      'An upward line shows a rise; a flat line shows no change.',
+    ],
     modelSummary:
       'Steeper upward segments show faster increases; flat segments show no change.',
     extensionNote:
@@ -177,7 +193,23 @@ export const lessons: readonly LessonDefinition[] = [
       },
     ],
     hookText:
-      'Pictograms and multi-bar charts summarise whole-school reading challenges at a glance.',
+      'A pictogram shows one football symbol for four goals. How many goals do three symbols represent?',
+    priorKnowledge:
+      'A chart can use a scale or a key instead of counting in ones.',
+    learnerAims: [
+      'I can use a chart key or scale to find exact counts.',
+      'I can compare groups and explain the difference using the data.',
+    ],
+    modelSteps: [
+      'Read the key or scale before counting the marks.',
+      'Convert each symbol or bar into a count, using any part-symbol shown.',
+      'Add for a total or subtract for a difference. Explain your answer with the real counts.',
+    ],
+    recapPoints: [
+      'The key tells you what each mark represents.',
+      'Use actual counts, not just the number of marks.',
+      'Check which comparison the question asks for.',
+    ],
     modelSummary:
       'Check the scale/key first, match the legend carefully, and read what the question asks.',
     extensionNote:

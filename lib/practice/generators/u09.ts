@@ -392,7 +392,7 @@ export const genL30A = createObjectiveGenerator({
       ],
       solution: [
         {
-          text: `Total bill = QAR ${(totalMinor / 100).toFixed(2)}.`,
+          text: `The pens cost QAR ${((p1 * q1) / 100).toFixed(2)}. The notebooks cost QAR ${((p2 * q2) / 100).toFixed(2)}. Add the amounts: QAR ${(totalMinor / 100).toFixed(2)} in all.`,
           equation: `${(totalMinor / 100).toFixed(2)} QAR`,
         },
       ],
@@ -410,7 +410,7 @@ export const genL30B = createObjectiveGenerator({
     const tenderMinor = tenderQar * 100;
     const changeMinor = tenderMinor - totalMinor;
     return {
-      prompt: `A shopper buys ${q1} items at QAR ${(p1 / 100).toFixed(2)} each and pays with a QAR ${tenderQar} note. How much change in QAR should they receive?`,
+      prompt: `A shopper buys ${q1} items at QAR ${(p1 / 100).toFixed(2)} each and pays QAR ${tenderQar} in cash. How much change in QAR should they receive?`,
       model: {
         solver: 'money',
         args: {
@@ -440,7 +440,7 @@ export const genL30B = createObjectiveGenerator({
       ],
       solution: [
         {
-          text: `Change = QAR ${(changeMinor / 100).toFixed(2)}.`,
+          text: `The items cost QAR ${(totalMinor / 100).toFixed(2)}. Subtract that from QAR ${tenderQar}. The change is QAR ${(changeMinor / 100).toFixed(2)}.`,
           equation: `${(changeMinor / 100).toFixed(2)} QAR`,
         },
       ],
