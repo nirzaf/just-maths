@@ -103,8 +103,10 @@ test('prerequisite DAG rejects cycles and missing generators are flagged', () =>
   const dagIssues = validatePrerequisiteDag(cyclicManifest);
   assert.ok(dagIssues.some((i) => i.code === 'prerequisite-cycle'));
 
-  // Missing generator flagged when checkGenerators is enabled
+  // An unregistered ID keeps the assertion independent of test execution order.
   const l01Summary = curriculumManifest.lessons[0];
+  const missingGenerator =
+    'L01-A.unregistered-test' as LessonDefinition['practiceGeneratorIds'][number];
   const emptyL01: LessonDefinition = {
     ...l01Summary,
     contentVersion: '1.0.0',
@@ -114,7 +116,7 @@ test('prerequisite DAG rejects cycles and missing generators are flagged', () =>
         text: 'Read a numeral',
         references: l01Summary.references,
         prerequisiteIds: [],
-        generatorId: 'L01-A.v1',
+        generatorId: missingGenerator,
         masteryRule: {
           kind: 'rolling',
           windowSize: 5,
@@ -131,7 +133,7 @@ test('prerequisite DAG rejects cycles and missing generators are flagged', () =>
     cues: [],
     gates: [],
     workedExamples: [],
-    practiceGeneratorIds: ['L01-A.v1'],
+    practiceGeneratorIds: [missingGenerator],
     manipulatives: [],
     misconceptions: [
       {

@@ -61,6 +61,17 @@ export function ProgressDashboard() {
     return out;
   }, [objectiveRows]);
 
+  const unitProgress = useMemo(() => {
+    const totals = new Map<string, { mastered: number; total: number }>();
+    for (const { lesson, progress } of objectiveRows) {
+      const tally = totals.get(lesson.unitId) ?? { mastered: 0, total: 0 };
+      tally.total += 1;
+      if (progress?.status === 'mastered') tally.mastered += 1;
+      totals.set(lesson.unitId, tally);
+    }
+    return totals;
+  }, [objectiveRows]);
+
   const handleDownloadBackup = () => {
     const json = exportJson();
     const blob = new Blob([json], { type: 'application/json' });
@@ -95,18 +106,140 @@ export function ProgressDashboard() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="study-essential-controls space-y-5">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-950 font-display">
             Mastery & Progress Dashboard
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Tracks objective mastery across all {objectiveRows.length} Grade 5
-            objectives stored locally in your browser.
+            This device stores your Year 5 Maths mastery. Lesson completion in
+            the Learning library is tracked separately.
           </p>
         </div>
+      </div>
 
+      {(notice || storageMode !== 'persisted') && (
+        <div
+          role="status"
+          className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 flex items-center gap-2"
+        >
+          <AlertTriangle className="w-4 h-4 shrink-0" />
+          <span>
+            Storage mode: <strong>{storageMode}</strong>. {notice ?? ''}
+          </span>
+        </div>
+      )}
+
+      <section
+        className="rounded-2xl border border-slate-200 bg-white p-5"
+        aria-label="Maths mastery overview"
+      >
+        <h2 className="font-display text-2xl font-semibold text-slate-950">
+          Maths mastery
+        </h2>
+        <p className="mt-1 text-slate-600">
+          {counts.mastered} of {objectiveRows.length} objectives mastered
+        </p>
+        <progress
+          className="mt-3 h-3 w-full study-progress"
+          aria-label="Maths mastery"
+          value={counts.mastered}
+          max={objectiveRows.length}
+        />
+        <Link
+          to="/"
+          className="mt-2 inline-flex min-h-12 items-center text-brand-accent underline underline-offset-4"
+        >
+          Choose a Maths topic
+        </Link>
+      </section>
+
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        {(
+          [
+            ['mastered', 'Mastered'],
+            ['practising', 'Practising'],
+            ['learning', 'Learning'],
+            ['review', 'Needs Review'],
+            ['not-started', 'Not Started'],
+          ] as const
+        ).map(([status, label]) => (
+          <div
+            key={status}
+            className="rounded-2xl border border-slate-200 bg-white p-4 space-y-1 shadow-xs"
+          >
+            <div className="text-xs font-medium text-slate-600">{label}</div>
+            <div className="text-2xl font-bold font-mono text-slate-950">
+              {counts[status]}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <section
+        className="rounded-2xl border border-slate-200 bg-white p-5"
+        aria-labelledby="progress-by-topic"
+      >
+        <h2
+          id="progress-by-topic"
+          className="mb-3 font-display text-2xl font-semibold text-slate-950"
+        >
+          Progress by topic
+        </h2>
+        <div className="grid items-start gap-3 sm:grid-cols-2">
+          {curriculumManifest.strands.map((strand) => {
+            const units = curriculumManifest.units.filter(
+              (unit) => unit.strandId === strand.id,
+            );
+            const total = units.reduce(
+              (sum, unit) => sum + (unitProgress.get(unit.id)?.total ?? 0),
+              0,
+            );
+            const mastered = units.reduce(
+              (sum, unit) => sum + (unitProgress.get(unit.id)?.mastered ?? 0),
+              0,
+            );
+            return (
+              <details
+                key={strand.id}
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3"
+              >
+                <summary className="min-h-12 cursor-pointer py-3 text-slate-900">
+                  <span className="font-semibold">{strand.title}</span>
+                  <span className="block pl-4 text-sm text-slate-600">
+                    {mastered} of {total} mastered
+                  </span>
+                </summary>
+                <ul className="mb-2">
+                  {units.map((unit) => {
+                    const tally = unitProgress.get(unit.id);
+                    return (
+                      <li key={unit.id} className="border-t border-slate-200">
+                        <Link
+                          to="/unit/$unitId"
+                          params={{ unitId: unit.id }}
+                          className="flex min-h-12 flex-wrap items-center justify-between gap-x-2 py-2 text-brand-accent underline underline-offset-4"
+                        >
+                          <span>{unit.title}</span>
+                          <span className="text-sm text-slate-600">
+                            {tally?.mastered ?? 0} of {tally?.total ?? 0}
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+            );
+          })}
+        </div>
+      </section>
+
+      <details className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-xs">
+        <summary className="min-h-12 cursor-pointer py-2 text-base font-bold text-slate-950">
+          Manage progress on this device
+        </summary>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -148,46 +281,6 @@ export function ProgressDashboard() {
             </div>
           )}
         </div>
-      </div>
-
-      {(notice || storageMode !== 'persisted') && (
-        <div
-          role="status"
-          className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 flex items-center gap-2"
-        >
-          <AlertTriangle className="w-4 h-4 shrink-0" />
-          <span>
-            Storage mode: <strong>{storageMode}</strong>. {notice ?? ''}
-          </span>
-        </div>
-      )}
-
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-        {(
-          [
-            ['mastered', 'Mastered'],
-            ['practising', 'Practising'],
-            ['learning', 'Learning'],
-            ['review', 'Needs Review'],
-            ['not-started', 'Not Started'],
-          ] as const
-        ).map(([status, label]) => (
-          <div
-            key={status}
-            className="rounded-2xl border border-slate-200 bg-white p-4 space-y-1 shadow-xs"
-          >
-            <div className="text-xs font-medium text-slate-600">{label}</div>
-            <div className="text-2xl font-bold font-mono text-slate-950">
-              {counts[status]}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-xs">
-        <h2 className="text-base font-bold text-slate-950 font-display">
-          Backup & Restore Progress JSON
-        </h2>
         <div className="flex flex-wrap items-center gap-3">
           <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer">
             <Upload className="w-4 h-4" />
@@ -226,14 +319,12 @@ export function ProgressDashboard() {
             {importStatus}
           </div>
         )}
-      </section>
+      </details>
 
-      <section className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs">
-        <div className="px-5 py-4 border-b border-slate-200">
-          <h2 className="text-base font-bold text-slate-950 font-display">
-            All {objectiveRows.length} Learning Objectives
-          </h2>
-        </div>
+      <details className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+        <summary className="min-h-12 cursor-pointer px-5 py-4 font-semibold text-slate-950">
+          All {objectiveRows.length} learning objectives
+        </summary>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
@@ -293,7 +384,7 @@ export function ProgressDashboard() {
             </tbody>
           </table>
         </div>
-      </section>
+      </details>
     </div>
   );
 }

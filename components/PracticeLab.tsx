@@ -274,7 +274,7 @@ export function PracticeLab({
     <div
       data-testid="practice-lab"
       data-hydrated={hydrated ? 'true' : 'false'}
-      className="space-y-6"
+      className="study-essential-controls space-y-5"
     >
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
@@ -303,6 +303,7 @@ export function PracticeLab({
             <button
               key={m}
               type="button"
+              aria-pressed={mode === m}
               onClick={() => handleRestart(m)}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${
                 mode === m
@@ -392,17 +393,16 @@ export function PracticeLab({
                 </span>
               </div>
 
-              <div className="h-2 w-40 rounded-full bg-slate-100 overflow-hidden">
-                <div
-                  className="h-full bg-emerald-700 transition-all"
-                  style={{
-                    width: `${Math.round(((session.currentIndex + 1) / session.questions.length) * 100)}%`,
-                  }}
-                />
-              </div>
+              <progress
+                aria-label="Question progress"
+                className="h-2.5 w-36 max-w-full study-progress"
+                value={session.currentIndex + 1}
+                max={session.questions.length}
+              />
             </div>
 
             <QuestionView
+              key={currentQuestion.id}
               question={currentQuestion}
               rawDraft={draft}
               onExplorationChange={handleExplorationChange}
@@ -415,138 +415,144 @@ export function PracticeLab({
               idPrefix={`prac-${session.id}-${currentQuestion.id}`}
               reducedMotion={progressState.preferences.reducedMotion === 'on'}
               onSubmitEnter={handleSubmit}
-            />
+              answerActions={
+                <>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={handleSubmit}
+                      data-testid="practice-submit"
+                      disabled={isExploring}
+                      aria-describedby={
+                        isExploring ? 'explore-submit-help' : undefined
+                      }
+                      className="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      {session.state === 'feedback'
+                        ? 'Try Again / Re-check'
+                        : 'Check Answer'}
+                    </button>
+                    {isExploring && (
+                      <span
+                        id="explore-submit-help"
+                        className="text-xs text-slate-600"
+                      >
+                        Switch to Answer mode to submit. Exploring does not
+                        create a graded attempt.
+                      </span>
+                    )}
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={handleSubmit}
-                data-testid="practice-submit"
-                disabled={isExploring}
-                aria-describedby={
-                  isExploring ? 'explore-submit-help' : undefined
-                }
-                className="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {session.state === 'feedback'
-                  ? 'Try Again / Re-check'
-                  : 'Check Answer'}
-              </button>
-              {isExploring && (
-                <span
-                  id="explore-submit-help"
-                  className="text-xs text-slate-600"
-                >
-                  Switch to Answer mode to submit. Exploring does not create a
-                  graded attempt.
-                </span>
-              )}
+                    {hintsRevealed < currentQuestion.hints.length && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateAndPersist(
+                            requestPracticeHint(session, currentQuestion.id),
+                          )
+                        }
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
+                      >
+                        <Lightbulb className="w-4 h-4 text-amber-500" />
+                        Hint ({hintsRevealed}/{currentQuestion.hints.length})
+                      </button>
+                    )}
 
-              {hintsRevealed < currentQuestion.hints.length && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    updateAndPersist(
-                      requestPracticeHint(session, currentQuestion.id),
-                    )
-                  }
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
-                >
-                  <Lightbulb className="w-4 h-4 text-amber-500" />
-                  Hint ({hintsRevealed}/{currentQuestion.hints.length})
-                </button>
-              )}
+                    {!isSolutionRevealed && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateAndPersist(
+                            revealPracticeSolution(session, currentQuestion.id),
+                          )
+                        }
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
+                      >
+                        <Eye className="w-4 h-4" />
+                        Reveal Solution
+                      </button>
+                    )}
 
-              {!isSolutionRevealed && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    updateAndPersist(
-                      revealPracticeSolution(session, currentQuestion.id),
-                    )
-                  }
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
-                >
-                  <Eye className="w-4 h-4" />
-                  Reveal Solution
-                </button>
-              )}
-
-              {session.state === 'feedback' && (
-                <button
-                  type="button"
-                  onClick={handleAdvance}
-                  className="ml-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold cursor-pointer"
-                >
-                  {session.currentIndex + 1 >= session.questions.length
-                    ? 'Finish Practice'
-                    : 'Next Question'}
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-
-            {hintsRevealed > 0 && (
-              <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 space-y-1.5">
-                <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                  <HelpCircle className="w-4 h-4" />
-                  Hints
-                </div>
-                <ul className="list-disc pl-5 text-xs text-amber-950 space-y-1">
-                  {currentQuestion.hints.slice(0, hintsRevealed).map((h, i) => (
-                    <li key={i}>{h}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {lastFeedback && (
-              <div
-                role="status"
-                className={`rounded-xl p-3.5 border text-sm flex items-start gap-2.5 ${
-                  lastFeedback.outcome === 'correct'
-                    ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
-                    : lastFeedback.outcome === 'invalid'
-                      ? 'bg-amber-50 border-amber-200 text-amber-950'
-                      : 'bg-rose-50 border-rose-200 text-rose-950'
-                }`}
-              >
-                {lastFeedback.outcome === 'correct' ? (
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                ) : (
-                  <XCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
-                )}
-                <div>
-                  <div className="font-semibold capitalize">
-                    {lastFeedback.outcome}
+                    {session.state === 'feedback' && (
+                      <button
+                        type="button"
+                        onClick={handleAdvance}
+                        className="ml-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold cursor-pointer"
+                      >
+                        {session.currentIndex + 1 >= session.questions.length
+                          ? 'Finish Practice'
+                          : 'Next Question'}
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    )}
                   </div>
-                  <div className="text-xs mt-0.5">{lastFeedback.feedback}</div>
-                </div>
-              </div>
-            )}
+                  {hintsRevealed > 0 && (
+                    <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 space-y-1.5">
+                      <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                        <HelpCircle className="w-4 h-4" />
+                        Hints
+                      </div>
+                      <ul className="list-disc pl-5 text-xs text-amber-950 space-y-1">
+                        {currentQuestion.hints
+                          .slice(0, hintsRevealed)
+                          .map((h, i) => (
+                            <li key={i}>{h}</li>
+                          ))}
+                      </ul>
+                    </div>
+                  )}
 
-            {isSolutionRevealed && (
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
-                <div className="text-xs font-bold text-slate-900">
-                  Worked Solution · Answer:{' '}
-                  <span className="font-mono">
-                    {formatAnswerBrief(currentQuestion.expected)}
-                  </span>
-                </div>
-                <ol className="list-decimal pl-5 space-y-1 text-xs text-slate-700">
-                  {currentQuestion.solution.map((step, i) => (
-                    <li key={i}>
-                      {step.text}
-                      {step.equation ? (
-                        <span className="ml-1.5 font-mono text-slate-900">
-                          ({step.equation})
+                  {lastFeedback && (
+                    <div
+                      role="status"
+                      className={`rounded-xl p-3.5 border text-sm flex items-start gap-2.5 ${
+                        lastFeedback.outcome === 'correct'
+                          ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                          : lastFeedback.outcome === 'invalid'
+                            ? 'bg-amber-50 border-amber-200 text-amber-950'
+                            : 'bg-rose-50 border-rose-200 text-rose-950'
+                      }`}
+                    >
+                      {lastFeedback.outcome === 'correct' ? (
+                        <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                      ) : (
+                        <XCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                      )}
+                      <div>
+                        <div className="font-semibold capitalize">
+                          {lastFeedback.outcome}
+                        </div>
+                        <div className="text-xs mt-0.5">
+                          {lastFeedback.feedback}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {isSolutionRevealed && (
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+                      <div className="text-xs font-bold text-slate-900">
+                        Worked Solution · Answer:{' '}
+                        <span className="font-mono">
+                          {formatAnswerBrief(currentQuestion.expected)}
                         </span>
-                      ) : null}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
+                      </div>
+                      <ol className="list-decimal pl-5 space-y-1 text-xs text-slate-700">
+                        {currentQuestion.solution.map((step, i) => (
+                          <li key={i}>
+                            {step.text}
+                            {step.equation ? (
+                              <span className="ml-1.5 font-mono text-slate-900">
+                                ({step.equation})
+                              </span>
+                            ) : null}
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+                </>
+              }
+            />
           </div>
         )
       )}

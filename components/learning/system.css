@@ -1,14 +1,14 @@
-/* Scoped to the new learning UI. The legacy Maths pages keep their current styles. */
+/* Learning components share the site-wide official brand and semantic tokens. */
 .learning-surface {
-  --ls-background: var(--studytomy-paper, #f9f7ed);
-  --ls-ink: var(--studytomy-prussian, #003049);
+  --ls-background: var(--studytomy-background, #f5f8fa);
+  --ls-ink: var(--studytomy-primary, #01304c);
   --ls-ink-hover: #002338;
-  --ls-text: var(--studytomy-dark-slate, #2b2e44);
-  --ls-muted: #565365;
+  --ls-text: var(--studytomy-text, #172b3a);
+  --ls-muted: var(--studytomy-muted, #526778);
   --ls-surface: #fff;
-  --ls-border: #d9d2bc;
-  --ls-control-border: #76717a;
-  --ls-highlight: var(--studytomy-maize, #fcbf49);
+  --ls-border: var(--studytomy-border, #cbd8e0);
+  --ls-control-border: var(--studytomy-control, #667c8b);
+  --ls-highlight: var(--studytomy-orange, #e85e23);
   --ls-space-1: 0.25rem;
   --ls-space-2: 0.5rem;
   --ls-space-3: 0.75rem;
@@ -19,7 +19,7 @@
   --ls-radius-card: 1.25rem;
   --ls-touch: max(48px, 3rem);
   --ls-type-body: max(18px, 1.125rem);
-  --ls-type-title: clamp(2rem, 1.6rem + 2vw, 3rem);
+  --ls-type-title: clamp(1.75rem, 1.5rem + 2vw, 2.5rem);
   --ls-motion-fast: 140ms;
   --ls-motion-ease: ease-out;
   --ls-shadow: 0 4px 12px rgb(0 48 73 / 6%);
@@ -53,7 +53,8 @@
   cursor: pointer;
   font-weight: 700;
   text-align: center;
-  transition: background-color var(--ls-motion-fast) var(--ls-motion-ease);
+  /* Change foreground and surface together to keep contrast when state changes. */
+  transition: box-shadow var(--ls-motion-fast) var(--ls-motion-ease);
 }
 
 .ls-button:not(:disabled):hover {
@@ -64,11 +65,11 @@
   background: var(--ls-surface);
 }
 .ls-button[data-variant='secondary']:not(:disabled):hover {
-  background: #fff4d6;
+  background: var(--studytomy-accent-soft, #fff0e8);
 }
 .ls-button:disabled {
   color: var(--ls-muted);
-  background: #eeece6;
+  background: var(--studytomy-secondary, #e5edf2);
   border-color: var(--ls-control-border);
   cursor: not-allowed;
 }
@@ -103,12 +104,12 @@
   --ls-subject-ink: #803500;
 }
 .ls-subject[data-accent='maize'] {
-  --ls-subject-bg: #fff0ca;
-  --ls-subject-ink: #523b08;
+  --ls-subject-bg: var(--studytomy-accent-soft, #fff0e8);
+  --ls-subject-ink: var(--studytomy-accent, #b54708);
 }
 .ls-subject[data-accent='bone'] {
-  --ls-subject-bg: #f2ebd2;
-  --ls-subject-ink: #493e24;
+  --ls-subject-bg: var(--studytomy-secondary, #e5edf2);
+  --ls-subject-ink: var(--studytomy-primary, #01304c);
 }
 .ls-subject[data-accent='slate'] {
   --ls-subject-bg: #ebebf4;
@@ -142,8 +143,8 @@
   color: #174b33;
 }
 .ls-callout[data-tone='attention'] {
-  background: #fff4da;
-  color: #643a0a;
+  background: var(--studytomy-accent-soft, #fff0e8);
+  color: var(--studytomy-primary, #01304c);
 }
 .ls-callout-detail {
   margin-block-start: var(--ls-space-1);
@@ -174,10 +175,10 @@
   border-radius: 999px;
   overflow: hidden;
   color: var(--ls-ink);
-  background: #eeece6;
+  background: var(--studytomy-secondary, #e5edf2);
 }
 .ls-progress progress::-webkit-progress-bar {
-  background: #eeece6;
+  background: var(--studytomy-secondary, #e5edf2);
 }
 .ls-progress progress::-webkit-progress-value {
   background: var(--ls-ink);

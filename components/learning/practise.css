@@ -36,7 +36,7 @@
   accent-color: var(--ls-ink);
 }
 .ls-practice-choice:has(input:checked) {
-  background: #fff4d6;
+  background: var(--studytomy-accent-soft, #fff0e8);
   box-shadow: inset 0 0 0 1px var(--ls-ink);
 }
 .ls-match-field {

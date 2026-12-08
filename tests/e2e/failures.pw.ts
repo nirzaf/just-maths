@@ -32,6 +32,9 @@ test.describe('Resilience & failure-mode behaviour', () => {
     ).toBeVisible();
 
     await page.goto('/lesson/L01');
+    await page
+      .getByText('Narration and export settings', { exact: true })
+      .click();
     await page.getByLabel('Narration engine').selectOption('openai');
     await page.getByRole('button', { name: 'Play', exact: true }).click();
     await expect(page.getByTestId('hyperframes-stage')).toBeVisible();

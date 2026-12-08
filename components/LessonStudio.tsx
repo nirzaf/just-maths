@@ -381,7 +381,7 @@ export function LessonStudio({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="study-essential-controls space-y-5">
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
@@ -697,36 +697,6 @@ export function LessonStudio({
                   ))}
                 </div>
 
-                <select
-                  aria-label="Narration engine"
-                  value={playerState.requestedEngine}
-                  onChange={(e) =>
-                    handleVoiceEngine(
-                      e.target.value as LearnerPreferences['voiceEngine'],
-                    )
-                  }
-                  className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800"
-                >
-                  <option value="openai">OpenAI Voice</option>
-                  <option value="browser">Browser Voice</option>
-                  <option value="off">Voice Off</option>
-                </select>
-
-                <select
-                  aria-label="Narration speaker"
-                  value={playerState.voice}
-                  onChange={(e) =>
-                    handleVoice(e.target.value as LearnerPreferences['voice'])
-                  }
-                  className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800"
-                >
-                  {VOICES.map((v) => (
-                    <option key={v.id} value={v.id}>
-                      {v.label}
-                    </option>
-                  ))}
-                </select>
-
                 <button
                   type="button"
                   onClick={() =>
@@ -770,16 +740,52 @@ export function LessonStudio({
                   <Maximize2 className="w-4 h-4" />
                   Fullscreen
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => setExportOpen(true)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer"
-                >
-                  <Film className="w-4 h-4" />
-                  Export WebM
-                </button>
               </div>
+              <details className="border-t border-slate-200 pt-2">
+                <summary className="min-h-12 cursor-pointer py-3 text-sm font-semibold text-slate-950">
+                  Narration and export settings
+                </summary>
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    aria-label="Narration engine"
+                    value={playerState.requestedEngine}
+                    onChange={(e) =>
+                      handleVoiceEngine(
+                        e.target.value as LearnerPreferences['voiceEngine'],
+                      )
+                    }
+                    className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800"
+                  >
+                    <option value="openai">OpenAI Voice</option>
+                    <option value="browser">Browser Voice</option>
+                    <option value="off">Voice Off</option>
+                  </select>
+
+                  <select
+                    aria-label="Narration speaker"
+                    value={playerState.voice}
+                    onChange={(e) =>
+                      handleVoice(e.target.value as LearnerPreferences['voice'])
+                    }
+                    className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800"
+                  >
+                    {VOICES.map((v) => (
+                      <option key={v.id} value={v.id}>
+                        {v.label}
+                      </option>
+                    ))}
+                  </select>
+
+                  <button
+                    type="button"
+                    onClick={() => setExportOpen(true)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer"
+                  >
+                    <Film className="w-4 h-4" />
+                    Export WebM
+                  </button>
+                </div>
+              </details>
             </div>
           </div>
 

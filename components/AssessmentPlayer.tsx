@@ -217,7 +217,7 @@ export function AssessmentPlayer({
   }, new Map());
 
   return (
-    <div className="space-y-6">
+    <div className="study-essential-controls space-y-6">
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs text-slate-600 font-mono">
@@ -241,7 +241,15 @@ export function AssessmentPlayer({
             </div>
           ) : (
             <div className="text-xs font-medium text-slate-600">
-              Answered {answeredCount} / {session.questions.length}
+              <p>
+                Answered {answeredCount} / {session.questions.length}
+              </p>
+              <progress
+                aria-label="Questions answered"
+                className="mt-1 max-w-full study-progress"
+                value={answeredCount}
+                max={session.questions.length}
+              />
             </div>
           )}
         </div>
@@ -257,7 +265,7 @@ export function AssessmentPlayer({
             <div className="flex items-center gap-2.5">
               <ClipboardCheck className="w-6 h-6 text-sky-600" />
               <h2 className="text-lg font-bold text-slate-950 font-display">
-                Results & Revision Plan
+                Results and revision
               </h2>
             </div>
             <button
@@ -361,7 +369,9 @@ export function AssessmentPlayer({
             </div>
 
             <QuestionView
+              key={currentQuestion.id}
               question={currentQuestion}
+              allowExploration={false}
               rawDraft={session.drafts[currentQuestion.id] ?? ''}
               onChangeDraft={(nextRaw) =>
                 handleDraftChange(currentQuestion.id, nextRaw)

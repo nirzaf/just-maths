@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 const preview = '/tests/fixtures/design-system/';
 
-for (const width of [320, 768, 1024, 1440]) {
+for (const width of [320, 390, 768, 1024, 1440, 1920]) {
   test(`component layout, hit targets and axe at ${width}px`, async ({
     page,
   }) => {
