@@ -1,5 +1,5 @@
-import type { LearningCatalogue } from './catalogue';
-import type { Subject } from './schema';
+import type { LearningCatalogue, LessonProgressKey } from './catalogue';
+import type { Lesson, Subject } from './schema';
 import { isContentId, MAX_CONTENT_ID_LENGTH } from './validation';
 
 const MAX_SEGMENTS = 4;
@@ -11,6 +11,7 @@ type LinkItem = { path: string; label: string };
 type Card = LinkItem & {
   subject?: Pick<Subject, 'title' | 'icon' | 'accent'>;
   note?: string;
+  progress?: { kind: 'lesson' | 'group'; lessons: LessonProgressKey[] };
 };
 
 export interface LearningNavigation {
@@ -28,6 +29,16 @@ export interface LearningNavigation {
 const link = (path: string, { title }: Entry): LinkItem => ({
   path,
   label: title,
+});
+
+const progressKey = (lesson: Lesson): LessonProgressKey => ({
+  lessonId: lesson.id,
+  contentVersion: lesson.contentVersion,
+  assessmentVersion: lesson.assessmentVersion,
+});
+const unitProgress = (lessons: readonly Lesson[]) => ({
+  kind: 'group' as const,
+  lessons: lessons.map(progressKey),
 });
 
 export function buildLearningNavigation(
@@ -68,6 +79,10 @@ export function buildLearningNavigation(
           accent: subject.accent,
         },
         note: subject.status === 'planned' ? 'Coming soon' : undefined,
+        progress:
+          subject.status === 'available'
+            ? unitProgress(subject.units.flatMap((unit) => unit.lessons))
+            : undefined,
       })),
       empty: 'There are no subjects for this year yet.',
     };
@@ -89,9 +104,10 @@ export function buildLearningNavigation(
       cards:
         subject.status === 'planned'
           ? []
-          : subject.units.map((unit) =>
-              link(`${subjectPath}/${unit.id}`, unit),
-            ),
+          : subject.units.map((unit) => ({
+              ...link(`${subjectPath}/${unit.id}`, unit),
+              progress: unitProgress(unit.lessons),
+            })),
       empty:
         subject.status === 'planned'
           ? 'This subject is coming soon.'
@@ -111,9 +127,10 @@ export function buildLearningNavigation(
       eyebrow: `${year.title} · ${subject.title}`,
       introduction: 'Choose a lesson to find out what you will learn.',
       breadcrumbs,
-      cards: unit.lessons.map((lesson) =>
-        link(`${unitPath}/${lesson.id}`, lesson),
-      ),
+      cards: unit.lessons.map((lesson) => ({
+        ...link(`${unitPath}/${lesson.id}`, lesson),
+        progress: { kind: 'lesson' as const, lessons: [progressKey(lesson)] },
+      })),
       empty: 'There are no lessons in this unit yet.',
     };
   }

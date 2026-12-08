@@ -93,7 +93,7 @@ test('a single fixture JSON adds a real subject through lesson navigation', asyn
     await expect(main.locator('[data-learning-ready]')).toBeVisible();
     await main.getByRole('link', { name: 'Navigation Fixture' }).tap();
     await main.getByRole('link', { name: 'Paths' }).tap();
-    await main.getByRole('link', { name: 'Follow a path', exact: true }).tap();
+    await main.getByRole('link', { name: /^Follow a path(?: |$)/ }).tap();
     await expect(
       main.getByText('Tell a complete path from one with a gap.'),
     ).toBeVisible();

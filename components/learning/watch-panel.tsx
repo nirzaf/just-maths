@@ -40,9 +40,13 @@ function timeLabel(ms: number): string {
 export function WatchPanel({
   block,
   goToRead,
+  resumeAt,
+  onPosition,
 }: {
   block: VideoBlock;
   goToRead: () => void;
+  resumeAt: number;
+  onPosition: (seconds: number, exact?: boolean) => void;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const heading = useId();
@@ -88,13 +92,27 @@ export function WatchPanel({
             controls
             playsInline
             preload="metadata"
-            onLoadedMetadata={() => setReady(true)}
+            onLoadedMetadata={(event) => {
+              const media = event.currentTarget;
+              if (resumeAt > 0 && resumeAt < media.duration)
+                media.currentTime = resumeAt;
+              setReady(true);
+            }}
             onPlay={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
+            onPause={(event) => {
+              setPlaying(false);
+              onPosition(event.currentTarget.currentTime, true);
+            }}
             onEnded={() => setPlaying(false)}
             onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
             onRateChange={(event) => setSpeed(event.currentTarget.playbackRate)}
-            onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
+            onTimeUpdate={(event) => {
+              setTime(event.currentTarget.currentTime);
+              onPosition(event.currentTarget.currentTime);
+            }}
+            onSeeked={(event) =>
+              onPosition(event.currentTarget.currentTime, true)
+            }
             onError={() => setMediaFailed(true)}
             hidden={mediaFailed}
           >

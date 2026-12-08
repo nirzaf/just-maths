@@ -2,11 +2,17 @@ import type { Lesson } from './schema';
 
 type Block = Lesson['blocks'][number];
 export type ReadableBlock = Exclude<Block, { kind: 'video' | 'practice' }>;
+export type PracticeBlock = Extract<Block, { kind: 'practice' }>;
+export type PracticeQuestion = PracticeBlock['questions'][number];
 export type VideoBlock = Extract<Block, { kind: 'video' }>;
 
 export function projectLessonViewer(lesson: Lesson) {
   return {
     id: lesson.id,
+    contentVersion: lesson.contentVersion,
+    assessmentVersion: lesson.assessmentVersion,
+    requiredChecks: lesson.requiredChecks,
+    practice: lesson.blocks.filter((block) => block.kind === 'practice'),
     videos: lesson.blocks.filter((block) => block.kind === 'video'),
     reading: lesson.blocks.filter(
       (block) => block.kind !== 'video' && block.kind !== 'practice',

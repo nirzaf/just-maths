@@ -2,9 +2,16 @@ import { Link, useRouter } from '@tanstack/react-router';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { LearningNavigation } from '@/lib/iprimary/navigation';
+import { progressFor, progressLabels } from '@/lib/iprimary/local-progress';
+import { learningProgress, useLearningStorage } from './use-progress';
 import type { LessonViewerData } from '@/lib/iprimary/viewer';
 import { LessonViewer } from './lesson-viewer';
-import { LearningState, LearningSurface, SubjectBadge } from './primitives';
+import {
+  LearningCard,
+  LearningState,
+  LearningSurface,
+  SubjectBadge,
+} from './primitives';
 import './navigation.css';
 
 function LibraryLink({
@@ -37,6 +44,10 @@ export function LearningNavigationPage({
 }: {
   view: LearningNavigation & { viewer?: LessonViewerData };
 }) {
+  const ready = useLearningStorage();
+  const currentPath = view.breadcrumbs.at(-1)?.path ?? '';
+  const continuation =
+    ready && currentPath === '' ? learningProgress.continuation() : undefined;
   return (
     <LearningSurface className="ls-library">
       <nav aria-label="Breadcrumb">
@@ -61,25 +72,49 @@ export function LearningNavigationPage({
         <p>{view.introduction}</p>
       </div>
 
+      {continuation && (
+        <LearningCard>
+          <h2>Continue learning</h2>
+          <LibraryLink className="ls-route-link" path={continuation.path}>
+            {continuation.title}
+          </LibraryLink>
+          <p>Last lesson on this device.</p>
+        </LearningCard>
+      )}
       {view.cards.length > 0 && (
         <ul className="ls-library-grid">
-          {view.cards.map((card) => (
-            <li key={card.path}>
-              <LibraryLink className="ls-library-card" path={card.path}>
-                <span>
-                  {card.subject ? (
-                    <SubjectBadge subject={card.subject} />
-                  ) : (
-                    <strong>{card.label}</strong>
-                  )}
-                  {card.note && (
-                    <span className="ls-library-note">{card.note}</span>
-                  )}
-                </span>
-                <ArrowRight aria-hidden="true" />
-              </LibraryLink>
-            </li>
-          ))}
+          {view.cards.map((card) => {
+            const stats = ready ? card.progress : undefined;
+            const states = stats?.lessons.map(
+              (key) =>
+                progressFor(learningProgress.readLesson(key.lessonId), key)
+                  .state,
+            );
+            const label = !states?.length
+              ? undefined
+              : stats?.kind === 'lesson'
+                ? progressLabels[states[0]]
+                : `${states.filter((state) => state === 'completed').length} of ${states.length} lessons complete`;
+            return (
+              <li key={card.path}>
+                <LibraryLink className="ls-library-card" path={card.path}>
+                  <span>
+                    {card.subject ? (
+                      <SubjectBadge subject={card.subject} />
+                    ) : (
+                      <strong>{card.label}</strong>
+                    )}
+                    {(card.note ?? label) && (
+                      <span className="ls-library-note">
+                        {card.note ?? label}
+                      </span>
+                    )}
+                  </span>
+                  <ArrowRight aria-hidden="true" />
+                </LibraryLink>
+              </li>
+            );
+          })}
         </ul>
       )}
       {view.cards.length === 0 && view.empty && (
@@ -102,7 +137,12 @@ export function LearningNavigationPage({
             </ul>
           </section>
           {view.viewer && (
-            <LessonViewer key={view.viewer.id} data={view.viewer} />
+            <LessonViewer
+              key={view.viewer.id}
+              data={view.viewer}
+              path={currentPath}
+              title={view.title}
+            />
           )}
           {(view.previous || view.next) && (
             <nav className="ls-library-neighbours" aria-label="Other lessons">

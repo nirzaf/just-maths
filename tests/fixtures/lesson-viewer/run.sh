@@ -48,4 +48,4 @@ for (const lesson of [media, fallback]) {
 }
 writeFileSync(process.argv[2], JSON.stringify(subject), { flag: 'wx' });
 JS
-E2E_LESSON_VIEWER=1 bun run test:e2e -- --output=test-results/lesson-viewer tests/e2e/lesson-viewer.pw.ts "$@"
+E2E_LESSON_VIEWER=1 bun run test:e2e -- --output=test-results/lesson-viewer tests/e2e/lesson-viewer.pw.ts tests/e2e/learning-practice.pw.ts "$@"

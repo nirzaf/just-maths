@@ -10,7 +10,7 @@ import {
   sectionAt,
 } from './viewer';
 
-test('viewer payload includes media and reading but never serialises practice or answers', () => {
+test('viewer payload separates reading, media and local practice, without curriculum references', () => {
   const catalogue = makeCatalogue(
     [year, fixture].map((value) => ({ file: value.id, value })),
   );
@@ -28,10 +28,13 @@ test('viewer payload includes media and reading but never serialises practice or
     ['text', 'callout', 'worked_example', 'vocabulary'],
   );
   assert.equal(result.narration.language, 'en-GB');
+  assert.equal(result.practice.length, 1);
+  assert.deepEqual(result.requiredChecks, lesson.requiredChecks);
   assert.doesNotMatch(
-    JSON.stringify(result),
-    /answerId|correctFeedback|requiredChecks|workedSolution/,
+    JSON.stringify(result.reading),
+    /answerId|correctFeedback|workedSolution/,
   );
+  assert.equal(Object.hasOwn(result, 'curriculumRef'), false);
 });
 
 test('timed highlighting handles starts, exact boundaries, gaps and endings', () => {

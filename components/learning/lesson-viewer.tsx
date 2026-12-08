@@ -1,27 +1,53 @@
 import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
-import { BookOpen, Headphones, Play } from 'lucide-react';
+import { BookOpen, Headphones, ListChecks, Play } from 'lucide-react';
 import { sectionAt, type LessonViewerData } from '@/lib/iprimary/viewer';
 import { LearningButton, LearningCard } from './primitives';
 import { useLocalSpeech } from './local-speech';
 import { ReadingBlock } from './read-blocks';
 import { PlaybackSpeed, WatchPanel } from './watch-panel';
+import type { LessonMode } from '@/lib/iprimary/catalogue';
+import {
+  progressLabels,
+  recordPractice,
+  validPosition,
+} from '@/lib/iprimary/local-progress';
+import { PractisePanel } from './practise';
+import { LearningProgress } from './primitives';
+import { learningProgress, useLessonProgress } from './use-progress';
 import './viewer.css';
 
 const modes = [
   { id: 'read', title: 'Read', Icon: BookOpen },
   { id: 'watch', title: 'Watch', Icon: Play },
   { id: 'listen', title: 'Listen', Icon: Headphones },
+  { id: 'practise', title: 'Practise', Icon: ListChecks },
 ] as const;
-type Mode = (typeof modes)[number]['id'];
 
-export function LessonViewer({ data }: { data: LessonViewerData }) {
-  const [mode, setMode] = useState<Mode>('read');
-  const [visited, setVisited] = useState<ReadonlySet<Mode>>(
+export function LessonViewer({
+  data,
+  path,
+  title,
+}: {
+  data: LessonViewerData;
+  path: string;
+  title: string;
+}) {
+  const key = {
+    lessonId: data.id,
+    contentVersion: data.contentVersion,
+    assessmentVersion: data.assessmentVersion,
+  };
+  const { ready, persistent, progress } = useLessonProgress(key, path, title);
+  const [selected, setMode] = useState<LessonMode>();
+  const mode = selected ?? progress.mode;
+  const [visited, setVisited] = useState<ReadonlySet<LessonMode>>(
     () => new Set(['read']),
   );
+  const isMounted = (candidate: LessonMode) =>
+    visited.has(candidate) || mode === candidate;
   const [notice, setNotice] = useState('');
   const [audioFailed, setAudioFailed] = useState(false);
-  const [section, setSection] = useState(0);
+  const [selectedSection, setSection] = useState<number>();
   const [audibleSection, setAudibleSection] = useState(-1);
   const [speed, setSpeed] = useState(1);
   const root = useRef<HTMLElement>(null);
@@ -30,6 +56,14 @@ export function LessonViewer({ data }: { data: LessonViewerData }) {
   const speech = useLocalSpeech();
   const { stop } = speech;
   const sections = data.narration.sections;
+  const section =
+    selectedSection ??
+    Math.max(
+      0,
+      sections.findLastIndex(
+        (item) => item.startMs <= progress.position.audioMs,
+      ),
+    );
   const recorded = !!data.narration.recordedAudio && !audioFailed;
 
   function pauseMedia(except?: HTMLMediaElement) {
@@ -40,13 +74,14 @@ export function LessonViewer({ data }: { data: LessonViewerData }) {
       });
   }
 
-  function select(next: Mode) {
+  function select(next: LessonMode) {
     if (next === mode) return;
     pauseMedia();
     stop();
     setNotice('');
-    setVisited((seen) => new Set([...seen, next]));
+    setVisited((seen) => new Set([...seen, mode, next]));
     setMode(next);
+    learningProgress.update(key, (value) => ({ ...value, mode: next }));
   }
 
   useEffect(() => {
@@ -78,6 +113,36 @@ export function LessonViewer({ data }: { data: LessonViewerData }) {
     pauseMedia(target);
   }
 
+  function savePosition(
+    blockId: string | null,
+    seconds: number,
+    exact = false,
+  ) {
+    if (!ready) return;
+    const time = validPosition(seconds * 1_000);
+    const previous = learningProgress.readLesson(data.id);
+    const before =
+      blockId === null
+        ? previous?.position.audioMs
+        : previous && Object.hasOwn(previous.position.videoMsByBlock, blockId)
+          ? previous.position.videoMsByBlock[blockId]
+          : 0;
+    if (Math.abs(time - (before ?? 0)) < (exact ? 125 : 1_500)) return;
+    learningProgress.update(key, (value) => ({
+      ...value,
+      position:
+        blockId === null
+          ? { ...value.position, audioMs: time }
+          : {
+              ...value.position,
+              videoMsByBlock: {
+                ...value.position.videoMsByBlock,
+                [blockId]: time,
+              },
+            },
+    }));
+  }
+
   function hearWord(word: string) {
     pauseMedia();
     setNotice('');
@@ -95,6 +160,7 @@ export function LessonViewer({ data }: { data: LessonViewerData }) {
     pauseMedia();
     setSection(index);
     setAudibleSection(index);
+    savePosition(null, item.startMs / 1000, true);
     speech.speak(
       item.text,
       speed,
@@ -114,6 +180,8 @@ export function LessonViewer({ data }: { data: LessonViewerData }) {
       audio.current.currentTime = sections[index].startMs / 1000;
     } else if (speech.speaking) {
       readSection(index);
+    } else {
+      savePosition(null, sections[index].startMs / 1000, true);
     }
   }
 
@@ -124,6 +192,29 @@ export function LessonViewer({ data }: { data: LessonViewerData }) {
       aria-label="Lesson viewer"
       onPlayCapture={managePlayback}
     >
+      {ready && (
+        <div className="ls-viewer-stack">
+          <p>
+            <strong>{progressLabels[progress.state]}</strong>
+          </p>
+          <LearningProgress
+            id={`${data.id}-practice-progress`}
+            label="Required practice checks"
+            completed={
+              data.requiredChecks.filter((id) =>
+                progress.correctRequiredCheckIds.includes(id),
+              ).length
+            }
+            total={data.requiredChecks.length}
+          />
+          {!persistent && (
+            <p role="status">
+              This browser couldn’t save progress. It will only be kept in this
+              open tab.
+            </p>
+          )}
+        </div>
+      )}
       <div
         role="group"
         aria-label="Learning modes"
@@ -162,13 +253,21 @@ export function LessonViewer({ data }: { data: LessonViewerData }) {
         ))}
       </div>
 
-      {visited.has('watch') && (
+      {isMounted('watch') && (
         <div hidden={mode !== 'watch'} className="ls-viewer-stack">
           <h2>Watch the lesson</h2>
           {data.videos.map((block) => (
             <WatchPanel
               key={block.id}
               block={block}
+              resumeAt={
+                Object.hasOwn(progress.position.videoMsByBlock, block.id)
+                  ? progress.position.videoMsByBlock[block.id] / 1_000
+                  : 0
+              }
+              onPosition={(seconds, exact) =>
+                savePosition(block.id, seconds, exact)
+              }
               goToRead={() => {
                 select('read');
                 readButton.current?.focus();
@@ -178,7 +277,7 @@ export function LessonViewer({ data }: { data: LessonViewerData }) {
         </div>
       )}
 
-      {visited.has('listen') && (
+      {isMounted('listen') && (
         <div hidden={mode !== 'listen'} className="ls-viewer-stack">
           <h2>Listen to the lesson</h2>
           <LearningCard className="ls-viewer-stack">
@@ -194,7 +293,11 @@ export function LessonViewer({ data }: { data: LessonViewerData }) {
                   setSpeed(event.currentTarget.playbackRate)
                 }
                 onLoadedMetadata={(event) => {
-                  event.currentTarget.playbackRate = speed;
+                  const media = event.currentTarget;
+                  media.playbackRate = speed;
+                  const saved = progress.position.audioMs / 1000;
+                  if (saved > 0 && saved < media.duration)
+                    media.currentTime = saved;
                 }}
                 onTimeUpdate={(event) => {
                   const current = sectionAt(
@@ -203,7 +306,14 @@ export function LessonViewer({ data }: { data: LessonViewerData }) {
                   );
                   setAudibleSection(current);
                   if (current !== -1) setSection(current);
+                  savePosition(null, event.currentTarget.currentTime);
                 }}
+                onPause={(event) =>
+                  savePosition(null, event.currentTarget.currentTime, true)
+                }
+                onSeeked={(event) =>
+                  savePosition(null, event.currentTarget.currentTime, true)
+                }
                 onError={() => {
                   setAudioFailed(true);
                   setNotice('Recorded narration could not load.');
@@ -280,6 +390,19 @@ export function LessonViewer({ data }: { data: LessonViewerData }) {
               ))}
             </ol>
           </LearningCard>
+        </div>
+      )}
+      {isMounted('practise') && (
+        <div hidden={mode !== 'practise'} className="ls-viewer-stack">
+          <PractisePanel
+            blocks={data.practice}
+            checks={progress.checks}
+            onResult={(question, outcome) =>
+              learningProgress.update(key, (value) =>
+                recordPractice(value, data.requiredChecks, question, outcome),
+              )
+            }
+          />
         </div>
       )}
     </section>

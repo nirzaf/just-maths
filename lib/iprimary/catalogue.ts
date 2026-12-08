@@ -30,21 +30,28 @@ export interface LearningContentRepository {
 }
 
 export type ProgressState = 'not_started' | 'in_progress' | 'completed';
-export interface LearningProgress {
-  readonly schemaVersion: 1;
+export type LessonMode = 'read' | 'watch' | 'listen' | 'practise';
+export interface QuestionProgress {
+  readonly wrong: number;
+  readonly last: 'correct' | 'incorrect';
+}
+export interface LessonProgressKey {
   readonly lessonId: string;
   readonly contentVersion: number;
   readonly assessmentVersion: number;
+}
+export interface LearningProgress extends LessonProgressKey {
+  readonly schemaVersion: 1;
   readonly state: ProgressState;
   readonly correctRequiredCheckIds: readonly string[];
+  readonly checks: Readonly<Record<string, QuestionProgress>>;
+  readonly mode: LessonMode;
   readonly position: {
-    readonly blockId: string;
-    readonly videoMs: number;
+    readonly videoMsByBlock: Readonly<Record<string, number>>;
     readonly audioMs: number;
-  } | null;
+  };
 }
 
-/** The handling of storage, migrations and completion belongs to later milestones. */
 export interface LearningProgressRepository {
   find(lessonId: string): Promise<LearningProgress | undefined>;
   save(progress: LearningProgress): Promise<void>;
