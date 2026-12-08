@@ -1,6 +1,8 @@
 import { Link, useRouter } from '@tanstack/react-router';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { curriculumManifest } from '@/lib/curriculum/manifest';
+import { generatedLessonSummaries } from '@/lib/curriculum/index.generated';
 import type { LearningNavigation } from '@/lib/iprimary/navigation';
 import { progressFor, progressLabels } from '@/lib/iprimary/local-progress';
 import { learningProgress, useLearningStorage } from './use-progress';
@@ -36,6 +38,49 @@ function LibraryLink({
     <Link className={className} to="/learn" activeOptions={{ exact: true }}>
       {children}
     </Link>
+  );
+}
+
+function ExistingMathsLessons() {
+  return (
+    <section
+      aria-labelledby="existing-maths-lessons"
+      className="ls-library-objectives"
+    >
+      <h2 id="existing-maths-lessons">Full Year 5 Maths and Practice Lab</h2>
+      <p>
+        Browse all {generatedLessonSummaries.length} existing lessons by unit.
+        Each lesson has an interactive Practice Lab.
+      </p>
+      {curriculumManifest.units.map((unit) => (
+        <details key={unit.id}>
+          <summary className="ls-route-link">{unit.title}</summary>
+          <ul className="ls-library-grid">
+            {generatedLessonSummaries
+              .filter((lesson) => lesson.unitId === unit.id)
+              .map((lesson) => (
+                <li key={lesson.id}>
+                  <Link
+                    className="ls-route-link"
+                    to="/lesson/$lessonId"
+                    params={{ lessonId: lesson.id }}
+                  >
+                    {lesson.title}
+                  </Link>
+                  <Link
+                    className="ls-route-link"
+                    to="/practice/$lessonId"
+                    params={{ lessonId: lesson.id }}
+                    aria-label={`Practise: ${lesson.title}`}
+                  >
+                    Practise
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </details>
+      ))}
+    </section>
   );
 }
 
@@ -163,6 +208,7 @@ export function LearningNavigationPage({
           )}
         </>
       )}
+      {currentPath === 'year-5/maths' && <ExistingMathsLessons />}
       <Link className="ls-route-link ls-maths-return" to="/">
         Open the existing Grade 5 Maths library
       </Link>

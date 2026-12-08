@@ -27,7 +27,18 @@ test('learn is discoverable, works with keyboard, and preserves Grade 5 Maths', 
   await main
     .getByRole('link', { name: /^Maths 0 of 1 lessons complete$/ })
     .press('Enter');
-  await expect(main.getByRole('link', { name: /^Angles/ })).toBeVisible();
+  await expect(
+    main.getByRole('link', { name: /^Angles/ }).first(),
+  ).toBeVisible();
+  const original = main.getByRole('region', {
+    name: 'Full Year 5 Maths and Practice Lab',
+  });
+  await expect(original.locator('details')).toHaveCount(16);
+  await expect(original.locator('a[href^="/lesson/"]')).toHaveCount(48);
+  await expect(original.locator('a[href^="/practice/"]')).toHaveCount(48);
+  const firstUnit = original.locator('details').first();
+  await firstUnit.locator('summary').press('Enter');
+  await expect(firstUnit.locator('a[href="/practice/L01"]')).toBeVisible();
   await expect(
     main
       .getByRole('navigation', { name: 'Breadcrumb' })
