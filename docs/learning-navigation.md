@@ -7,7 +7,7 @@ The learning library is available at `/learn`. Each URL is a hierarchy, not a se
 - `/learn/<year>/<subject>/<unit>`: lessons in a unit.
 - `/learn/<year>/<subject>/<unit>/<lesson>`: learning objectives, breadcrumbs and adjacent lessons within the same subject.
 
-The existing Grade 5 Maths curriculum, diagnostic, progress, and all bookmarked URLs still use their original routes. A lesson overview is not a player and does not read or write learner progress. Learning modes and progress-based continuation are separate milestones.
+The existing Grade 5 Maths curriculum, diagnostic, progress, and all bookmarked URLs still use their original routes. A lesson page includes the [Watch, Listen and Read viewer](lesson-viewer.md). It does not read or write learner progress. Practice and progress-based continuation are separate milestones.
 
 The server reads the validated JSON catalogue and returns only the navigation view for the requested location. A planned subject is visible as coming soon, but its draft units and lesson content are not returned. Invalid or misplaced IDs return 404 rather than silently redirecting to another lesson.
 

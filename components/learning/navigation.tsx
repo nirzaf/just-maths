@@ -2,12 +2,9 @@ import { Link, useRouter } from '@tanstack/react-router';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { LearningNavigation } from '@/lib/iprimary/navigation';
-import {
-  LearningCallout,
-  LearningState,
-  LearningSurface,
-  SubjectBadge,
-} from './primitives';
+import type { LessonViewerData } from '@/lib/iprimary/viewer';
+import { LessonViewer } from './lesson-viewer';
+import { LearningState, LearningSurface, SubjectBadge } from './primitives';
 import './navigation.css';
 
 function LibraryLink({
@@ -35,7 +32,11 @@ function LibraryLink({
   );
 }
 
-export function LearningNavigationPage({ view }: { view: LearningNavigation }) {
+export function LearningNavigationPage({
+  view,
+}: {
+  view: LearningNavigation & { viewer?: LessonViewerData };
+}) {
   return (
     <LearningSurface className="ls-library">
       <nav aria-label="Breadcrumb">
@@ -100,10 +101,9 @@ export function LearningNavigationPage({ view }: { view: LearningNavigation }) {
               ))}
             </ul>
           </section>
-          <LearningCallout title="Lesson preview">
-            You can explore the learning goals here. Watch, Listen, Read and
-            Practise are not available on this page yet.
-          </LearningCallout>
+          {view.viewer && (
+            <LessonViewer key={view.viewer.id} data={view.viewer} />
+          )}
           {(view.previous || view.next) && (
             <nav className="ls-library-neighbours" aria-label="Other lessons">
               {view.previous && (

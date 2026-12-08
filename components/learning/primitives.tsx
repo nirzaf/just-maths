@@ -1,4 +1,8 @@
-import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import type {
+  ComponentPropsWithoutRef,
+  ComponentPropsWithRef,
+  ReactNode,
+} from 'react';
 import {
   BookOpen,
   Calculator,
@@ -44,7 +48,7 @@ export function LearningButton({
   variant = 'primary',
   type = 'button',
   ...props
-}: ComponentPropsWithoutRef<'button'> & { variant?: 'primary' | 'secondary' }) {
+}: ComponentPropsWithRef<'button'> & { variant?: 'primary' | 'secondary' }) {
   return (
     <button
       {...props}
