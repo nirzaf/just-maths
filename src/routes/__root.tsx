@@ -67,13 +67,19 @@ function RootDocument() {
               </Link>
               <nav
                 aria-label="Primary navigation"
-                className="flex items-center gap-4 text-xs sm:text-sm font-semibold"
+                className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm font-semibold"
               >
                 <Link
                   to="/"
                   className="text-brand-bone hover:text-white [&[aria-current=page]]:text-brand-maize"
                 >
                   Curriculum
+                </Link>
+                <Link
+                  to="/learn"
+                  className="inline-flex min-h-12 items-center text-brand-bone hover:text-white [&[aria-current=page]]:text-brand-maize"
+                >
+                  Learning library
                 </Link>
                 <Link
                   to="/assessment/$unitId"

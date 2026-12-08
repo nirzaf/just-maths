@@ -88,12 +88,17 @@ export function text(max: number): Decoder<string> {
   };
 }
 
+export const MAX_CONTENT_ID_LENGTH = 80;
+export function isContentId(value: unknown): value is string {
+  return (
+    typeof value === 'string' &&
+    value.length <= MAX_CONTENT_ID_LENGTH &&
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)
+  );
+}
+
 export const id: Decoder<string> = (cursor) => {
-  if (
-    typeof cursor.value !== 'string' ||
-    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(cursor.value) ||
-    cursor.value.length > 80
-  ) {
+  if (!isContentId(cursor.value)) {
     return fail(
       cursor,
       'expected a stable lowercase kebab-case ID (up to 80 characters)',

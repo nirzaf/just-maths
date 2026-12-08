@@ -10,9 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LearnRouteImport } from './routes/learn'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as ApiTtsRouteImport } from './routes/api/tts'
 import { Route as AssessmentUnitIdRouteImport } from './routes/assessment/$unitId'
+import { Route as LearnIndexRouteImport } from './routes/learn.index'
+import { Route as LearnSplatRouteImport } from './routes/learn.$'
 import { Route as LessonLessonIdRouteImport } from './routes/lesson/$lessonId'
 import { Route as LessonsSlugRouteImport } from './routes/lessons/$slug'
 import { Route as PracticeLessonIdRouteImport } from './routes/practice/$lessonId'
@@ -21,6 +24,11 @@ import { Route as UnitUnitIdRouteImport } from './routes/unit/$unitId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnRoute = LearnRouteImport.update({
+  id: '/learn',
+  path: '/learn',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProgressRoute = ProgressRouteImport.update({
@@ -37,6 +45,16 @@ const AssessmentUnitIdRoute = AssessmentUnitIdRouteImport.update({
   id: '/assessment/$unitId',
   path: '/assessment/$unitId',
   getParentRoute: () => rootRouteImport,
+} as any)
+const LearnIndexRoute = LearnIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LearnRoute,
+} as any)
+const LearnSplatRoute = LearnSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => LearnRoute,
 } as any)
 const LessonLessonIdRoute = LessonLessonIdRouteImport.update({
   id: '/lesson/$lessonId',
@@ -61,70 +79,87 @@ const UnitUnitIdRoute = UnitUnitIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/learn': typeof LearnRouteWithChildren
   '/progress': typeof ProgressRoute
   '/api/tts': typeof ApiTtsRoute
   '/assessment/$unitId': typeof AssessmentUnitIdRoute
+  '/learn/$': typeof LearnSplatRoute
   '/lesson/$lessonId': typeof LessonLessonIdRoute
   '/lessons/$slug': typeof LessonsSlugRoute
   '/practice/$lessonId': typeof PracticeLessonIdRoute
   '/unit/$unitId': typeof UnitUnitIdRoute
+  '/learn/': typeof LearnIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/progress': typeof ProgressRoute
   '/api/tts': typeof ApiTtsRoute
   '/assessment/$unitId': typeof AssessmentUnitIdRoute
+  '/learn/$': typeof LearnSplatRoute
   '/lesson/$lessonId': typeof LessonLessonIdRoute
   '/lessons/$slug': typeof LessonsSlugRoute
   '/practice/$lessonId': typeof PracticeLessonIdRoute
   '/unit/$unitId': typeof UnitUnitIdRoute
+  '/learn': typeof LearnIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/learn': typeof LearnRouteWithChildren
   '/progress': typeof ProgressRoute
   '/api/tts': typeof ApiTtsRoute
   '/assessment/$unitId': typeof AssessmentUnitIdRoute
+  '/learn/$': typeof LearnSplatRoute
   '/lesson/$lessonId': typeof LessonLessonIdRoute
   '/lessons/$slug': typeof LessonsSlugRoute
   '/practice/$lessonId': typeof PracticeLessonIdRoute
   '/unit/$unitId': typeof UnitUnitIdRoute
+  '/learn/': typeof LearnIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/learn'
     | '/progress'
     | '/api/tts'
     | '/assessment/$unitId'
+    | '/learn/$'
     | '/lesson/$lessonId'
     | '/lessons/$slug'
     | '/practice/$lessonId'
     | '/unit/$unitId'
+    | '/learn/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/progress'
     | '/api/tts'
     | '/assessment/$unitId'
+    | '/learn/$'
     | '/lesson/$lessonId'
     | '/lessons/$slug'
     | '/practice/$lessonId'
     | '/unit/$unitId'
+    | '/learn'
   id:
     | '__root__'
     | '/'
+    | '/learn'
     | '/progress'
     | '/api/tts'
     | '/assessment/$unitId'
+    | '/learn/$'
     | '/lesson/$lessonId'
     | '/lessons/$slug'
     | '/practice/$lessonId'
     | '/unit/$unitId'
+    | '/learn/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LearnRoute: typeof LearnRouteWithChildren
   ProgressRoute: typeof ProgressRoute
   ApiTtsRoute: typeof ApiTtsRoute
   AssessmentUnitIdRoute: typeof AssessmentUnitIdRoute
@@ -141,6 +176,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn': {
+      id: '/learn'
+      path: '/learn'
+      fullPath: '/learn'
+      preLoaderRoute: typeof LearnRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/progress': {
@@ -163,6 +205,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/assessment/$unitId'
       preLoaderRoute: typeof AssessmentUnitIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/learn/': {
+      id: '/learn/'
+      path: '/'
+      fullPath: '/learn/'
+      preLoaderRoute: typeof LearnIndexRouteImport
+      parentRoute: typeof LearnRoute
+    }
+    '/learn/$': {
+      id: '/learn/$'
+      path: '/$'
+      fullPath: '/learn/$'
+      preLoaderRoute: typeof LearnSplatRouteImport
+      parentRoute: typeof LearnRoute
     }
     '/lesson/$lessonId': {
       id: '/lesson/$lessonId'
@@ -195,8 +251,21 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface LearnRouteChildren {
+  LearnSplatRoute: typeof LearnSplatRoute
+  LearnIndexRoute: typeof LearnIndexRoute
+}
+
+const LearnRouteChildren: LearnRouteChildren = {
+  LearnSplatRoute: LearnSplatRoute,
+  LearnIndexRoute: LearnIndexRoute,
+}
+
+const LearnRouteWithChildren = LearnRoute._addFileChildren(LearnRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LearnRoute: LearnRouteWithChildren,
   ProgressRoute: ProgressRoute,
   ApiTtsRoute: ApiTtsRoute,
   AssessmentUnitIdRoute: AssessmentUnitIdRoute,

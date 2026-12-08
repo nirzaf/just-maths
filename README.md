@@ -64,6 +64,7 @@ Keep the credential values in GitHub Secrets; never put them in the repository.
 
 ## Main Routes
 
+- `/learn` — [Years 4 and 5 learning library](docs/learning-navigation.md)
 - `/` — 8-strand / 16-unit dashboard, search, and mastery overview
 - `/unit/$unitId` — Unit overview and 3-lesson progression (`U01`–`U16`)
 - `/lesson/$lessonId` — Interactive 9-scene Lesson Studio (`L01`–`L48`, preserving `L35` Angles), gates, fullscreen modal, and isolated WebM export
@@ -74,7 +75,7 @@ Keep the credential values in GitHub Secrets; never put them in the repository.
 
 ## iPrimary content schema (foundation)
 
-The new Years 4–5 catalogue is not routed to learners yet. Existing Grade 5 Maths remains unchanged. The four Maths and Science entries in `content/iprimary/` are marked `planned` until original lessons and media are ready. English, Computing, Global Citizenship and other subjects can be added as data when approved.
+Browse the Years 4–5 catalogue at `/learn`. The existing Grade 5 Maths pages retain their original URLs. The four Maths and Science entries in `content/iprimary/` are marked `planned` until original lessons and media are ready. English, Computing, Global Citizenship and other subjects can be added as data when approved.
 
 - Add a `kind: year` JSON document and a `kind: subject` document that references it with `yearId`. Start from the existing files in `content/iprimary`. Files are discovered automatically. Subjects contain ordered units; units contain ordered lessons.
 - A lesson has a globally unique stable `id`, `contentVersion`, `assessmentVersion`, child-friendly objectives and ordered blocks. Keep IDs unchanged through edits. Bump `contentVersion` for learner-visible edits, and bump `assessmentVersion` only when required mastery checks change materially. The future progress adapter will use that distinction; no learner storage is added here.

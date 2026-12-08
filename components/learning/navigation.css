@@ -1,0 +1,107 @@
+.ls-library {
+  display: grid;
+  gap: var(--ls-space-5);
+}
+.ls-library a {
+  scroll-margin-block: 9rem;
+}
+.ls-library h1 {
+  font-size: var(--ls-type-title);
+  font-weight: 750;
+  line-height: 1.15;
+}
+.ls-library h2 {
+  color: var(--ls-ink);
+  font-weight: 700;
+  font-size: 1.45rem;
+}
+.ls-library-hero {
+  display: grid;
+  gap: var(--ls-space-2);
+  color: white;
+  background: var(--ls-ink);
+  border-radius: var(--ls-radius-card);
+  border-block-end: 5px solid var(--ls-highlight);
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+.ls-library-hero p:first-child {
+  color: var(--ls-highlight);
+  font-weight: 700;
+}
+.ls-library-hero h1:focus-visible {
+  outline-color: var(--ls-highlight);
+  box-shadow: none;
+}
+.ls-breadcrumbs,
+.ls-library-neighbours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ls-space-2) var(--ls-space-3);
+}
+.ls-breadcrumbs li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ls-space-2);
+}
+.ls-breadcrumbs svg,
+.ls-library-card > svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  flex: none;
+}
+.ls-route-link,
+.ls-library-card {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ls-touch);
+  min-inline-size: var(--ls-touch);
+  max-inline-size: 100%;
+  color: var(--ls-ink);
+  font-weight: 700;
+}
+.ls-route-link {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.ls-route-link:hover {
+  text-decoration-thickness: 0.14em;
+}
+.ls-library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--ls-space-4);
+}
+.ls-library-grid li {
+  min-inline-size: 0;
+}
+.ls-library-card {
+  justify-content: space-between;
+  inline-size: 100%;
+  block-size: 100%;
+  gap: var(--ls-space-3);
+  border: 1px solid var(--ls-control-border);
+  border-radius: var(--ls-radius-card);
+  background: var(--ls-surface);
+  padding: var(--ls-space-4);
+  box-shadow: var(--ls-shadow);
+}
+.ls-library-card:hover {
+  background: #fff4d6;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.ls-library-note {
+  display: block;
+  color: var(--ls-muted);
+  font-weight: 500;
+  margin-block-start: var(--ls-space-1);
+}
+.ls-library-objectives ul {
+  list-style: disc;
+  padding-inline-start: var(--ls-space-5);
+}
+.ls-maths-return {
+  justify-self: start;
+}
