@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from '@tanstack/react-router';
+import { curriculumManifest } from '@/lib/curriculum/manifest';
 import {
   AlertTriangle,
   BookOpen,
@@ -382,42 +384,106 @@ export function LessonStudio({
 
   return (
     <div className="study-essential-controls space-y-5">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600">
-              <a
-                href={`/unit/${lesson.unitId}`}
-                className="inline-flex items-center gap-1 text-sky-700 hover:underline font-semibold"
-              >
-                {lesson.unitId}
-              </a>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              <span className="font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-800">
-                {lesson.id}
-              </span>
-              <span>· {formatTimecodeMs(lesson.instructionalMs)} video</span>
-              <span>· {lesson.practiceMinutes} min practice</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-950 font-display">
-              {lesson.title}
-            </h1>
-            <p className="text-sm text-slate-600 max-w-3xl">
-              {lesson.shortDescription}
-            </p>
-          </div>
+      {(() => {
+        const currentUnit = curriculumManifest.units.find(
+          (entry) => entry.id === lesson.unitId,
+        );
+        const prerequisites = lesson.prerequisiteLessonIds
+          .map((id) =>
+            curriculumManifest.lessons.find((entry) => entry.id === id),
+          )
+          .filter((entry): entry is NonNullable<typeof entry> =>
+            Boolean(entry),
+          );
+        return (
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="space-y-1.5">
+                <nav
+                  aria-label="Breadcrumb"
+                  className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600"
+                >
+                  <Link
+                    to="/"
+                    className="text-sky-700 hover:underline font-semibold"
+                  >
+                    Year 5 Maths
+                  </Link>
+                  <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                  <Link
+                    to="/unit/$unitId"
+                    params={{ unitId: lesson.unitId }}
+                    className="inline-flex items-center gap-1 text-sky-700 hover:underline font-semibold"
+                  >
+                    {currentUnit
+                      ? `${lesson.unitId}: ${currentUnit.title}`
+                      : lesson.unitId}
+                  </Link>
+                  <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                  <span className="font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-800">
+                    {lesson.id}
+                  </span>
+                  <span>
+                    · {formatTimecodeMs(lesson.instructionalMs)} video
+                  </span>
+                  <span>· {lesson.practiceMinutes} min practice</span>
+                </nav>
+                <h1 className="text-2xl sm:text-3xl font-bold text-slate-950 font-display">
+                  {lesson.title}
+                </h1>
+                <p className="text-sm text-slate-700 max-w-3xl leading-relaxed">
+                  {lesson.shortDescription}
+                </p>
+              </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <a
-              href={`/practice/${lesson.id}`}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold shadow-xs"
-            >
-              <FlaskConical className="w-4 h-4" />
-              Practice Lab
-            </a>
+              <div className="flex flex-wrap items-center gap-2">
+                <Link
+                  to="/practice/$lessonId"
+                  params={{ lessonId: lesson.id }}
+                  aria-label={`Open Practice Lab for ${lesson.title}`}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold shadow-xs"
+                >
+                  <FlaskConical className="w-4 h-4" />
+                  Practice Lab
+                </Link>
+              </div>
+            </div>
+
+            <div className="border-t border-slate-100 pt-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700">
+              <div>
+                <h2 className="font-semibold text-slate-900 mb-1">
+                  What you will learn
+                </h2>
+                <ul className="list-disc pl-4 space-y-0.5">
+                  {lesson.objectives.map((obj) => (
+                    <li key={obj.id}>{obj.text}</li>
+                  ))}
+                </ul>
+              </div>
+              {prerequisites.length > 0 && (
+                <div>
+                  <h2 className="font-semibold text-slate-900 mb-1">
+                    Builds on earlier lessons
+                  </h2>
+                  <ul className="flex flex-wrap gap-2">
+                    {prerequisites.map((prereq) => (
+                      <li key={prereq.id}>
+                        <Link
+                          to="/lesson/$lessonId"
+                          params={{ lessonId: prereq.id }}
+                          className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-sky-700 hover:border-sky-300 hover:underline"
+                        >
+                          {prereq.id}: {prereq.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      </div>
+        );
+      })()}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-8 space-y-4">
@@ -995,6 +1061,58 @@ export function LessonStudio({
           </div>
         </aside>
       </div>
+
+      {(() => {
+        const idx = curriculumManifest.lessons.findIndex(
+          (entry) => entry.id === lesson.id,
+        );
+        const previousLesson =
+          idx > 0 ? curriculumManifest.lessons[idx - 1] : undefined;
+        const nextLesson =
+          idx >= 0 && idx < curriculumManifest.lessons.length - 1
+            ? curriculumManifest.lessons[idx + 1]
+            : undefined;
+        return (
+          <nav
+            aria-label="Lesson navigation"
+            className="rounded-2xl border border-slate-200 bg-white p-4 flex flex-wrap items-center justify-between gap-3 text-sm"
+          >
+            {previousLesson ? (
+              <Link
+                to="/lesson/$lessonId"
+                params={{ lessonId: previousLesson.id }}
+                className="font-semibold text-sky-700 hover:underline"
+              >
+                &larr; Previous: {previousLesson.id} {previousLesson.title}
+              </Link>
+            ) : (
+              <Link
+                to="/unit/$unitId"
+                params={{ unitId: lesson.unitId }}
+                className="font-semibold text-sky-700 hover:underline"
+              >
+                &larr; Back to {lesson.unitId}
+              </Link>
+            )}
+            <Link
+              to="/unit/$unitId"
+              params={{ unitId: lesson.unitId }}
+              className="font-medium text-slate-700 hover:text-slate-950 hover:underline"
+            >
+              All lessons in {lesson.unitId}
+            </Link>
+            {nextLesson && (
+              <Link
+                to="/lesson/$lessonId"
+                params={{ lessonId: nextLesson.id }}
+                className="font-semibold text-sky-700 hover:underline"
+              >
+                Next: {nextLesson.id} {nextLesson.title} &rarr;
+              </Link>
+            )}
+          </nav>
+        );
+      })()}
 
       <FullscreenVideoModal
         lesson={lesson}
