@@ -14,6 +14,32 @@ function normalise(value: string, fold: boolean) {
     : value.trim();
 }
 
+function isRecord(value: Response): value is Readonly<Record<string, string>> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+export function getDistractorFeedback(
+  question: PracticeQuestion,
+  answer: Response,
+): string | undefined {
+  if (question.kind === 'multiple_choice' && typeof answer === 'string') {
+    const opt = question.options.find((o) => o.id === answer);
+    return opt && opt.id !== question.answerId ? opt.feedback : undefined;
+  }
+  if (question.kind === 'data_interpretation') {
+    const optionId =
+      typeof answer === 'string'
+        ? answer
+        : isRecord(answer)
+          ? answer.optionId
+          : undefined;
+    if (!optionId) return undefined;
+    const opt = question.options.find((o) => o.id === optionId);
+    return opt && opt.id !== question.answerId ? opt.feedback : undefined;
+  }
+  return undefined;
+}
+
 export function scorePractice(
   question: PracticeQuestion,
   answer: Response,
@@ -41,8 +67,7 @@ export function scorePractice(
       break;
     }
     case 'matching': {
-      if (!answer || typeof answer !== 'object' || Array.isArray(answer))
-        return 'incomplete';
+      if (!isRecord(answer)) return 'incomplete';
       const values = Object.entries(answer);
       if (
         values.length !== question.left.length ||
@@ -61,6 +86,7 @@ export function scorePractice(
       break;
     }
     case 'ordering':
+    case 'sequence_order':
       if (
         !Array.isArray(answer) ||
         answer.length !== question.items.length ||
@@ -70,12 +96,92 @@ export function scorePractice(
         return 'incomplete';
       correct = question.answerIds.every((id, index) => answer[index] === id);
       break;
+    case 'classify_sort': {
+      if (!isRecord(answer)) return 'incomplete';
+      const bucketIds = new Set(question.buckets.map(({ id }) => id));
+      if (
+        !question.items.every(
+          ({ id }) => Object.hasOwn(answer, id) && bucketIds.has(answer[id]),
+        )
+      )
+        return 'incomplete';
+      correct = question.answer.every(
+        ({ itemId, bucketId }) => answer[itemId] === bucketId,
+      );
+      break;
+    }
+    case 'diagram_label': {
+      if (!isRecord(answer)) return 'incomplete';
+      const termIds = new Set(question.terms.map(({ id }) => id));
+      if (
+        !question.hotspots.every(
+          ({ id }) => Object.hasOwn(answer, id) && termIds.has(answer[id]),
+        )
+      )
+        return 'incomplete';
+      correct = question.answer.every(
+        ({ hotspotId, termId }) => answer[hotspotId] === termId,
+      );
+      break;
+    }
+    case 'fair_test_designer': {
+      if (!isRecord(answer)) return 'incomplete';
+      const validRoles = new Set(['independent', 'dependent', 'control']);
+      if (
+        !question.variables.every(
+          ({ id }) => Object.hasOwn(answer, id) && validRoles.has(answer[id]),
+        )
+      )
+        return 'incomplete';
+      correct =
+        answer[question.independentId] === 'independent' &&
+        answer[question.dependentId] === 'dependent' &&
+        question.controlIds.every((cid) => answer[cid] === 'control');
+      break;
+    }
+    case 'manipulative_task': {
+      if (!isRecord(answer)) return 'incomplete';
+      if (!Object.hasOwn(answer, question.expectedKey)) return 'incomplete';
+      if (
+        question.secondExpectedKey &&
+        !Object.hasOwn(answer, question.secondExpectedKey)
+      ) {
+        return 'incomplete';
+      }
+      const firstOk = answer[question.expectedKey] === question.expectedValue;
+      const secondOk =
+        !question.secondExpectedKey ||
+        answer[question.secondExpectedKey] === question.secondExpectedValue;
+      correct = firstOk && secondOk;
+      break;
+    }
+    case 'data_interpretation': {
+      const optionId =
+        typeof answer === 'string'
+          ? answer
+          : isRecord(answer)
+            ? answer.optionId
+            : undefined;
+      const anomalyId = isRecord(answer) ? answer.anomalyId : undefined;
+      if (
+        !optionId ||
+        !question.options.some(({ id }) => id === optionId) ||
+        (question.anomalyRowId &&
+          (!anomalyId || !question.rows.some(({ id }) => id === anomalyId)))
+      ) {
+        return 'incomplete';
+      }
+      correct =
+        optionId === question.answerId &&
+        (!question.anomalyRowId || anomalyId === question.anomalyRowId);
+      break;
+    }
   }
   return correct ? 'correct' : 'incorrect';
 }
 
 export function initialOrder(
-  question: Extract<PracticeQuestion, { kind: 'ordering' }>,
+  question: Extract<PracticeQuestion, { kind: 'ordering' | 'sequence_order' }>,
 ): string[] {
   const items = question.items.map(({ id }) => id);
   if (items.every((id, index) => id === question.answerIds[index])) {

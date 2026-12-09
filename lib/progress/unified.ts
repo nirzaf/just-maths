@@ -183,7 +183,8 @@ export function getCanonicalTopicMastery(
 }
 
 export function createCrossBoardMasteryStore(
-  getStorage: () => Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | undefined,
+  getStorage: () =>
+    Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | undefined,
 ) {
   let memory = createEmptyMasteryState();
   const listeners = new Set<() => void>();
@@ -274,7 +275,11 @@ export function importUnifiedProgressJson(
   let parsed: Record<string, unknown> | undefined;
   try {
     const candidate = JSON.parse(rawJson);
-    if (candidate && typeof candidate === 'object' && !Array.isArray(candidate)) {
+    if (
+      candidate &&
+      typeof candidate === 'object' &&
+      !Array.isArray(candidate)
+    ) {
       parsed = candidate as Record<string, unknown>;
     }
   } catch {

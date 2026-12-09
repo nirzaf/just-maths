@@ -42,7 +42,9 @@ export interface ScienceValidationIssue {
   readonly message: string;
 }
 
-function collectLessonStrings(lesson: Lesson): { field: string; text: string }[] {
+function collectLessonStrings(
+  lesson: Lesson,
+): { field: string; text: string }[] {
   const out: { field: string; text: string }[] = [
     { field: 'title', text: lesson.title },
   ];
@@ -142,6 +144,40 @@ function collectLessonStrings(lesson: Lesson): { field: string; text: string }[]
             field: `blocks[${bi}].questions[${qi}].correctFeedback`,
             text: q.correctFeedback,
           });
+          if (q.kind === 'fair_test_designer') {
+            out.push({
+              field: `blocks[${bi}].questions[${qi}].scenario`,
+              text: q.scenario,
+            });
+            q.variables.forEach((v, vi) =>
+              out.push({
+                field: `blocks[${bi}].questions[${qi}].variables[${vi}].label`,
+                text: v.label,
+              }),
+            );
+          } else if (q.kind === 'classify_sort') {
+            q.items.forEach((item, ii) =>
+              out.push({
+                field: `blocks[${bi}].questions[${qi}].items[${ii}].label`,
+                text: item.label,
+              }),
+            );
+          } else if (q.kind === 'data_interpretation') {
+            out.push({
+              field: `blocks[${bi}].questions[${qi}].title`,
+              text: q.title,
+            });
+            out.push({
+              field: `blocks[${bi}].questions[${qi}].unit`,
+              text: q.unit,
+            });
+            q.options.forEach((opt, oi) =>
+              out.push({
+                field: `blocks[${bi}].questions[${qi}].options[${oi}].label`,
+                text: opt.label,
+              }),
+            );
+          }
         });
         break;
     }

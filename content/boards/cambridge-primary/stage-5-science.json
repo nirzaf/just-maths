@@ -1,0 +1,3888 @@
+{
+  "schemaVersion": 1,
+  "kind": "subject",
+  "id": "science",
+  "yearId": "stage-5",
+  "title": "Science",
+  "order": 1,
+  "board": "cambridge-primary",
+  "frameworkVersion": "Cambridge Primary Science (0097)",
+  "gradeLevel": 5,
+  "accent": "prussian",
+  "icon": "flask",
+  "status": "available",
+  "units": [
+    {
+      "id": "s5-flowers-life-cycle",
+      "title": "Flowering plants and flower anatomy",
+      "order": 1,
+      "strand": "biology",
+      "canonicalTopicId": "flower-structure-life-cycle",
+      "lessons": [
+        {
+          "id": "s5-cambridge-flowers-life-cycle",
+          "title": "Flowering plants, flower anatomy and life cycles",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 5,
+          "strand": "biology",
+          "canonicalTopicId": "flower-structure-life-cycle",
+          "objectiveCodes": [
+            "5Bs.01",
+            "5Bs.02",
+            "5Bp.01",
+            "5TWSm.01"
+          ],
+          "manipulativeIds": [
+            "anatomy-diagram-labeler"
+          ],
+          "objectives": [
+            {
+              "id": "non-fl",
+              "text": "Distinguish flowering plants from non-flowering plants."
+            },
+            {
+              "id": "parts",
+              "text": "Identify petals, sepals, anthers, filaments, stigma, style, and ovary."
+            },
+            {
+              "id": "cycle",
+              "text": "Describe the flowering plant life cycle: pollination, fertilisation, seed production, dispersal, and germination."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Each flower has protective sepals, bright or wind-exposed petals, male stamens (anther + filament), and female carpels (stigma + style + ovary)."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Pollination brings pollen to the stigma; fertilisation joins pollen with an ovule inside the ovary to form seeds; seeds disperse and germinate when watered and warmed."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Pine trees make seeds inside cones rather than flowers, whereas ferns and mosses make spores instead of seeds."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Flowering plants, flower anatomy and life cycles",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Flowering plants, flower anatomy and life cycles",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Flowering vs. non-flowering",
+                    "caption": "Flowering plants produce flowers and seeds. Non-flowering plants such as conifers (cones) and ferns (spores) do not make flowers.",
+                    "visualKind": "plant",
+                    "visualCaption": "Seeds vs. spores and cones"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Inside the flower",
+                    "caption": "Anthers sit on filaments to make pollen. The stigma sits atop the style leading down to the ovary.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Stamen and carpel parts",
+                    "checkpoint": {
+                      "prompt": "Which flower part produces pollen?",
+                      "options": [
+                        {
+                          "id": "anther",
+                          "label": "Anther"
+                        },
+                        {
+                          "id": "stigma",
+                          "label": "Stigma"
+                        }
+                      ],
+                      "answerId": "anther",
+                      "explanation": "The anther makes pollen grains; the sticky stigma receives pollen."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Full life cycle",
+                    "caption": "Germination -> growth -> flowering -> pollination -> fertilisation -> seed production -> seed dispersal.",
+                    "visualKind": "plant",
+                    "visualCaption": "Continuous plant life cycle"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Flowering plants produce flowers and seeds. Non-flowering plants such as conifers (cones) and ferns (spores) do not make flowers."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Anthers sit on filaments to make pollen. The stigma sits atop the style leading down to the ovary."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Germination -> growth -> flowering -> pollination -> fertilisation -> seed production -> seed dispersal."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Structure of a flower",
+              "paragraphs": [
+                "Each flower has protective sepals, bright or wind-exposed petals, male stamens (anther + filament), and female carpels (stigma + style + ovary)."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Flowering plant life cycle",
+              "paragraphs": [
+                "Pollination brings pollen to the stigma; fertilisation joins pollen with an ovule inside the ovary to form seeds; seeds disperse and germinate when watered and warmed."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Conifers are non-flowering seed plants",
+              "tone": "tip",
+              "text": "Pine trees make seeds inside cones rather than flowers, whereas ferns and mosses make spores instead of seeds."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Comparing insect vs. wind flowers",
+              "prompt": "Why are grass anthers hanging outside the flower on long filaments?",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Catching wind",
+                  "explanation": "Dangling anthers shake easily in the breeze."
+                },
+                {
+                  "id": "st2",
+                  "title": "Light pollen",
+                  "explanation": "Wind blows millions of light pollen grains onto feathery stigmas."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "filament",
+                  "term": "Filament",
+                  "definition": "Thin stalk holding up the anther."
+                },
+                {
+                  "id": "style",
+                  "term": "Style",
+                  "definition": "Tube connecting the stigma to the ovary."
+                },
+                {
+                  "id": "ovary",
+                  "term": "Ovary",
+                  "definition": "Part of the carpel holding ovules that become seeds."
+                },
+                {
+                  "id": "spore",
+                  "term": "Spore",
+                  "definition": "Tiny reproductive cell made by ferns and mosses."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s5fl-q1",
+                  "kind": "diagram_label",
+                  "objectiveCode": "5Bs.02",
+                  "prompt": "Label the key structures of a flower.",
+                  "hint": "Match each reproductive role.",
+                  "workedSolution": "Petal, anther, stigma, ovary, sepal.",
+                  "correctFeedback": "Flower diagram complete!",
+                  "diagramKind": "flower",
+                  "hotspots": [
+                    {
+                      "id": "petal",
+                      "label": "Attracts insects"
+                    },
+                    {
+                      "id": "anther",
+                      "label": "Makes pollen"
+                    },
+                    {
+                      "id": "stigma",
+                      "label": "Receives pollen"
+                    },
+                    {
+                      "id": "ovary",
+                      "label": "Holds ovules"
+                    },
+                    {
+                      "id": "sepal",
+                      "label": "Protects bud"
+                    }
+                  ],
+                  "terms": [
+                    {
+                      "id": "t-pe",
+                      "label": "Petal"
+                    },
+                    {
+                      "id": "t-an",
+                      "label": "Anther"
+                    },
+                    {
+                      "id": "t-st",
+                      "label": "Stigma"
+                    },
+                    {
+                      "id": "t-ov",
+                      "label": "Ovary"
+                    },
+                    {
+                      "id": "t-se",
+                      "label": "Sepal"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "hotspotId": "petal",
+                      "termId": "t-pe"
+                    },
+                    {
+                      "hotspotId": "anther",
+                      "termId": "t-an"
+                    },
+                    {
+                      "hotspotId": "stigma",
+                      "termId": "t-st"
+                    },
+                    {
+                      "hotspotId": "ovary",
+                      "termId": "t-ov"
+                    },
+                    {
+                      "hotspotId": "sepal",
+                      "termId": "t-se"
+                    }
+                  ]
+                },
+                {
+                  "id": "s5fl-q2",
+                  "kind": "classify_sort",
+                  "objectiveCode": "5Bs.01",
+                  "prompt": "Sort each plant into Flowering or Non-flowering.",
+                  "hint": "Mosses, ferns, and pine trees do not make flowers.",
+                  "workedSolution": "Tomato & dandelion flower; fern & pine tree do not.",
+                  "correctFeedback": "Clean plant grouping!",
+                  "buckets": [
+                    {
+                      "id": "fl",
+                      "label": "Flowering plant"
+                    },
+                    {
+                      "id": "nf",
+                      "label": "Non-flowering plant"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "tomato",
+                      "label": "Tomato plant"
+                    },
+                    {
+                      "id": "fern",
+                      "label": "Sword fern"
+                    },
+                    {
+                      "id": "pine",
+                      "label": "Scots pine (cones)"
+                    },
+                    {
+                      "id": "dandelion",
+                      "label": "Dandelion"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "tomato",
+                      "bucketId": "fl"
+                    },
+                    {
+                      "itemId": "fern",
+                      "bucketId": "nf"
+                    },
+                    {
+                      "itemId": "pine",
+                      "bucketId": "nf"
+                    },
+                    {
+                      "itemId": "dandelion",
+                      "bucketId": "fl"
+                    }
+                  ]
+                },
+                {
+                  "id": "s5fl-q3",
+                  "kind": "sequence_order",
+                  "objectiveCode": "5Bp.01",
+                  "prompt": "Order these 5 life-cycle stages starting at germination.",
+                  "hint": "Grow -> flower -> pollinate -> fertilise -> disperse.",
+                  "workedSolution": "Germination -> pollination -> fertilisation -> seed production -> seed dispersal.",
+                  "correctFeedback": "Full life-cycle order mastered!",
+                  "items": [
+                    {
+                      "id": "disp",
+                      "label": "Seed dispersal"
+                    },
+                    {
+                      "id": "germ",
+                      "label": "Germination"
+                    },
+                    {
+                      "id": "fert",
+                      "label": "Fertilisation"
+                    },
+                    {
+                      "id": "poll",
+                      "label": "Pollination"
+                    },
+                    {
+                      "id": "seed",
+                      "label": "Seed production"
+                    }
+                  ],
+                  "answerIds": [
+                    "germ",
+                    "poll",
+                    "fert",
+                    "seed",
+                    "disp"
+                  ]
+                },
+                {
+                  "id": "s5fl-q4",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5Bs.02",
+                  "prompt": "What is the job of the style in a flower?",
+                  "hint": "It sits between the stigma and ovary.",
+                  "workedSolution": "The style holds up the stigma and connects it to the ovary so pollen tubes can grow down.",
+                  "correctFeedback": "Yes—it connects stigma to ovary!",
+                  "options": [
+                    {
+                      "id": "connect",
+                      "label": "Connects the stigma to the ovary"
+                    },
+                    {
+                      "id": "pollen",
+                      "label": "Makes nectar inside petals",
+                      "feedback": "Nectaries sit at the petal base; the style links stigma and ovary."
+                    }
+                  ],
+                  "answerId": "connect"
+                },
+                {
+                  "id": "s5fl-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "5Bp.01",
+                  "prompt": "True or false: Fertilisation happens after pollination.",
+                  "hint": "Pollen must reach the stigma first.",
+                  "workedSolution": "True. Pollination precedes fertilisation.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "s5fl-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "5Bs.02",
+                  "prompt": "The sticky top of the female carpel that catches pollen is the ____.",
+                  "hint": "Starts with s.",
+                  "workedSolution": "Pollen lands on the stigma.",
+                  "correctFeedback": "Yes, stigma!",
+                  "acceptedAnswers": [
+                    "stigma"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s5fl-q1",
+            "s5fl-q2",
+            "s5fl-q3",
+            "s5fl-q4",
+            "s5fl-q5",
+            "s5fl-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5-digestion-diet",
+      "title": "Human digestion and balanced diet",
+      "order": 2,
+      "strand": "biology",
+      "canonicalTopicId": "human-digestion-balanced-diet",
+      "lessons": [
+        {
+          "id": "s5-cambridge-digestion-balanced-diet",
+          "title": "Human digestive system and balanced diet",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 5,
+          "strand": "biology",
+          "canonicalTopicId": "human-digestion-balanced-diet",
+          "objectiveCodes": [
+            "5Bs.03",
+            "5Bp.02",
+            "5Bp.03"
+          ],
+          "manipulativeIds": [
+            "anatomy-diagram-labeler"
+          ],
+          "objectives": [
+            {
+              "id": "digest-organs",
+              "text": "Identify mouth, oesophagus, stomach, small intestine, and large intestine and their functions."
+            },
+            {
+              "id": "diet",
+              "text": "Describe a balanced diet and the roles of carbohydrates, proteins, fats, vitamins, minerals, fibre, and water."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Mouth: teeth chew food and saliva starts breaking down starch. Oesophagus: muscular pipe carrying food to the stomach."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "A balanced diet provides the right amounts of carbohydrates (energy), proteins (growth/repair), fats (energy store/insulation), vitamins & minerals (staying healthy), fibre (keeps digestion moving), and water."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Small intestine = absorbs NUTRIENTS into blood; Large intestine = absorbs WATER from remaining waste."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Human digestive system and balanced diet",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Human digestive system and balanced diet",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Journey through digestion",
+                    "caption": "Food is chewed in the mouth, pushed down the oesophagus, churned in the stomach, and nutrients are absorbed in the small intestine.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Mouth -> oesophagus -> stomach -> small & large intestines"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Small vs. large intestine",
+                    "caption": "The small intestine absorbs digested nutrients into the blood; the large intestine absorbs remaining water before waste leaves the body.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Nutrients absorbed vs. water absorbed",
+                    "checkpoint": {
+                      "prompt": "In which organ are most digested food nutrients absorbed into the bloodstream?",
+                      "options": [
+                        {
+                          "id": "small",
+                          "label": "Small intestine"
+                        },
+                        {
+                          "id": "oesophagus",
+                          "label": "Oesophagus"
+                        }
+                      ],
+                      "answerId": "small",
+                      "explanation": "The oesophagus only moves food to the stomach; the small intestine absorbs nutrients into the blood."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Nutrients in a balanced diet",
+                    "caption": "Carbohydrates and fats supply energy; protein builds and repairs; vitamins, minerals, fibre, and water keep every system working well.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "7 essential parts of a balanced diet"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Food is chewed in the mouth, pushed down the oesophagus, churned in the stomach, and nutrients are absorbed in the small intestine."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "The small intestine absorbs digested nutrients into the blood; the large intestine absorbs remaining water before waste leaves the body."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Carbohydrates and fats supply energy; protein builds and repairs; vitamins, minerals, fibre, and water keep every system working well."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "How the digestive system works",
+              "paragraphs": [
+                "Mouth: teeth chew food and saliva starts breaking down starch. Oesophagus: muscular pipe carrying food to the stomach.",
+                "Stomach: churns food with acid and digestive juices. Small intestine: finishes digestion and absorbs nutrients into the blood. Large intestine: absorbs water from undigested waste."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "What makes a balanced diet?",
+              "paragraphs": [
+                "A balanced diet provides the right amounts of carbohydrates (energy), proteins (growth/repair), fats (energy store/insulation), vitamins & minerals (staying healthy), fibre (keeps digestion moving), and water."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Do not confuse small and large intestine roles",
+              "tone": "remember",
+              "text": "Small intestine = absorbs NUTRIENTS into blood; Large intestine = absorbs WATER from remaining waste."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Checking a meal for balance",
+              "prompt": "A pupil eats grilled salmon, brown rice, steamed broccoli, and drinks water. What nutrients are covered?",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Salmon & rice",
+                  "explanation": "Salmon provides protein & healthy fats; brown rice supplies carbohydrates & fibre."
+                },
+                {
+                  "id": "st2",
+                  "title": "Broccoli & water",
+                  "explanation": "Broccoli supplies vitamins, minerals & fibre; water keeps cells hydrated."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "oesophagus",
+                  "term": "Oesophagus",
+                  "definition": "Muscular food pipe connecting mouth to stomach."
+                },
+                {
+                  "id": "small-intestine",
+                  "term": "Small intestine",
+                  "definition": "Coiled organ where digested nutrients enter the blood."
+                },
+                {
+                  "id": "large-intestine",
+                  "term": "Large intestine",
+                  "definition": "Organ that absorbs water from remaining waste."
+                },
+                {
+                  "id": "fibre",
+                  "term": "Fibre",
+                  "definition": "Plant material that helps food move smoothly through the gut."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s5dg-q1",
+                  "kind": "diagram_label",
+                  "objectiveCode": "5Bs.03",
+                  "prompt": "Label the five main organs of the human digestive system.",
+                  "hint": "Follow food from mouth to large intestine.",
+                  "workedSolution": "Mouth -> oesophagus -> stomach -> small intestine -> large intestine.",
+                  "correctFeedback": "Digestive system labelled!",
+                  "diagramKind": "digestive",
+                  "hotspots": [
+                    {
+                      "id": "mouth",
+                      "label": "Chews food and adds saliva"
+                    },
+                    {
+                      "id": "oesophagus",
+                      "label": "Carries food to stomach"
+                    },
+                    {
+                      "id": "stomach",
+                      "label": "Churns food with acid"
+                    },
+                    {
+                      "id": "small-intestine",
+                      "label": "Absorbs nutrients into blood"
+                    },
+                    {
+                      "id": "large-intestine",
+                      "label": "Absorbs remaining water"
+                    }
+                  ],
+                  "terms": [
+                    {
+                      "id": "t-mo",
+                      "label": "Mouth"
+                    },
+                    {
+                      "id": "t-oe",
+                      "label": "Oesophagus"
+                    },
+                    {
+                      "id": "t-st",
+                      "label": "Stomach"
+                    },
+                    {
+                      "id": "t-sm",
+                      "label": "Small intestine"
+                    },
+                    {
+                      "id": "t-lg",
+                      "label": "Large intestine"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "hotspotId": "mouth",
+                      "termId": "t-mo"
+                    },
+                    {
+                      "hotspotId": "oesophagus",
+                      "termId": "t-oe"
+                    },
+                    {
+                      "hotspotId": "stomach",
+                      "termId": "t-st"
+                    },
+                    {
+                      "hotspotId": "small-intestine",
+                      "termId": "t-sm"
+                    },
+                    {
+                      "hotspotId": "large-intestine",
+                      "termId": "t-lg"
+                    }
+                  ]
+                },
+                {
+                  "id": "s5dg-q2",
+                  "kind": "sequence_order",
+                  "objectiveCode": "5Bs.03",
+                  "prompt": "Order the organs food passes through from start to finish.",
+                  "hint": "Start at the mouth and end at the large intestine.",
+                  "workedSolution": "Mouth -> oesophagus -> stomach -> small intestine -> large intestine.",
+                  "correctFeedback": "Correct digestive pathway!",
+                  "items": [
+                    {
+                      "id": "lg",
+                      "label": "Large intestine"
+                    },
+                    {
+                      "id": "mo",
+                      "label": "Mouth"
+                    },
+                    {
+                      "id": "st",
+                      "label": "Stomach"
+                    },
+                    {
+                      "id": "oe",
+                      "label": "Oesophagus"
+                    },
+                    {
+                      "id": "sm",
+                      "label": "Small intestine"
+                    }
+                  ],
+                  "answerIds": [
+                    "mo",
+                    "oe",
+                    "st",
+                    "sm",
+                    "lg"
+                  ]
+                },
+                {
+                  "id": "s5dg-q3",
+                  "kind": "matching",
+                  "objectiveCode": "5Bp.02",
+                  "prompt": "Match each nutrient group to its main role in the body.",
+                  "hint": "Think of energy, growth/repair, and gut health.",
+                  "workedSolution": "Carbohydrate -> quick energy; Protein -> growth & repair; Fibre -> moves waste through gut.",
+                  "correctFeedback": "Great nutrient matching!",
+                  "left": [
+                    {
+                      "id": "carb",
+                      "label": "Carbohydrates"
+                    },
+                    {
+                      "id": "prot",
+                      "label": "Proteins"
+                    },
+                    {
+                      "id": "fib",
+                      "label": "Fibre"
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "move",
+                      "label": "Helps waste move smoothly through the gut"
+                    },
+                    {
+                      "id": "energy",
+                      "label": "Main source of energy"
+                    },
+                    {
+                      "id": "repair",
+                      "label": "Growth and muscle repair"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "leftId": "carb",
+                      "rightId": "energy"
+                    },
+                    {
+                      "leftId": "prot",
+                      "rightId": "repair"
+                    },
+                    {
+                      "leftId": "fib",
+                      "rightId": "move"
+                    }
+                  ]
+                },
+                {
+                  "id": "s5dg-q4",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5Bp.03",
+                  "prompt": "Why is drinking plain water essential every day?",
+                  "hint": "Water makes up most of blood and cells.",
+                  "workedSolution": "Water carries nutrients in blood, regulates temperature, and replaces sweat/urine losses.",
+                  "correctFeedback": "Yes—water is essential for blood transport and temperature control.",
+                  "options": [
+                    {
+                      "id": "transport",
+                      "label": "It transports nutrients in blood and keeps cells hydrated"
+                    },
+                    {
+                      "id": "bone-only",
+                      "label": "Because water turns directly into solid bone",
+                      "feedback": "Minerals like calcium harden bones; water hydrates cells and transports dissolved nutrients."
+                    }
+                  ],
+                  "answerId": "transport"
+                },
+                {
+                  "id": "s5dg-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "5Bs.03",
+                  "prompt": "True or false: Digestion begins in the mouth when teeth chew food and mix it with saliva.",
+                  "hint": "Think of what happens on the first bite.",
+                  "workedSolution": "True. Mechanical chewing and chemical saliva start digestion in the mouth.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "s5dg-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "5Bs.03",
+                  "prompt": "The muscular pipe carrying food from the mouth to the stomach is the ____.",
+                  "hint": "Starts with o.",
+                  "workedSolution": "The oesophagus moves food down to the stomach.",
+                  "correctFeedback": "Yes, oesophagus!",
+                  "acceptedAnswers": [
+                    "oesophagus",
+                    "esophagus"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s5dg-q1",
+            "s5dg-q2",
+            "s5dg-q3",
+            "s5dg-q4",
+            "s5dg-q5",
+            "s5dg-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5-ecosystems-adaptations",
+      "title": "Ecosystems and predator-prey adaptations",
+      "order": 3,
+      "strand": "biology",
+      "canonicalTopicId": "plant-adaptations-habitats",
+      "lessons": [
+        {
+          "id": "s5-cambridge-adaptations-predator-prey",
+          "title": "Adaptations to habitats and predator-prey relationships",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 5,
+          "strand": "biology",
+          "canonicalTopicId": "plant-adaptations-habitats",
+          "objectiveCodes": [
+            "5Be.01",
+            "5Be.02",
+            "5SIC.01"
+          ],
+          "manipulativeIds": [
+            "anatomy-diagram-labeler"
+          ],
+          "objectives": [
+            {
+              "id": "habitats",
+              "text": "Explain how plants and animals are adapted to hot, cold, wet, and dry environments."
+            },
+            {
+              "id": "pred-prey",
+              "text": "Describe common structural and behavioural adaptations of predators and prey."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Hot/dry (desert): waxy leaves, spines instead of broad leaves, nocturnal activity, large ears to radiate heat (e.g., fennec fox)."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Predators typically have forward-facing eyes for depth perception, sharp teeth/claws, and stealth or bursts of speed."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "\"Eyes in front, the animal hunts; eyes on the side, the animal hides!\""
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Adaptations to habitats and predator-prey relationships",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Adaptations to habitats and predator-prey relationships",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Hot, dry, wet and cold adaptations",
+                    "caption": "Cacti store water in thick waxy stems and use spines; polar bears have dense insulating fur; water lilies float on wide air-filled leaves.",
+                    "visualKind": "plant",
+                    "visualCaption": "Structural adaptations to extreme climates"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Predator adaptations",
+                    "caption": "Predators like owls and eagles have forward-facing eyes to judge distance, sharp claws or talons, and keen hearing or speed.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Forward eyes, talons, sharp teeth",
+                    "checkpoint": {
+                      "prompt": "Why do prey animals like rabbits and deer usually have eyes on the SIDES of their heads?",
+                      "options": [
+                        {
+                          "id": "wide-view",
+                          "label": "To give a wide view all around to spot approaching predators"
+                        },
+                        {
+                          "id": "judge-dive",
+                          "label": "To dive straight down from cliffs accurately"
+                        }
+                      ],
+                      "answerId": "wide-view",
+                      "explanation": "Side-facing eyes give prey a near-360° field of view to detect danger early."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Prey defences",
+                    "caption": "Prey rely on camouflage, speed, armour/shells, spines, or living in groups to escape predators.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Camouflage, speed, and wide vision"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Cacti store water in thick waxy stems and use spines; polar bears have dense insulating fur; water lilies float on wide air-filled leaves."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Predators like owls and eagles have forward-facing eyes to judge distance, sharp claws or talons, and keen hearing or speed."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Prey rely on camouflage, speed, armour/shells, spines, or living in groups to escape predators."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Surviving hot, cold, wet, and dry places",
+              "paragraphs": [
+                "Hot/dry (desert): waxy leaves, spines instead of broad leaves, nocturnal activity, large ears to radiate heat (e.g., fennec fox).",
+                "Cold: thick fur, blubber fat layer, compact body shape, white camouflage. Wet/rainforest: drip-tip leaves shedding heavy rain, webbed feet."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Predators vs. prey",
+              "paragraphs": [
+                "Predators typically have forward-facing eyes for depth perception, sharp teeth/claws, and stealth or bursts of speed.",
+                "Prey typically have side-facing eyes for wide watchfulness, camouflage, warning colours, shells, or fast escape muscles."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Eye position clue",
+              "tone": "tip",
+              "text": "\"Eyes in front, the animal hunts; eyes on the side, the animal hides!\""
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Comparing fennec fox and Arctic fox",
+              "prompt": "Both are foxes, yet one lives in 45 °C desert sand and the other at -30 °C on snow. Contrast two adaptations.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Ear size",
+                  "explanation": "Fennec fox has huge ears to lose heat; Arctic fox has tiny ears to keep heat in."
+                },
+                {
+                  "id": "st2",
+                  "title": "Coat",
+                  "explanation": "Arctic fox has thick white fur for insulation and snow camouflage."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "adaptation",
+                  "term": "Adaptation",
+                  "definition": "A feature helping an organism survive and reproduce in its habitat."
+                },
+                {
+                  "id": "camouflage",
+                  "term": "Camouflage",
+                  "definition": "Colours or patterns helping an animal blend into its surroundings."
+                },
+                {
+                  "id": "predator",
+                  "term": "Predator",
+                  "definition": "An animal adapted to hunt and catch prey."
+                },
+                {
+                  "id": "blubber",
+                  "term": "Blubber",
+                  "definition": "Thick fat layer under skin that insulates Arctic marine mammals."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s5ad-q1",
+                  "kind": "classify_sort",
+                  "objectiveCode": "5Be.02",
+                  "prompt": "Sort each adaptation as primarily a Predator adaptation or a Prey defence.",
+                  "hint": "Compare hunting tools vs. escape/warning tools.",
+                  "workedSolution": "Forward eyes & talons help hunt; side eyes & hedgehog spines defend.",
+                  "correctFeedback": "Great predator/prey sorting!",
+                  "buckets": [
+                    {
+                      "id": "pred",
+                      "label": "Predator adaptation"
+                    },
+                    {
+                      "id": "prey",
+                      "label": "Prey defence"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "fwd",
+                      "label": "Forward-facing eyes for judging distance"
+                    },
+                    {
+                      "id": "side",
+                      "label": "Side-facing eyes for wide all-round vision"
+                    },
+                    {
+                      "id": "talons",
+                      "label": "Sharp hooked talons and beak"
+                    },
+                    {
+                      "id": "spines",
+                      "label": "Sharp hedgehog spines when curled into a ball"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "fwd",
+                      "bucketId": "pred"
+                    },
+                    {
+                      "itemId": "side",
+                      "bucketId": "prey"
+                    },
+                    {
+                      "itemId": "talons",
+                      "bucketId": "pred"
+                    },
+                    {
+                      "itemId": "spines",
+                      "bucketId": "prey"
+                    }
+                  ]
+                },
+                {
+                  "id": "s5ad-q2",
+                  "kind": "matching",
+                  "objectiveCode": "5Be.01",
+                  "prompt": "Match each environment to a helpful plant or animal adaptation.",
+                  "hint": "Match hot dry, cold, and wet habitats.",
+                  "workedSolution": "Desert -> spines; Arctic -> thick white fur; Rainforest -> drip-tip leaves.",
+                  "correctFeedback": "All habitat adaptations matched!",
+                  "left": [
+                    {
+                      "id": "desert",
+                      "label": "Hot dry desert"
+                    },
+                    {
+                      "id": "arctic",
+                      "label": "Cold snowy Arctic"
+                    },
+                    {
+                      "id": "rain",
+                      "label": "Wet tropical rainforest"
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "drip",
+                      "label": "Pointed drip-tip leaves shedding heavy rain"
+                    },
+                    {
+                      "id": "fur",
+                      "label": "Thick insulating white coat and blubber"
+                    },
+                    {
+                      "id": "spine",
+                      "label": "Spines and thick fleshy stem storing water"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "leftId": "desert",
+                      "rightId": "spine"
+                    },
+                    {
+                      "leftId": "arctic",
+                      "rightId": "fur"
+                    },
+                    {
+                      "leftId": "rain",
+                      "rightId": "drip"
+                    }
+                  ]
+                },
+                {
+                  "id": "s5ad-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5Be.01",
+                  "prompt": "Why do rainforest plants often have pointed \"drip-tip\" leaves?",
+                  "hint": "Think about frequent heavy rain.",
+                  "workedSolution": "Drip tips let rainwater run off quickly so leaves do not rot or snap.",
+                  "correctFeedback": "Yes—shedding heavy rain prevents mould and leaf breakage!",
+                  "options": [
+                    {
+                      "id": "shed",
+                      "label": "To shed heavy rainwater quickly so fungi do not grow"
+                    },
+                    {
+                      "id": "store-snow",
+                      "label": "To trap snow through winter",
+                      "feedback": "Tropical rainforests stay warm year-round; the challenge is shedding heavy rain."
+                    }
+                  ],
+                  "answerId": "shed"
+                },
+                {
+                  "id": "s5ad-q4",
+                  "kind": "true_false",
+                  "objectiveCode": "5Be.02",
+                  "prompt": "True or false: Camouflage helps both predators sneaking up on prey and prey hiding from predators.",
+                  "hint": "Think of a leopard in tall grass and a stick insect on a twig.",
+                  "workedSolution": "True. Both predators and prey use camouflage.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "s5ad-q5",
+                  "kind": "data_interpretation",
+                  "objectiveCode": "5SIC.01",
+                  "prompt": "A pupil compared water loss from two model leaves (cm³) over 24 hours. What does the data show?",
+                  "hint": "Compare waxy covered leaf vs. unwaxed leaf.",
+                  "workedSolution": "The waxy desert-model leaf lost only 2 ml compared to 14 ml from the unwaxed leaf.",
+                  "correctFeedback": "Waxy cuticles reduce water loss!",
+                  "chartType": "bar",
+                  "title": "Water lost from model leaves in 24 h (ml)",
+                  "xLabel": "Leaf model",
+                  "yLabel": "Water lost",
+                  "unit": "ml",
+                  "rows": [
+                    {
+                      "id": "waxy",
+                      "label": "Waxy-coated leaf",
+                      "value": 2
+                    },
+                    {
+                      "id": "bare",
+                      "label": "Unwaxed leaf",
+                      "value": 14
+                    }
+                  ],
+                  "options": [
+                    {
+                      "id": "reduces",
+                      "label": "A waxy coating greatly reduces water loss"
+                    },
+                    {
+                      "id": "increases",
+                      "label": "Wax causes faster evaporation",
+                      "feedback": "2 ml is seven times less water loss than 14 ml."
+                    }
+                  ],
+                  "answerId": "reduces"
+                },
+                {
+                  "id": "s5ad-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "5Be.02",
+                  "prompt": "Colouring or patterning that helps an animal blend into its background is called ____.",
+                  "hint": "Starts with c.",
+                  "workedSolution": "Camouflage helps animals blend into their habitat.",
+                  "correctFeedback": "Yes, camouflage!",
+                  "acceptedAnswers": [
+                    "camouflage"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s5ad-q1",
+            "s5ad-q2",
+            "s5ad-q3",
+            "s5ad-q4",
+            "s5ad-q5",
+            "s5ad-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5-materials-gases-solutions",
+      "title": "Gases, water fixed points, dissolving and separation",
+      "order": 4,
+      "strand": "chemistry",
+      "canonicalTopicId": "dissolving-solutions-separating-mixtures",
+      "lessons": [
+        {
+          "id": "s5-cambridge-gases-water-points",
+          "title": "Particle model of gases and pure water’s fixed points",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 5,
+          "strand": "chemistry",
+          "canonicalTopicId": "particle-model-gases-boiling-freezing",
+          "objectiveCodes": [
+            "5Cm.01",
+            "5Cm.02",
+            "5Cp.01",
+            "5Cp.02",
+            "5TWSm.02"
+          ],
+          "manipulativeIds": [
+            "particle-model-lab",
+            "measurement"
+          ],
+          "objectives": [
+            {
+              "id": "gas-particles",
+              "text": "Describe the particle model for gases and understand that gases have mass and occupy space."
+            },
+            {
+              "id": "water-pts",
+              "text": "State the boiling point (100 °C) and melting/freezing point (0 °C) of pure water."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "In a gas, particles have huge spaces between them and zoom rapidly in all directions, bouncing off container walls. Because they are particles of matter, gases occupy space and have mass."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Pure water has fixed change-of-state temperatures: melting/freezing point = 0 °C, and boiling point = 100 °C. Adding salt lowers the freezing point below 0 °C and raises the boiling point slightly above 100 °C."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Air inside a football or balloon has real mass (g). You can measure the difference on a sensitive balance!"
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Particle model of gases and pure water’s fixed points",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Particle model of gases and pure water’s fixed points",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Gases are matter",
+                    "caption": "Gases are made of fast-moving particles spread far apart. Even though air is invisible, it occupies space and has mass.",
+                    "visualKind": "particles",
+                    "visualCaption": "Gas particles move rapidly in all directions"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Fixed points of pure water",
+                    "caption": "Pure water melts and freezes at 0 °C, and boils into steam/vapour bubbles throughout the liquid at 100 °C.",
+                    "visualKind": "particles",
+                    "visualCaption": "0 °C melting/freezing · 100 °C boiling",
+                    "checkpoint": {
+                      "prompt": "If you inflate a balloon on a digital balance, what happens to the total mass reading?",
+                      "options": [
+                        {
+                          "id": "increases",
+                          "label": "The mass increases slightly because air has mass"
+                        },
+                        {
+                          "id": "decreases",
+                          "label": "The mass drops because air makes things weightless"
+                        }
+                      ],
+                      "answerId": "increases",
+                      "explanation": "Air is a mixture of gases made of particles with mass; inflated balloons have greater mass than empty ones."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Evaporation vs. boiling",
+                    "caption": "Boiling happens throughout a liquid only at its boiling point (100 °C for pure water), forming bubbles. Evaporation happens only at the surface at lower temperatures.",
+                    "visualKind": "particles",
+                    "visualCaption": "Boiling (100 °C) vs. surface evaporation"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Gases are made of fast-moving particles spread far apart. Even though air is invisible, it occupies space and has mass."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Pure water melts and freezes at 0 °C, and boils into steam/vapour bubbles throughout the liquid at 100 °C."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Boiling happens throughout a liquid only at its boiling point (100 °C for pure water), forming bubbles. Evaporation happens only at the surface at lower temperatures."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "The particle model for gases",
+              "paragraphs": [
+                "In a gas, particles have huge spaces between them and zoom rapidly in all directions, bouncing off container walls. Because they are particles of matter, gases occupy space and have mass."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Melting point and boiling point of pure water",
+              "paragraphs": [
+                "Pure water has fixed change-of-state temperatures: melting/freezing point = 0 °C, and boiling point = 100 °C. Adding salt lowers the freezing point below 0 °C and raises the boiling point slightly above 100 °C."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Gases are NOT weightless",
+              "tone": "watch_out",
+              "text": "Air inside a football or balloon has real mass (g). You can measure the difference on a sensitive balance!"
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Reading a water heating curve",
+              "prompt": "Pure ice at -10 °C is heated steadily. The thermometer pauses at 0 °C for 3 min and pauses at 100 °C.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Pause at 0 °C",
+                  "explanation": "Ice is melting into liquid water."
+                },
+                {
+                  "id": "st2",
+                  "title": "Pause at 100 °C",
+                  "explanation": "Liquid water is boiling into gas."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "boiling-point",
+                  "term": "Boiling point",
+                  "definition": "Temperature where a liquid boils throughout (100 °C for pure water)."
+                },
+                {
+                  "id": "melting-point",
+                  "term": "Melting point",
+                  "definition": "Temperature where a solid melts into liquid (0 °C for pure water)."
+                },
+                {
+                  "id": "mass",
+                  "term": "Mass",
+                  "definition": "Amount of matter in a substance, measured in g or kg."
+                },
+                {
+                  "id": "gas",
+                  "term": "Gas",
+                  "definition": "State of matter with widely spaced fast-moving particles."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s5gw-q1",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "5Cp.01",
+                  "prompt": "In the Particle Model Lab, heat pure water to 105 °C in the Gas state.",
+                  "hint": "Click Gas and move temperature to 105 °C.",
+                  "workedSolution": "Above 100 °C, pure water is in the gas state.",
+                  "correctFeedback": "Water above 100 °C spreads rapidly as a gas!",
+                  "manipulativeId": "particle-model-lab",
+                  "expectedKey": "state",
+                  "expectedValue": "gas",
+                  "secondExpectedKey": "tempC",
+                  "secondExpectedValue": "105"
+                },
+                {
+                  "id": "s5gw-q2",
+                  "kind": "data_interpretation",
+                  "objectiveCode": "5Cp.01",
+                  "prompt": "Look at the heating graph for pure water and identify why the temperature stays flat at 100 °C.",
+                  "hint": "Think about what change of state happens at 100 °C.",
+                  "workedSolution": "At 100 °C, heat energy is used to boil liquid water into gas rather than raise temperature.",
+                  "correctFeedback": "Accurate interpretation of boiling point plateau!",
+                  "chartType": "line",
+                  "title": "Heating pure water from 20 °C over time (min)",
+                  "xLabel": "Time",
+                  "yLabel": "Temperature",
+                  "unit": "°C",
+                  "rows": [
+                    {
+                      "id": "m0",
+                      "label": "0 min",
+                      "value": 20
+                    },
+                    {
+                      "id": "m3",
+                      "label": "3 min",
+                      "value": 65
+                    },
+                    {
+                      "id": "m6",
+                      "label": "6 min",
+                      "value": 100
+                    },
+                    {
+                      "id": "m9",
+                      "label": "9 min",
+                      "value": 100
+                    }
+                  ],
+                  "options": [
+                    {
+                      "id": "boiling",
+                      "label": "Pure water has reached its 100 °C boiling point and is turning into gas"
+                    },
+                    {
+                      "id": "broken",
+                      "label": "The thermometer broke at 100 °C",
+                      "feedback": "A plateau at 100 °C is normal physics: pure water boils at constant 100 °C."
+                    }
+                  ],
+                  "answerId": "boiling"
+                },
+                {
+                  "id": "s5gw-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5Cm.02",
+                  "prompt": "An empty deflated football has a mass of 410 g. After pumping it full of air, its mass is 416 g. What does this prove?",
+                  "hint": "Notice the 6 g increase.",
+                  "workedSolution": "The 6 g increase proves that air (gas) has mass.",
+                  "correctFeedback": "Yes—gases have mass!",
+                  "options": [
+                    {
+                      "id": "has-mass",
+                      "label": "Air is made of gas particles that have mass"
+                    },
+                    {
+                      "id": "no-mass",
+                      "label": "Air makes the ball heavier only because of rubber",
+                      "feedback": "The rubber did not change; only air was added, proving air has mass."
+                    }
+                  ],
+                  "answerId": "has-mass"
+                },
+                {
+                  "id": "s5gw-q4",
+                  "kind": "true_false",
+                  "objectiveCode": "5Cp.01",
+                  "prompt": "True or false: Pure water freezes at 0 °C and boils at 100 °C.",
+                  "hint": "Check both fixed points on the Celsius scale.",
+                  "workedSolution": "True. 0 °C and 100 °C are the fixed melting/freezing and boiling points of pure water.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "s5gw-q5",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5Cp.02",
+                  "prompt": "Which difference correctly separates evaporation from boiling?",
+                  "hint": "Think of bubbles inside the whole liquid vs. surface escape.",
+                  "workedSolution": "Evaporation happens only at the surface below boiling point; boiling forms gas bubbles throughout the liquid at 100 °C.",
+                  "correctFeedback": "Spot on—surface vs. whole liquid!",
+                  "options": [
+                    {
+                      "id": "surface-vs-all",
+                      "label": "Evaporation happens at the surface; boiling forms bubbles throughout the liquid"
+                    },
+                    {
+                      "id": "same",
+                      "label": "Evaporation only happens at 100 °C",
+                      "feedback": "Puddles evaporate outdoors at 15 °C–25 °C well below 100 °C."
+                    }
+                  ],
+                  "answerId": "surface-vs-all"
+                },
+                {
+                  "id": "s5gw-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "5Cp.01",
+                  "prompt": "The boiling point of pure water is ____ °C.",
+                  "hint": "Three-digit Celsius number.",
+                  "workedSolution": "Pure water boils at 100 °C.",
+                  "correctFeedback": "Yes, 100 °C.",
+                  "acceptedAnswers": [
+                    "100",
+                    "100 °c"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s5gw-q1",
+            "s5gw-q2",
+            "s5gw-q3",
+            "s5gw-q4",
+            "s5gw-q5",
+            "s5gw-q6"
+          ]
+        },
+        {
+          "id": "s5-cambridge-dissolving-separating",
+          "title": "Reversible dissolving, condensation and mixture separation",
+          "order": 2,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 5,
+          "strand": "chemistry",
+          "canonicalTopicId": "dissolving-solutions-separating-mixtures",
+          "objectiveCodes": [
+            "5Cc.01",
+            "5Cc.02",
+            "5Cc.03",
+            "5TWSp.01",
+            "5TWSc.01"
+          ],
+          "manipulativeIds": [
+            "mixture-separator-lab",
+            "particle-model-lab"
+          ],
+          "objectives": [
+            {
+              "id": "rev-state",
+              "text": "Describe evaporation and condensation as reversible changes of state."
+            },
+            {
+              "id": "sol-particle",
+              "text": "Explain dissolving as a reversible physical change where solute particles spread among solvent particles."
+            },
+            {
+              "id": "sep-mix",
+              "text": "Separate solid/solid and solid/liquid mixtures using sieving, magnetism, filtration, and evaporation."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "In a solution, solute particles mix evenly among solvent particles. No new substance forms, so dissolving is a reversible physical change."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Every separation step relies on a physical difference: magnetic attraction, particle size (sieving/filtering), or boiling/evaporation point."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Melting needs ONE substance heated until liquid. Dissolving needs TWO substances (a solute and a solvent) mixing evenly!"
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Reversible dissolving, condensation and mixture separation",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Reversible dissolving, condensation and mixture separation",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Particle view of dissolving",
+                    "caption": "When sugar dissolves in water, sugar particles break apart and fit into spaces between moving water particles—a reversible solution.",
+                    "visualKind": "particles",
+                    "visualCaption": "Solute spreads among solvent particles"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Reversing changes",
+                    "caption": "Evaporating water recovers dissolved salt, and cooling that water vapour condenses pure liquid water back again.",
+                    "visualKind": "particles",
+                    "visualCaption": "Evaporation and condensation are reversible",
+                    "checkpoint": {
+                      "prompt": "When sugar dissolves in water, what happened to the sugar particles?",
+                      "options": [
+                        {
+                          "id": "spread",
+                          "label": "They spread evenly among the water particles"
+                        },
+                        {
+                          "id": "melted",
+                          "label": "They turned into liquid water particles"
+                        }
+                      ],
+                      "answerId": "spread",
+                      "explanation": "Sugar particles stay sugar—they just mix evenly among the water particles."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Choosing separation tools",
+                    "caption": "Choose apparatus by properties: sieve for grain size, magnet for iron/steel, filter for insoluble solids, evaporation for dissolved solids.",
+                    "visualKind": "particles",
+                    "visualCaption": "Targeted separation methods"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "When sugar dissolves in water, sugar particles break apart and fit into spaces between moving water particles—a reversible solution."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Evaporating water recovers dissolved salt, and cooling that water vapour condenses pure liquid water back again."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Choose apparatus by properties: sieve for grain size, magnet for iron/steel, filter for insoluble solids, evaporation for dissolved solids."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "How dissolving works at the particle level",
+              "paragraphs": [
+                "In a solution, solute particles mix evenly among solvent particles. No new substance forms, so dissolving is a reversible physical change."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Separating mixtures in the laboratory",
+              "paragraphs": [
+                "Every separation step relies on a physical difference: magnetic attraction, particle size (sieving/filtering), or boiling/evaporation point."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Dissolving is NOT melting",
+              "tone": "watch_out",
+              "text": "Melting needs ONE substance heated until liquid. Dissolving needs TWO substances (a solute and a solvent) mixing evenly!"
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Separating sand and water",
+              "prompt": "Choose the quickest clean way to separate 20 g of wet sand from 100 ml of water.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Fold filter paper",
+                  "explanation": "Place filter paper inside a funnel over a beaker."
+                },
+                {
+                  "id": "st2",
+                  "title": "Pour mixture",
+                  "explanation": "Water passes through tiny pores into the beaker while sand stays trapped on the paper."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "solution",
+                  "term": "Solution",
+                  "definition": "A clear mixture formed when a solute dissolves in a solvent."
+                },
+                {
+                  "id": "solvent",
+                  "term": "Solvent",
+                  "definition": "Liquid that dissolves a solute."
+                },
+                {
+                  "id": "condensation",
+                  "term": "Condensation",
+                  "definition": "Reversible change from gas to liquid on cooling."
+                },
+                {
+                  "id": "filtration",
+                  "term": "Filtration",
+                  "definition": "Trapping insoluble solid grains using filter paper."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s5ds-q1",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "5Cc.03",
+                  "prompt": "In Mixture Separator Lab (sand-water), select the filter funnel step.",
+                  "hint": "Click \"+ filter-funnel\".",
+                  "workedSolution": "Filtration separates insoluble sand from water.",
+                  "correctFeedback": "Sand trapped on filter paper; clear water collected!",
+                  "manipulativeId": "mixture-separator-lab",
+                  "scenario": "sand-water",
+                  "expectedKey": "steps",
+                  "expectedValue": "filter-funnel"
+                },
+                {
+                  "id": "s5ds-q2",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5Cc.02",
+                  "prompt": "Which statement explains dissolving using the particle model?",
+                  "hint": "Think of two kinds of particles mixing.",
+                  "workedSolution": "Solute particles spread evenly into spaces between solvent particles.",
+                  "correctFeedback": "Exact particle description of a solution!",
+                  "options": [
+                    {
+                      "id": "mix",
+                      "label": "Solute particles spread evenly among solvent particles"
+                    },
+                    {
+                      "id": "destroy",
+                      "label": "Solute particles turn into empty air",
+                      "feedback": "No particles are destroyed; their mass stays in the solution."
+                    }
+                  ],
+                  "answerId": "mix"
+                },
+                {
+                  "id": "s5ds-q3",
+                  "kind": "fair_test_designer",
+                  "objectiveCode": "5TWSp.01",
+                  "prompt": "Design a fair test to check if stirring speeds up dissolving of 5 g of salt in 100 ml of water.",
+                  "hint": "Change stirring vs. no stirring; keep temperature (20 °C) and salt grain size equal.",
+                  "workedSolution": "Independent: stirring; Dependent: time to dissolve (s); Control: 100 ml water at 20 °C & 5 g salt.",
+                  "correctFeedback": "Clean fair test setup!",
+                  "scenario": "Does stirring make 5 g of salt dissolve faster?",
+                  "variables": [
+                    {
+                      "id": "stir",
+                      "label": "Stirring vs. no stirring"
+                    },
+                    {
+                      "id": "time",
+                      "label": "Time to dissolve completely (s)"
+                    },
+                    {
+                      "id": "temp",
+                      "label": "Water temperature (20 °C) and 100 ml volume"
+                    }
+                  ],
+                  "independentId": "stir",
+                  "dependentId": "time",
+                  "controlIds": [
+                    "temp"
+                  ]
+                },
+                {
+                  "id": "s5ds-q4",
+                  "kind": "classify_sort",
+                  "objectiveCode": "5Cc.01",
+                  "prompt": "Sort each change as Reversible or Irreversible.",
+                  "hint": "Can the original materials be recovered cleanly?",
+                  "workedSolution": "Condensation, evaporation, and dissolving are reversible; burning wood is irreversible.",
+                  "correctFeedback": "Well sorted!",
+                  "buckets": [
+                    {
+                      "id": "rev",
+                      "label": "Reversible"
+                    },
+                    {
+                      "id": "irrev",
+                      "label": "Irreversible"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "evap",
+                      "label": "Evaporating water from salty solution"
+                    },
+                    {
+                      "id": "cond",
+                      "label": "Water vapour condensing on a mirror"
+                    },
+                    {
+                      "id": "burn",
+                      "label": "Burning dry twigs on a campfire"
+                    },
+                    {
+                      "id": "diss",
+                      "label": "Dissolving copper sulfate crystals"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "evap",
+                      "bucketId": "rev"
+                    },
+                    {
+                      "itemId": "cond",
+                      "bucketId": "rev"
+                    },
+                    {
+                      "itemId": "burn",
+                      "bucketId": "irrev"
+                    },
+                    {
+                      "itemId": "diss",
+                      "bucketId": "rev"
+                    }
+                  ]
+                },
+                {
+                  "id": "s5ds-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "5Cc.02",
+                  "prompt": "True or false: Dissolving salt in water is a chemical reaction because the salt disappears.",
+                  "hint": "Does salt change into a new substance?",
+                  "workedSolution": "False. Salt is still salt in the water; evaporating recovers it.",
+                  "correctFeedback": "Correct—dissolving is a reversible physical change!",
+                  "answer": false
+                },
+                {
+                  "id": "s5ds-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "5Cc.02",
+                  "prompt": "When a solute dissolves completely in a solvent, the mixture is called a ____.",
+                  "hint": "Starts with s.",
+                  "workedSolution": "A dissolved mixture is a solution.",
+                  "correctFeedback": "Yes, solution!",
+                  "acceptedAnswers": [
+                    "solution"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s5ds-q1",
+            "s5ds-q2",
+            "s5ds-q3",
+            "s5ds-q4",
+            "s5ds-q5",
+            "s5ds-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5-forces",
+      "title": "Forces and force diagrams",
+      "order": 5,
+      "strand": "physics",
+      "canonicalTopicId": "forces-friction-resistance-upthrust",
+      "lessons": [
+        {
+          "id": "s5-cambridge-forces-diagrams",
+          "title": "Force diagrams, normal force, upthrust and resistance",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 5,
+          "strand": "physics",
+          "canonicalTopicId": "forces-friction-resistance-upthrust",
+          "objectiveCodes": [
+            "5Pf.01",
+            "5Pf.02",
+            "5TWSa.01",
+            "5TWSa.02"
+          ],
+          "manipulativeIds": [
+            "force-arrow-canvas"
+          ],
+          "objectives": [
+            {
+              "id": "identify-forces",
+              "text": "Identify gravity, applied force, normal force, upthrust, friction, air resistance, and water resistance."
+            },
+            {
+              "id": "diagrams",
+              "text": "Draw and interpret force diagrams showing force names, directions, and balanced vs. unbalanced sizes."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Gravity pulls objects downward toward Earth. A solid surface pushes back perpendicularly with the normal force. Water pushes upward on immersed objects with upthrust."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "When arrows in opposite directions have equal length (and equal N), forces are balanced—a stationary object stays still or a moving object keeps steady speed."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "The upward push from a solid table on a resting box is called the NORMAL FORCE (whereas in water it is called UPTHRUST)."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Force diagrams, normal force, upthrust and resistance",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Force diagrams, normal force, upthrust and resistance",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Multiple forces even at rest",
+                    "caption": "An apple sitting still on a table has downward gravity AND an equal upward normal force pushing from the table.",
+                    "visualKind": "forces",
+                    "visualCaption": "Gravity + Normal force = Balanced at rest"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Seven named forces",
+                    "caption": "In Stage 5 physics we name gravity, normal force, applied force, friction, air resistance, water resistance, and upthrust.",
+                    "visualKind": "forces",
+                    "visualCaption": "Arrow length shows relative force size (N)",
+                    "checkpoint": {
+                      "prompt": "A swimmer pushes forward with 60 N applied force while water resistance pushes back with 45 N. Are the horizontal forces balanced?",
+                      "options": [
+                        {
+                          "id": "unbalanced",
+                          "label": "No, unbalanced—15 N net force forward speeds the swimmer up"
+                        },
+                        {
+                          "id": "balanced",
+                          "label": "Yes, balanced—the swimmer stays still"
+                        }
+                      ],
+                      "answerId": "unbalanced",
+                      "explanation": "60 N forward > 45 N backward gives an unbalanced net forward force of 15 N."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Interpreting arrow size and direction",
+                    "caption": "Longer arrows represent larger forces; opposite equal arrows show balanced forces.",
+                    "visualKind": "forces",
+                    "visualCaption": "Reading force diagrams accurately"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "An apple sitting still on a table has downward gravity AND an equal upward normal force pushing from the table."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "In Stage 5 physics we name gravity, normal force, applied force, friction, air resistance, water resistance, and upthrust."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Longer arrows represent larger forces; opposite equal arrows show balanced forces."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Naming forces in everyday situations",
+              "paragraphs": [
+                "Gravity pulls objects downward toward Earth. A solid surface pushes back perpendicularly with the normal force. Water pushes upward on immersed objects with upthrust.",
+                "Applied force is a push or pull from a person, engine, or animal. Friction, air resistance, and water resistance oppose sliding or motion through air/water."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Balanced vs. unbalanced force diagrams",
+              "paragraphs": [
+                "When arrows in opposite directions have equal length (and equal N), forces are balanced—a stationary object stays still or a moving object keeps steady speed.",
+                "When one arrow is longer, forces are unbalanced and the object speeds up, slows down, or changes direction."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Name the upward surface force",
+              "tone": "tip",
+              "text": "The upward push from a solid table on a resting box is called the NORMAL FORCE (whereas in water it is called UPTHRUST)."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Labelling a sliding sled",
+              "prompt": "A child pushes a sled right on snow. Name the four forces acting.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Vertical pair",
+                  "explanation": "Gravity downward, balanced by normal force upward from the snow."
+                },
+                {
+                  "id": "st2",
+                  "title": "Horizontal pair",
+                  "explanation": "Applied push to the right, opposed by friction and air resistance to the left."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "normal-force",
+                  "term": "Normal force",
+                  "definition": "Upward support force from a solid surface against an object resting on it."
+                },
+                {
+                  "id": "applied-force",
+                  "term": "Applied force",
+                  "definition": "Push or pull exerted by a person or machine."
+                },
+                {
+                  "id": "water-res",
+                  "term": "Water resistance",
+                  "definition": "Drag force slowing objects moving through water."
+                },
+                {
+                  "id": "air-res",
+                  "term": "Air resistance",
+                  "definition": "Drag force slowing objects moving through air."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s5fd-q1",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "5Pf.02",
+                  "prompt": "In Force Arrow Canvas (floating-boat), adjust upthrust to 15 N so it exceeds 10 N gravity (unbalanced upward).",
+                  "hint": "Change upthrust magnitude to 15 N.",
+                  "workedSolution": "15 N up vs. 10 N down creates a +5 N upward unbalanced force.",
+                  "correctFeedback": "Unbalanced upward force observed!",
+                  "manipulativeId": "force-arrow-canvas",
+                  "scenario": "floating-boat",
+                  "expectedKey": "up:mag",
+                  "expectedValue": "15"
+                },
+                {
+                  "id": "s5fd-q2",
+                  "kind": "matching",
+                  "objectiveCode": "5Pf.01",
+                  "prompt": "Match each description to the correct named force.",
+                  "hint": "Check whether the object is on a solid surface, in water, or falling in air.",
+                  "workedSolution": "Desk support -> normal force; water float push -> upthrust; air drag -> air resistance.",
+                  "correctFeedback": "All forces named accurately!",
+                  "left": [
+                    {
+                      "id": "desk",
+                      "label": "Upward push from a table on a book"
+                    },
+                    {
+                      "id": "water",
+                      "label": "Upward push from water on a floating log"
+                    },
+                    {
+                      "id": "air",
+                      "label": "Drag slowing a falling parachute"
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "ar",
+                      "label": "Air resistance"
+                    },
+                    {
+                      "id": "nf",
+                      "label": "Normal force"
+                    },
+                    {
+                      "id": "up",
+                      "label": "Upthrust"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "leftId": "desk",
+                      "rightId": "nf"
+                    },
+                    {
+                      "leftId": "water",
+                      "rightId": "up"
+                    },
+                    {
+                      "leftId": "air",
+                      "rightId": "ar"
+                    }
+                  ]
+                },
+                {
+                  "id": "s5fd-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5Pf.01",
+                  "prompt": "A mug sits completely still on a kitchen counter. Which forces act on it vertically?",
+                  "hint": "Think about why it neither floats into the sky nor falls through the wood.",
+                  "workedSolution": "Downward gravity and equal upward normal force balance each other.",
+                  "correctFeedback": "Yes—balanced gravity and normal force act even at rest!",
+                  "options": [
+                    {
+                      "id": "both",
+                      "label": "Gravity downward and an equal normal force upward"
+                    },
+                    {
+                      "id": "none",
+                      "label": "No forces act on it because it is not moving",
+                      "feedback": "Multiple balanced forces act on stationary objects."
+                    }
+                  ],
+                  "answerId": "both"
+                },
+                {
+                  "id": "s5fd-q4",
+                  "kind": "true_false",
+                  "objectiveCode": "5Pf.02",
+                  "prompt": "True or false: In a force diagram, a longer arrow represents a larger force.",
+                  "hint": "Arrow length shows relative size.",
+                  "workedSolution": "True. Length shows magnitude and direction shows where the force acts.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "s5fd-q5",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5Pf.02",
+                  "prompt": "A toy boat is pushed forward by 8 N while water resistance pulls backward by 8 N. What happens to its motion?",
+                  "hint": "Calculate the net force: 8 N - 8 N.",
+                  "workedSolution": "Balanced forces (0 N net) mean its speed stays constant.",
+                  "correctFeedback": "Yes—balanced forces keep steady motion!",
+                  "options": [
+                    {
+                      "id": "steady",
+                      "label": "It keeps moving at a steady speed"
+                    },
+                    {
+                      "id": "stops-instantly",
+                      "label": "It must immediately stop",
+                      "feedback": "Balanced forces cause NO change in speed—an already-moving boat glides at constant speed."
+                    }
+                  ],
+                  "answerId": "steady"
+                },
+                {
+                  "id": "s5fd-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "5Pf.01",
+                  "prompt": "The upward force from a solid surface supporting an object resting on it is the ____ force.",
+                  "hint": "Starts with n.",
+                  "workedSolution": "The normal force acts upward perpendicularly from the surface.",
+                  "correctFeedback": "Yes, normal force!",
+                  "acceptedAnswers": [
+                    "normal"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s5fd-q1",
+            "s5fd-q2",
+            "s5fd-q3",
+            "s5fd-q4",
+            "s5fd-q5",
+            "s5fd-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5-sound",
+      "title": "Sound, pitch, volume and muffling",
+      "order": 6,
+      "strand": "physics",
+      "canonicalTopicId": "sound-vibrations-pitch-volume",
+      "lessons": [
+        {
+          "id": "s5-cambridge-sound-pitch-volume",
+          "title": "Sound vibrations, pitch, volume and muffling",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 5,
+          "strand": "physics",
+          "canonicalTopicId": "sound-vibrations-pitch-volume",
+          "objectiveCodes": [
+            "5Ps.01",
+            "5Ps.02",
+            "5Ps.03",
+            "5Ps.04",
+            "5TWSp.02"
+          ],
+          "manipulativeIds": [
+            "sound-wave-bench"
+          ],
+          "objectives": [
+            {
+              "id": "vibrate",
+              "text": "Investigate vibrating sources producing sound and how pitch and volume can be altered."
+            },
+            {
+              "id": "medium",
+              "text": "Describe sound travelling through solids, liquids, and gases, and test sound insulation (muffling)."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Pitch depends on how fast a source vibrates (e.g., blowing across a bottle with MORE water leaves a SHORTER air column, making a HIGHER pitch)."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Sound travels through solids, liquids, and gases via vibrating particles, but cannot travel through a vacuum."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "When BLOWING across a bottle, the AIR vibrates (more water = shorter air column = higher pitch). When TAPPING the bottle, the GLASS/WATER vibrates!"
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Sound vibrations, pitch, volume and muffling",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Sound vibrations, pitch, volume and muffling",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Pitch and volume in instruments",
+                    "caption": "Shorter, tighter, or thinner parts vibrate faster for higher pitch. Stronger hits make bigger vibrations for louder volume.",
+                    "visualKind": "sound-wave",
+                    "visualCaption": "Frequency = pitch · Amplitude = volume"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Sound through solids, liquids, gases",
+                    "caption": "Dolphins hear clicks kilometres away through ocean water; tapping a metal pipe travels rapidly through solid metal.",
+                    "visualKind": "sound-wave",
+                    "visualCaption": "Travels through solids, liquids, and gases",
+                    "checkpoint": {
+                      "prompt": "Which material makes the BEST ear-defender padding to muffle a loud alarm?",
+                      "options": [
+                        {
+                          "id": "foam",
+                          "label": "Thick soft foam trapping tiny air pockets"
+                        },
+                        {
+                          "id": "steel",
+                          "label": "A solid steel sheet pressed to the ear"
+                        }
+                      ],
+                      "answerId": "foam",
+                      "explanation": "Soft porous materials with trapped air pockets absorb sound vibrations and muffle noise best."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Sound insulation (muffling)",
+                    "caption": "Thick soft materials like foam, wool, and felt absorb sound energy and reduce decibel (dB) readings.",
+                    "visualKind": "sound-wave",
+                    "visualCaption": "Measuring loudness in dB"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Shorter, tighter, or thinner parts vibrate faster for higher pitch. Stronger hits make bigger vibrations for louder volume."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Dolphins hear clicks kilometres away through ocean water; tapping a metal pipe travels rapidly through solid metal."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Thick soft materials like foam, wool, and felt absorb sound energy and reduce decibel (dB) readings."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Changing pitch and volume",
+              "paragraphs": [
+                "Pitch depends on how fast a source vibrates (e.g., blowing across a bottle with MORE water leaves a SHORTER air column, making a HIGHER pitch).",
+                "Volume depends on vibration size—plucking harder makes louder sounds measured in decibels (dB)."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Travelling and muffling sound",
+              "paragraphs": [
+                "Sound travels through solids, liquids, and gases via vibrating particles, but cannot travel through a vacuum.",
+                "Soft, thick materials with trapped air (foam, felt, carpet) absorb vibrations and muffle sound."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Blowing vs. tapping water bottles",
+              "tone": "watch_out",
+              "text": "When BLOWING across a bottle, the AIR vibrates (more water = shorter air column = higher pitch). When TAPPING the bottle, the GLASS/WATER vibrates!"
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Fair test of sound mufflers",
+              "prompt": "Wrap a 75 dB buzzer box in bubble wrap, cotton wool, or foil, keeping the sound-meter 50 cm away.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Control distance",
+                  "explanation": "Keep the sound-meter exactly 50 cm away every trial."
+                },
+                {
+                  "id": "st2",
+                  "title": "Compare readings",
+                  "explanation": "Cotton wool dropped the sound to 52 dB, showing the best muffling."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "decibel",
+                  "term": "Decibel (dB)",
+                  "definition": "Unit used to compare sound volume."
+                },
+                {
+                  "id": "muffle",
+                  "term": "Muffle",
+                  "definition": "Reduce the volume of a sound using insulating material."
+                },
+                {
+                  "id": "pitch",
+                  "term": "Pitch",
+                  "definition": "How high or low a sound is."
+                },
+                {
+                  "id": "medium",
+                  "term": "Medium",
+                  "definition": "Solid, liquid, or gas material through which sound travels."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s5sn-q1",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "5Ps.02",
+                  "prompt": "In the Sound Wave Bench, set Pitch to LOW and Volume to QUIET.",
+                  "hint": "Select Pitch: low and Volume: quiet.",
+                  "workedSolution": "Low pitch has widely spaced waves; quiet volume has small amplitude.",
+                  "correctFeedback": "Low-frequency, small-amplitude wave shown!",
+                  "manipulativeId": "sound-wave-bench",
+                  "expectedKey": "pitch",
+                  "expectedValue": "low",
+                  "secondExpectedKey": "volume",
+                  "secondExpectedValue": "quiet"
+                },
+                {
+                  "id": "s5sn-q2",
+                  "kind": "data_interpretation",
+                  "objectiveCode": "5Ps.04",
+                  "prompt": "Which material muffled the 80 dB buzzer best in the fair test?",
+                  "hint": "Lowest dB reading means most sound blocked.",
+                  "workedSolution": "Foam dropped the level to 54 dB, lowest of all materials tested.",
+                  "correctFeedback": "Foam is the best sound insulator here!",
+                  "chartType": "bar",
+                  "title": "Sound level measured 50 cm from wrapped buzzer (dB)",
+                  "xLabel": "Wrapping material",
+                  "yLabel": "Sound level",
+                  "unit": "dB",
+                  "rows": [
+                    {
+                      "id": "none",
+                      "label": "No wrap",
+                      "value": 80
+                    },
+                    {
+                      "id": "foil",
+                      "label": "Foil",
+                      "value": 76
+                    },
+                    {
+                      "id": "paper",
+                      "label": "Paper",
+                      "value": 68
+                    },
+                    {
+                      "id": "foam",
+                      "label": "Thick foam",
+                      "value": 54
+                    }
+                  ],
+                  "options": [
+                    {
+                      "id": "foam",
+                      "label": "Thick foam muffled the sound most"
+                    },
+                    {
+                      "id": "foil",
+                      "label": "Foil muffled the sound best",
+                      "feedback": "Foil only reduced volume from 80 dB to 76 dB; foam reached 54 dB."
+                    }
+                  ],
+                  "answerId": "foam"
+                },
+                {
+                  "id": "s5sn-q3",
+                  "kind": "fair_test_designer",
+                  "objectiveCode": "5TWSp.02",
+                  "prompt": "Design a fair test to compare how well three materials muffle an alarm.",
+                  "hint": "Change only the wrapping material; measure dB; keep buzzer and 50 cm distance equal.",
+                  "workedSolution": "Independent: wrapping material; Dependent: sound level (dB); Control: buzzer volume & 50 cm distance.",
+                  "correctFeedback": "Fair test planned cleanly!",
+                  "scenario": "Which wrapping material muffles a ringing alarm best?",
+                  "variables": [
+                    {
+                      "id": "mat",
+                      "label": "Wrapping material"
+                    },
+                    {
+                      "id": "db",
+                      "label": "Sound level (dB)"
+                    },
+                    {
+                      "id": "dist",
+                      "label": "50 cm distance from alarm to meter"
+                    }
+                  ],
+                  "independentId": "mat",
+                  "dependentId": "db",
+                  "controlIds": [
+                    "dist"
+                  ]
+                },
+                {
+                  "id": "s5sn-q4",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5Ps.03",
+                  "prompt": "Why can astronauts on a spacewalk NOT hear each other directly without radios?",
+                  "hint": "Think about what exists between them in outer space.",
+                  "workedSolution": "Space is a vacuum with almost no particles to carry sound vibrations.",
+                  "correctFeedback": "Yes—sound needs particles to travel!",
+                  "options": [
+                    {
+                      "id": "vacuum",
+                      "label": "Space is a vacuum with no particles to pass vibrations"
+                    },
+                    {
+                      "id": "cold",
+                      "label": "Because cold stops ears working",
+                      "feedback": "Inside a spacesuit helmet air is warm; outside is empty vacuum so sound cannot travel."
+                    }
+                  ],
+                  "answerId": "vacuum"
+                },
+                {
+                  "id": "s5sn-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "5Ps.02",
+                  "prompt": "True or false: Tightening a guitar string makes it vibrate faster and raises its pitch.",
+                  "hint": "Think of tuning a guitar peg tighter.",
+                  "workedSolution": "True. Higher tension causes faster vibrations and higher pitch.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "s5sn-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "5Ps.04",
+                  "prompt": "Volume is commonly measured on a sound meter using the unit ____ (dB).",
+                  "hint": "Starts with d.",
+                  "workedSolution": "Decibels (dB) measure sound volume.",
+                  "correctFeedback": "Yes, decibels!",
+                  "acceptedAnswers": [
+                    "decibel",
+                    "decibels"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s5sn-q1",
+            "s5sn-q2",
+            "s5sn-q3",
+            "s5sn-q4",
+            "s5sn-q5",
+            "s5sn-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5-magnetism",
+      "title": "Magnets and magnetic materials",
+      "order": 7,
+      "strand": "physics",
+      "canonicalTopicId": "magnets-and-magnetic-materials",
+      "lessons": [
+        {
+          "id": "s5-cambridge-magnets-poles",
+          "title": "Magnets, magnetic materials and magnetic poles",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 5,
+          "strand": "physics",
+          "canonicalTopicId": "magnets-and-magnetic-materials",
+          "objectiveCodes": [
+            "5Pe.01",
+            "5Pe.02",
+            "5Pe.03",
+            "5TWSc.02"
+          ],
+          "manipulativeIds": [
+            "force-arrow-canvas"
+          ],
+          "objectives": [
+            {
+              "id": "mag-mat",
+              "text": "Distinguish a magnet from a magnetic material (iron, steel, nickel, cobalt)."
+            },
+            {
+              "id": "poles",
+              "text": "Show that magnetic forces act at a distance and describe pole attraction and repulsion."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Not all metals are magnetic! Only iron, steel (which contains iron), nickel, and cobalt are strongly magnetic. Aluminium, copper, brass, gold, and silver are non-magnetic."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Magnetic force acts at a distance across air, paper, water, or glass. Opposite poles attract (pull together); like poles repel (push apart). Repulsion is the only sure test for a true magnet."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Attraction happens between two magnets OR between a magnet and iron. Only REPULSION proves both objects are magnets!"
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Magnets, magnetic materials and magnetic poles",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Magnets, magnetic materials and magnetic poles",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Magnet vs. magnetic material",
+                    "caption": "A magnet has its own north and south poles and can both attract AND repel another magnet. A magnetic material (iron, steel, nickel, cobalt) is only attracted to a magnet.",
+                    "visualKind": "forces",
+                    "visualCaption": "Iron, steel, nickel, cobalt are magnetic"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Attraction and repulsion",
+                    "caption": "Opposite poles (North + South) attract. Like poles (North + North or South + South) repel across a gap without touching!",
+                    "visualKind": "forces",
+                    "visualCaption": "Opposite poles attract · Like poles repel",
+                    "checkpoint": {
+                      "prompt": "Object X is pulled toward BOTH the North pole and the South pole of a bar magnet, and never repels. What is Object X?",
+                      "options": [
+                        {
+                          "id": "magnetic-mat",
+                          "label": "A magnetic material (such as an unmagnetised steel nail)"
+                        },
+                        {
+                          "id": "magnet",
+                          "label": "Another bar magnet"
+                        }
+                      ],
+                      "answerId": "magnetic-mat",
+                      "explanation": "Another magnet would repel when turned around; being attracted to both poles shows an unmagnetised magnetic material."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Acting at a distance",
+                    "caption": "Magnetic forces are non-contact forces that act through air, paper, or plastic.",
+                    "visualKind": "forces",
+                    "visualCaption": "Non-contact magnetic force across cm gaps"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "A magnet has its own north and south poles and can both attract AND repel another magnet. A magnetic material (iron, steel, nickel, cobalt) is only attracted to a magnet."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Opposite poles (North + South) attract. Like poles (North + North or South + South) repel across a gap without touching!"
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Magnetic forces are non-contact forces that act through air, paper, or plastic."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Magnet vs. magnetic metals",
+              "paragraphs": [
+                "Not all metals are magnetic! Only iron, steel (which contains iron), nickel, and cobalt are strongly magnetic. Aluminium, copper, brass, gold, and silver are non-magnetic.",
+                "A permanent magnet has a North pole and South pole; an unmagnetised iron nail is a magnetic material but is NOT a magnet itself."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Non-contact attraction and repulsion",
+              "paragraphs": [
+                "Magnetic force acts at a distance across air, paper, water, or glass. Opposite poles attract (pull together); like poles repel (push apart). Repulsion is the only sure test for a true magnet."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Repulsion proves it is a magnet",
+              "tone": "remember",
+              "text": "Attraction happens between two magnets OR between a magnet and iron. Only REPULSION proves both objects are magnets!"
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Measuring magnet strength with a ruler (cm)",
+              "prompt": "Slide a steel paperclip closer to Magnet A and Magnet B until it jumps.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Magnet A jumps at 4 cm",
+                  "explanation": "Attracts across a 4 cm gap."
+                },
+                {
+                  "id": "st2",
+                  "title": "Magnet B jumps at 7 cm",
+                  "explanation": "Magnet B is stronger because it acts across a wider gap."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "magnetic-mat",
+                  "term": "Magnetic material",
+                  "definition": "A material (iron, steel, nickel, cobalt) attracted by a magnet."
+                },
+                {
+                  "id": "pole",
+                  "term": "Magnetic pole",
+                  "definition": "North or South end of a magnet where force is strongest."
+                },
+                {
+                  "id": "repel",
+                  "term": "Repel",
+                  "definition": "Push apart (what like magnetic poles do)."
+                },
+                {
+                  "id": "attract",
+                  "term": "Attract",
+                  "definition": "Pull together (what opposite poles or magnetic metals do)."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s5mg-q1",
+                  "kind": "classify_sort",
+                  "objectiveCode": "5Pe.01",
+                  "prompt": "Sort each metal into Magnetic or Non-magnetic.",
+                  "hint": "Only iron, steel, nickel, and cobalt are magnetic.",
+                  "workedSolution": "Steel and nickel are magnetic; copper and aluminium are non-magnetic.",
+                  "correctFeedback": "Great distinction—not all metals are magnetic!",
+                  "buckets": [
+                    {
+                      "id": "mag",
+                      "label": "Magnetic"
+                    },
+                    {
+                      "id": "non",
+                      "label": "Non-magnetic"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "steel",
+                      "label": "Steel paperclip"
+                    },
+                    {
+                      "id": "nickel",
+                      "label": "Pure nickel coin"
+                    },
+                    {
+                      "id": "copper",
+                      "label": "Copper wire"
+                    },
+                    {
+                      "id": "alu",
+                      "label": "Aluminium drinks can"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "steel",
+                      "bucketId": "mag"
+                    },
+                    {
+                      "itemId": "nickel",
+                      "bucketId": "mag"
+                    },
+                    {
+                      "itemId": "copper",
+                      "bucketId": "non"
+                    },
+                    {
+                      "itemId": "alu",
+                      "bucketId": "non"
+                    }
+                  ]
+                },
+                {
+                  "id": "s5mg-q2",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5Pe.01",
+                  "prompt": "How can you test whether an unmarked metal bar is a permanent magnet rather than an unmagnetised iron bar?",
+                  "hint": "Think about what only a magnet can do to another magnet.",
+                  "workedSolution": "Bring both ends near a known magnet’s North pole; if one end repels, the bar is a magnet.",
+                  "correctFeedback": "Yes—repulsion is the sure test!",
+                  "options": [
+                    {
+                      "id": "repel",
+                      "label": "Check if one end repels the North pole of a known magnet"
+                    },
+                    {
+                      "id": "attract-only",
+                      "label": "Check if it attracts one iron nail",
+                      "feedback": "Both a magnet and a magnetised/unmagnetised setup? Actually unmagnetised iron will not attract another unmagnetised nail, whereas a known magnet attracts both!"
+                    }
+                  ],
+                  "answerId": "repel"
+                },
+                {
+                  "id": "s5mg-q3",
+                  "kind": "matching",
+                  "objectiveCode": "5Pe.03",
+                  "prompt": "Match each pole pair to what happens when brought close together.",
+                  "hint": "Same poles push away; opposite poles pull together.",
+                  "workedSolution": "N+S -> attract; N+N -> repel; S+S -> repel.",
+                  "correctFeedback": "Pole rules mastered!",
+                  "left": [
+                    {
+                      "id": "ns",
+                      "label": "North pole facing South pole"
+                    },
+                    {
+                      "id": "nn",
+                      "label": "North pole facing North pole"
+                    },
+                    {
+                      "id": "ss",
+                      "label": "South pole facing South pole"
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "repel-s",
+                      "label": "Repel (push apart)"
+                    },
+                    {
+                      "id": "attract",
+                      "label": "Attract (pull together)"
+                    },
+                    {
+                      "id": "repel-n",
+                      "label": "Repel (push apart)"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "leftId": "ns",
+                      "rightId": "attract"
+                    },
+                    {
+                      "leftId": "nn",
+                      "rightId": "repel-n"
+                    },
+                    {
+                      "leftId": "ss",
+                      "rightId": "repel-s"
+                    }
+                  ]
+                },
+                {
+                  "id": "s5mg-q4",
+                  "kind": "true_false",
+                  "objectiveCode": "5Pe.02",
+                  "prompt": "True or false: Two magnets must physically touch before any magnetic force can act between them.",
+                  "hint": "Try floating one ring magnet above another on a pencil.",
+                  "workedSolution": "False. Magnetic forces act at a distance through a magnetic field.",
+                  "correctFeedback": "Correct—magnetic force is a non-contact force!",
+                  "answer": false
+                },
+                {
+                  "id": "s5mg-q5",
+                  "kind": "data_interpretation",
+                  "objectiveCode": "5TWSc.02",
+                  "prompt": "Look at the distance (cm) at which each magnet picked up a steel clip. Which magnet is strongest?",
+                  "hint": "A stronger magnet attracts from farther away.",
+                  "workedSolution": "Magnet C pulled the clip across 8.5 cm, the widest distance.",
+                  "correctFeedback": "Magnet C is strongest!",
+                  "chartType": "bar",
+                  "title": "Maximum distance to attract a paperclip (cm)",
+                  "xLabel": "Magnet",
+                  "yLabel": "Distance",
+                  "unit": "cm",
+                  "rows": [
+                    {
+                      "id": "ma",
+                      "label": "Magnet A",
+                      "value": 3.5
+                    },
+                    {
+                      "id": "mb",
+                      "label": "Magnet B",
+                      "value": 5
+                    },
+                    {
+                      "id": "mc",
+                      "label": "Magnet C",
+                      "value": 8.5
+                    }
+                  ],
+                  "options": [
+                    {
+                      "id": "c",
+                      "label": "Magnet C is strongest because it acted across 8.5 cm"
+                    },
+                    {
+                      "id": "a",
+                      "label": "Magnet A is strongest because 3.5 cm is smallest",
+                      "feedback": "A magnet that pulls across a greater distance exerts a stronger force."
+                    }
+                  ],
+                  "answerId": "c"
+                },
+                {
+                  "id": "s5mg-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "5Pe.03",
+                  "prompt": "When two North poles are pushed toward each other, they ____.",
+                  "hint": "Opposite of attract.",
+                  "workedSolution": "Like poles repel each other.",
+                  "correctFeedback": "Yes, repel!",
+                  "acceptedAnswers": [
+                    "repel"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s5mg-q1",
+            "s5mg-q2",
+            "s5mg-q3",
+            "s5mg-q4",
+            "s5mg-q5",
+            "s5mg-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5-earth-and-space",
+      "title": "Atmosphere, water cycle, seasons and satellites",
+      "order": 8,
+      "strand": "earth-and-space",
+      "canonicalTopicId": "earth-orbit-seasons-moon-phases",
+      "lessons": [
+        {
+          "id": "s5-cambridge-atmosphere-water-cycle",
+          "title": "Earth’s atmosphere, impure water and the water cycle",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 5,
+          "strand": "earth-and-space",
+          "canonicalTopicId": "earth-atmosphere-water-cycle",
+          "objectiveCodes": [
+            "5ESp.01",
+            "5ESp.02",
+            "5ESp.03",
+            "5ESc.01",
+            "5SIC.02"
+          ],
+          "manipulativeIds": [
+            "anatomy-diagram-labeler",
+            "particle-model-lab"
+          ],
+          "objectives": [
+            {
+              "id": "atmo",
+              "text": "Describe Earth’s atmosphere as a mixture of gases (nitrogen, oxygen, carbon dioxide, water vapour)."
+            },
+            {
+              "id": "water-pure",
+              "text": "Understand that most Earth water is not pure, and identify water pollution & conservation."
+            },
+            {
+              "id": "cycle",
+              "text": "Trace the Sun-driven water cycle: evaporation, condensation, precipitation, and collection."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Earth’s atmosphere is a thin blanket of mixed gases: mainly nitrogen (~78%) and oxygen (~21%), along with carbon dioxide, argon, and water vapour."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Natural water in seas, rivers, and lakes is not pure H₂O—it contains dissolved salts, gases, or suspended soil, and can be harmed by plastic, sewage, or chemical pollution."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Even crystal-clear tap or mineral water contains tiny amounts of dissolved minerals. Only distilled or pure lab water boils at exactly 100 °C and freezes at 0 °C."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Earth’s atmosphere, impure water and the water cycle",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Earth’s atmosphere, impure water and the water cycle",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Gases in our atmosphere",
+                    "caption": "Air is a mixture of gases: about 78% nitrogen, 21% oxygen, plus small amounts of argon, carbon dioxide, and varying water vapour.",
+                    "visualKind": "earth",
+                    "visualCaption": "Nitrogen (78%) + Oxygen (21%) + CO₂ + Water vapour"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "The Sun drives the water cycle",
+                    "caption": "Heat energy from the Sun warms oceans and lakes so pure water evaporates, leaving salt and dirt behind, then condenses into clouds and falls as precipitation.",
+                    "visualKind": "earth",
+                    "visualCaption": "Evaporation -> Condensation -> Precipitation -> Collection",
+                    "checkpoint": {
+                      "prompt": "When salty sea water evaporates in sunlight, what happens to the dissolved sea salt?",
+                      "options": [
+                        {
+                          "id": "stays",
+                          "label": "The salt stays behind in the ocean; water vapour is pure"
+                        },
+                        {
+                          "id": "rises",
+                          "label": "Salt crystals float into clouds and fall as salty rain"
+                        }
+                      ],
+                      "answerId": "stays",
+                      "explanation": "Only water evaporates into vapour; dissolved salts remain behind in the sea."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Water purity and conservation",
+                    "caption": "Most water in oceans, rivers, and soil contains dissolved minerals or salts. Protecting fresh water from pollution and conserving water keeps ecosystems healthy.",
+                    "visualKind": "earth",
+                    "visualCaption": "Protecting and conserving fresh water"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Air is a mixture of gases: about 78% nitrogen, 21% oxygen, plus small amounts of argon, carbon dioxide, and varying water vapour."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Heat energy from the Sun warms oceans and lakes so pure water evaporates, leaving salt and dirt behind, then condenses into clouds and falls as precipitation."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Most water in oceans, rivers, and soil contains dissolved minerals or salts. Protecting fresh water from pollution and conserving water keeps ecosystems healthy."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Composition of Earth’s atmosphere",
+              "paragraphs": [
+                "Earth’s atmosphere is a thin blanket of mixed gases: mainly nitrogen (~78%) and oxygen (~21%), along with carbon dioxide, argon, and water vapour."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Impure natural water and the water cycle",
+              "paragraphs": [
+                "Natural water in seas, rivers, and lakes is not pure H₂O—it contains dissolved salts, gases, or suspended soil, and can be harmed by plastic, sewage, or chemical pollution.",
+                "Heat from the Sun drives the water cycle continuously: evaporation from oceans/rivers, condensation into clouds, precipitation as rain/snow, and collection back into rivers and seas."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Clear water is not always pure water",
+              "tone": "watch_out",
+              "text": "Even crystal-clear tap or mineral water contains tiny amounts of dissolved minerals. Only distilled or pure lab water boils at exactly 100 °C and freezes at 0 °C."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Checking gas percentages in air",
+              "prompt": "Out of 100 L of dry air, roughly 78 L is nitrogen and 21 L is oxygen. How much is left for all other gases?",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Add main gases",
+                  "explanation": "78 + 21 = 99 L."
+                },
+                {
+                  "id": "st2",
+                  "title": "Remaining 1 L",
+                  "explanation": "About 1% is argon, carbon dioxide, and trace gases."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "atmosphere",
+                  "term": "Atmosphere",
+                  "definition": "Layer of mixed gases surrounding Earth."
+                },
+                {
+                  "id": "precipitation",
+                  "term": "Precipitation",
+                  "definition": "Water falling from clouds as rain, snow, sleet, or hail."
+                },
+                {
+                  "id": "pure-water",
+                  "term": "Pure water",
+                  "definition": "Water containing zero dissolved substances."
+                },
+                {
+                  "id": "conservation",
+                  "term": "Water conservation",
+                  "definition": "Using fresh water carefully and avoiding waste or pollution."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s5aw-q1",
+                  "kind": "diagram_label",
+                  "objectiveCode": "5ESc.01",
+                  "prompt": "Label the four stages of the Sun-driven water cycle.",
+                  "hint": "Follow water from sea to clouds, rain, and rivers.",
+                  "workedSolution": "Evaporation -> Condensation -> Precipitation -> Collection.",
+                  "correctFeedback": "Water cycle diagram labelled!",
+                  "diagramKind": "water-cycle",
+                  "hotspots": [
+                    {
+                      "id": "evaporation",
+                      "label": "Sun warms sea water into vapour"
+                    },
+                    {
+                      "id": "condensation",
+                      "label": "Vapour cools into cloud droplets"
+                    },
+                    {
+                      "id": "precipitation",
+                      "label": "Rain or snow falls to land"
+                    },
+                    {
+                      "id": "collection",
+                      "label": "Water gathers in rivers and seas"
+                    }
+                  ],
+                  "terms": [
+                    {
+                      "id": "t-ev",
+                      "label": "Evaporation"
+                    },
+                    {
+                      "id": "t-co",
+                      "label": "Condensation"
+                    },
+                    {
+                      "id": "t-pr",
+                      "label": "Precipitation"
+                    },
+                    {
+                      "id": "t-cl",
+                      "label": "Collection"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "hotspotId": "evaporation",
+                      "termId": "t-ev"
+                    },
+                    {
+                      "hotspotId": "condensation",
+                      "termId": "t-co"
+                    },
+                    {
+                      "hotspotId": "precipitation",
+                      "termId": "t-pr"
+                    },
+                    {
+                      "hotspotId": "collection",
+                      "termId": "t-cl"
+                    }
+                  ]
+                },
+                {
+                  "id": "s5aw-q2",
+                  "kind": "sequence_order",
+                  "objectiveCode": "5ESc.01",
+                  "prompt": "Order the stages of the water cycle starting from ocean warming.",
+                  "hint": "Vapour rises, cools, falls, and flows back.",
+                  "workedSolution": "Evaporation -> condensation -> precipitation -> collection.",
+                  "correctFeedback": "Cycle ordered cleanly!",
+                  "items": [
+                    {
+                      "id": "coll",
+                      "label": "Collection in rivers and seas"
+                    },
+                    {
+                      "id": "evap",
+                      "label": "Evaporation powered by the Sun"
+                    },
+                    {
+                      "id": "prec",
+                      "label": "Precipitation as rain or snow"
+                    },
+                    {
+                      "id": "cond",
+                      "label": "Condensation forming clouds"
+                    }
+                  ],
+                  "answerIds": [
+                    "evap",
+                    "cond",
+                    "prec",
+                    "coll"
+                  ]
+                },
+                {
+                  "id": "s5aw-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5ESp.01",
+                  "prompt": "Which gas makes up the LARGEST share (~78%) of Earth’s atmosphere?",
+                  "hint": "More common than oxygen.",
+                  "workedSolution": "Nitrogen makes up about 78% of air, and oxygen about 21%.",
+                  "correctFeedback": "Yes—nitrogen is the most abundant gas in air!",
+                  "options": [
+                    {
+                      "id": "nitrogen",
+                      "label": "Nitrogen"
+                    },
+                    {
+                      "id": "oxygen",
+                      "label": "Oxygen",
+                      "feedback": "Oxygen is vital for breathing, making up ~21%, while nitrogen is ~78%."
+                    },
+                    {
+                      "id": "co2",
+                      "label": "Carbon dioxide",
+                      "feedback": "Carbon dioxide is less than 0.05% of the atmosphere."
+                    }
+                  ],
+                  "answerId": "nitrogen"
+                },
+                {
+                  "id": "s5aw-q4",
+                  "kind": "true_false",
+                  "objectiveCode": "5ESp.02",
+                  "prompt": "True or false: Most water found naturally on Earth is completely pure with nothing dissolved in it.",
+                  "hint": "Think about salty oceans and mineral-rich river water.",
+                  "workedSolution": "False. Almost all natural water contains dissolved salts, minerals, or gases.",
+                  "correctFeedback": "Correct—most natural Earth water is impure!",
+                  "answer": false
+                },
+                {
+                  "id": "s5aw-q5",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5ESp.03",
+                  "prompt": "Which everyday habit helps conserve fresh water?",
+                  "hint": "Look for actions that reduce wasted litres.",
+                  "workedSolution": "Turning off taps while brushing teeth and fixing drips saves many litres per day.",
+                  "correctFeedback": "Great water conservation habit!",
+                  "options": [
+                    {
+                      "id": "turn-off",
+                      "label": "Turning off the tap while brushing teeth and fixing leaks"
+                    },
+                    {
+                      "id": "hose",
+                      "label": "Hosing down concrete paths daily instead of sweeping",
+                      "feedback": "Hosing paths wastes dozens of litres of clean water."
+                    }
+                  ],
+                  "answerId": "turn-off"
+                },
+                {
+                  "id": "s5aw-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "5ESc.01",
+                  "prompt": "The main source of heat energy driving evaporation in Earth’s water cycle is the ____.",
+                  "hint": "Star at the centre of our Solar System.",
+                  "workedSolution": "Heat energy from the Sun drives evaporation.",
+                  "correctFeedback": "Yes, the Sun!",
+                  "acceptedAnswers": [
+                    "sun",
+                    "the sun"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s5aw-q1",
+            "s5aw-q2",
+            "s5aw-q3",
+            "s5aw-q4",
+            "s5aw-q5",
+            "s5aw-q6"
+          ]
+        },
+        {
+          "id": "s5-cambridge-orbit-seasons-satellites",
+          "title": "Earth’s tilted orbit, seasons and satellites",
+          "order": 2,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 5,
+          "strand": "earth-and-space",
+          "canonicalTopicId": "earth-orbit-seasons-moon-phases",
+          "objectiveCodes": [
+            "5ESs.01",
+            "5ESs.02",
+            "5ESs.03",
+            "5TWSm.02"
+          ],
+          "manipulativeIds": [
+            "earth-orbit-and-layers"
+          ],
+          "objectives": [
+            {
+              "id": "orbit-shape",
+              "text": "Describe Earth’s slightly elliptical anticlockwise orbit around the Sun (~365.25 days)."
+            },
+            {
+              "id": "seasons",
+              "text": "Explain how Earth’s axial tilt causes opposite seasons in the Northern and Southern Hemispheres."
+            },
+            {
+              "id": "satellites",
+              "text": "Distinguish natural satellites (the Moon) from artificial satellites."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Seasons are NOT caused by Earth moving noticeably closer to the Sun! Earth’s orbit is nearly circular (only slightly elliptical)."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "The Moon is a natural satellite formed billions of years ago. Artificial satellites launched by rockets help forecast weather, monitor climate, and provide navigation signals."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Summer is NOT when Earth is closer to the Sun—in fact Earth is slightly closer to the Sun in early January (Northern Winter)! Axial tilt causes the seasons."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Earth’s tilted orbit, seasons and satellites",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Earth’s tilted orbit, seasons and satellites",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Anticlockwise elliptical orbit",
+                    "caption": "Viewed from above the North Pole, Earth orbits the Sun anticlockwise along a slightly elliptical path taking ~365.25 days.",
+                    "visualKind": "earth",
+                    "visualCaption": "Slightly elliptical anticlockwise orbit"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Tilt causes opposite seasons",
+                    "caption": "Earth’s axis stays tilted at 23.5°. When the Northern Hemisphere tilts toward the Sun (June), it receives steeper sunlight and longer days (Summer) while the South has Winter.",
+                    "visualKind": "earth",
+                    "visualCaption": "Axial tilt -> opposite hemisphere seasons",
+                    "checkpoint": {
+                      "prompt": "When it is Summer in London (Northern Hemisphere, July), what season is it in Sydney (Southern Hemisphere)?",
+                      "options": [
+                        {
+                          "id": "winter",
+                          "label": "Winter"
+                        },
+                        {
+                          "id": "summer",
+                          "label": "Summer too"
+                        }
+                      ],
+                      "answerId": "winter",
+                      "explanation": "Because Earth’s axis tilts one hemisphere toward the Sun and the other away, the hemispheres have opposite seasons."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Natural and artificial satellites",
+                    "caption": "A satellite is any object orbiting a planet. The Moon is Earth’s natural satellite; weather and GPS spacecraft are artificial satellites.",
+                    "visualKind": "earth",
+                    "visualCaption": "Natural vs. artificial satellites"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Viewed from above the North Pole, Earth orbits the Sun anticlockwise along a slightly elliptical path taking ~365.25 days."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Earth’s axis stays tilted at 23.5°. When the Northern Hemisphere tilts toward the Sun (June), it receives steeper sunlight and longer days (Summer) while the South has Winter."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "A satellite is any object orbiting a planet. The Moon is Earth’s natural satellite; weather and GPS spacecraft are artificial satellites."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Why Earth has seasons",
+              "paragraphs": [
+                "Seasons are NOT caused by Earth moving noticeably closer to the Sun! Earth’s orbit is nearly circular (only slightly elliptical).",
+                "Seasons happen because Earth’s spin axis is tilted. When a hemisphere tilts toward the Sun, sunlight hits more directly and days are longer (Summer); six months later it tilts away (Winter)."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Satellites around Earth",
+              "paragraphs": [
+                "The Moon is a natural satellite formed billions of years ago. Artificial satellites launched by rockets help forecast weather, monitor climate, and provide navigation signals."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Bust the distance myth!",
+              "tone": "watch_out",
+              "text": "Summer is NOT when Earth is closer to the Sun—in fact Earth is slightly closer to the Sun in early January (Northern Winter)! Axial tilt causes the seasons."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Checking daylight hours in June",
+              "prompt": "Why does a northern city get ~16.5 hours of daylight in June while a southern city gets ~9.5 hours?",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Identify tilt direction",
+                  "explanation": "In June the Northern Hemisphere leans toward the Sun."
+                },
+                {
+                  "id": "st2",
+                  "title": "Compare daylight",
+                  "explanation": "More of the northern half stays in sunlight as Earth rotates, giving longer days and warmer temperatures."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "elliptical",
+                  "term": "Elliptical",
+                  "definition": "Slightly stretched oval shape of an orbit."
+                },
+                {
+                  "id": "hemisphere",
+                  "term": "Hemisphere",
+                  "definition": "Half of the Earth (Northern or Southern)."
+                },
+                {
+                  "id": "satellite",
+                  "term": "Satellite",
+                  "definition": "An object that orbits a planet."
+                },
+                {
+                  "id": "axial-tilt",
+                  "term": "Axial tilt",
+                  "definition": "The slanted angle of Earth’s spin axis causing seasons."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s5os-q1",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "5ESs.02",
+                  "prompt": "In Earth Orbit & Layers, set Orbit month to 12 (December) to see Northern Winter.",
+                  "hint": "Switch to Orbit & Seasons and set Orbit month to 12.",
+                  "workedSolution": "Month 12 places Earth at the Northern Winter position.",
+                  "correctFeedback": "Orbit month 12 (Northern Winter) set!",
+                  "manipulativeId": "earth-orbit-and-layers",
+                  "scenario": "orbit",
+                  "expectedKey": "orbitMonth",
+                  "expectedValue": "12"
+                },
+                {
+                  "id": "s5os-q2",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5ESs.02",
+                  "prompt": "What is the MAIN cause of the four seasons on Earth?",
+                  "hint": "Remember that Northern and Southern Hemispheres have opposite seasons.",
+                  "workedSolution": "Earth’s tilted axis causes each hemisphere to receive more or less direct sunlight during the year.",
+                  "correctFeedback": "Yes—axial tilt explains opposite seasons!",
+                  "options": [
+                    {
+                      "id": "tilt",
+                      "label": "Earth’s tilted axis as it orbits the Sun"
+                    },
+                    {
+                      "id": "distance",
+                      "label": "Earth getting much closer to the Sun every summer",
+                      "feedback": "If distance caused seasons, both hemispheres would have Summer at the same time instead of opposite seasons."
+                    }
+                  ],
+                  "answerId": "tilt"
+                },
+                {
+                  "id": "s5os-q3",
+                  "kind": "classify_sort",
+                  "objectiveCode": "5ESs.03",
+                  "prompt": "Sort each satellite into Natural Satellite or Artificial Satellite.",
+                  "hint": "Natural satellites are moons; artificial satellites are human-built spacecraft.",
+                  "workedSolution": "Earth’s Moon and Jupiter’s Europa are natural; weather and GPS spacecraft are artificial.",
+                  "correctFeedback": "All satellites sorted!",
+                  "buckets": [
+                    {
+                      "id": "nat",
+                      "label": "Natural satellite"
+                    },
+                    {
+                      "id": "art",
+                      "label": "Artificial satellite"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "moon",
+                      "label": "The Moon"
+                    },
+                    {
+                      "id": "weather",
+                      "label": "Weather-imaging spacecraft"
+                    },
+                    {
+                      "id": "gps",
+                      "label": "GPS navigation satellite"
+                    },
+                    {
+                      "id": "europa",
+                      "label": "Europa (moon of Jupiter)"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "moon",
+                      "bucketId": "nat"
+                    },
+                    {
+                      "itemId": "weather",
+                      "bucketId": "art"
+                    },
+                    {
+                      "itemId": "gps",
+                      "bucketId": "art"
+                    },
+                    {
+                      "itemId": "europa",
+                      "bucketId": "nat"
+                    }
+                  ]
+                },
+                {
+                  "id": "s5os-q4",
+                  "kind": "true_false",
+                  "objectiveCode": "5ESs.01",
+                  "prompt": "True or false: Viewed from above the North Pole, Earth orbits the Sun in an anticlockwise direction.",
+                  "hint": "Check the direction of Earth’s orbit.",
+                  "workedSolution": "True. Earth orbits anticlockwise as seen from above the North Pole.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "s5os-q5",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "5ESs.01",
+                  "prompt": "Which best describes the shape of Earth’s orbit around the Sun?",
+                  "hint": "Not a square, and not strongly stretched like a comet.",
+                  "workedSolution": "Earth’s orbit is slightly elliptical (nearly circular).",
+                  "correctFeedback": "Yes—slightly elliptical!",
+                  "options": [
+                    {
+                      "id": "ellipse",
+                      "label": "Slightly elliptical (nearly circular)"
+                    },
+                    {
+                      "id": "narrow",
+                      "label": "A very long narrow ribbon",
+                      "feedback": "Comets have long narrow orbits; Earth’s orbit is nearly circular (slightly elliptical)."
+                    }
+                  ],
+                  "answerId": "ellipse"
+                },
+                {
+                  "id": "s5os-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "5ESs.03",
+                  "prompt": "Earth’s only natural ____ is the Moon.",
+                  "hint": "Word meaning an object orbiting a planet.",
+                  "workedSolution": "The Moon is Earth’s natural satellite.",
+                  "correctFeedback": "Yes, satellite!",
+                  "acceptedAnswers": [
+                    "satellite"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s5os-q1",
+            "s5os-q2",
+            "s5os-q3",
+            "s5os-q4",
+            "s5os-q5",
+            "s5os-q6"
+          ]
+        }
+      ]
+    }
+  ]
+}

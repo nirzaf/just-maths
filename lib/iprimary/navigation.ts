@@ -179,7 +179,6 @@ export function resolveLessonAddress(
 
 function buildSubjectTreeNavigation({
   catalogue,
-  home,
   breadcrumbs,
   basePath,
   year,
@@ -189,7 +188,6 @@ function buildSubjectTreeNavigation({
   lessonId,
 }: {
   catalogue: LearningCatalogue;
-  home: LinkItem;
   breadcrumbs: LinkItem[];
   basePath: string;
   year: Year;
@@ -450,7 +448,6 @@ export function buildLearningNavigation(
     if (!subject) return undefined;
     return buildSubjectTreeNavigation({
       catalogue,
-      home,
       breadcrumbs,
       basePath: gradePath,
       year,
@@ -517,7 +514,6 @@ export function buildLearningNavigation(
   if (!subject) return undefined;
   return buildSubjectTreeNavigation({
     catalogue,
-    home,
     breadcrumbs,
     basePath: yearId,
     year,

@@ -5,6 +5,7 @@ import {
   choice,
   decodeObject,
   fail,
+  finiteNumber,
   id,
   list,
   maybe,
@@ -145,6 +146,21 @@ const commonQuestion = {
   objectiveCode: maybe(objectiveCode),
 };
 const matchingPair = decodeObject({ leftId: id, rightId: id });
+const classifyPair = decodeObject({ itemId: id, bucketId: id });
+const diagramPair = decodeObject({ hotspotId: id, termId: id });
+
+const SCIENCE_MANIPULATIVE_IDS = new Set([
+  'particle-model-lab',
+  'circuit-builder',
+  'force-arrow-canvas',
+  'dichotomous-key-explorer',
+  'ray-and-shadow-lab',
+  'earth-orbit-and-layers',
+  'mixture-separator-lab',
+  'food-web-builder',
+  'sound-wave-bench',
+  'anatomy-diagram-labeler',
+]);
 
 const questionDecoders = {
   multiple_choice: decodeObject({
@@ -181,18 +197,85 @@ const questionDecoders = {
     items: keyed(option, 2),
     answerIds: ids(2),
   }),
+  classify_sort: decodeObject({
+    ...commonQuestion,
+    kind: choice('classify_sort'),
+    buckets: keyed(option, 2),
+    items: keyed(option, 2),
+    answer: list(classifyPair, 2),
+  }),
+  diagram_label: decodeObject({
+    ...commonQuestion,
+    kind: choice('diagram_label'),
+    diagramKind: choice(
+      'skeleton',
+      'flower',
+      'plant-water',
+      'digestive',
+      'water-cycle',
+    ),
+    hotspots: keyed(decodeObject({ id, label: short }), 2),
+    terms: keyed(option, 2),
+    answer: list(diagramPair, 2),
+  }),
+  fair_test_designer: decodeObject({
+    ...commonQuestion,
+    kind: choice('fair_test_designer'),
+    scenario: copy,
+    variables: keyed(option, 3),
+    independentId: id,
+    dependentId: id,
+    controlIds: ids(1),
+  }),
+  sequence_order: decodeObject({
+    ...commonQuestion,
+    kind: choice('sequence_order'),
+    items: keyed(option, 2),
+    answerIds: ids(2),
+  }),
+  manipulative_task: decodeObject({
+    ...commonQuestion,
+    kind: choice('manipulative_task'),
+    manipulativeId: id,
+    scenario: maybe(short),
+    expectedKey: short,
+    expectedValue: short,
+    secondExpectedKey: maybe(short),
+    secondExpectedValue: maybe(short),
+  }),
+  data_interpretation: decodeObject({
+    ...commonQuestion,
+    kind: choice('data_interpretation'),
+    chartType: choice('table', 'bar', 'line'),
+    title: short,
+    xLabel: short,
+    yLabel: short,
+    unit: short,
+    rows: keyed(decodeObject({ id, label: short, value: finiteNumber }), 2),
+    options: keyed(option, 2),
+    answerId: id,
+    anomalyRowId: maybe(id),
+  }),
 };
 
 const readQuestion = tagged('kind', questionDecoders);
 function question(cursor: Cursor) {
   const q = readQuestion(cursor);
   if (
-    q.kind === 'multiple_choice' &&
+    (q.kind === 'multiple_choice' || q.kind === 'data_interpretation') &&
     !q.options.some(({ id }) => id === q.answerId)
   ) {
     fail(child(cursor, 'answerId', q.answerId), 'must reference an option ID');
   }
-  if (q.kind === 'ordering') {
+  if (q.kind === 'data_interpretation' && q.anomalyRowId) {
+    if (!q.rows.some(({ id }) => id === q.anomalyRowId)) {
+      fail(
+        child(cursor, 'anomalyRowId', q.anomalyRowId),
+        'must reference a row ID',
+      );
+    }
+  }
+  if (q.kind === 'ordering' || q.kind === 'sequence_order') {
     const options = new Set(q.items.map(({ id }) => id));
     if (
       q.answerIds.length !== options.size ||
@@ -220,6 +303,77 @@ function question(cursor: Cursor) {
         child(cursor, 'answer', q.answer),
         'must pair every left and right item',
       );
+  }
+  if (q.kind === 'classify_sort') {
+    const itemIds = new Set(q.items.map(({ id }) => id));
+    const bucketIds = new Set(q.buckets.map(({ id }) => id));
+    for (const [index, pair] of q.answer.entries()) {
+      if (!itemIds.delete(pair.itemId) || !bucketIds.has(pair.bucketId)) {
+        fail(
+          child(child(cursor, 'answer', q.answer), index, pair),
+          'must assign each valid item ID once to a valid bucket ID',
+        );
+      }
+    }
+    if (itemIds.size) {
+      fail(
+        child(cursor, 'answer', q.answer),
+        'must assign every item to a bucket',
+      );
+    }
+  }
+  if (q.kind === 'diagram_label') {
+    const hotspotIds = new Set(q.hotspots.map(({ id }) => id));
+    const termIds = new Set(q.terms.map(({ id }) => id));
+    for (const [index, pair] of q.answer.entries()) {
+      if (!hotspotIds.delete(pair.hotspotId) || !termIds.has(pair.termId)) {
+        fail(
+          child(child(cursor, 'answer', q.answer), index, pair),
+          'must label each valid hotspot ID once with a valid term ID',
+        );
+      }
+    }
+    if (hotspotIds.size) {
+      fail(
+        child(cursor, 'answer', q.answer),
+        'must label every hotspot on the diagram',
+      );
+    }
+  }
+  if (q.kind === 'fair_test_designer') {
+    const varIds = new Set(q.variables.map(({ id }) => id));
+    if (!varIds.has(q.independentId)) {
+      fail(
+        child(cursor, 'independentId', q.independentId),
+        'must reference a variable ID',
+      );
+    }
+    if (!varIds.has(q.dependentId) || q.dependentId === q.independentId) {
+      fail(
+        child(cursor, 'dependentId', q.dependentId),
+        'must reference a distinct variable ID',
+      );
+    }
+    for (const cid of q.controlIds) {
+      if (
+        !varIds.has(cid) ||
+        cid === q.independentId ||
+        cid === q.dependentId
+      ) {
+        fail(
+          child(cursor, 'controlIds', q.controlIds),
+          'control IDs must reference remaining variable IDs',
+        );
+      }
+    }
+  }
+  if (q.kind === 'manipulative_task') {
+    if (!SCIENCE_MANIPULATIVE_IDS.has(q.manipulativeId)) {
+      fail(
+        child(cursor, 'manipulativeId', q.manipulativeId),
+        'must reference a registered Science manipulative ID',
+      );
+    }
   }
   return q;
 }
@@ -357,11 +511,7 @@ function validateLesson(cursor: Cursor) {
   }
   for (const [bi, block] of value.blocks.entries()) {
     if (block.kind !== 'video') continue;
-    const blockCursor = child(
-      child(cursor, 'blocks', value.blocks),
-      bi,
-      block,
-    );
+    const blockCursor = child(child(cursor, 'blocks', value.blocks), bi, block);
     if (block.source.kind !== 'storyboard' && !block.captionTrack) {
       fail(
         child(blockCursor, 'captionTrack', block.captionTrack),

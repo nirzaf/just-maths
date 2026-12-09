@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "kind": "year",
+  "id": "stage-5",
+  "title": "Stage 5",
+  "order": 5,
+  "board": "cambridge-primary",
+  "frameworkVersion": "Cambridge Primary Science (0097)",
+  "gradeLevel": 5
+}

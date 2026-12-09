@@ -35,5 +35,7 @@ export const Route = createFileRoute('/learn/$')({
 
 function LearningRoutePage() {
   const search = Route.useSearch();
-  return <LearningNavigationPage view={Route.useLoaderData()} search={search} />;
+  return (
+    <LearningNavigationPage view={Route.useLoaderData()} search={search} />
+  );
 }

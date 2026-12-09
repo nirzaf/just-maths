@@ -83,12 +83,30 @@ function BoardGradeSelector({
 }) {
   const navigate = useNavigate();
 
-  function setFilter(nextBoard: BoardFilter, nextGrade: GradeFilter) {
+  function setBoardFilter(nextBoard: BoardFilter) {
     void navigate({
       to: '/learn',
-      search: {
-        ...(nextBoard !== 'combined' ? { board: nextBoard } : {}),
-        ...(nextGrade !== 'all' ? { grade: nextGrade } : {}),
+      search: (prev) => {
+        const currentGrade = (prev as LearnSearch | undefined)?.grade ?? grade;
+        return {
+          ...(nextBoard !== 'combined' ? { board: nextBoard } : {}),
+          ...(currentGrade && currentGrade !== 'all'
+            ? { grade: currentGrade }
+            : {}),
+        };
+      },
+    });
+  }
+
+  function setGradeFilter(nextGrade: GradeFilter) {
+    void navigate({
+      to: '/learn',
+      search: (prev) => {
+        const currentBoard = (prev as LearnSearch | undefined)?.board ?? board;
+        return {
+          ...(currentBoard !== 'combined' ? { board: currentBoard } : {}),
+          ...(nextGrade !== 'all' ? { grade: nextGrade } : {}),
+        };
       },
     });
   }
@@ -98,7 +116,11 @@ function BoardGradeSelector({
       aria-label="Curriculum board and grade filter"
       className="ls-filter-bar"
     >
-      <div className="ls-filter-group" role="group" aria-label="Curriculum board">
+      <div
+        className="ls-filter-group"
+        role="group"
+        aria-label="Curriculum board"
+      >
         <span className="ls-filter-label">Board:</span>
         {(
           [
@@ -112,7 +134,7 @@ function BoardGradeSelector({
             type="button"
             className="ls-filter-pill"
             aria-pressed={board === value}
-            onClick={() => setFilter(value, grade)}
+            onClick={() => setBoardFilter(value)}
           >
             {label}
           </button>
@@ -132,7 +154,7 @@ function BoardGradeSelector({
             type="button"
             className="ls-filter-pill"
             aria-pressed={grade === value}
-            onClick={() => setFilter(board, value)}
+            onClick={() => setGradeFilter(value)}
           >
             {label}
           </button>
@@ -201,9 +223,7 @@ export function LearningNavigationPage({
     ready && currentPath === '' ? learningProgress.continuation() : undefined;
 
   const lessonCanonicalSummary =
-    ready &&
-    view.metadata?.canonicalTopicId &&
-    view.metadata?.board
+    ready && view.metadata?.canonicalTopicId && view.metadata?.board
       ? getCanonicalTopicMastery(
           mastery,
           view.metadata.canonicalTopicId,
@@ -318,9 +338,7 @@ export function LearningNavigationPage({
                 : `${states.filter((state) => state === 'completed').length} of ${states.length} lessons complete`;
 
             const sharedMastered =
-              ready &&
-              card.metadata?.canonicalTopicId &&
-              card.metadata?.board
+              ready && card.metadata?.canonicalTopicId && card.metadata?.board
                 ? getCanonicalTopicMastery(
                     crossBoardMastery.read(),
                     card.metadata.canonicalTopicId,

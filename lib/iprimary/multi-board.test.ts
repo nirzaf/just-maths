@@ -89,7 +89,9 @@ function makeScienceLesson(overrides: Record<string, unknown> = {}) {
         id: 'read-1',
         kind: 'text',
         title: 'Moving particles',
-        paragraphs: ['Even in solid ice at 0 °C, particles are always vibrating.'],
+        paragraphs: [
+          'Even in solid ice at 0 °C, particles are always vibrating.',
+        ],
       },
       {
         id: 'callout-1',
@@ -300,7 +302,9 @@ test('science validator rejects non-metric units and unregistered manipulatives'
       block.kind === 'text'
         ? {
             ...block,
-            paragraphs: ['Water boils at 212 degrees Fahrenheit and 12 inches deep.'],
+            paragraphs: [
+              'Water boils at 212 degrees Fahrenheit and 12 inches deep.',
+            ],
           }
         : block,
     ),

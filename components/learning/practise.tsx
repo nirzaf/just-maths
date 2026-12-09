@@ -1,11 +1,19 @@
 import { useId, useState } from 'react';
 import type { QuestionProgress } from '@/lib/iprimary/catalogue';
 import {
+  getDistractorFeedback,
   initialOrder,
   scorePractice,
   type Response,
 } from '@/lib/iprimary/scoring';
 import type { PracticeBlock, PracticeQuestion } from '@/lib/iprimary/viewer';
+import {
+  createDefaultScienceSpec,
+  ScienceManipulativeControls,
+  ScienceManipulativeSvg,
+  type ScienceManipulativeKind,
+  type ScienceManipulativeResponse,
+} from '@/components/manipulatives/registry';
 import { LearningButton, LearningCard } from './primitives';
 import './practise.css';
 
@@ -83,7 +91,10 @@ function MatchingInput({
   );
 }
 
-type OrderingQuestion = Extract<PracticeQuestion, { kind: 'ordering' }>;
+type OrderingQuestion = Extract<
+  PracticeQuestion,
+  { kind: 'ordering' | 'sequence_order' }
+>;
 
 function OrderingInput({
   question,
@@ -145,6 +156,396 @@ function OrderingInput({
   );
 }
 
+function ClassifySortInput({
+  question,
+  choose,
+}: {
+  question: Extract<PracticeQuestion, { kind: 'classify_sort' }>;
+  choose: (value: Response) => void;
+}) {
+  const [bucketsByItem, setBucketsByItem] = useState<Record<string, string>>(
+    {},
+  );
+  return (
+    <div className="ls-practice-options">
+      <p>Sort each item into the correct category.</p>
+      {question.items.map((item) => (
+        <div key={item.id} className="ls-classify-row">
+          <span>
+            <strong>{item.label}</strong>
+          </span>
+          <div className="ls-viewer-controls">
+            {question.buckets.map((bucket) => (
+              <button
+                key={bucket.id}
+                type="button"
+                className="ls-filter-pill"
+                aria-pressed={bucketsByItem[item.id] === bucket.id}
+                onClick={() => {
+                  const next = { ...bucketsByItem, [item.id]: bucket.id };
+                  setBucketsByItem(next);
+                  choose(next);
+                }}
+              >
+                {bucket.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function DiagramLabelInput({
+  question,
+  choose,
+}: {
+  question: Extract<PracticeQuestion, { kind: 'diagram_label' }>;
+  choose: (value: Response) => void;
+}) {
+  const [labels, setLabels] = useState<Record<string, string>>({});
+  const spec = createDefaultScienceSpec(
+    'anatomy-diagram-labeler',
+    question.diagramKind,
+  );
+  const svgLabels: Record<string, string> = {};
+  for (const [hotspotId, termId] of Object.entries(labels)) {
+    const term = question.terms.find((t) => t.id === termId);
+    if (term) svgLabels[hotspotId] = term.label;
+  }
+
+  return (
+    <div className="ls-practice-options">
+      <svg
+        viewBox="80 80 1120 560"
+        className="ls-science-svg"
+        role="img"
+        aria-label={question.prompt}
+      >
+        <ScienceManipulativeSvg
+          spec={spec}
+          response={svgLabels}
+          onChange={() => {}}
+          onSpecChange={() => {}}
+          disabled={true}
+          idPrefix={`diag-${question.id}`}
+          reducedMotion={false}
+          renderMode="live"
+        />
+      </svg>
+      {question.hotspots.map((spot) => (
+        <label key={spot.id} className="ls-match-field">
+          <span>{spot.label}</span>
+          <select
+            value={labels[spot.id] ?? ''}
+            onChange={(e) => {
+              const next = { ...labels, [spot.id]: e.currentTarget.value };
+              setLabels(next);
+              choose(next);
+            }}
+          >
+            <option value="">Choose label</option>
+            {question.terms.map((term) => (
+              <option key={term.id} value={term.id}>
+                {term.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      ))}
+    </div>
+  );
+}
+
+function FairTestInput({
+  question,
+  choose,
+}: {
+  question: Extract<PracticeQuestion, { kind: 'fair_test_designer' }>;
+  choose: (value: Response) => void;
+}) {
+  const [roles, setRoles] = useState<Record<string, string>>({});
+  return (
+    <div className="ls-practice-options">
+      <p>{question.scenario}</p>
+      {question.variables.map((variable) => (
+        <label key={variable.id} className="ls-match-field">
+          <span>{variable.label}</span>
+          <select
+            value={roles[variable.id] ?? ''}
+            onChange={(e) => {
+              const next = { ...roles, [variable.id]: e.currentTarget.value };
+              setRoles(next);
+              choose(next);
+            }}
+          >
+            <option value="">Choose role in investigation</option>
+            <option value="independent">
+              Independent variable (change this)
+            </option>
+            <option value="dependent">Dependent variable (measure this)</option>
+            <option value="control">Control variable (keep the same)</option>
+          </select>
+        </label>
+      ))}
+    </div>
+  );
+}
+
+function ManipulativeTaskInput({
+  question,
+  choose,
+}: {
+  question: Extract<PracticeQuestion, { kind: 'manipulative_task' }>;
+  choose: (value: Response) => void;
+}) {
+  const [spec] = useState(() =>
+    createDefaultScienceSpec(
+      question.manipulativeId as ScienceManipulativeKind,
+      question.scenario,
+    ),
+  );
+  const [state, setState] = useState<ScienceManipulativeResponse>({});
+
+  function updateState(next: ScienceManipulativeResponse) {
+    setState(next);
+    choose(next);
+  }
+
+  return (
+    <div className="ls-practice-options">
+      <svg
+        viewBox="80 80 1120 560"
+        className="ls-science-svg"
+        role="img"
+        aria-label={spec.label}
+      >
+        <ScienceManipulativeSvg
+          spec={spec}
+          response={state}
+          onChange={updateState}
+          onSpecChange={() => {}}
+          disabled={false}
+          idPrefix={`task-${question.id}`}
+          reducedMotion={false}
+          renderMode="live"
+        />
+      </svg>
+      <ScienceManipulativeControls
+        spec={spec}
+        response={state}
+        onChange={updateState}
+      />
+    </div>
+  );
+}
+
+function DataInterpretationInput({
+  question,
+  choose,
+}: {
+  question: Extract<PracticeQuestion, { kind: 'data_interpretation' }>;
+  choose: (value: Response) => void;
+}) {
+  const name = useId();
+  const [selectedOption, setSelectedOption] = useState('');
+  const [selectedAnomaly, setSelectedAnomaly] = useState('');
+
+  const maxVal = Math.max(1, ...question.rows.map((r) => r.value));
+  const chartW = 560;
+  const chartH = 220;
+  const padL = 60;
+  const padB = 42;
+  const plotW = chartW - padL - 24;
+  const plotH = chartH - padB - 24;
+
+  function emit(optionId: string, anomalyId: string) {
+    if (question.anomalyRowId) {
+      choose({ optionId, anomalyId });
+    } else {
+      choose(optionId);
+    }
+  }
+
+  return (
+    <div className="ls-practice-options">
+      <p>
+        <strong>{question.title}</strong> ({question.unit})
+      </p>
+      {question.chartType === 'table' ? (
+        <table className="ls-data-table">
+          <thead>
+            <tr>
+              <th>{question.xLabel}</th>
+              <th>
+                {question.yLabel} ({question.unit})
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {question.rows.map((row) => (
+              <tr key={row.id}>
+                <td>{row.label}</td>
+                <td>{row.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <svg
+          viewBox={`0 0 ${chartW} ${chartH}`}
+          className="ls-science-svg"
+          role="img"
+          aria-label={question.title}
+        >
+          <rect
+            width={chartW}
+            height={chartH}
+            rx="10"
+            fill="#ffffff"
+            stroke="#cbd5e1"
+          />
+          <line
+            x1={padL}
+            y1="20"
+            x2={padL}
+            y2={chartH - padB}
+            stroke="#475569"
+            strokeWidth="2"
+          />
+          <line
+            x1={padL}
+            y1={chartH - padB}
+            x2={chartW - 20}
+            y2={chartH - padB}
+            stroke="#475569"
+            strokeWidth="2"
+          />
+          {question.chartType === 'bar' ? (
+            question.rows.map((row, idx) => {
+              const slotW = plotW / question.rows.length;
+              const barW = Math.min(48, slotW * 0.6);
+              const barH = (row.value / maxVal) * plotH;
+              const x = padL + idx * slotW + (slotW - barW) / 2;
+              const y = chartH - padB - barH;
+              return (
+                <g key={row.id}>
+                  <rect
+                    x={x}
+                    y={y}
+                    width={barW}
+                    height={barH}
+                    rx="4"
+                    fill="#0284c7"
+                  />
+                  <text
+                    x={x + barW / 2}
+                    y={y - 6}
+                    textAnchor="middle"
+                    fontSize="11"
+                    fontWeight="700"
+                    fill="#0f172a"
+                  >
+                    {row.value}
+                  </text>
+                  <text
+                    x={x + barW / 2}
+                    y={chartH - 18}
+                    textAnchor="middle"
+                    fontSize="11"
+                    fill="#334155"
+                  >
+                    {row.label}
+                  </text>
+                </g>
+              );
+            })
+          ) : (
+            <>
+              <polyline
+                fill="none"
+                stroke="#0284c7"
+                strokeWidth="3"
+                points={question.rows
+                  .map((row, idx) => {
+                    const x =
+                      padL +
+                      (idx / Math.max(1, question.rows.length - 1)) *
+                        (plotW - 20) +
+                      10;
+                    const y = chartH - padB - (row.value / maxVal) * plotH;
+                    return `${x},${y}`;
+                  })
+                  .join(' ')}
+              />
+              {question.rows.map((row, idx) => {
+                const x =
+                  padL +
+                  (idx / Math.max(1, question.rows.length - 1)) * (plotW - 20) +
+                  10;
+                const y = chartH - padB - (row.value / maxVal) * plotH;
+                return (
+                  <g key={row.id}>
+                    <circle cx={x} cy={y} r="5" fill="#0f172a" />
+                    <text
+                      x={x}
+                      y={chartH - 18}
+                      textAnchor="middle"
+                      fontSize="11"
+                      fill="#334155"
+                    >
+                      {row.label}
+                    </text>
+                  </g>
+                );
+              })}
+            </>
+          )}
+        </svg>
+      )}
+
+      {question.anomalyRowId && (
+        <label className="ls-match-field">
+          <span>Which reading is anomalous (does not fit the pattern)?</span>
+          <select
+            value={selectedAnomaly}
+            onChange={(e) => {
+              const nextAnomaly = e.currentTarget.value;
+              setSelectedAnomaly(nextAnomaly);
+              emit(selectedOption, nextAnomaly);
+            }}
+          >
+            <option value="">Choose anomalous result</option>
+            {question.rows.map((row) => (
+              <option key={row.id} value={row.id}>
+                {row.label} ({row.value} {question.unit})
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+
+      <div className="ls-practice-options">
+        {question.options.map((opt) => (
+          <label key={opt.id} className="ls-practice-choice">
+            <input
+              type="radio"
+              name={name}
+              value={opt.id}
+              onChange={() => {
+                setSelectedOption(opt.id);
+                emit(opt.id, selectedAnomaly);
+              }}
+            />
+            {opt.label}
+          </label>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function PracticeCard({
   question,
   saved,
@@ -155,16 +556,26 @@ function PracticeCard({
   onResult: (outcome: 'correct' | 'incorrect') => void;
 }) {
   const [answer, setAnswer] = useState<Response>(() =>
-    question.kind === 'ordering' ? initialOrder(question) : undefined,
+    question.kind === 'ordering' || question.kind === 'sequence_order'
+      ? initialOrder(question)
+      : undefined,
   );
+  const [submittedAnswer, setSubmittedAnswer] = useState<Response>();
   const [message, setMessage] = useState('');
   const [unsubmitted, setUnsubmitted] = useState(false);
   const feedbackId = useId();
+
   function choose(next: Response) {
     setAnswer(next);
     setMessage('');
     setUnsubmitted(true);
   }
+
+  const distractorFeedback =
+    saved?.last === 'incorrect' && !unsubmitted
+      ? getDistractorFeedback(question, submittedAnswer)
+      : undefined;
+
   return (
     <LearningCard>
       <form
@@ -181,6 +592,7 @@ function PracticeCard({
           }
           setMessage('');
           setUnsubmitted(false);
+          setSubmittedAnswer(answer);
           onResult(outcome);
         }}
       >
@@ -204,9 +616,26 @@ function PracticeCard({
           {question.kind === 'matching' && (
             <MatchingInput question={question} choose={choose} />
           )}
-          {question.kind === 'ordering' && (
+          {(question.kind === 'ordering' ||
+            question.kind === 'sequence_order') && (
             <OrderingInput question={question} choose={choose} />
           )}
+          {question.kind === 'classify_sort' && (
+            <ClassifySortInput question={question} choose={choose} />
+          )}
+          {question.kind === 'diagram_label' && (
+            <DiagramLabelInput question={question} choose={choose} />
+          )}
+          {question.kind === 'fair_test_designer' && (
+            <FairTestInput question={question} choose={choose} />
+          )}
+          {question.kind === 'manipulative_task' && (
+            <ManipulativeTaskInput question={question} choose={choose} />
+          )}
+          {question.kind === 'data_interpretation' && (
+            <DataInterpretationInput question={question} choose={choose} />
+          )}
+
           <LearningButton type="submit">Check answer</LearningButton>
           <div id={feedbackId} role="status" className="ls-practice-feedback">
             {message ? (
@@ -218,8 +647,8 @@ function PracticeCard({
             ) : saved?.last === 'incorrect' ? (
               <>
                 <p>
-                  <strong>Not quite yet.</strong> Have another go when you’re
-                  ready.
+                  <strong>Not quite yet.</strong>{' '}
+                  {distractorFeedback ?? 'Have another go when you’re ready.'}
                 </p>
                 {saved.wrong === 1 && (
                   <p>

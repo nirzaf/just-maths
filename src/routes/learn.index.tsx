@@ -23,10 +23,15 @@ export function validateLearnSearch(
     search.board === 'combined'
       ? search.board
       : undefined;
+  const rawGrade = search.grade;
   const grade =
-    search.grade === '4' || search.grade === '5' || search.grade === 'all'
-      ? search.grade
-      : undefined;
+    rawGrade === '4' || rawGrade === 4
+      ? '4'
+      : rawGrade === '5' || rawGrade === 5
+        ? '5'
+        : rawGrade === 'all'
+          ? 'all'
+          : undefined;
   return {
     ...(board ? { board } : {}),
     ...(grade ? { grade } : {}),
@@ -55,5 +60,7 @@ export const Route = createFileRoute('/learn/')({
 
 function LearningRoutePage() {
   const search = Route.useSearch();
-  return <LearningNavigationPage view={Route.useLoaderData()} search={search} />;
+  return (
+    <LearningNavigationPage view={Route.useLoaderData()} search={search} />
+  );
 }

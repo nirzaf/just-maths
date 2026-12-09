@@ -2120,3 +2120,19 @@ export type {
   ManipulativeViewport,
   SpecFor,
 };
+
+export {
+  createDefaultScienceSpec,
+  scienceManipulativeRegistry,
+  ScienceManipulativeControls,
+  ScienceManipulativeSvg,
+} from './science-registry';
+
+export type {
+  ScienceManipulativeKind,
+  ScienceManipulativeProps,
+  ScienceManipulativeRegistry,
+  ScienceManipulativeResponse,
+  ScienceManipulativeSpec,
+  ScienceSpecFor,
+} from './science-types';

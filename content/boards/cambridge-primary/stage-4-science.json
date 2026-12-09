@@ -1,0 +1,4043 @@
+{
+  "schemaVersion": 1,
+  "kind": "subject",
+  "id": "science",
+  "yearId": "stage-4",
+  "title": "Science",
+  "order": 1,
+  "board": "cambridge-primary",
+  "frameworkVersion": "Cambridge Primary Science (0097)",
+  "gradeLevel": 4,
+  "accent": "prussian",
+  "icon": "flask",
+  "status": "available",
+  "units": [
+    {
+      "id": "s4-skeleton-classification",
+      "title": "Skeleton, muscles and classification keys",
+      "order": 1,
+      "strand": "biology",
+      "canonicalTopicId": "skeleton-muscles-movement",
+      "lessons": [
+        {
+          "id": "s4-cambridge-skeleton-muscles",
+          "title": "Human bones, exoskeletons and muscle pairs",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 4,
+          "strand": "biology",
+          "canonicalTopicId": "skeleton-muscles-movement",
+          "objectiveCodes": [
+            "4Bs.01",
+            "4Bs.02",
+            "4Bs.03",
+            "4TWSm.01"
+          ],
+          "manipulativeIds": [
+            "anatomy-diagram-labeler"
+          ],
+          "objectives": [
+            {
+              "id": "bones",
+              "text": "Identify major human bones: skull, jaw, rib cage, spine, hip, arm and leg bones."
+            },
+            {
+              "id": "pairs",
+              "text": "Explain how muscles work in contracting and relaxing pairs to move bones."
+            },
+            {
+              "id": "exo",
+              "text": "Compare internal skeletons (vertebrates) with external exoskeletons (invertebrates)."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Key human bones include the skull, jaw, rib cage, spine, hip (pelvis), arm bones, and leg bones."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Because muscles only pull when they contract, they are arranged in pairs around joints. While one muscle pulls the bone one way, the other relaxes."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "A paper-and-string arm model shows how muscles pull bones, though real muscles are elastic tissue rather than string."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Human bones, exoskeletons and muscle pairs",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Human bones, exoskeletons and muscle pairs",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Major human bones",
+                    "caption": "Your skull and jaw protect the brain and help you chew. Your spine, hip, rib cage, and limb bones support and protect your body.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Skull, jaw, rib cage, spine, hip, and limbs"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Muscles pull in pairs",
+                    "caption": "Muscles attach to bones and work in pairs: one muscle contracts and pulls while its partner relaxes.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Antagonistic muscle action",
+                    "checkpoint": {
+                      "prompt": "Which animals have an exoskeleton on the outside instead of bones inside?",
+                      "options": [
+                        {
+                          "id": "beetle",
+                          "label": "Beetles and crabs"
+                        },
+                        {
+                          "id": "lizard",
+                          "label": "Lizards and frogs"
+                        }
+                      ],
+                      "answerId": "beetle",
+                      "explanation": "Insects and crabs have hard outer exoskeletons and no internal backbone."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Exoskeletons and movement",
+                    "caption": "Even invertebrates with exoskeletons need muscles inside their shells to pull jointed legs.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Vertebrates vs. exoskeleton invertebrates"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Your skull and jaw protect the brain and help you chew. Your spine, hip, rib cage, and limb bones support and protect your body."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Muscles attach to bones and work in pairs: one muscle contracts and pulls while its partner relaxes."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Even invertebrates with exoskeletons need muscles inside their shells to pull jointed legs."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "The human skeleton and exoskeletons",
+              "paragraphs": [
+                "Key human bones include the skull, jaw, rib cage, spine, hip (pelvis), arm bones, and leg bones.",
+                "Vertebrates have internal skeletons with a backbone. Many invertebrates—such as beetles, spiders, and crabs—have an outer exoskeleton that protects their soft bodies."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Pairs of muscles",
+              "paragraphs": [
+                "Because muscles only pull when they contract, they are arranged in pairs around joints. While one muscle pulls the bone one way, the other relaxes."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Model strength and limit",
+              "tone": "tip",
+              "text": "A paper-and-string arm model shows how muscles pull bones, though real muscles are elastic tissue rather than string."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Checking bone jobs",
+              "prompt": "Match the skull, spine, and rib cage to their jobs.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Skull & jaw",
+                  "explanation": "Protect the brain and support biting/chewing."
+                },
+                {
+                  "id": "st2",
+                  "title": "Rib cage & spine",
+                  "explanation": "Protect heart/lungs and hold the trunk upright."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "exoskeleton",
+                  "term": "Exoskeleton",
+                  "definition": "A hard outer covering that supports and protects an invertebrate."
+                },
+                {
+                  "id": "skull",
+                  "term": "Skull",
+                  "definition": "Bones of the head protecting the brain."
+                },
+                {
+                  "id": "spine",
+                  "term": "Spine",
+                  "definition": "Column of backbones supporting the body."
+                },
+                {
+                  "id": "pair",
+                  "term": "Muscle pair",
+                  "definition": "Two muscles that take turns contracting and relaxing to move a bone."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s4sk-q1",
+                  "kind": "diagram_label",
+                  "objectiveCode": "4Bs.01",
+                  "prompt": "Label these skeleton structures.",
+                  "hint": "Match each part to its position and role.",
+                  "workedSolution": "Skull = head; rib cage = chest; spine = back; biceps = upper arm.",
+                  "correctFeedback": "All bones and muscles labelled!",
+                  "diagramKind": "skeleton",
+                  "hotspots": [
+                    {
+                      "id": "skull",
+                      "label": "Protects the brain"
+                    },
+                    {
+                      "id": "rib-cage",
+                      "label": "Protects heart and lungs"
+                    },
+                    {
+                      "id": "spine",
+                      "label": "Backbone"
+                    },
+                    {
+                      "id": "biceps",
+                      "label": "Arm muscle pair"
+                    }
+                  ],
+                  "terms": [
+                    {
+                      "id": "t-sk",
+                      "label": "Skull"
+                    },
+                    {
+                      "id": "t-rc",
+                      "label": "Rib cage"
+                    },
+                    {
+                      "id": "t-sp",
+                      "label": "Spine"
+                    },
+                    {
+                      "id": "t-bi",
+                      "label": "Biceps & Triceps"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "hotspotId": "skull",
+                      "termId": "t-sk"
+                    },
+                    {
+                      "hotspotId": "rib-cage",
+                      "termId": "t-rc"
+                    },
+                    {
+                      "hotspotId": "spine",
+                      "termId": "t-sp"
+                    },
+                    {
+                      "hotspotId": "biceps",
+                      "termId": "t-bi"
+                    }
+                  ]
+                },
+                {
+                  "id": "s4sk-q2",
+                  "kind": "classify_sort",
+                  "objectiveCode": "4Bs.04",
+                  "prompt": "Sort each animal into Internal Skeleton (Vertebrate) or Exoskeleton.",
+                  "hint": "Insects and crabs wear their skeleton on the outside.",
+                  "workedSolution": "Dog and salmon have internal skeletons; beetle and crab have exoskeletons.",
+                  "correctFeedback": "Great classification!",
+                  "buckets": [
+                    {
+                      "id": "internal",
+                      "label": "Internal skeleton"
+                    },
+                    {
+                      "id": "exo",
+                      "label": "Exoskeleton"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "dog",
+                      "label": "Dog"
+                    },
+                    {
+                      "id": "salmon",
+                      "label": "Salmon"
+                    },
+                    {
+                      "id": "beetle",
+                      "label": "Stag beetle"
+                    },
+                    {
+                      "id": "crab",
+                      "label": "Shore crab"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "dog",
+                      "bucketId": "internal"
+                    },
+                    {
+                      "itemId": "salmon",
+                      "bucketId": "internal"
+                    },
+                    {
+                      "itemId": "beetle",
+                      "bucketId": "exo"
+                    },
+                    {
+                      "itemId": "crab",
+                      "bucketId": "exo"
+                    }
+                  ]
+                },
+                {
+                  "id": "s4sk-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4Bs.03",
+                  "prompt": "Why must skeletal muscles work in pairs?",
+                  "hint": "Can a muscle push a bone back after pulling it?",
+                  "workedSolution": "Muscles can only pull when they contract; another muscle must pull the opposite way.",
+                  "correctFeedback": "Exactly—muscles only pull!",
+                  "options": [
+                    {
+                      "id": "pull-only",
+                      "label": "Because a muscle can only pull, never push"
+                    },
+                    {
+                      "id": "spare",
+                      "label": "In case one muscle falls asleep",
+                      "feedback": "Both muscles stay active in turns: one contracts while the other relaxes."
+                    }
+                  ],
+                  "answerId": "pull-only"
+                },
+                {
+                  "id": "s4sk-q4",
+                  "kind": "true_false",
+                  "objectiveCode": "4Bs.02",
+                  "prompt": "True or false: The hip bone helps support the upper body and connect the legs.",
+                  "hint": "Feel the strong pelvis bones at your waist.",
+                  "workedSolution": "True. The hip supports the trunk and forms ball-and-socket joints with the leg bones.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "s4sk-q5",
+                  "kind": "fill_blank",
+                  "objectiveCode": "4Bs.04",
+                  "prompt": "A hard outer covering on an insect or crab is called an ____.",
+                  "hint": "Starts with exo.",
+                  "workedSolution": "Insects and crustaceans have an exoskeleton.",
+                  "correctFeedback": "Yes, exoskeleton!",
+                  "acceptedAnswers": [
+                    "exoskeleton"
+                  ],
+                  "comparison": "case_insensitive_text"
+                },
+                {
+                  "id": "s4sk-q6",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4Bs.01",
+                  "prompt": "Which bone moves when you chew food?",
+                  "hint": "Only one head bone is joined with a movable hinge.",
+                  "workedSolution": "The lower jaw bone moves up and down when chewing.",
+                  "correctFeedback": "Yes, the jaw!",
+                  "options": [
+                    {
+                      "id": "jaw",
+                      "label": "Jaw"
+                    },
+                    {
+                      "id": "rib",
+                      "label": "Rib cage",
+                      "feedback": "The rib cage moves slightly when breathing, not for chewing food."
+                    }
+                  ],
+                  "answerId": "jaw"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s4sk-q1",
+            "s4sk-q2",
+            "s4sk-q3",
+            "s4sk-q4",
+            "s4sk-q5",
+            "s4sk-q6"
+          ]
+        },
+        {
+          "id": "s4-cambridge-vertebrates-keys",
+          "title": "Vertebrates, invertebrates and identification keys",
+          "order": 2,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 4,
+          "strand": "biology",
+          "canonicalTopicId": "variation-classification-keys",
+          "objectiveCodes": [
+            "4Bs.04",
+            "4Bs.05",
+            "4TWSc.01"
+          ],
+          "manipulativeIds": [
+            "dichotomous-key-explorer"
+          ],
+          "objectives": [
+            {
+              "id": "group",
+              "text": "Identify vertebrates and invertebrates using observable features."
+            },
+            {
+              "id": "keys",
+              "text": "Use simple identification keys to name unfamiliar organisms."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Fish have gills and scales; amphibians have moist skin and lay eggs in water; reptiles have dry scaly skin; birds have feathers and beaks; mammals have hair or fur and produce milk."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Invertebrates lack a backbone. Identification keys ask yes-or-no questions about observable features so anyone can identify the same animal."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Insects have 6 legs; spiders have 8 legs; woodlice have 14 legs; worms and snails have 0 legs."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Vertebrates, invertebrates and identification keys",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Vertebrates, invertebrates and identification keys",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Sorting animals",
+                    "caption": "Observable features like scales, damp skin, feathers, fur, or jointed legs allow scientists to classify animals cleanly.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Five vertebrate groups and invertebrates"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Following a key",
+                    "caption": "Start at the first question of a key and follow the Yes or No branch until you reach a single animal name.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Branching identification key",
+                    "checkpoint": {
+                      "prompt": "An animal has no backbone, 6 legs, and 3 body parts. What is it?",
+                      "options": [
+                        {
+                          "id": "insect",
+                          "label": "An insect"
+                        },
+                        {
+                          "id": "spider",
+                          "label": "A spider"
+                        }
+                      ],
+                      "answerId": "insect",
+                      "explanation": "Insects have 6 jointed legs and 3 body parts; spiders have 8 legs."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Classifying safely outdoors",
+                    "caption": "Observe minibeasts gently in their habitat or a clear pot, then return them carefully.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Identifying and classifying enquiry"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Observable features like scales, damp skin, feathers, fur, or jointed legs allow scientists to classify animals cleanly."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Start at the first question of a key and follow the Yes or No branch until you reach a single animal name."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Observe minibeasts gently in their habitat or a clear pot, then return them carefully."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Five vertebrate classes",
+              "paragraphs": [
+                "Fish have gills and scales; amphibians have moist skin and lay eggs in water; reptiles have dry scaly skin; birds have feathers and beaks; mammals have hair or fur and produce milk."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Invertebrates and keys",
+              "paragraphs": [
+                "Invertebrates lack a backbone. Identification keys ask yes-or-no questions about observable features so anyone can identify the same animal."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Count legs carefully",
+              "tone": "tip",
+              "text": "Insects have 6 legs; spiders have 8 legs; woodlice have 14 legs; worms and snails have 0 legs."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Using a pond key",
+              "prompt": "Identify an animal with a backbone, moist skin, and no scales.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Backbone? Yes",
+                  "explanation": "It is a vertebrate."
+                },
+                {
+                  "id": "st2",
+                  "title": "Scales or feathers? No",
+                  "explanation": "Moist skin without scales points to an amphibian such as a newt or frog."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "amphibian",
+                  "term": "Amphibian",
+                  "definition": "Vertebrate with moist skin that lives in water and on land."
+                },
+                {
+                  "id": "reptile",
+                  "term": "Reptile",
+                  "definition": "Vertebrate with dry scaly skin."
+                },
+                {
+                  "id": "insect",
+                  "term": "Insect",
+                  "definition": "Invertebrate with 6 legs and 3 body parts."
+                },
+                {
+                  "id": "key",
+                  "term": "Identification key",
+                  "definition": "Tool using branching questions to name organisms."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s4k-q1",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "4Bs.05",
+                  "prompt": "Use the Dichotomous Key Explorer to identify an animal WITHOUT a backbone that has 6 legs.",
+                  "hint": "Backbone = no, then 6 jointed legs = yes.",
+                  "workedSolution": "No backbone + 6 legs identifies an Insect.",
+                  "correctFeedback": "Identified Invertebrate: Insect!",
+                  "manipulativeId": "dichotomous-key-explorer",
+                  "scenario": "animals",
+                  "expectedKey": "has-backbone",
+                  "expectedValue": "no",
+                  "secondExpectedKey": "has-six-legs",
+                  "secondExpectedValue": "yes"
+                },
+                {
+                  "id": "s4k-q2",
+                  "kind": "matching",
+                  "objectiveCode": "4Bs.04",
+                  "prompt": "Match each vertebrate class to its key feature.",
+                  "hint": "Check skin covering and breathing.",
+                  "workedSolution": "Fish = gills & scales; Bird = feathers; Reptile = dry scales; Amphibian = moist skin.",
+                  "correctFeedback": "All vertebrate classes matched!",
+                  "left": [
+                    {
+                      "id": "fish",
+                      "label": "Fish"
+                    },
+                    {
+                      "id": "bird",
+                      "label": "Bird"
+                    },
+                    {
+                      "id": "amph",
+                      "label": "Amphibian"
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "moist",
+                      "label": "Moist skin, no scales"
+                    },
+                    {
+                      "id": "gills",
+                      "label": "Gills and fins"
+                    },
+                    {
+                      "id": "feathers",
+                      "label": "Feathers and wings"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "leftId": "fish",
+                      "rightId": "gills"
+                    },
+                    {
+                      "leftId": "bird",
+                      "rightId": "feathers"
+                    },
+                    {
+                      "leftId": "amph",
+                      "rightId": "moist"
+                    }
+                  ]
+                },
+                {
+                  "id": "s4k-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4Bs.04",
+                  "prompt": "Which animal is an amphibian rather than a reptile?",
+                  "hint": "Look for smooth, moist skin.",
+                  "workedSolution": "Newts are amphibians with moist skin; lizards and snakes are reptiles with dry scales.",
+                  "correctFeedback": "Yes—newts are amphibians.",
+                  "options": [
+                    {
+                      "id": "newt",
+                      "label": "Smooth newt"
+                    },
+                    {
+                      "id": "lizard",
+                      "label": "Wall lizard",
+                      "feedback": "Lizards have dry scaly skin and are reptiles."
+                    }
+                  ],
+                  "answerId": "newt"
+                },
+                {
+                  "id": "s4k-q4",
+                  "kind": "true_false",
+                  "objectiveCode": "4Bs.05",
+                  "prompt": "True or false: A good identification key uses questions with clear Yes or No answers.",
+                  "hint": "Think about how branches split cleanly.",
+                  "workedSolution": "True. Clear Yes/No questions prevent confusion.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "s4k-q5",
+                  "kind": "classify_sort",
+                  "objectiveCode": "4TWSc.01",
+                  "prompt": "Sort each plant into Flowering or Non-flowering.",
+                  "hint": "Ferns and mosses use spores instead of flowers.",
+                  "workedSolution": "Daisy and wheat flower; fern and moss are non-flowering.",
+                  "correctFeedback": "Great plant sorting!",
+                  "buckets": [
+                    {
+                      "id": "fl",
+                      "label": "Flowering"
+                    },
+                    {
+                      "id": "nf",
+                      "label": "Non-flowering"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "daisy",
+                      "label": "Daisy"
+                    },
+                    {
+                      "id": "wheat",
+                      "label": "Wheat grass"
+                    },
+                    {
+                      "id": "fern",
+                      "label": "Bracken fern"
+                    },
+                    {
+                      "id": "moss",
+                      "label": "Woodland moss"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "daisy",
+                      "bucketId": "fl"
+                    },
+                    {
+                      "itemId": "wheat",
+                      "bucketId": "fl"
+                    },
+                    {
+                      "itemId": "fern",
+                      "bucketId": "nf"
+                    },
+                    {
+                      "itemId": "moss",
+                      "bucketId": "nf"
+                    }
+                  ]
+                },
+                {
+                  "id": "s4k-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "4Bs.04",
+                  "prompt": "An insect has ____ jointed legs.",
+                  "hint": "Number between 4 and 8.",
+                  "workedSolution": "All insects have 6 jointed legs.",
+                  "correctFeedback": "Yes, 6 legs.",
+                  "acceptedAnswers": [
+                    "6",
+                    "six"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s4k-q1",
+            "s4k-q2",
+            "s4k-q3",
+            "s4k-q4",
+            "s4k-q5",
+            "s4k-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4-life-processes",
+      "title": "Medicines, disease and energy in living things",
+      "order": 2,
+      "strand": "biology",
+      "canonicalTopicId": "health-disease-energy-in-organisms",
+      "lessons": [
+        {
+          "id": "s4-cambridge-health-diseases-energy",
+          "title": "Medicines, infectious diseases and energy in living things",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 4,
+          "strand": "biology",
+          "canonicalTopicId": "health-disease-energy-in-organisms",
+          "objectiveCodes": [
+            "4Bp.01",
+            "4Bp.02",
+            "4Bp.03",
+            "4Bp.04",
+            "4SIC.01"
+          ],
+          "manipulativeIds": [
+            "food-web-builder"
+          ],
+          "objectives": [
+            {
+              "id": "medicines",
+              "text": "Explain safe use of medicines and how vaccines help prevent infectious diseases."
+            },
+            {
+              "id": "energy-src",
+              "text": "Contrast how plants obtain energy from light with how animals obtain energy from food."
+            },
+            {
+              "id": "movement",
+              "text": "Describe why regular movement is important for human health."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Medicines help treat illnesses, but taking someone else’s medicine or the wrong amount can be dangerous. Always follow instructions with an adult."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Plants do not eat food: they capture light energy to make their own food. Animals cannot capture light energy, so they must eat plants or other animals."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Vaccines help PREVENT an infectious disease before it catches hold; medicines like antibiotics or painkillers are used AFTER someone becomes ill."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Medicines, infectious diseases and energy in living things",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Medicines, infectious diseases and energy in living things",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Safe use of medicines",
+                    "caption": "Medicines treat illness or relieve symptoms, but must only be taken when prescribed or given by a trusted adult in the exact dose.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Reading medicine instructions safely"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Infectious diseases and vaccination",
+                    "caption": "Infectious diseases spread between plants or animals. Vaccines train the body’s defences so diseases are less likely to make us ill.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Preventing infectious spread",
+                    "checkpoint": {
+                      "prompt": "How do green plants get the energy they need to grow?",
+                      "options": [
+                        {
+                          "id": "light",
+                          "label": "From light captured by their leaves"
+                        },
+                        {
+                          "id": "eat-soil",
+                          "label": "By eating soil like animals eat food"
+                        }
+                      ],
+                      "answerId": "light",
+                      "explanation": "Plants obtain energy from light, whereas animals obtain energy by eating food."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Energy and healthy movement",
+                    "caption": "Animals get energy from food. Daily movement strengthens the heart, lungs, bones, and muscles.",
+                    "visualKind": "food-web",
+                    "visualCaption": "Light -> plants -> animals"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Medicines treat illness or relieve symptoms, but must only be taken when prescribed or given by a trusted adult in the exact dose."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Infectious diseases spread between plants or animals. Vaccines train the body’s defences so diseases are less likely to make us ill."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Animals get energy from food. Daily movement strengthens the heart, lungs, bones, and muscles."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Medicines and preventing disease",
+              "paragraphs": [
+                "Medicines help treat illnesses, but taking someone else’s medicine or the wrong amount can be dangerous. Always follow instructions with an adult.",
+                "Both plants and animals can catch infectious diseases (caused by tiny germs like bacteria, viruses, or fungi). Handwashing, clean water, and vaccinations help prevent spread."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "How plants and animals get energy",
+              "paragraphs": [
+                "Plants do not eat food: they capture light energy to make their own food. Animals cannot capture light energy, so they must eat plants or other animals.",
+                "Regular physical movement uses energy from food to keep muscles, joints, heart, and lungs healthy."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Vaccines vs. painkillers",
+              "tone": "remember",
+              "text": "Vaccines help PREVENT an infectious disease before it catches hold; medicines like antibiotics or painkillers are used AFTER someone becomes ill."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Comparing plant and animal energy",
+              "prompt": "Why will a potted mint plant wither in a dark cupboard even if watered?",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Check energy source",
+                  "explanation": "Plants need light energy to make their food."
+                },
+                {
+                  "id": "st2",
+                  "title": "Conclusion",
+                  "explanation": "Without light, the plant cannot make food and eventually dies."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "medicine",
+                  "term": "Medicine",
+                  "definition": "A substance used safely to treat or cure illness."
+                },
+                {
+                  "id": "infectious",
+                  "term": "Infectious disease",
+                  "definition": "An illness that can pass from one living thing to another."
+                },
+                {
+                  "id": "vaccine",
+                  "term": "Vaccination",
+                  "definition": "A safe way to train the body to fight a specific disease."
+                },
+                {
+                  "id": "energy",
+                  "term": "Energy",
+                  "definition": "What living things need to grow, move, and stay alive."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s4lp-q1",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4Bp.01",
+                  "prompt": "Which rule keeps medicines safe to use?",
+                  "hint": "Think about who gave the medicine and the dose.",
+                  "workedSolution": "Only take medicine meant for you, supervised by a trusted adult, at the stated dose.",
+                  "correctFeedback": "Safe medicine practice!",
+                  "options": [
+                    {
+                      "id": "adult-dose",
+                      "label": "Take only your own medicine with an adult, following the exact dose"
+                    },
+                    {
+                      "id": "share",
+                      "label": "Share a friend’s tablets if you have a similar cough",
+                      "feedback": "Medicines are matched to a person’s age, body mass, and illness—never share them."
+                    }
+                  ],
+                  "answerId": "adult-dose"
+                },
+                {
+                  "id": "s4lp-q2",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4Bp.02",
+                  "prompt": "How do vaccinations protect humans and farm animals?",
+                  "hint": "Think about prevention before illness strikes.",
+                  "workedSolution": "Vaccines prepare the body’s defences to stop or weaken an infectious disease.",
+                  "correctFeedback": "Yes—vaccination helps prevent infectious disease!",
+                  "options": [
+                    {
+                      "id": "prevent",
+                      "label": "They train the body to prevent or fight specific infectious diseases"
+                    },
+                    {
+                      "id": "food",
+                      "label": "They replace the need to eat food",
+                      "feedback": "Vaccines protect against infection; they do not supply energy or nutrients."
+                    }
+                  ],
+                  "answerId": "prevent"
+                },
+                {
+                  "id": "s4lp-q3",
+                  "kind": "classify_sort",
+                  "objectiveCode": "4Bp.03",
+                  "prompt": "Sort each organism by how it gets its energy.",
+                  "hint": "Green plants capture light; animals eat food.",
+                  "workedSolution": "Sunflower and oak tree use light; sparrow and earthworm eat food.",
+                  "correctFeedback": "Clear distinction between plant and animal energy!",
+                  "buckets": [
+                    {
+                      "id": "light",
+                      "label": "Gets energy from light"
+                    },
+                    {
+                      "id": "food",
+                      "label": "Gets energy from eating food"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "sunflower",
+                      "label": "Sunflower"
+                    },
+                    {
+                      "id": "sparrow",
+                      "label": "Sparrow"
+                    },
+                    {
+                      "id": "oak",
+                      "label": "Oak tree"
+                    },
+                    {
+                      "id": "worm",
+                      "label": "Earthworm"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "sunflower",
+                      "bucketId": "light"
+                    },
+                    {
+                      "itemId": "sparrow",
+                      "bucketId": "food"
+                    },
+                    {
+                      "itemId": "oak",
+                      "bucketId": "light"
+                    },
+                    {
+                      "itemId": "worm",
+                      "bucketId": "food"
+                    }
+                  ]
+                },
+                {
+                  "id": "s4lp-q4",
+                  "kind": "true_false",
+                  "objectiveCode": "4Bp.02",
+                  "prompt": "True or false: Only animals can get infectious diseases; plants never get them.",
+                  "hint": "Think about leaf blight or mould spreading across crops.",
+                  "workedSolution": "False. Both plants and animals can suffer from infectious diseases.",
+                  "correctFeedback": "Correct—plants can catch infectious diseases too.",
+                  "answer": false
+                },
+                {
+                  "id": "s4lp-q5",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4Bp.04",
+                  "prompt": "Why is regular physical movement important for humans?",
+                  "hint": "Think of heart, muscles, and bones.",
+                  "workedSolution": "Movement keeps the heart, lungs, muscles, and bones strong and healthy.",
+                  "correctFeedback": "Yes! Active movement supports overall health.",
+                  "options": [
+                    {
+                      "id": "strong",
+                      "label": "It strengthens the heart, lungs, muscles, and bones"
+                    },
+                    {
+                      "id": "no-water",
+                      "label": "It stops the body needing water",
+                      "feedback": "Exercise makes you sweat, so you actually need to drink more water."
+                    }
+                  ],
+                  "answerId": "strong"
+                },
+                {
+                  "id": "s4lp-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "4Bp.03",
+                  "prompt": "Plants obtain energy from ____, while animals obtain energy from food.",
+                  "hint": "Shines from the Sun.",
+                  "workedSolution": "Plants obtain energy from light (sunlight).",
+                  "correctFeedback": "Yes, light!",
+                  "acceptedAnswers": [
+                    "light",
+                    "sunlight"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s4lp-q1",
+            "s4lp-q2",
+            "s4lp-q3",
+            "s4lp-q4",
+            "s4lp-q5",
+            "s4lp-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4-ecosystems",
+      "title": "Ecosystems, habitats and food webs",
+      "order": 3,
+      "strand": "biology",
+      "canonicalTopicId": "habitats-food-chains-webs",
+      "lessons": [
+        {
+          "id": "s4-cambridge-ecosystems-food-webs",
+          "title": "Habitats, food chains and energy from the Sun",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 4,
+          "strand": "biology",
+          "canonicalTopicId": "habitats-food-chains-webs",
+          "objectiveCodes": [
+            "4Be.01",
+            "4Be.02",
+            "4Be.03",
+            "4TWSa.01"
+          ],
+          "manipulativeIds": [
+            "food-web-builder"
+          ],
+          "objectives": [
+            {
+              "id": "suited",
+              "text": "Investigate how animals are suited to different habitats."
+            },
+            {
+              "id": "sun-flow",
+              "text": "Describe food chains and food webs as energy passing from the Sun through producers to consumers."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "A habitat provides food, water, air, and shelter. Organisms have features that help them survive in their local habitat."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Light energy from the Sun enters producers, passes to herbivores, and moves on to carnivores and omnivores."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Without sunlight, producers cannot make food, and the rest of the food web loses its energy source."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Habitats, food chains and energy from the Sun",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Habitats, food chains and energy from the Sun",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Suited to a habitat",
+                    "caption": "Animals have features suited to their habitat—streamlined fins for rivers, thick fur for cold mountains, or nocturnal eyes for hot deserts.",
+                    "visualKind": "food-web",
+                    "visualCaption": "Habitats meet food, water, and shelter needs"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Sun powers food webs",
+                    "caption": "Almost every food web begins with energy from the Sun, captured by green producers and passed to herbivores, omnivores, and carnivores.",
+                    "visualKind": "food-web",
+                    "visualCaption": "Sun -> Producer -> Consumer",
+                    "checkpoint": {
+                      "prompt": "Where does the energy in a woodland food chain originally come from?",
+                      "options": [
+                        {
+                          "id": "sun",
+                          "label": "The Sun"
+                        },
+                        {
+                          "id": "fox",
+                          "label": "The top predator"
+                        }
+                      ],
+                      "answerId": "sun",
+                      "explanation": "Producers capture light energy from the Sun, which then passes along the chain."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Interpreting a food web",
+                    "caption": "If one prey animal disappears, predators that eat multiple prey species can switch, while specialists decline.",
+                    "visualKind": "food-web",
+                    "visualCaption": "Food web links"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Animals have features suited to their habitat—streamlined fins for rivers, thick fur for cold mountains, or nocturnal eyes for hot deserts."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Almost every food web begins with energy from the Sun, captured by green producers and passed to herbivores, omnivores, and carnivores."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "If one prey animal disappears, predators that eat multiple prey species can switch, while specialists decline."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Animals and habitats",
+              "paragraphs": [
+                "A habitat provides food, water, air, and shelter. Organisms have features that help them survive in their local habitat."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Energy transfer in food webs",
+              "paragraphs": [
+                "Light energy from the Sun enters producers, passes to herbivores, and moves on to carnivores and omnivores."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Energy starts at the Sun",
+              "tone": "remember",
+              "text": "Without sunlight, producers cannot make food, and the rest of the food web loses its energy source."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Reading a desert food web",
+              "prompt": "Cactus -> kangaroo rat -> rattlesnake -> hawk. Name the producer, herbivore, and two predators.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Producer",
+                  "explanation": "Cactus (uses sunlight)."
+                },
+                {
+                  "id": "st2",
+                  "title": "Herbivore & predators",
+                  "explanation": "Kangaroo rat eats cactus; rattlesnake and hawk are predators."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "habitat",
+                  "term": "Habitat",
+                  "definition": "The natural place where an organism lives."
+                },
+                {
+                  "id": "herbivore",
+                  "term": "Herbivore",
+                  "definition": "Consumer that eats only plants."
+                },
+                {
+                  "id": "carnivore",
+                  "term": "Carnivore",
+                  "definition": "Consumer that eats only animals."
+                },
+                {
+                  "id": "food-web",
+                  "term": "Food web",
+                  "definition": "Connected food chains showing feeding links in a habitat."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s4ec-q1",
+                  "kind": "sequence_order",
+                  "objectiveCode": "4Be.02",
+                  "prompt": "Order the flow of energy from the Sun to a predator.",
+                  "hint": "Start with the energy source for producers.",
+                  "workedSolution": "Sun -> grass -> rabbit -> fox.",
+                  "correctFeedback": "Clear energy flow!",
+                  "items": [
+                    {
+                      "id": "fox",
+                      "label": "Fox (predator)"
+                    },
+                    {
+                      "id": "sun",
+                      "label": "Sun (light energy)"
+                    },
+                    {
+                      "id": "rabbit",
+                      "label": "Rabbit (herbivore)"
+                    },
+                    {
+                      "id": "grass",
+                      "label": "Grass (producer)"
+                    }
+                  ],
+                  "answerIds": [
+                    "sun",
+                    "grass",
+                    "rabbit",
+                    "fox"
+                  ]
+                },
+                {
+                  "id": "s4ec-q2",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "4Be.03",
+                  "prompt": "Use the Food Web Builder to test removing the Rabbit population.",
+                  "hint": "Select Remove Rabbit (Herbivore).",
+                  "workedSolution": "Removing rabbit reduces food available for the fox.",
+                  "correctFeedback": "Observed the food web link!",
+                  "manipulativeId": "food-web-builder",
+                  "expectedKey": "removedId",
+                  "expectedValue": "rabbit"
+                },
+                {
+                  "id": "s4ec-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4Be.01",
+                  "prompt": "Why is a polar bear suited to the Arctic habitat?",
+                  "hint": "Think about keeping warm in sub-zero °C temperatures.",
+                  "workedSolution": "Thick fur and a fat layer reduce heat loss in cold Arctic conditions.",
+                  "correctFeedback": "Yes—insulation helps survive the cold!",
+                  "options": [
+                    {
+                      "id": "insul",
+                      "label": "Thick fur and fat layer trap body heat"
+                    },
+                    {
+                      "id": "thin",
+                      "label": "Thin scales let heat escape quickly",
+                      "feedback": "Losing heat quickly would freeze an Arctic animal."
+                    }
+                  ],
+                  "answerId": "insul"
+                },
+                {
+                  "id": "s4ec-q4",
+                  "kind": "data_interpretation",
+                  "objectiveCode": "4TWSa.01",
+                  "prompt": "A pupil counted woodlice in 4 microhabitats. What pattern do the data show?",
+                  "hint": "Compare damp dark places with dry bright places.",
+                  "workedSolution": "22 woodlice were found under a damp log compared to 1 on dry paving.",
+                  "correctFeedback": "Woodlice prefer damp, dark shelter!",
+                  "chartType": "bar",
+                  "title": "Woodlice counted per microhabitat",
+                  "xLabel": "Microhabitat",
+                  "yLabel": "Count",
+                  "unit": "woodlice",
+                  "rows": [
+                    {
+                      "id": "r1",
+                      "label": "Damp log",
+                      "value": 22
+                    },
+                    {
+                      "id": "r2",
+                      "label": "Leaf litter",
+                      "value": 14
+                    },
+                    {
+                      "id": "r3",
+                      "label": "Dry paving",
+                      "value": 1
+                    }
+                  ],
+                  "options": [
+                    {
+                      "id": "damp",
+                      "label": "Woodlice prefer damp, shaded microhabitats over dry open paving"
+                    },
+                    {
+                      "id": "dry",
+                      "label": "Woodlice prefer bright dry stone",
+                      "feedback": "Only 1 woodlouse was on dry paving compared to 22 under the damp log."
+                    }
+                  ],
+                  "answerId": "damp"
+                },
+                {
+                  "id": "s4ec-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "4Be.03",
+                  "prompt": "True or false: In a food chain, a carnivore can be both a predator and prey.",
+                  "hint": "Think of a frog eaten by a heron.",
+                  "workedSolution": "True. A frog hunts insects (predator) and can be eaten by a heron (prey).",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "s4ec-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "4Be.02",
+                  "prompt": "The ultimate source of energy for almost all food chains is the ____.",
+                  "hint": "Shines during the day.",
+                  "workedSolution": "Energy enters food chains from the Sun.",
+                  "correctFeedback": "Yes, the Sun!",
+                  "acceptedAnswers": [
+                    "sun",
+                    "the sun"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s4ec-q1",
+            "s4ec-q2",
+            "s4ec-q3",
+            "s4ec-q4",
+            "s4ec-q5",
+            "s4ec-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4-materials-particles",
+      "title": "Materials, particles and changes",
+      "order": 4,
+      "strand": "chemistry",
+      "canonicalTopicId": "states-of-matter-water-changes",
+      "lessons": [
+        {
+          "id": "s4-cambridge-particle-model-states",
+          "title": "Particle model of solids, liquids and powders",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 4,
+          "strand": "chemistry",
+          "canonicalTopicId": "states-of-matter-water-changes",
+          "objectiveCodes": [
+            "4Cm.01",
+            "4Cm.02",
+            "4Cp.01",
+            "4Cp.02",
+            "4TWSm.01"
+          ],
+          "manipulativeIds": [
+            "particle-model-lab"
+          ],
+          "objectives": [
+            {
+              "id": "model",
+              "text": "Describe the particle model for solids and liquids, noting particles are always moving."
+            },
+            {
+              "id": "powders",
+              "text": "Explain why granular solids like sand and flour can pour and take a container’s shape."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Matter is made of tiny moving particles. In a solid, particles are packed closely in a regular pattern and vibrate in fixed positions—giving solids a fixed shape."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Dry sand, flour, rice, and salt can pour and fill the bottom of a cup like a liquid. However, under a magnifying lens each grain is a hard solid with its own shape and trapped air between grains."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Particles in solids are in constant vibration. Only the arrangement stays fixed."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Particle model of solids, liquids and powders",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Particle model of solids, liquids and powders",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Particles in solids and liquids",
+                    "caption": "In solids, particles are tightly packed in fixed rows and vibrate on the spot. In liquids, particles stay close but slide past one another.",
+                    "visualKind": "particles",
+                    "visualCaption": "Constant particle motion in solids and liquids"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Are solid particles still?",
+                    "caption": "Even in solid ice or metal, particles are never completely still—they vibrate continuously in place.",
+                    "visualKind": "particles",
+                    "visualCaption": "Particles are always in motion",
+                    "checkpoint": {
+                      "prompt": "Dry table salt pours from a shaker and takes the shape of a bowl. Is salt a liquid?",
+                      "options": [
+                        {
+                          "id": "solid-grains",
+                          "label": "No, each tiny crystal of salt is a solid"
+                        },
+                        {
+                          "id": "liquid",
+                          "label": "Yes, anything that pours is a liquid"
+                        }
+                      ],
+                      "answerId": "solid-grains",
+                      "explanation": "Powders and sand consist of many tiny solid grains with air gaps between them."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Powders behave like liquids",
+                    "caption": "Because each grain is small, sand, flour, and sugar flow past one another like a liquid, yet every single grain keeps a fixed solid shape.",
+                    "visualKind": "particles",
+                    "visualCaption": "Tiny solid grains sliding past each other"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "In solids, particles are tightly packed in fixed rows and vibrate on the spot. In liquids, particles stay close but slide past one another."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Even in solid ice or metal, particles are never completely still—they vibrate continuously in place."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Because each grain is small, sand, flour, and sugar flow past one another like a liquid, yet every single grain keeps a fixed solid shape."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "The particle model",
+              "paragraphs": [
+                "Matter is made of tiny moving particles. In a solid, particles are packed closely in a regular pattern and vibrate in fixed positions—giving solids a fixed shape.",
+                "In a liquid, particles are still close together, so liquids cannot easily be squashed, but they can slide past one another—allowing liquids to flow."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Granular solids that pour",
+              "paragraphs": [
+                "Dry sand, flour, rice, and salt can pour and fill the bottom of a cup like a liquid. However, under a magnifying lens each grain is a hard solid with its own shape and trapped air between grains."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Never say solid particles are frozen still",
+              "tone": "watch_out",
+              "text": "Particles in solids are in constant vibration. Only the arrangement stays fixed."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Testing flour vs. water",
+              "prompt": "How can you tell flour apart from water using particle ideas?",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Magnify a pinch",
+                  "explanation": "Flour is made of separate tiny solid specks; water forms smooth continuous droplets."
+                },
+                {
+                  "id": "st2",
+                  "title": "Heap vs. flat surface",
+                  "explanation": "Flour forms a pointed pile on a plate, whereas liquid water spreads flat."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "particle",
+                  "term": "Particle",
+                  "definition": "A tiny invisible building block of matter."
+                },
+                {
+                  "id": "vibrate",
+                  "term": "Vibrate",
+                  "definition": "Move rapidly back and forth around a fixed spot."
+                },
+                {
+                  "id": "granular",
+                  "term": "Granular solid",
+                  "definition": "A solid made of many tiny separate grains that can pour."
+                },
+                {
+                  "id": "model",
+                  "term": "Particle model",
+                  "definition": "A scientific representation showing how particles are arranged and move."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s4pm-q1",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "4Cm.01",
+                  "prompt": "In the Particle Model Lab, set the state to Solid and temperature to -10 °C.",
+                  "hint": "Click Solid and slide temperature below 0 °C to -10 °C.",
+                  "workedSolution": "At -10 °C, water is solid ice with particles in neat rows.",
+                  "correctFeedback": "Neat fixed rows of vibrating particles!",
+                  "manipulativeId": "particle-model-lab",
+                  "expectedKey": "state",
+                  "expectedValue": "solid",
+                  "secondExpectedKey": "tempC",
+                  "secondExpectedValue": "-10"
+                },
+                {
+                  "id": "s4pm-q2",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4Cm.02",
+                  "prompt": "Which statement is true about particles inside a solid iron block?",
+                  "hint": "Remember that all particles are in constant motion.",
+                  "workedSolution": "Solid particles vibrate continuously in fixed positions.",
+                  "correctFeedback": "Yes—particles vibrate even in a solid!",
+                  "options": [
+                    {
+                      "id": "vibrate",
+                      "label": "They vibrate continuously in fixed positions"
+                    },
+                    {
+                      "id": "still",
+                      "label": "They are completely motionless",
+                      "feedback": "Particles in solids are never completely still; they vibrate in place."
+                    }
+                  ],
+                  "answerId": "vibrate"
+                },
+                {
+                  "id": "s4pm-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4Cp.02",
+                  "prompt": "Why can dry sand pour into a bucket and take its shape even though sand is a solid?",
+                  "hint": "Think about the size of each sand grain.",
+                  "workedSolution": "Each grain is a tiny solid; many small grains slide past one another.",
+                  "correctFeedback": "Spot on—each grain is solid!",
+                  "options": [
+                    {
+                      "id": "grains",
+                      "label": "It is made of many tiny solid grains that slide over each other"
+                    },
+                    {
+                      "id": "melts",
+                      "label": "Sand melts into a liquid when poured",
+                      "feedback": "Sand stays solid at room temperature; pouring happens because the grains are tiny."
+                    }
+                  ],
+                  "answerId": "grains"
+                },
+                {
+                  "id": "s4pm-q4",
+                  "kind": "classify_sort",
+                  "objectiveCode": "4Cp.01",
+                  "prompt": "Sort each property to Solid or Liquid.",
+                  "hint": "Think about whether particles stay in fixed rows or slide past each other.",
+                  "workedSolution": "Fixed shape & vibrating in place = Solid; flows smoothly & slides = Liquid.",
+                  "correctFeedback": "Great particle property match!",
+                  "buckets": [
+                    {
+                      "id": "sol",
+                      "label": "Solid"
+                    },
+                    {
+                      "id": "liq",
+                      "label": "Liquid"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "Particles vibrate in fixed rows"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "Particles slide past each other"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "Keeps its own shape on a tray"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "Levels out flat in a jug"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "p1",
+                      "bucketId": "sol"
+                    },
+                    {
+                      "itemId": "p2",
+                      "bucketId": "liq"
+                    },
+                    {
+                      "itemId": "p3",
+                      "bucketId": "sol"
+                    },
+                    {
+                      "itemId": "p4",
+                      "bucketId": "liq"
+                    }
+                  ]
+                },
+                {
+                  "id": "s4pm-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "4TWSm.01",
+                  "prompt": "True or false: In the particle model, particles in a liquid are far apart with huge empty gaps like a gas.",
+                  "hint": "Can you easily squash a bottle full of liquid water?",
+                  "workedSolution": "False. Liquid particles remain close together, touching their neighbours.",
+                  "correctFeedback": "Correct—liquid particles stay close together.",
+                  "answer": false
+                },
+                {
+                  "id": "s4pm-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "4Cp.02",
+                  "prompt": "Salt, sand, and flour are examples of solids that can ____ like liquids because they are made of tiny grains.",
+                  "hint": "What you do from a jug into a bowl.",
+                  "workedSolution": "Powders and granular solids can pour.",
+                  "correctFeedback": "Yes, pour!",
+                  "acceptedAnswers": [
+                    "pour",
+                    "flow"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s4pm-q1",
+            "s4pm-q2",
+            "s4pm-q3",
+            "s4pm-q4",
+            "s4pm-q5",
+            "s4pm-q6"
+          ]
+        },
+        {
+          "id": "s4-cambridge-melting-chemical-changes",
+          "title": "Melting, freezing and chemical reactions",
+          "order": 2,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 4,
+          "strand": "chemistry",
+          "canonicalTopicId": "physical-vs-chemical-changes",
+          "objectiveCodes": [
+            "4Cc.01",
+            "4Cc.02",
+            "4Cc.03",
+            "4TWSp.01"
+          ],
+          "manipulativeIds": [
+            "particle-model-lab"
+          ],
+          "objectives": [
+            {
+              "id": "melt-freeze",
+              "text": "Explain melting and freezing using the particle model."
+            },
+            {
+              "id": "chem-vs-phys",
+              "text": "Distinguish physical changes from chemical reactions where new substances form."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "In a physical change like melting or freezing (solidifying), the particles themselves stay the same substance—only their motion and arrangement change."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "In a chemical reaction, one or more NEW substances are formed. Clues include fizzing gas bubbles (without heating), permanent colour change, or heat/light given off during burning."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Melted wax is still wax; frozen ice is still water. Only chemical reactions create brand-new substances."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Melting, freezing and chemical reactions",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Melting, freezing and chemical reactions",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Melting via particles",
+                    "caption": "Heating gives solid particles more energy so they vibrate faster, break out of fixed rows, and slide past each other as a liquid.",
+                    "visualKind": "particles",
+                    "visualCaption": "Solid -> liquid when warmed"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Freezing via particles",
+                    "caption": "Cooling removes energy so liquid particles slow down and lock back into fixed vibrating rows.",
+                    "visualKind": "particles",
+                    "visualCaption": "Liquid -> solid when cooled",
+                    "checkpoint": {
+                      "prompt": "When vinegar mixes with bicarbonate of soda, bubbles of carbon dioxide gas form. What kind of change is this?",
+                      "options": [
+                        {
+                          "id": "chemical",
+                          "label": "A chemical reaction (new substance formed)"
+                        },
+                        {
+                          "id": "physical",
+                          "label": "A physical change (same substances)"
+                        }
+                      ],
+                      "answerId": "chemical",
+                      "explanation": "A new gas (carbon dioxide) is produced, so it is a chemical reaction."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Physical vs. chemical changes",
+                    "caption": "Melting chocolate is a physical change—it is still chocolate. Burning wood or rusting iron forms new substances in a chemical reaction.",
+                    "visualKind": "particles",
+                    "visualCaption": "New substances = chemical reaction"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Heating gives solid particles more energy so they vibrate faster, break out of fixed rows, and slide past each other as a liquid."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Cooling removes energy so liquid particles slow down and lock back into fixed vibrating rows."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Melting chocolate is a physical change—it is still chocolate. Burning wood or rusting iron forms new substances in a chemical reaction."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Particle view of melting and freezing",
+              "paragraphs": [
+                "In a physical change like melting or freezing (solidifying), the particles themselves stay the same substance—only their motion and arrangement change."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Recognising chemical reactions",
+              "paragraphs": [
+                "In a chemical reaction, one or more NEW substances are formed. Clues include fizzing gas bubbles (without heating), permanent colour change, or heat/light given off during burning."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Physical change keeps the same substance",
+              "tone": "remember",
+              "text": "Melted wax is still wax; frozen ice is still water. Only chemical reactions create brand-new substances."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Testing butter vs. baking a cake",
+              "prompt": "Compare melting 20 g of butter in a pan with baking batter at 180 °C.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Melting butter",
+                  "explanation": "Cooling turns liquid butter back into solid butter—physical change."
+                },
+                {
+                  "id": "st2",
+                  "title": "Baking cake",
+                  "explanation": "New substances form with a new texture and gas bubbles—chemical reaction."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "solidify",
+                  "term": "Solidify",
+                  "definition": "Another word for freezing when a liquid turns into a solid."
+                },
+                {
+                  "id": "physical-change",
+                  "term": "Physical change",
+                  "definition": "A change where no new substance is formed."
+                },
+                {
+                  "id": "chemical-reaction",
+                  "term": "Chemical reaction",
+                  "definition": "A change that forms one or more new substances."
+                },
+                {
+                  "id": "product",
+                  "term": "New substance",
+                  "definition": "Material with different properties made in a chemical reaction."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s4cc-q1",
+                  "kind": "classify_sort",
+                  "objectiveCode": "4Cc.03",
+                  "prompt": "Sort each change into Physical change or Chemical reaction.",
+                  "hint": "Ask: was a brand-new substance created?",
+                  "workedSolution": "Melting ice and chopping wood keep the same substance; rusting and burning create new substances.",
+                  "correctFeedback": "Great distinction!",
+                  "buckets": [
+                    {
+                      "id": "phys",
+                      "label": "Physical change"
+                    },
+                    {
+                      "id": "chem",
+                      "label": "Chemical reaction"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "ice",
+                      "label": "Ice melting at 10 °C"
+                    },
+                    {
+                      "id": "rust",
+                      "label": "Iron nail rusting"
+                    },
+                    {
+                      "id": "burn",
+                      "label": "Burning a match"
+                    },
+                    {
+                      "id": "wax",
+                      "label": "Candle wax melting"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "ice",
+                      "bucketId": "phys"
+                    },
+                    {
+                      "itemId": "rust",
+                      "bucketId": "chem"
+                    },
+                    {
+                      "itemId": "burn",
+                      "bucketId": "chem"
+                    },
+                    {
+                      "itemId": "wax",
+                      "bucketId": "phys"
+                    }
+                  ]
+                },
+                {
+                  "id": "s4cc-q2",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "4Cc.01",
+                  "prompt": "In the Particle Model Lab, show liquid water at 25 °C.",
+                  "hint": "Set state to Liquid and temperature to 25 °C.",
+                  "workedSolution": "At 25 °C water is a liquid whose particles slide past each other.",
+                  "correctFeedback": "Liquid particles sliding smoothly at 25 °C!",
+                  "manipulativeId": "particle-model-lab",
+                  "expectedKey": "state",
+                  "expectedValue": "liquid",
+                  "secondExpectedKey": "tempC",
+                  "secondExpectedValue": "25"
+                },
+                {
+                  "id": "s4cc-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4Cc.02",
+                  "prompt": "What happens to particles when a solid warms and melts?",
+                  "hint": "Think about energy and spacing.",
+                  "workedSolution": "Particles gain energy, move faster, and slide past each other instead of staying in fixed rows.",
+                  "correctFeedback": "Yes—more energy lets particles slide past each other.",
+                  "options": [
+                    {
+                      "id": "slide",
+                      "label": "They gain energy and begin sliding past each other"
+                    },
+                    {
+                      "id": "disappear",
+                      "label": "The particles shrink and vanish",
+                      "feedback": "Particles do not vanish during melting; they stay the same particles moving more freely."
+                    }
+                  ],
+                  "answerId": "slide"
+                },
+                {
+                  "id": "s4cc-q4",
+                  "kind": "sequence_order",
+                  "objectiveCode": "4Cc.01",
+                  "prompt": "Order what happens as liquid water cools to -5 °C.",
+                  "hint": "Follow particle motion from warm liquid to solid ice.",
+                  "workedSolution": "Particles lose energy -> move slower -> lock into fixed vibrating rows.",
+                  "correctFeedback": "Clear particle explanation of freezing!",
+                  "items": [
+                    {
+                      "id": "lock",
+                      "label": "Particles lock into fixed vibrating rows"
+                    },
+                    {
+                      "id": "lose",
+                      "label": "Particles lose heat energy"
+                    },
+                    {
+                      "id": "slow",
+                      "label": "Particles move more slowly"
+                    }
+                  ],
+                  "answerIds": [
+                    "lose",
+                    "slow",
+                    "lock"
+                  ]
+                },
+                {
+                  "id": "s4cc-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "4Cc.03",
+                  "prompt": "True or false: In a chemical reaction, at least one new substance is formed.",
+                  "hint": "That is the defining feature of a chemical reaction.",
+                  "workedSolution": "True. Forming one or more new substances defines a chemical reaction.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "s4cc-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "4Cc.01",
+                  "prompt": "When a liquid cools and turns into a solid, it freezes or ____.",
+                  "hint": "Starts with s.",
+                  "workedSolution": "Freezing is also called solidifying.",
+                  "correctFeedback": "Yes, solidifies!",
+                  "acceptedAnswers": [
+                    "solidifies",
+                    "solidify"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s4cc-q1",
+            "s4cc-q2",
+            "s4cc-q3",
+            "s4cc-q4",
+            "s4cc-q5",
+            "s4cc-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4-forces-energy",
+      "title": "Forces and energy transfer",
+      "order": 5,
+      "strand": "physics",
+      "canonicalTopicId": "energy-transfer-dissipation",
+      "lessons": [
+        {
+          "id": "s4-cambridge-energy-transfer",
+          "title": "Energy transfer and dissipation",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 4,
+          "strand": "physics",
+          "canonicalTopicId": "energy-transfer-dissipation",
+          "objectiveCodes": [
+            "4Pf.01",
+            "4Pf.02",
+            "4Pf.03",
+            "4Pf.04",
+            "4SIC.02"
+          ],
+          "manipulativeIds": [
+            "circuit-builder",
+            "sound-wave-bench"
+          ],
+          "objectives": [
+            {
+              "id": "energy-where",
+              "text": "Recognise energy in moving matter, sound, light, and heat."
+            },
+            {
+              "id": "conserved",
+              "text": "Understand that energy cannot be made, lost, used up, or destroyed—only transferred."
+            },
+            {
+              "id": "dissipated",
+              "text": "Describe how energy spreads out (dissipates) to surroundings as sound, light, or warmth."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Energy is present in matter, sound, light, and heat. Whenever something moves or changes, energy is transferred."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "A torch lamp transfers energy to useful light, plus heat that warms the bulb and surrounding air. A drum transfers movement energy into sound that spreads through the room."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "In science, energy is NEVER used up or destroyed—it transfers to other objects or dissipates into the surroundings as heat, light, or sound."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Energy transfer and dissipation",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Energy transfer and dissipation",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Energy makes things happen",
+                    "caption": "Energy is needed to move, shine light, make sound, or warm things up. Energy is present in matter, light, sound, and heat.",
+                    "visualKind": "circuit",
+                    "visualCaption": "Energy is needed for any action"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Energy is never destroyed",
+                    "caption": "Energy cannot be made from nothing, used up, or destroyed. It is always transferred from one store or place to another.",
+                    "visualKind": "circuit",
+                    "visualCaption": "Cell -> wires -> lamp -> light + heat",
+                    "checkpoint": {
+                      "prompt": "When a toy car rolls to a stop on carpet, what happened to its movement energy?",
+                      "options": [
+                        {
+                          "id": "transferred",
+                          "label": "It transferred to the carpet and air as a slight temperature rise and sound"
+                        },
+                        {
+                          "id": "destroyed",
+                          "label": "The energy was completely destroyed and vanished"
+                        }
+                      ],
+                      "answerId": "transferred",
+                      "explanation": "Energy cannot be destroyed; friction transferred it to the surroundings as heat and sound."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Dissipation to surroundings",
+                    "caption": "Feel a glowing lamp or a running blender—some energy always spreads out to the surroundings as warmth, light, or sound.",
+                    "visualKind": "sound-wave",
+                    "visualCaption": "Energy dissipating into surroundings"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Energy is needed to move, shine light, make sound, or warm things up. Energy is present in matter, light, sound, and heat."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Energy cannot be made from nothing, used up, or destroyed. It is always transferred from one store or place to another."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Feel a glowing lamp or a running blender—some energy always spreads out to the surroundings as warmth, light, or sound."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Energy cannot be made or destroyed",
+              "paragraphs": [
+                "Energy is present in matter, sound, light, and heat. Whenever something moves or changes, energy is transferred.",
+                "Scientists know energy is never created, lost, used up, or destroyed—when a battery goes \"flat\", its stored chemical energy has simply been transferred out to the circuit and room."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Energy spreading out (dissipating)",
+              "paragraphs": [
+                "A torch lamp transfers energy to useful light, plus heat that warms the bulb and surrounding air. A drum transfers movement energy into sound that spreads through the room."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Avoid saying \"energy is used up\"",
+              "tone": "watch_out",
+              "text": "In science, energy is NEVER used up or destroyed—it transfers to other objects or dissipates into the surroundings as heat, light, or sound."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Tracing a hand-bell",
+              "prompt": "Trace the energy transfer when you ring a metal bell.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Action",
+                  "explanation": "Movement energy in your hand shakes the clapper."
+                },
+                {
+                  "id": "st2",
+                  "title": "Transfer",
+                  "explanation": "Vibrations transfer energy into the air as sound, plus a tiny temperature rise."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "transfer",
+                  "term": "Energy transfer",
+                  "definition": "Energy moving from one object or form to another."
+                },
+                {
+                  "id": "dissipate",
+                  "term": "Dissipate",
+                  "definition": "Spread out into the surroundings, often as heat or sound."
+                },
+                {
+                  "id": "surroundings",
+                  "term": "Surroundings",
+                  "definition": "The air and nearby objects around a system."
+                },
+                {
+                  "id": "heat",
+                  "term": "Heat",
+                  "definition": "Energy transferred because of a temperature difference."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s4en-q1",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4Pf.02",
+                  "prompt": "Which statement about energy is scientifically accurate?",
+                  "hint": "Remember conservation of energy.",
+                  "workedSolution": "Energy cannot be made, lost, or destroyed; it can only be transferred.",
+                  "correctFeedback": "Yes—energy is always conserved!",
+                  "options": [
+                    {
+                      "id": "conserved",
+                      "label": "Energy cannot be made or destroyed, only transferred"
+                    },
+                    {
+                      "id": "used-up",
+                      "label": "Energy is destroyed once a lamp turns off",
+                      "feedback": "The light and heat transferred into the room; none of the energy was destroyed."
+                    }
+                  ],
+                  "answerId": "conserved"
+                },
+                {
+                  "id": "s4en-q2",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4Pf.04",
+                  "prompt": "A food mixer spins to blend fruit, and its motor feels warm and noisy. Where did some energy dissipate?",
+                  "hint": "Notice both the warmth and noise.",
+                  "workedSolution": "Energy dissipated to the surroundings as sound and a temperature increase (heat).",
+                  "correctFeedback": "Correct—sound and warmth transfer into the surroundings.",
+                  "options": [
+                    {
+                      "id": "sound-heat",
+                      "label": "Into the surroundings as sound and heat"
+                    },
+                    {
+                      "id": "vanished",
+                      "label": "It disappeared out of the universe",
+                      "feedback": "Energy never disappears; it spreads out to the air and mixer casing."
+                    }
+                  ],
+                  "answerId": "sound-heat"
+                },
+                {
+                  "id": "s4en-q3",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "4Pf.03",
+                  "prompt": "In the Circuit Builder, close the switch with copper to transfer electrical energy to the lamp.",
+                  "hint": "Set switchClosed to true and testMaterial to copper.",
+                  "workedSolution": "Closing the switch lets energy transfer from the cell to light and warm the lamp.",
+                  "correctFeedback": "Energy transferred into light and heat!",
+                  "manipulativeId": "circuit-builder",
+                  "expectedKey": "switchClosed",
+                  "expectedValue": "true",
+                  "secondExpectedKey": "testMaterial",
+                  "secondExpectedValue": "copper"
+                },
+                {
+                  "id": "s4en-q4",
+                  "kind": "matching",
+                  "objectiveCode": "4Pf.01",
+                  "prompt": "Match each device to its main energy output.",
+                  "hint": "Look at what each object produces.",
+                  "workedSolution": "Torch -> light; kettle -> heat; speaker -> sound.",
+                  "correctFeedback": "Great matching!",
+                  "left": [
+                    {
+                      "id": "torch",
+                      "label": "Lit torch"
+                    },
+                    {
+                      "id": "kettle",
+                      "label": "Heating kettle"
+                    },
+                    {
+                      "id": "speaker",
+                      "label": "Playing speaker"
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "sound",
+                      "label": "Sound"
+                    },
+                    {
+                      "id": "light",
+                      "label": "Light"
+                    },
+                    {
+                      "id": "heat",
+                      "label": "Heat (temperature increase)"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "leftId": "torch",
+                      "rightId": "light"
+                    },
+                    {
+                      "leftId": "kettle",
+                      "rightId": "heat"
+                    },
+                    {
+                      "leftId": "speaker",
+                      "rightId": "sound"
+                    }
+                  ]
+                },
+                {
+                  "id": "s4en-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "4Pf.03",
+                  "prompt": "True or false: Movement requires energy to be transferred.",
+                  "hint": "Can an object start moving with zero energy transfer?",
+                  "workedSolution": "True. Movement always requires energy.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "s4en-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "4Pf.04",
+                  "prompt": "When energy spreads out into the surroundings as heat or sound, scientists say it is ____.",
+                  "hint": "Starts with d.",
+                  "workedSolution": "Energy that spreads into the surroundings is dissipated.",
+                  "correctFeedback": "Yes, dissipated!",
+                  "acceptedAnswers": [
+                    "dissipated",
+                    "dissipate"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s4en-q1",
+            "s4en-q2",
+            "s4en-q3",
+            "s4en-q4",
+            "s4en-q5",
+            "s4en-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4-light-reflection",
+      "title": "Light rays and reflection",
+      "order": 6,
+      "strand": "physics",
+      "canonicalTopicId": "light-rays-reflection-vision",
+      "lessons": [
+        {
+          "id": "s4-cambridge-light-reflection",
+          "title": "Light rays, reflection and seeing objects",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 4,
+          "strand": "physics",
+          "canonicalTopicId": "light-rays-reflection-vision",
+          "objectiveCodes": [
+            "4Ps.01",
+            "4Ps.02",
+            "4Ps.03",
+            "4TWSc.02"
+          ],
+          "manipulativeIds": [
+            "ray-and-shadow-lab"
+          ],
+          "objectives": [
+            {
+              "id": "straight",
+              "text": "Represent light travelling in straight lines using ray diagrams with arrows."
+            },
+            {
+              "id": "reflect",
+              "text": "Describe how light reflects off flat and smooth surfaces."
+            },
+            {
+              "id": "vision",
+              "text": "Explain how we see non-luminous objects when reflected light enters our eyes."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Light always travels in straight lines unless it hits something. In ray diagrams, arrows show the direction light is travelling."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Luminous objects (like the Sun or a lamp) make their own light. Non-luminous objects (like a chair, the Moon, or a book) are seen only when light reflects off them into our eyes."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Arrows in a ray diagram always point FROM the light source, OFF the object, and INTO your eye—never from your eye to the object."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Light rays, reflection and seeing objects",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Light rays, reflection and seeing objects",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Light travels in straight lines",
+                    "caption": "Light travels outward from a source in straight lines. We draw straight arrows called light rays to show its direction.",
+                    "visualKind": "light-ray",
+                    "visualCaption": "Straight ray arrows from source"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Reflection off surfaces",
+                    "caption": "When light hits a smooth mirror, it bounces off at the same angle it arrived. Rough surfaces scatter light in many directions.",
+                    "visualKind": "light-ray",
+                    "visualCaption": "Angle of incidence equals angle of reflection",
+                    "checkpoint": {
+                      "prompt": "If a light ray strikes a flat mirror at 35° to the normal line, at what angle does it reflect?",
+                      "options": [
+                        {
+                          "id": "35",
+                          "label": "35°"
+                        },
+                        {
+                          "id": "70",
+                          "label": "70°"
+                        }
+                      ],
+                      "answerId": "35",
+                      "explanation": "Light reflects from a flat mirror at the exact same angle (35°)."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "How our eyes see a book",
+                    "caption": "A book does not make its own light. Light from a lamp hits the book, reflects off it, and travels straight into your eye.",
+                    "visualKind": "light-ray",
+                    "visualCaption": "Lamp -> book -> eye"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Light travels outward from a source in straight lines. We draw straight arrows called light rays to show its direction."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "When light hits a smooth mirror, it bounces off at the same angle it arrived. Rough surfaces scatter light in many directions."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "A book does not make its own light. Light from a lamp hits the book, reflects off it, and travels straight into your eye."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Light rays and reflection",
+              "paragraphs": [
+                "Light always travels in straight lines unless it hits something. In ray diagrams, arrows show the direction light is travelling.",
+                "Smooth shiny surfaces like mirrors reflect light neatly so you see a clear image."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Seeing non-luminous objects",
+              "paragraphs": [
+                "Luminous objects (like the Sun or a lamp) make their own light. Non-luminous objects (like a chair, the Moon, or a book) are seen only when light reflects off them into our eyes."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Eyes do NOT shoot rays out!",
+              "tone": "watch_out",
+              "text": "Arrows in a ray diagram always point FROM the light source, OFF the object, and INTO your eye—never from your eye to the object."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Reading a periscope",
+              "prompt": "Why does a periscope need two tilted mirrors?",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Top mirror",
+                  "explanation": "Reflects horizontal straight light rays downward inside the tube."
+                },
+                {
+                  "id": "st2",
+                  "title": "Bottom mirror",
+                  "explanation": "Reflects the rays horizontally straight into the viewer’s eye."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "ray",
+                  "term": "Light ray",
+                  "definition": "A straight arrow showing the path light travels."
+                },
+                {
+                  "id": "reflection",
+                  "term": "Reflection",
+                  "definition": "Light bouncing off a surface."
+                },
+                {
+                  "id": "luminous",
+                  "term": "Luminous",
+                  "definition": "An object that gives out its own light."
+                },
+                {
+                  "id": "mirror",
+                  "term": "Mirror",
+                  "definition": "A very smooth surface that reflects light evenly."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s4lt-q1",
+                  "kind": "sequence_order",
+                  "objectiveCode": "4Ps.03",
+                  "prompt": "Order the path of light when you read a book under a lamp.",
+                  "hint": "Start at the luminous lamp and end at your eye.",
+                  "workedSolution": "Lamp -> reflects off book -> enters eye.",
+                  "correctFeedback": "Right—light enters the eye from the book!",
+                  "items": [
+                    {
+                      "id": "eye",
+                      "label": "Reflected light enters your eye"
+                    },
+                    {
+                      "id": "lamp",
+                      "label": "Lamp emits straight light rays"
+                    },
+                    {
+                      "id": "book",
+                      "label": "Light hits and reflects off the book"
+                    }
+                  ],
+                  "answerIds": [
+                    "lamp",
+                    "book",
+                    "eye"
+                  ]
+                },
+                {
+                  "id": "s4lt-q2",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "4Ps.02",
+                  "prompt": "Use the Ray and Shadow Lab in Reflection mode and set the incident ray angle to 50°.",
+                  "hint": "Select Reflection and slide Incident ray angle to 50°.",
+                  "workedSolution": "At 50° incidence, the reflected ray also leaves at 50°.",
+                  "correctFeedback": "50° in, 50° out—law of reflection confirmed!",
+                  "manipulativeId": "ray-and-shadow-lab",
+                  "scenario": "reflection",
+                  "expectedKey": "incidentAngleDeg",
+                  "expectedValue": "50"
+                },
+                {
+                  "id": "s4lt-q3",
+                  "kind": "classify_sort",
+                  "objectiveCode": "4Ps.03",
+                  "prompt": "Sort each object into Luminous (makes its own light) or Non-luminous.",
+                  "hint": "Remember that the Moon reflects sunlight.",
+                  "workedSolution": "Sun and torch bulb are luminous; Moon and wooden desk reflect light.",
+                  "correctFeedback": "Great! The Moon is non-luminous.",
+                  "buckets": [
+                    {
+                      "id": "lum",
+                      "label": "Luminous"
+                    },
+                    {
+                      "id": "non",
+                      "label": "Non-luminous (reflects light)"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "sun",
+                      "label": "The Sun"
+                    },
+                    {
+                      "id": "moon",
+                      "label": "The Moon"
+                    },
+                    {
+                      "id": "torch",
+                      "label": "Lit torch bulb"
+                    },
+                    {
+                      "id": "desk",
+                      "label": "Wooden desk"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "sun",
+                      "bucketId": "lum"
+                    },
+                    {
+                      "itemId": "moon",
+                      "bucketId": "non"
+                    },
+                    {
+                      "itemId": "torch",
+                      "bucketId": "lum"
+                    },
+                    {
+                      "itemId": "desk",
+                      "bucketId": "non"
+                    }
+                  ]
+                },
+                {
+                  "id": "s4lt-q4",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4Ps.01",
+                  "prompt": "How should arrows be drawn on a light ray diagram?",
+                  "hint": "Light starts at a source.",
+                  "workedSolution": "Straight lines with arrows pointing away from the light source toward the eye.",
+                  "correctFeedback": "Yes—straight lines with arrows pointing from source to eye.",
+                  "options": [
+                    {
+                      "id": "straight-away",
+                      "label": "Straight lines with arrows pointing away from the light source"
+                    },
+                    {
+                      "id": "curvy",
+                      "label": "Curved lines curving around obstacles",
+                      "feedback": "Light travels in straight lines, never curving around corners on its own."
+                    }
+                  ],
+                  "answerId": "straight-away"
+                },
+                {
+                  "id": "s4lt-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "4Ps.03",
+                  "prompt": "True or false: Inside a completely dark room with zero light sources, your eyes can still see a white page.",
+                  "hint": "Can any light reflect if there is no light source?",
+                  "workedSolution": "False. Without light to reflect into your eyes, nothing can be seen.",
+                  "correctFeedback": "Correct!",
+                  "answer": false
+                },
+                {
+                  "id": "s4lt-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "4Ps.02",
+                  "prompt": "When light bounces off a mirror, this is called ____.",
+                  "hint": "Starts with r.",
+                  "workedSolution": "Light bouncing off a surface is reflection.",
+                  "correctFeedback": "Yes, reflection!",
+                  "acceptedAnswers": [
+                    "reflection"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s4lt-q1",
+            "s4lt-q2",
+            "s4lt-q3",
+            "s4lt-q4",
+            "s4lt-q5",
+            "s4lt-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4-electricity",
+      "title": "Electricity and circuits",
+      "order": 7,
+      "strand": "physics",
+      "canonicalTopicId": "simple-circuits-conductors",
+      "lessons": [
+        {
+          "id": "s4-cambridge-circuits-conductors",
+          "title": "Complete circuits, switches and conductors",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 4,
+          "strand": "physics",
+          "canonicalTopicId": "simple-circuits-conductors",
+          "objectiveCodes": [
+            "4Pe.01",
+            "4Pe.02",
+            "4Pe.03",
+            "4Pe.04",
+            "4TWSp.02"
+          ],
+          "manipulativeIds": [
+            "circuit-builder"
+          ],
+          "objectives": [
+            {
+              "id": "complete",
+              "text": "Explain why an electrical device needs a complete, unbroken circuit to work."
+            },
+            {
+              "id": "switches-cells",
+              "text": "Describe how switches and changing numbers of lamps or cells affect a circuit."
+            },
+            {
+              "id": "metals",
+              "text": "Classify metals as electrical conductors and non-metals like plastic and wood as insulators."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "A switch opens or closes a gap in the loop. When open, current stops everywhere in the loop."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Most metals are good electrical conductors. Non-metals such as plastic, glass, rubber, and dry wood are insulators."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Two cells in a holder must face the same way (+ to -) so their pushes add together rather than cancel out."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Complete circuits, switches and conductors",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Complete circuits, switches and conductors",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Unbroken loop",
+                    "caption": "An electrical device works only when wires, cells, and switches form one unbroken conducting loop.",
+                    "visualKind": "circuit",
+                    "visualCaption": "Closed loop lights the lamp"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Adding cells vs. adding lamps",
+                    "caption": "Adding a second cell pushes harder so a lamp shines brighter. Adding a second lamp shares the energy so both lamps are dimmer.",
+                    "visualKind": "circuit",
+                    "visualCaption": "2 cells = brighter · 2 lamps = dimmer",
+                    "checkpoint": {
+                      "prompt": "You swap a copper strip for a wooden lollipop stick in a circuit. What happens?",
+                      "options": [
+                        {
+                          "id": "off",
+                          "label": "The lamp turns off because wood is an insulator"
+                        },
+                        {
+                          "id": "dim",
+                          "label": "The lamp glows dimly"
+                        }
+                      ],
+                      "answerId": "off",
+                      "explanation": "Dry wood is an electrical insulator and breaks the circuit."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Testing materials fairly",
+                    "caption": "Metals such as copper and steel conduct electricity; glass, plastic, and rubber are insulators.",
+                    "visualKind": "circuit",
+                    "visualCaption": "Metals conduct; plastics insulate"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "An electrical device works only when wires, cells, and switches form one unbroken conducting loop."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Adding a second cell pushes harder so a lamp shines brighter. Adding a second lamp shares the energy so both lamps are dimmer."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Metals such as copper and steel conduct electricity; glass, plastic, and rubber are insulators."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "How switches and components change a circuit",
+              "paragraphs": [
+                "A switch opens or closes a gap in the loop. When open, current stops everywhere in the loop.",
+                "Adding more cells increases lamp brightness (unless too many cells blow the lamp). Adding more lamps in series reduces each lamp’s brightness."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Conductors and insulators",
+              "paragraphs": [
+                "Most metals are good electrical conductors. Non-metals such as plastic, glass, rubber, and dry wood are insulators."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Check both ends of a cell",
+              "tone": "tip",
+              "text": "Two cells in a holder must face the same way (+ to -) so their pushes add together rather than cancel out."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Predicting circuit changes",
+              "prompt": "A circuit has 1 cell and 1 lamp. Predict brightness if you add a second cell.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Compare energy supplied",
+                  "explanation": "Two cells supply twice the push of one cell."
+                },
+                {
+                  "id": "st2",
+                  "title": "Prediction",
+                  "explanation": "The single lamp shines brighter."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "series",
+                  "term": "Series circuit",
+                  "definition": "A single loop circuit with one path for electricity."
+                },
+                {
+                  "id": "cell",
+                  "term": "Cell",
+                  "definition": "A single electrical power unit storing chemical energy."
+                },
+                {
+                  "id": "conductor",
+                  "term": "Conductor",
+                  "definition": "Material (especially metals) that lets electricity flow."
+                },
+                {
+                  "id": "insulator",
+                  "term": "Insulator",
+                  "definition": "Material that stops electricity flowing."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s4el-q1",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "4Pe.04",
+                  "prompt": "In the Circuit Builder, close the switch and test Steel to check if it conducts.",
+                  "hint": "Select Steel and make sure Switch is Closed.",
+                  "workedSolution": "Steel is a metal conductor, so with switchClosed=true the lamp lights.",
+                  "correctFeedback": "Steel conducts electricity and completes the circuit!",
+                  "manipulativeId": "circuit-builder",
+                  "expectedKey": "switchClosed",
+                  "expectedValue": "true",
+                  "secondExpectedKey": "testMaterial",
+                  "secondExpectedValue": "steel"
+                },
+                {
+                  "id": "s4el-q2",
+                  "kind": "classify_sort",
+                  "objectiveCode": "4Pe.04",
+                  "prompt": "Sort each object into Conductor or Insulator.",
+                  "hint": "Check if it is made of metal.",
+                  "workedSolution": "Copper and steel conduct; glass and wood insulate.",
+                  "correctFeedback": "All materials sorted accurately!",
+                  "buckets": [
+                    {
+                      "id": "cond",
+                      "label": "Conductor"
+                    },
+                    {
+                      "id": "ins",
+                      "label": "Insulator"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "copper",
+                      "label": "Copper coin"
+                    },
+                    {
+                      "id": "steel",
+                      "label": "Steel spoon"
+                    },
+                    {
+                      "id": "glass",
+                      "label": "Glass marble"
+                    },
+                    {
+                      "id": "wood",
+                      "label": "Dry wooden pencil"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "copper",
+                      "bucketId": "cond"
+                    },
+                    {
+                      "itemId": "steel",
+                      "bucketId": "cond"
+                    },
+                    {
+                      "itemId": "glass",
+                      "bucketId": "ins"
+                    },
+                    {
+                      "itemId": "wood",
+                      "bucketId": "ins"
+                    }
+                  ]
+                },
+                {
+                  "id": "s4el-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4Pe.03",
+                  "prompt": "What happens to a single lamp when you add a second cell facing the same way?",
+                  "hint": "More cells give a bigger push.",
+                  "workedSolution": "The lamp shines brighter.",
+                  "correctFeedback": "Yes—2 cells make the lamp brighter!",
+                  "options": [
+                    {
+                      "id": "brighter",
+                      "label": "The lamp shines brighter"
+                    },
+                    {
+                      "id": "same",
+                      "label": "Brightness stays exactly the same",
+                      "feedback": "Adding another cell increases the energy supplied to the lamp."
+                    }
+                  ],
+                  "answerId": "brighter"
+                },
+                {
+                  "id": "s4el-q4",
+                  "kind": "true_false",
+                  "objectiveCode": "4Pe.02",
+                  "prompt": "True or false: An open switch creates a gap that stops electricity flowing anywhere in a simple loop.",
+                  "hint": "Think of a drawbridge lifted open.",
+                  "workedSolution": "True. Opening a switch breaks the loop.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "s4el-q5",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4Pe.01",
+                  "prompt": "Why is a lamp still dark even with a fresh cell and closed switch?",
+                  "hint": "Check the connections and bulb filament.",
+                  "workedSolution": "A loose wire or broken bulb breaks the loop.",
+                  "correctFeedback": "Yes—any break in the loop stops the lamp lighting.",
+                  "options": [
+                    {
+                      "id": "break",
+                      "label": "There is a break in a wire or inside the lamp"
+                    },
+                    {
+                      "id": "wrong-color",
+                      "label": "The wire plastic is blue instead of red",
+                      "feedback": "Wire plastic colour does not affect conductivity."
+                    }
+                  ],
+                  "answerId": "break"
+                },
+                {
+                  "id": "s4el-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "4Pe.04",
+                  "prompt": "Materials like copper, iron, and aluminium belong to a group called ____ that conduct electricity.",
+                  "hint": "Starts with m.",
+                  "workedSolution": "Metals are good electrical conductors.",
+                  "correctFeedback": "Yes, metals!",
+                  "acceptedAnswers": [
+                    "metals",
+                    "metal"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s4el-q1",
+            "s4el-q2",
+            "s4el-q3",
+            "s4el-q4",
+            "s4el-q5",
+            "s4el-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4-earth-and-space",
+      "title": "Planet Earth and Earth in space",
+      "order": 8,
+      "strand": "earth-and-space",
+      "canonicalTopicId": "earth-spin-shadows-planetary-system",
+      "lessons": [
+        {
+          "id": "s4-cambridge-earth-layers-volcanoes",
+          "title": "Earth’s layers, volcanoes and earthquakes",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 4,
+          "strand": "earth-and-space",
+          "canonicalTopicId": "planet-earth-volcanoes-earthquakes",
+          "objectiveCodes": [
+            "4ESp.01",
+            "4ESp.02",
+            "4ESp.03",
+            "4TWSm.01",
+            "4SIC.03"
+          ],
+          "manipulativeIds": [
+            "earth-orbit-and-layers"
+          ],
+          "objectives": [
+            {
+              "id": "layers",
+              "text": "Describe Earth’s layered model: crust, mantle, outer core, and inner core."
+            },
+            {
+              "id": "volcanoes",
+              "text": "Identify features of volcanoes and where they form along breaks in Earth’s crust."
+            },
+            {
+              "id": "quakes",
+              "text": "Explain that earthquakes happen when parts of Earth’s crust suddenly move."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "From outside to centre, Earth’s layers are: Crust (thin solid rock), Mantle (thick, very hot rock that moves very slowly), Outer Core (liquid iron and nickel), and Inner Core (solid hot iron and nickel)."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Volcanoes typically form at breaks in Earth’s crust. Underground molten rock is called magma; once it erupts onto the surface it is called lava, forming a cone and crater."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Molten rock UNDERGROUND is magma; once it pours out onto Earth’s surface, we call it lava."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Earth’s layers, volcanoes and earthquakes",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Earth’s layers, volcanoes and earthquakes",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Inside Planet Earth",
+                    "caption": "Earth has four main layers: a thin rocky crust on the outside, a hot thick mantle below, a liquid outer core, and a solid metal inner core.",
+                    "visualKind": "earth",
+                    "visualCaption": "Crust, mantle, outer core, inner core"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Volcanoes at crust breaks",
+                    "caption": "Earth’s crust is broken into giant plates. Where plates crack or meet, hot molten rock (magma) rises through a vent and erupts as lava.",
+                    "visualKind": "earth",
+                    "visualCaption": "Magma chamber, vent, crater, lava",
+                    "checkpoint": {
+                      "prompt": "Which layer of Earth is a thin rocky shell broken into plates?",
+                      "options": [
+                        {
+                          "id": "crust",
+                          "label": "Crust"
+                        },
+                        {
+                          "id": "inner",
+                          "label": "Inner core"
+                        }
+                      ],
+                      "answerId": "crust",
+                      "explanation": "The crust is Earth’s thin rocky outer layer."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Sudden movement causes earthquakes",
+                    "caption": "When stuck rock plates along a crust break suddenly slip, the ground shakes—creating an earthquake.",
+                    "visualKind": "earth",
+                    "visualCaption": "Sudden crust movement = earthquake"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Earth has four main layers: a thin rocky crust on the outside, a hot thick mantle below, a liquid outer core, and a solid metal inner core."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Earth’s crust is broken into giant plates. Where plates crack or meet, hot molten rock (magma) rises through a vent and erupts as lava."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "When stuck rock plates along a crust break suddenly slip, the ground shakes—creating an earthquake."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "The layered structure of Earth",
+              "paragraphs": [
+                "From outside to centre, Earth’s layers are: Crust (thin solid rock), Mantle (thick, very hot rock that moves very slowly), Outer Core (liquid iron and nickel), and Inner Core (solid hot iron and nickel)."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Volcanoes and earthquakes",
+              "paragraphs": [
+                "Volcanoes typically form at breaks in Earth’s crust. Underground molten rock is called magma; once it erupts onto the surface it is called lava, forming a cone and crater.",
+                "Earthquakes occur when parts of Earth’s crust suddenly move or slip past each other, sending shaking waves through the ground."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Magma vs. lava",
+              "tone": "remember",
+              "text": "Molten rock UNDERGROUND is magma; once it pours out onto Earth’s surface, we call it lava."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Evaluating a layered clay Earth model",
+              "prompt": "A pupil builds a clay Earth ball with four coloured layers. State one strength and one limit.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Strength",
+                  "explanation": "Clearly shows the order and relative positions of crust, mantle, and cores."
+                },
+                {
+                  "id": "st2",
+                  "title": "Limit",
+                  "explanation": "Clay is solid everywhere and not nearly as hot or deep (thousands of km) as the real Earth."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "crust",
+                  "term": "Crust",
+                  "definition": "Earth’s thin rocky outer layer."
+                },
+                {
+                  "id": "mantle",
+                  "term": "Mantle",
+                  "definition": "Thick hot layer of rock beneath the crust."
+                },
+                {
+                  "id": "magma",
+                  "term": "Magma",
+                  "definition": "Hot molten rock beneath Earth’s surface."
+                },
+                {
+                  "id": "earthquake",
+                  "term": "Earthquake",
+                  "definition": "Sudden shaking of the ground caused by moving crust."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s4elayer-q1",
+                  "kind": "sequence_order",
+                  "objectiveCode": "4ESp.01",
+                  "prompt": "Order Earth’s layers from the outside surface to the very centre.",
+                  "hint": "Start with the layer we stand on.",
+                  "workedSolution": "Crust -> Mantle -> Outer core -> Inner core.",
+                  "correctFeedback": "Right from surface to centre!",
+                  "items": [
+                    {
+                      "id": "inner",
+                      "label": "Inner core"
+                    },
+                    {
+                      "id": "crust",
+                      "label": "Crust"
+                    },
+                    {
+                      "id": "outer",
+                      "label": "Outer core"
+                    },
+                    {
+                      "id": "mantle",
+                      "label": "Mantle"
+                    }
+                  ],
+                  "answerIds": [
+                    "crust",
+                    "mantle",
+                    "outer",
+                    "inner"
+                  ]
+                },
+                {
+                  "id": "s4elayer-q2",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "4ESp.01",
+                  "prompt": "In the Earth Orbit & Layers model, switch to Earth Layers view and select the Mantle.",
+                  "hint": "Click Earth Layers, then click mantle.",
+                  "workedSolution": "Selecting layers mode and mantle highlights the thick hot layer below the crust.",
+                  "correctFeedback": "Highlighted the Mantle!",
+                  "manipulativeId": "earth-orbit-and-layers",
+                  "scenario": "layers",
+                  "expectedKey": "selectedLayer",
+                  "expectedValue": "mantle"
+                },
+                {
+                  "id": "s4elayer-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4ESp.03",
+                  "prompt": "What causes an earthquake?",
+                  "hint": "Think about movement in the outer rocky layer.",
+                  "workedSolution": "An earthquake occurs when parts of Earth’s crust suddenly move.",
+                  "correctFeedback": "Yes—sudden movement of Earth’s crust!",
+                  "options": [
+                    {
+                      "id": "crust-move",
+                      "label": "Sudden movement of parts of Earth’s crust"
+                    },
+                    {
+                      "id": "wind",
+                      "label": "Strong winds blowing against mountains",
+                      "feedback": "Wind cannot shake tectonic rock plates; earthquakes come from sudden crust movement."
+                    }
+                  ],
+                  "answerId": "crust-move"
+                },
+                {
+                  "id": "s4elayer-q4",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4ESp.02",
+                  "prompt": "Where are most volcanoes found on Earth?",
+                  "hint": "Think about where magma can rise to the surface.",
+                  "workedSolution": "Volcanoes are commonly found along breaks in Earth’s crust.",
+                  "correctFeedback": "Correct—along breaks in the crust!",
+                  "options": [
+                    {
+                      "id": "breaks",
+                      "label": "Along breaks (plate boundaries) in Earth’s crust"
+                    },
+                    {
+                      "id": "poles",
+                      "label": "Only at the icy North and South Poles",
+                      "feedback": "Volcanoes occur along crust breaks worldwide, such as the Pacific Ring of Fire."
+                    }
+                  ],
+                  "answerId": "breaks"
+                },
+                {
+                  "id": "s4elayer-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "4ESp.01",
+                  "prompt": "True or false: Earth’s outer core is liquid metal, while the inner core is solid.",
+                  "hint": "Compare the two parts of the core.",
+                  "workedSolution": "True. Huge pressure keeps the inner core solid while the outer core is liquid.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "s4elayer-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "4ESp.02",
+                  "prompt": "When underground magma erupts out onto Earth’s surface, it is called ____.",
+                  "hint": "4-letter word starting with l.",
+                  "workedSolution": "Molten rock on Earth’s surface is lava.",
+                  "correctFeedback": "Yes, lava!",
+                  "acceptedAnswers": [
+                    "lava"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s4elayer-q1",
+            "s4elayer-q2",
+            "s4elayer-q3",
+            "s4elayer-q4",
+            "s4elayer-q5",
+            "s4elayer-q6"
+          ]
+        },
+        {
+          "id": "s4-cambridge-earth-in-space",
+          "title": "Earth’s spin, orbit and planetary systems",
+          "order": 2,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "cambridge-primary",
+          "frameworkVersion": "Cambridge Primary Science (0097)",
+          "gradeLevel": 4,
+          "strand": "earth-and-space",
+          "canonicalTopicId": "earth-spin-shadows-planetary-system",
+          "objectiveCodes": [
+            "4ESs.01",
+            "4ESs.02",
+            "4ESs.03",
+            "4ESs.04",
+            "4TWSa.02"
+          ],
+          "manipulativeIds": [
+            "earth-orbit-and-layers",
+            "ray-and-shadow-lab"
+          ],
+          "objectives": [
+            {
+              "id": "spin",
+              "text": "Explain how Earth spinning on its axis causes day, night, apparent Sun movement, and changing shadows."
+            },
+            {
+              "id": "orbit",
+              "text": "Explain that Earth orbits the Sun and describe planetary systems (stars, planets, asteroids, comets)."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Earth spins once every 24 hours on an imaginary tilted line called its axis. Half of Earth faces the Sun (day) while the other half faces away (night)."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "At the same time, Earth orbits the Sun once a year (~365.25 days). A planetary system can contain a star, planets, moons, rocky asteroids, and icy comets."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Earth’s SPIN on its axis takes 24 hours and causes day and night. Earth’s ORBIT around the Sun takes 1 year."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Earth’s spin, orbit and planetary systems",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Earth’s spin, orbit and planetary systems",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Day, night and shadows",
+                    "caption": "Earth spins once on its axis every 24 hours. The side facing the Sun has day; as Earth turns, the Sun appears to move across the sky and shadows change length.",
+                    "visualKind": "earth",
+                    "visualCaption": "24-hour rotation on Earth’s axis"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Shadows during the day",
+                    "caption": "Shadows are longest in early morning and late afternoon when the Sun is low, and shortest around midday when the Sun is high.",
+                    "visualKind": "light-ray",
+                    "visualCaption": "Low Sun = long shadow · High Sun = short shadow",
+                    "checkpoint": {
+                      "prompt": "Why does the Sun appear to rise in the east and set in the west each day?",
+                      "options": [
+                        {
+                          "id": "earth-spins",
+                          "label": "Earth is spinning on its axis"
+                        },
+                        {
+                          "id": "sun-orbits",
+                          "label": "The Sun orbits around Earth once every 24 hours"
+                        }
+                      ],
+                      "answerId": "earth-spins",
+                      "explanation": "The Sun stays at the centre of the Solar System; Earth’s 24-hour spin creates the apparent motion."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Planetary systems",
+                    "caption": "Earth orbits our star, the Sun. Planetary systems contain stars, planets, moons, rocky asteroids, and icy comets.",
+                    "visualKind": "earth",
+                    "visualCaption": "Stars, planets, asteroids, and comets"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Earth spins once on its axis every 24 hours. The side facing the Sun has day; as Earth turns, the Sun appears to move across the sky and shadows change length."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Shadows are longest in early morning and late afternoon when the Sun is low, and shortest around midday when the Sun is high."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Earth orbits our star, the Sun. Planetary systems contain stars, planets, moons, rocky asteroids, and icy comets."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Earth’s spin and changing shadows",
+              "paragraphs": [
+                "Earth spins once every 24 hours on an imaginary tilted line called its axis. Half of Earth faces the Sun (day) while the other half faces away (night).",
+                "Because Earth spins, shadows start long in the morning, become shortest near midday, and lengthen again in the afternoon."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Earth’s orbit and planetary systems",
+              "paragraphs": [
+                "At the same time, Earth orbits the Sun once a year (~365.25 days). A planetary system can contain a star, planets, moons, rocky asteroids, and icy comets."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Spin vs. orbit",
+              "tone": "remember",
+              "text": "Earth’s SPIN on its axis takes 24 hours and causes day and night. Earth’s ORBIT around the Sun takes 1 year."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Shadow length from morning to midday",
+              "prompt": "A 100 cm post casts a 173 cm shadow at 09:00 and a 58 cm shadow at 12:00. Why?",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Compare Sun height",
+                  "explanation": "At 12:00 the Sun is higher in the sky than at 09:00."
+                },
+                {
+                  "id": "st2",
+                  "title": "Explain shadow length",
+                  "explanation": "A higher Sun shines from steeper above, creating a shorter shadow."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "axis",
+                  "term": "Axis",
+                  "definition": "The imaginary line around which Earth spins."
+                },
+                {
+                  "id": "orbit",
+                  "term": "Orbit",
+                  "definition": "The curved path of an object moving around a star or planet."
+                },
+                {
+                  "id": "asteroid",
+                  "term": "Asteroid",
+                  "definition": "A rocky object orbiting the Sun, smaller than a planet."
+                },
+                {
+                  "id": "comet",
+                  "term": "Comet",
+                  "definition": "An icy, dusty body orbiting the Sun that can grow a glowing tail."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "s4es-q1",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "4ESs.01",
+                  "prompt": "Use the Ray and Shadow Lab in Shadows mode and raise the Sun elevation angle to 75° to see a shorter shadow.",
+                  "hint": "Set labMode to shadow and Sun elevation angle to 75°.",
+                  "workedSolution": "A high 75° Sun produces a short shadow.",
+                  "correctFeedback": "High Sun angle = short shadow!",
+                  "manipulativeId": "ray-and-shadow-lab",
+                  "scenario": "shadow",
+                  "expectedKey": "sunAngleDeg",
+                  "expectedValue": "75"
+                },
+                {
+                  "id": "s4es-q2",
+                  "kind": "data_interpretation",
+                  "objectiveCode": "4TWSa.02",
+                  "prompt": "A stick’s shadow was measured in cm across the morning. What happened as midday approached?",
+                  "hint": "Check the measurements at 09:00, 10:30, and 12:00.",
+                  "workedSolution": "The shadow shortened from 140 cm at 09:00 to 45 cm at 12:00.",
+                  "correctFeedback": "Correct—shadows shorten as the Sun rises toward midday!",
+                  "chartType": "line",
+                  "title": "Shadow length of a 100 cm post (cm)",
+                  "xLabel": "Time",
+                  "yLabel": "Shadow length",
+                  "unit": "cm",
+                  "rows": [
+                    {
+                      "id": "t1",
+                      "label": "09:00",
+                      "value": 140
+                    },
+                    {
+                      "id": "t2",
+                      "label": "10:30",
+                      "value": 85
+                    },
+                    {
+                      "id": "t3",
+                      "label": "12:00",
+                      "value": 45
+                    }
+                  ],
+                  "options": [
+                    {
+                      "id": "shorter",
+                      "label": "The shadow got shorter as the Sun climbed higher"
+                    },
+                    {
+                      "id": "longer",
+                      "label": "The shadow grew longer toward midday",
+                      "feedback": "Look at the numbers: 140 cm down to 45 cm is getting shorter."
+                    }
+                  ],
+                  "answerId": "shorter"
+                },
+                {
+                  "id": "s4es-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "4ESs.02",
+                  "prompt": "Why is there night-time on half of the Earth?",
+                  "hint": "Think about Earth’s rotation.",
+                  "workedSolution": "As Earth spins, the side turned away from the Sun is in shadow (night).",
+                  "correctFeedback": "Yes—spinning away from the Sun causes night.",
+                  "options": [
+                    {
+                      "id": "away",
+                      "label": "That half of Earth has spun to face away from the Sun"
+                    },
+                    {
+                      "id": "moon-blocks",
+                      "label": "The Moon covers the Sun every evening",
+                      "feedback": "Night happens every 24 hours because Earth spins, not because the Moon blocks the Sun."
+                    }
+                  ],
+                  "answerId": "away"
+                },
+                {
+                  "id": "s4es-q4",
+                  "kind": "classify_sort",
+                  "objectiveCode": "4ESs.04",
+                  "prompt": "Match each Solar System body to its description.",
+                  "hint": "Compare stars, rocky asteroids, and icy comets.",
+                  "workedSolution": "Sun = star; Asteroid = rocky body; Comet = icy body.",
+                  "correctFeedback": "Planetary system objects sorted!",
+                  "buckets": [
+                    {
+                      "id": "star",
+                      "label": "Star (emits light)"
+                    },
+                    {
+                      "id": "rock",
+                      "label": "Rocky body (asteroid)"
+                    },
+                    {
+                      "id": "ice",
+                      "label": "Icy dusty body (comet)"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "sun",
+                      "label": "The Sun"
+                    },
+                    {
+                      "id": "vesta",
+                      "label": "Vesta in the Asteroid Belt"
+                    },
+                    {
+                      "id": "halley",
+                      "label": "Halley’s Comet"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "sun",
+                      "bucketId": "star"
+                    },
+                    {
+                      "itemId": "vesta",
+                      "bucketId": "rock"
+                    },
+                    {
+                      "itemId": "halley",
+                      "bucketId": "ice"
+                    }
+                  ]
+                },
+                {
+                  "id": "s4es-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "4ESs.03",
+                  "prompt": "True or false: Earth orbits the Sun once every 24 hours.",
+                  "hint": "Compare 24 hours (spin) with 1 year (orbit).",
+                  "workedSolution": "False. Earth spins in 24 hours, and orbits the Sun in about 365.25 days (1 year).",
+                  "correctFeedback": "Correct—orbiting the Sun takes 1 year.",
+                  "answer": false
+                },
+                {
+                  "id": "s4es-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "4ESs.01",
+                  "prompt": "Earth takes ____ hours to complete one full spin on its axis.",
+                  "hint": "Length of one day.",
+                  "workedSolution": "One complete rotation on Earth’s axis takes 24 hours.",
+                  "correctFeedback": "Yes, 24 hours.",
+                  "acceptedAnswers": [
+                    "24",
+                    "twenty-four",
+                    "twenty four"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "s4es-q1",
+            "s4es-q2",
+            "s4es-q3",
+            "s4es-q4",
+            "s4es-q5",
+            "s4es-q6"
+          ]
+        }
+      ]
+    }
+  ]
+}

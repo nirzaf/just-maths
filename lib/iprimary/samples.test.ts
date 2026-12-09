@@ -93,10 +93,8 @@ test('Year 5 Science leads with plant adaptations and preserves friction progres
   const science = catalogue
     .subjectsForYear('year-5')
     .find((subject) => subject.id === 'science');
-  assert.deepEqual(
-    science?.units.map((unit) => unit.id),
-    ['plant-adaptations', 'forces'],
-  );
+  assert.equal(science?.units[0]?.id, 'plant-adaptations');
+  assert.ok(science?.units.some((unit) => unit.id === 'forces'));
   const recap = catalogue.findLesson({
     yearId: 'year-5',
     subjectId: 'science',

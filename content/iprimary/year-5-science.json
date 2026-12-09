@@ -16,8 +16,8 @@
       "id": "plant-adaptations",
       "title": "Plant adaptations",
       "order": 1,
-      "strand": "physics",
-      "canonicalTopicId": "forces-friction-resistance-upthrust",
+      "strand": "biology",
+      "canonicalTopicId": "plant-adaptations-habitats",
       "lessons": [
         {
           "id": "y5-plant-adaptations",
@@ -314,7 +314,11 @@
                       "label": "Explain that the air spaces help the leaf float"
                     }
                   ],
-                  "answerIds": ["observe", "benefit", "predict"]
+                  "answerIds": [
+                    "observe",
+                    "benefit",
+                    "predict"
+                  ]
                 }
               ]
             },
@@ -335,6 +339,1567 @@
             "storage-part",
             "match-features",
             "reason-from-clues"
+          ],
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Edexcel iPrimary Science (2018)",
+          "gradeLevel": 5,
+          "strand": "biology",
+          "canonicalTopicId": "plant-adaptations-habitats",
+          "objectiveCodes": [
+            "B5.1A",
+            "B5.1B"
+          ],
+          "manipulativeIds": [
+            "anatomy-diagram-labeler"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flower-reproduction",
+      "title": "Flowering plant life cycles and reproduction",
+      "order": 2,
+      "strand": "biology",
+      "canonicalTopicId": "flower-structure-life-cycle",
+      "lessons": [
+        {
+          "id": "y5-edexcel-flower-reproduction",
+          "title": "Flowering plant life cycles and reproduction",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Edexcel iPrimary Science (2018)",
+          "gradeLevel": 5,
+          "strand": "biology",
+          "canonicalTopicId": "flower-structure-life-cycle",
+          "objectiveCodes": [
+            "B5.2A",
+            "B5.2B",
+            "B5.2C"
+          ],
+          "manipulativeIds": [
+            "anatomy-diagram-labeler"
+          ],
+          "objectives": [
+            {
+              "id": "flower-parts",
+              "text": "Identify petals, sepals, stamen (anther/filament), and carpel (stigma/style/ovary)."
+            },
+            {
+              "id": "poll-fert",
+              "text": "Compare insect and wind pollination and explain fertilisation, seed dispersal, and germination."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "The male stamen consists of the anther (makes pollen) held up by the filament. The female carpel (pistil) consists of the sticky stigma, style, and ovary containing ovules."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "After pollination, a pollen tube grows down the style into the ovary where fertilisation forms seeds inside a fruit."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Do not confuse pollination (moving POLLEN to a stigma) with seed dispersal (moving SEEDS away from the parent plant)."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Flowering plant life cycles and reproduction",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Flowering plant life cycles and reproduction",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Parts of a flower",
+                    "caption": "Sepals protect the bud, petals attract insects, stamens make pollen in the anther, and the carpel receives pollen on the stigma.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Flower structures for reproduction"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Pollination and fertilisation",
+                    "caption": "Pollination moves pollen from anther to stigma. Fertilisation happens when pollen joins an ovule inside the ovary to make a seed.",
+                    "visualKind": "plant",
+                    "visualCaption": "Pollination vs. fertilisation",
+                    "checkpoint": {
+                      "prompt": "Which flower has dull small petals, long dangling anthers, and feathery stigmas?",
+                      "options": [
+                        {
+                          "id": "wind",
+                          "label": "A wind-pollinated flower"
+                        },
+                        {
+                          "id": "insect",
+                          "label": "An insect-pollinated flower"
+                        }
+                      ],
+                      "answerId": "wind",
+                      "explanation": "Wind-pollinated flowers (such as grasses) do not need bright petals or nectar; feathery stigmas catch airborne pollen."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Seed dispersal and germination",
+                    "caption": "Seeds spread by wind, water, animals, or explosion so seedlings do not crowd the parent plant. Germination needs water, warmth, and oxygen.",
+                    "visualKind": "plant",
+                    "visualCaption": "Dispersal -> germination"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Sepals protect the bud, petals attract insects, stamens make pollen in the anther, and the carpel receives pollen on the stigma."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Pollination moves pollen from anther to stigma. Fertilisation happens when pollen joins an ovule inside the ovary to make a seed."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Seeds spread by wind, water, animals, or explosion so seedlings do not crowd the parent plant. Germination needs water, warmth, and oxygen."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Flower parts and pollination",
+              "paragraphs": [
+                "The male stamen consists of the anther (makes pollen) held up by the filament. The female carpel (pistil) consists of the sticky stigma, style, and ovary containing ovules.",
+                "Insect-pollinated flowers have bright petals, scent, and nectar. Wind-pollinated flowers have exposed dangling stamens and feathery stigmas."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Fertilisation, dispersal, and germination",
+              "paragraphs": [
+                "After pollination, a pollen tube grows down the style into the ovary where fertilisation forms seeds inside a fruit.",
+                "Seeds disperse by wind (dandelion parachutes), animals (hooks or juicy berries), water (coconut), or explosion (pea pods). Germination requires water, oxygen, and suitable warmth—most seeds do not need light to germinate."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Pollination vs. seed dispersal",
+              "tone": "watch_out",
+              "text": "Do not confuse pollination (moving POLLEN to a stigma) with seed dispersal (moving SEEDS away from the parent plant)."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Testing germination conditions",
+              "prompt": "Four dishes of cress seeds are tested: A (wet, 20 °C, dark), B (dry, 20 °C, light), C (wet, 2 °C, light), D (wet, 20 °C, light). Which dishes germinate?",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Check water & warmth",
+                  "explanation": "Dish B lacks water; Dish C is too cold (2 °C)."
+                },
+                {
+                  "id": "st2",
+                  "title": "Check light",
+                  "explanation": "Both A and D germinate because seeds use stored food until leaves open."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "stamen",
+                  "term": "Stamen",
+                  "definition": "Male flower part (anther + filament) producing pollen."
+                },
+                {
+                  "id": "carpel",
+                  "term": "Carpel",
+                  "definition": "Female flower part (stigma, style, ovary) containing ovules."
+                },
+                {
+                  "id": "pollination",
+                  "term": "Pollination",
+                  "definition": "Transfer of pollen from an anther to a stigma."
+                },
+                {
+                  "id": "germination",
+                  "term": "Germination",
+                  "definition": "When a seed begins to sprout into a seedling."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "y5fl-q1",
+                  "kind": "diagram_label",
+                  "objectiveCode": "B5.2A",
+                  "prompt": "Label the flower parts on the diagram.",
+                  "hint": "Match each reproductive role to its structure.",
+                  "workedSolution": "Petal attracts insects; anther makes pollen; stigma receives pollen; ovary holds ovules; sepal protects bud.",
+                  "correctFeedback": "Every flower part labelled accurately!",
+                  "diagramKind": "flower",
+                  "hotspots": [
+                    {
+                      "id": "petal",
+                      "label": "Bright leaf attracting pollinators"
+                    },
+                    {
+                      "id": "anther",
+                      "label": "Stamen tip producing pollen"
+                    },
+                    {
+                      "id": "stigma",
+                      "label": "Sticky top of carpel catching pollen"
+                    },
+                    {
+                      "id": "ovary",
+                      "label": "Base of carpel containing ovules"
+                    },
+                    {
+                      "id": "sepal",
+                      "label": "Green outer leaf protecting the bud"
+                    }
+                  ],
+                  "terms": [
+                    {
+                      "id": "t-pe",
+                      "label": "Petal"
+                    },
+                    {
+                      "id": "t-an",
+                      "label": "Anther"
+                    },
+                    {
+                      "id": "t-st",
+                      "label": "Stigma"
+                    },
+                    {
+                      "id": "t-ov",
+                      "label": "Ovary"
+                    },
+                    {
+                      "id": "t-se",
+                      "label": "Sepal"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "hotspotId": "petal",
+                      "termId": "t-pe"
+                    },
+                    {
+                      "hotspotId": "anther",
+                      "termId": "t-an"
+                    },
+                    {
+                      "hotspotId": "stigma",
+                      "termId": "t-st"
+                    },
+                    {
+                      "hotspotId": "ovary",
+                      "termId": "t-ov"
+                    },
+                    {
+                      "hotspotId": "sepal",
+                      "termId": "t-se"
+                    }
+                  ]
+                },
+                {
+                  "id": "y5fl-q2",
+                  "kind": "sequence_order",
+                  "objectiveCode": "B5.2B",
+                  "prompt": "Order the stages in the life cycle of a flowering plant starting from pollination.",
+                  "hint": "Pollen arrives before fertilisation, then seeds form and disperse.",
+                  "workedSolution": "Pollination -> fertilisation -> seed & fruit formation -> seed dispersal -> germination.",
+                  "correctFeedback": "Complete flowering plant life cycle!",
+                  "items": [
+                    {
+                      "id": "germ",
+                      "label": "Seed germinates in damp warm soil"
+                    },
+                    {
+                      "id": "poll",
+                      "label": "Pollination brings pollen to the stigma"
+                    },
+                    {
+                      "id": "disp",
+                      "label": "Seeds are dispersed away from the parent"
+                    },
+                    {
+                      "id": "fert",
+                      "label": "Fertilisation joins pollen and ovule"
+                    }
+                  ],
+                  "answerIds": [
+                    "poll",
+                    "fert",
+                    "disp",
+                    "germ"
+                  ]
+                },
+                {
+                  "id": "y5fl-q3",
+                  "kind": "classify_sort",
+                  "objectiveCode": "B5.2C",
+                  "prompt": "Match each seed feature to its dispersal method.",
+                  "hint": "Think about how shape helps the seed travel.",
+                  "workedSolution": "Fluffy parachute -> wind; hooked burr -> animal fur; buoyant husk -> water.",
+                  "correctFeedback": "Great seed dispersal matching!",
+                  "buckets": [
+                    {
+                      "id": "wind",
+                      "label": "Wind dispersal"
+                    },
+                    {
+                      "id": "animal",
+                      "label": "Animal dispersal"
+                    },
+                    {
+                      "id": "water",
+                      "label": "Water dispersal"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "dandelion",
+                      "label": "Dandelion with fluffy parachute"
+                    },
+                    {
+                      "id": "burdock",
+                      "label": "Burdock burr with tiny hooks"
+                    },
+                    {
+                      "id": "coconut",
+                      "label": "Hollow waterproof coconut"
+                    },
+                    {
+                      "id": "blackberry",
+                      "label": "Sweet blackberry eaten by birds"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "dandelion",
+                      "bucketId": "wind"
+                    },
+                    {
+                      "itemId": "burdock",
+                      "bucketId": "animal"
+                    },
+                    {
+                      "itemId": "coconut",
+                      "bucketId": "water"
+                    },
+                    {
+                      "itemId": "blackberry",
+                      "bucketId": "animal"
+                    }
+                  ]
+                },
+                {
+                  "id": "y5fl-q4",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "B5.2C",
+                  "prompt": "Why do plants disperse their seeds far from the parent plant?",
+                  "hint": "Think about competition for resources.",
+                  "workedSolution": "Dispersal reduces competition for light, water, space, and soil minerals.",
+                  "correctFeedback": "Yes—less crowding means better survival!",
+                  "options": [
+                    {
+                      "id": "compete",
+                      "label": "To reduce competition for light, water, and soil minerals"
+                    },
+                    {
+                      "id": "warmth",
+                      "label": "Because parent roots freeze new seeds",
+                      "feedback": "Seeds disperse to avoid overcrowding and shading by the parent plant."
+                    }
+                  ],
+                  "answerId": "compete"
+                },
+                {
+                  "id": "y5fl-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "B5.2C",
+                  "prompt": "True or false: Most seeds must have bright sunlight before they can start germinating underground.",
+                  "hint": "Seeds sprout underground in dark soil.",
+                  "workedSolution": "False. Germination needs water, warmth, and oxygen; light is needed later once green shoots emerge.",
+                  "correctFeedback": "Correct!",
+                  "answer": false
+                },
+                {
+                  "id": "y5fl-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "B5.2B",
+                  "prompt": "The joining of male pollen with a female ovule inside the ovary is called ____.",
+                  "hint": "Starts with f.",
+                  "workedSolution": "Fertilisation produces a seed.",
+                  "correctFeedback": "Yes, fertilisation!",
+                  "acceptedAnswers": [
+                    "fertilisation",
+                    "fertilization"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "y5fl-q1",
+            "y5fl-q2",
+            "y5fl-q3",
+            "y5fl-q4",
+            "y5fl-q5",
+            "y5fl-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animal-human-lifecycles",
+      "title": "Animal life cycles and human growth",
+      "order": 3,
+      "strand": "biology",
+      "canonicalTopicId": "human-digestion-balanced-diet",
+      "lessons": [
+        {
+          "id": "y5-edexcel-animal-human-lifecycles",
+          "title": "Animal life cycles, metamorphosis and human growth",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Edexcel iPrimary Science (2018)",
+          "gradeLevel": 5,
+          "strand": "biology",
+          "canonicalTopicId": "human-digestion-balanced-diet",
+          "objectiveCodes": [
+            "B5.3A",
+            "B5.3B"
+          ],
+          "manipulativeIds": [
+            "anatomy-diagram-labeler"
+          ],
+          "objectives": [
+            {
+              "id": "cycles",
+              "text": "Compare life cycles of mammals, birds, amphibians, and insects (complete vs. incomplete metamorphosis)."
+            },
+            {
+              "id": "human",
+              "text": "Describe stages of human growth and healthy lifestyle/nutrition links."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Amphibians such as frogs undergo metamorphosis from aquatic tadpoles with gills into air-breathing adults."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Humans grow rapidly during infancy and adolescence. Eating a balanced diet with carbohydrates, proteins, healthy fats, vitamins, minerals, fibre, and water supports growth and repair."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Complete metamorphosis ALWAYS has 4 stages including a pupa/chrysalis; incomplete metamorphosis has 3 stages (egg, nymph, adult) with no pupa."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Animal life cycles, metamorphosis and human growth",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Animal life cycles, metamorphosis and human growth",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Animal life cycles",
+                    "caption": "Mammals give birth to live young and feed them milk. Birds, amphibians, and most insects hatch from eggs.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Mammal, bird, amphibian, and insect cycles"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Complete vs. incomplete metamorphosis",
+                    "caption": "Butterflies go through complete metamorphosis: egg -> larva (caterpillar) -> pupa (chrysalis) -> adult. Dragonflies and grasshoppers skip the pupa stage.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "4-stage vs. 3-stage insect metamorphosis",
+                    "checkpoint": {
+                      "prompt": "Which insect goes through 3 stages (egg -> nymph -> adult) with NO pupa stage?",
+                      "options": [
+                        {
+                          "id": "grasshopper",
+                          "label": "Grasshopper (incomplete metamorphosis)"
+                        },
+                        {
+                          "id": "butterfly",
+                          "label": "Butterfly (complete metamorphosis)"
+                        }
+                      ],
+                      "answerId": "grasshopper",
+                      "explanation": "Grasshoppers hatch as wingless nymphs and moult directly into adults without a pupa."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Human growth and healthy lifestyle",
+                    "caption": "Humans grow from baby -> toddler -> child -> adolescent -> adult -> older adult, supported by balanced nutrition, sleep, and exercise.",
+                    "visualKind": "anatomy",
+                    "visualCaption": "Human development stages"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Mammals give birth to live young and feed them milk. Birds, amphibians, and most insects hatch from eggs."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Butterflies go through complete metamorphosis: egg -> larva (caterpillar) -> pupa (chrysalis) -> adult. Dragonflies and grasshoppers skip the pupa stage."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Humans grow from baby -> toddler -> child -> adolescent -> adult -> older adult, supported by balanced nutrition, sleep, and exercise."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Comparing vertebrate and insect life cycles",
+              "paragraphs": [
+                "Amphibians such as frogs undergo metamorphosis from aquatic tadpoles with gills into air-breathing adults.",
+                "Insects show two patterns: complete metamorphosis (egg -> larva -> pupa -> adult, e.g., butterfly or beetle) and incomplete metamorphosis (egg -> nymph -> adult, e.g., dragonfly or locust)."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Human life stages and healthy growth",
+              "paragraphs": [
+                "Humans grow rapidly during infancy and adolescence. Eating a balanced diet with carbohydrates, proteins, healthy fats, vitamins, minerals, fibre, and water supports growth and repair."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Spot the pupa stage",
+              "tone": "tip",
+              "text": "Complete metamorphosis ALWAYS has 4 stages including a pupa/chrysalis; incomplete metamorphosis has 3 stages (egg, nymph, adult) with no pupa."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Comparing frog and mammal young",
+              "prompt": "How does a newborn lamb differ from a newly hatched tadpole?",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Birth & milk",
+                  "explanation": "A lamb is born live resembling a small sheep and drinks mother’s milk."
+                },
+                {
+                  "id": "st2",
+                  "title": "Metamorphosis",
+                  "explanation": "A tadpole hatches from spawn in water, breathes with gills, and later grows legs."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "metamorphosis",
+                  "term": "Metamorphosis",
+                  "definition": "A major body transformation between young and adult stages."
+                },
+                {
+                  "id": "pupa",
+                  "term": "Pupa",
+                  "definition": "The transformation stage between larva and adult in complete metamorphosis."
+                },
+                {
+                  "id": "nymph",
+                  "term": "Nymph",
+                  "definition": "A young insect in incomplete metamorphosis that resembles a small wingless adult."
+                },
+                {
+                  "id": "adolescence",
+                  "term": "Adolescence",
+                  "definition": "Stage of human growth between childhood and adulthood."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "y5ah-q1",
+                  "kind": "sequence_order",
+                  "objectiveCode": "B5.3A",
+                  "prompt": "Order the four stages of complete metamorphosis in a butterfly.",
+                  "hint": "Start with the egg and pass through the chrysalis (pupa).",
+                  "workedSolution": "Egg -> larva (caterpillar) -> pupa (chrysalis) -> adult butterfly.",
+                  "correctFeedback": "All 4 stages in the right order!",
+                  "items": [
+                    {
+                      "id": "adult",
+                      "label": "Adult butterfly"
+                    },
+                    {
+                      "id": "egg",
+                      "label": "Egg"
+                    },
+                    {
+                      "id": "pupa",
+                      "label": "Pupa (chrysalis)"
+                    },
+                    {
+                      "id": "larva",
+                      "label": "Larva (caterpillar)"
+                    }
+                  ],
+                  "answerIds": [
+                    "egg",
+                    "larva",
+                    "pupa",
+                    "adult"
+                  ]
+                },
+                {
+                  "id": "y5ah-q2",
+                  "kind": "classify_sort",
+                  "objectiveCode": "B5.3A",
+                  "prompt": "Sort each animal into Complete Metamorphosis (with pupa) or No Pupa Stage.",
+                  "hint": "Mammals, birds, and incomplete-metamorphosis insects have no pupa.",
+                  "workedSolution": "Butterfly and ladybird have pupae; grasshopper and penguin do not.",
+                  "correctFeedback": "Great life-cycle classification!",
+                  "buckets": [
+                    {
+                      "id": "pupa",
+                      "label": "Has pupa stage"
+                    },
+                    {
+                      "id": "no-pupa",
+                      "label": "No pupa stage"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "butterfly",
+                      "label": "Monarch butterfly"
+                    },
+                    {
+                      "id": "ladybird",
+                      "label": "Seven-spot ladybird"
+                    },
+                    {
+                      "id": "grasshopper",
+                      "label": "Field grasshopper"
+                    },
+                    {
+                      "id": "penguin",
+                      "label": "Emperor penguin"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "butterfly",
+                      "bucketId": "pupa"
+                    },
+                    {
+                      "itemId": "ladybird",
+                      "bucketId": "pupa"
+                    },
+                    {
+                      "itemId": "grasshopper",
+                      "bucketId": "no-pupa"
+                    },
+                    {
+                      "itemId": "penguin",
+                      "bucketId": "no-pupa"
+                    }
+                  ]
+                },
+                {
+                  "id": "y5ah-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "B5.3A",
+                  "prompt": "How does a tadpole breathe right after hatching from frogspawn?",
+                  "hint": "Think about living completely underwater at first.",
+                  "workedSolution": "Young tadpoles breathe oxygen dissolved in water using gills.",
+                  "correctFeedback": "Yes—tadpoles start with gills before developing lungs.",
+                  "options": [
+                    {
+                      "id": "gills",
+                      "label": "Using gills underwater"
+                    },
+                    {
+                      "id": "dry-lungs",
+                      "label": "Only by breathing air through dry lungs",
+                      "feedback": "Lungs develop later during metamorphosis into a froglet."
+                    }
+                  ],
+                  "answerId": "gills"
+                },
+                {
+                  "id": "y5ah-q4",
+                  "kind": "data_interpretation",
+                  "objectiveCode": "B5.3B",
+                  "prompt": "Look at the growth chart of a child from birth to age 14 and pick the accurate statement.",
+                  "hint": "Notice how fast height increases in year 0–2 and during ages 10–14.",
+                  "workedSolution": "Height rises rapidly in infancy (50 cm to 86 cm) and continues increasing into adolescence (162 cm).",
+                  "correctFeedback": "Accurate growth data reading!",
+                  "chartType": "line",
+                  "title": "Typical human height from birth to 14 years (cm)",
+                  "xLabel": "Age",
+                  "yLabel": "Height",
+                  "unit": "cm",
+                  "rows": [
+                    {
+                      "id": "a0",
+                      "label": "0 yr",
+                      "value": 50
+                    },
+                    {
+                      "id": "a2",
+                      "label": "2 yr",
+                      "value": 86
+                    },
+                    {
+                      "id": "a8",
+                      "label": "8 yr",
+                      "value": 128
+                    },
+                    {
+                      "id": "a14",
+                      "label": "14 yr",
+                      "value": 162
+                    }
+                  ],
+                  "options": [
+                    {
+                      "id": "rapid",
+                      "label": "Growth is very rapid in the first 2 years and continues through adolescence"
+                    },
+                    {
+                      "id": "stops",
+                      "label": "Humans stop growing completely at age 8",
+                      "feedback": "Height rose from 128 cm at age 8 to 162 cm at age 14."
+                    }
+                  ],
+                  "answerId": "rapid"
+                },
+                {
+                  "id": "y5ah-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "B5.3B",
+                  "prompt": "True or false: Protein in foods like beans, fish, and eggs helps the body grow and repair muscles.",
+                  "hint": "Think about body-building nutrients.",
+                  "workedSolution": "True. Protein supports growth and tissue repair.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "y5ah-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "B5.3A",
+                  "prompt": "In incomplete metamorphosis, the wingless young insect that hatches from an egg is called a ____.",
+                  "hint": "Starts with n.",
+                  "workedSolution": "A young dragonfly or grasshopper is a nymph.",
+                  "correctFeedback": "Yes, nymph!",
+                  "acceptedAnswers": [
+                    "nymph"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "y5ah-q1",
+            "y5ah-q2",
+            "y5ah-q3",
+            "y5ah-q4",
+            "y5ah-q5",
+            "y5ah-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixing-separating",
+      "title": "Mixing, separating and reversible changes",
+      "order": 4,
+      "strand": "chemistry",
+      "canonicalTopicId": "dissolving-solutions-separating-mixtures",
+      "lessons": [
+        {
+          "id": "y5-edexcel-mixing-separating",
+          "title": "Dissolving solutions and separating mixtures",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Edexcel iPrimary Science (2018)",
+          "gradeLevel": 5,
+          "strand": "chemistry",
+          "canonicalTopicId": "dissolving-solutions-separating-mixtures",
+          "objectiveCodes": [
+            "C5.1A",
+            "C5.1B",
+            "SE5.1",
+            "SE5.2"
+          ],
+          "manipulativeIds": [
+            "mixture-separator-lab",
+            "particle-model-lab"
+          ],
+          "objectives": [
+            {
+              "id": "dissolve",
+              "text": "Define soluble, insoluble, solute, solvent, and solution, and test factors affecting dissolving rate."
+            },
+            {
+              "id": "separate",
+              "text": "Select sieving, magnetism, decanting, filtration, and evaporation to separate mixtures."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Sugar or salt dissolves faster in warmer water (higher °C), when stirred, or when crushed into smaller grains (larger surface area)."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Use a magnet for magnetic metals (iron/steel), a sieve for different-sized solids, decanting or filtration for insoluble solids in liquids, and evaporation to recover a dissolved solid."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Filter paper traps undissolved solid grains (like sand or chalk), NEVER dissolved particles (like salt or sugar in a solution)."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Dissolving solutions and separating mixtures",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Dissolving solutions and separating mixtures",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Solute, solvent, solution",
+                    "caption": "When soluble salt (solute) dissolves in water (solvent), it forms a clear saltwater solution. Sand is insoluble and settles.",
+                    "visualKind": "particles",
+                    "visualCaption": "Soluble solute spreads among solvent particles"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Filtering vs. evaporating",
+                    "caption": "Filter paper has tiny pores that let liquid and dissolved solute pass through, while trapping larger insoluble sand grains.",
+                    "visualKind": "particles",
+                    "visualCaption": "Filtration traps insoluble solids",
+                    "checkpoint": {
+                      "prompt": "How can you recover solid salt dissolved inside clear saltwater?",
+                      "options": [
+                        {
+                          "id": "evaporate",
+                          "label": "Evaporate the water so solid salt crystals remain"
+                        },
+                        {
+                          "id": "filter",
+                          "label": "Pour it through paper filter funnel"
+                        }
+                      ],
+                      "answerId": "evaporate",
+                      "explanation": "Dissolved salt particles are tiny enough to pass straight through filter paper pores; evaporation leaves the salt behind."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Multi-step mixture separation",
+                    "caption": "To separate iron filings + sand + salt: use a magnet for iron, add water to dissolve salt, filter out sand, then evaporate the water.",
+                    "visualKind": "particles",
+                    "visualCaption": "Magnet -> add water -> filter -> evaporate"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "When soluble salt (solute) dissolves in water (solvent), it forms a clear saltwater solution. Sand is insoluble and settles."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Filter paper has tiny pores that let liquid and dissolved solute pass through, while trapping larger insoluble sand grains."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "To separate iron filings + sand + salt: use a magnet for iron, add water to dissolve salt, filter out sand, then evaporate the water."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Dissolving faster",
+              "paragraphs": [
+                "Sugar or salt dissolves faster in warmer water (higher °C), when stirred, or when crushed into smaller grains (larger surface area).",
+                "Even though a dissolved solute becomes invisible, its mass is still there: 10 g of salt + 100 g of water makes 110 g of solution."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Matching separation techniques to properties",
+              "paragraphs": [
+                "Use a magnet for magnetic metals (iron/steel), a sieve for different-sized solids, decanting or filtration for insoluble solids in liquids, and evaporation to recover a dissolved solid."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Why filter paper cannot separate salt water",
+              "tone": "watch_out",
+              "text": "Filter paper traps undissolved solid grains (like sand or chalk), NEVER dissolved particles (like salt or sugar in a solution)."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Separating iron, sand, and salt",
+              "prompt": "Plan the order to recover pure iron filings, clean sand, and dry salt from one jar.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "1. Magnet",
+                  "explanation": "Pull out magnetic iron filings while the mixture is dry."
+                },
+                {
+                  "id": "st2",
+                  "title": "2. Add water & filter",
+                  "explanation": "Salt dissolves; filter paper traps insoluble sand while saltwater passes through."
+                },
+                {
+                  "id": "st3",
+                  "title": "3. Evaporate",
+                  "explanation": "Warm the saltwater solution so water evaporates and salt crystals remain."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "solute",
+                  "term": "Solute",
+                  "definition": "A solid substance that dissolves in a liquid."
+                },
+                {
+                  "id": "solvent",
+                  "term": "Solvent",
+                  "definition": "A liquid (such as water) that dissolves a solute."
+                },
+                {
+                  "id": "filtration",
+                  "term": "Filtration",
+                  "definition": "Separating an insoluble solid from a liquid using filter paper."
+                },
+                {
+                  "id": "evaporation",
+                  "term": "Evaporation",
+                  "definition": "Changing liquid solvent into gas to leave dissolved solute behind."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "y5ms-q1",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "C5.1B",
+                  "prompt": "In the Mixture Separator Lab, build the 4-step sequence to separate iron filings, sand, and salt.",
+                  "hint": "Add magnet, add-water, filter-funnel, evaporating-dish in order.",
+                  "workedSolution": "magnet -> add-water -> filter-funnel -> evaporating-dish.",
+                  "correctFeedback": "All three substances recovered cleanly!",
+                  "manipulativeId": "mixture-separator-lab",
+                  "scenario": "iron-sand-salt",
+                  "expectedKey": "steps",
+                  "expectedValue": "magnet,add-water,filter-funnel,evaporating-dish"
+                },
+                {
+                  "id": "y5ms-q2",
+                  "kind": "fair_test_designer",
+                  "objectiveCode": "SE5.1",
+                  "prompt": "Design a fair test to investigate how water temperature (°C) affects sugar dissolving time.",
+                  "hint": "Change temperature; measure dissolving time (s); keep water volume and sugar mass the same.",
+                  "workedSolution": "Independent: water temperature (°C); Dependent: time to dissolve (s); Control: 100 ml water & 5 g sugar.",
+                  "correctFeedback": "Fair test variables identified!",
+                  "scenario": "Does warmer water dissolve 5 g of sugar faster than cooler water?",
+                  "variables": [
+                    {
+                      "id": "temp",
+                      "label": "Water temperature (°C)"
+                    },
+                    {
+                      "id": "time",
+                      "label": "Time for sugar to dissolve (s)"
+                    },
+                    {
+                      "id": "amt",
+                      "label": "100 ml water and 5 g sugar with equal stirring"
+                    }
+                  ],
+                  "independentId": "temp",
+                  "dependentId": "time",
+                  "controlIds": [
+                    "amt"
+                  ]
+                },
+                {
+                  "id": "y5ms-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "C5.1A",
+                  "prompt": "You stir 12 g of sugar into 150 g of water until it completely dissolves. What is the total mass of the solution?",
+                  "hint": "Remember that dissolved solute particles are still inside the beaker.",
+                  "workedSolution": "12 g + 150 g = 162 g because mass is conserved.",
+                  "correctFeedback": "Yes—162 g! Nothing disappeared.",
+                  "options": [
+                    {
+                      "id": "162",
+                      "label": "162 g"
+                    },
+                    {
+                      "id": "150",
+                      "label": "150 g, because dissolved sugar has no mass",
+                      "feedback": "Dissolved sugar particles are still present in the water, so their 12 g mass adds on."
+                    }
+                  ],
+                  "answerId": "162"
+                },
+                {
+                  "id": "y5ms-q4",
+                  "kind": "matching",
+                  "objectiveCode": "C5.1B",
+                  "prompt": "Match each mixture to the best separation method.",
+                  "hint": "Consider particle size, magnetism, and solubility.",
+                  "workedSolution": "Sand + water -> filtration; pebbles + flour -> sieving; iron + sulfur -> magnet.",
+                  "correctFeedback": "Right tool for every mixture!",
+                  "left": [
+                    {
+                      "id": "sand-water",
+                      "label": "Sand and water"
+                    },
+                    {
+                      "id": "pebble-flour",
+                      "label": "Pebbles and flour"
+                    },
+                    {
+                      "id": "iron-sand",
+                      "label": "Iron filings and sand"
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "sieve",
+                      "label": "Sieving"
+                    },
+                    {
+                      "id": "magnet",
+                      "label": "Magnetism"
+                    },
+                    {
+                      "id": "filter",
+                      "label": "Filtration"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "leftId": "sand-water",
+                      "rightId": "filter"
+                    },
+                    {
+                      "leftId": "pebble-flour",
+                      "rightId": "sieve"
+                    },
+                    {
+                      "leftId": "iron-sand",
+                      "rightId": "magnet"
+                    }
+                  ]
+                },
+                {
+                  "id": "y5ms-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "C5.1A",
+                  "prompt": "True or false: Crushing a sugar cube into fine powder makes it dissolve faster.",
+                  "hint": "More surface touches the water at once.",
+                  "workedSolution": "True. Smaller pieces dissolve faster.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "y5ms-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "C5.1A",
+                  "prompt": "A solid that CANNOT dissolve in water, such as sand, is described as ____.",
+                  "hint": "Add a prefix to soluble.",
+                  "workedSolution": "Sand is insoluble in water.",
+                  "correctFeedback": "Yes, insoluble!",
+                  "acceptedAnswers": [
+                    "insoluble"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "y5ms-q1",
+            "y5ms-q2",
+            "y5ms-q3",
+            "y5ms-q4",
+            "y5ms-q5",
+            "y5ms-q6"
+          ]
+        },
+        {
+          "id": "y5-edexcel-reversible-irreversible",
+          "title": "Reversible and irreversible changes",
+          "order": 2,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Edexcel iPrimary Science (2018)",
+          "gradeLevel": 5,
+          "strand": "chemistry",
+          "canonicalTopicId": "reversible-irreversible-changes",
+          "objectiveCodes": [
+            "C5.1C",
+            "C5.1D"
+          ],
+          "manipulativeIds": [
+            "particle-model-lab",
+            "mixture-separator-lab"
+          ],
+          "objectives": [
+            {
+              "id": "rev",
+              "text": "Identify melting, freezing, evaporating, condensing, and dissolving as reversible physical changes."
+            },
+            {
+              "id": "irrev",
+              "text": "Identify burning, rusting, baking, and vinegar + bicarbonate of soda as irreversible chemical changes."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Reversible changes (melting, freezing, boiling, condensing, dissolving) only alter state or mixing—no new chemical substance is produced."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Irreversible changes produce new substances: burning wood creates ash and gases; rusting turns iron and oxygen + water into flaky rust; mixing vinegar and bicarbonate of soda releases carbon dioxide gas."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Even though salt \"disappears\" into water, dissolving is a reversible physical change—evaporating the water brings the salt back."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Reversible and irreversible changes",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Reversible and irreversible changes",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Reversible physical changes",
+                    "caption": "When ice melts, water evaporates, or salt dissolves, no new substance forms. We can reverse the change by cooling or evaporating.",
+                    "visualKind": "particles",
+                    "visualCaption": "Reversible changes recover original material"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Irreversible chemical changes",
+                    "caption": "Burning paper makes ash and smoke; rusting iron makes orange iron oxide; baking batter or mixing vinegar with bicarbonate makes new substances you cannot turn back.",
+                    "visualKind": "particles",
+                    "visualCaption": "New substances = irreversible",
+                    "checkpoint": {
+                      "prompt": "Which change is REVERSIBLE?",
+                      "options": [
+                        {
+                          "id": "dissolve-salt",
+                          "label": "Dissolving salt in warm water"
+                        },
+                        {
+                          "id": "toast",
+                          "label": "Toasting bread until black"
+                        }
+                      ],
+                      "answerId": "dissolve-salt",
+                      "explanation": "Evaporating the water recovers the original salt crystals; burnt toast is permanently changed."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Clues of a chemical change",
+                    "caption": "Look for fizzing gas bubbles, permanent colour change, heat or light released, or a brand-new solid forming.",
+                    "visualKind": "particles",
+                    "visualCaption": "Gas bubbles, ash, or rust"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "When ice melts, water evaporates, or salt dissolves, no new substance forms. We can reverse the change by cooling or evaporating."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Burning paper makes ash and smoke; rusting iron makes orange iron oxide; baking batter or mixing vinegar with bicarbonate makes new substances you cannot turn back."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Look for fizzing gas bubbles, permanent colour change, heat or light released, or a brand-new solid forming."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Physical vs. chemical changes",
+              "paragraphs": [
+                "Reversible changes (melting, freezing, boiling, condensing, dissolving) only alter state or mixing—no new chemical substance is produced."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Everyday irreversible changes",
+              "paragraphs": [
+                "Irreversible changes produce new substances: burning wood creates ash and gases; rusting turns iron and oxygen + water into flaky rust; mixing vinegar and bicarbonate of soda releases carbon dioxide gas."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Dissolving IS reversible",
+              "tone": "watch_out",
+              "text": "Even though salt \"disappears\" into water, dissolving is a reversible physical change—evaporating the water brings the salt back."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Testing fizzing powder",
+              "prompt": "When 5 g of bicarbonate of soda is added to 30 ml of vinegar, fizzing bubbles appear and a balloon inflates. Why is this irreversible?",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Observe new substance",
+                  "explanation": "Carbon dioxide gas formed where none existed as a gas before."
+                },
+                {
+                  "id": "st2",
+                  "title": "Conclusion",
+                  "explanation": "Because new substances formed, cooling or filtering cannot turn it back into vinegar and powder."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "reversible",
+                  "term": "Reversible change",
+                  "definition": "A change that can be undone to recover the original substance."
+                },
+                {
+                  "id": "irreversible",
+                  "term": "Irreversible change",
+                  "definition": "A permanent chemical change forming new substances."
+                },
+                {
+                  "id": "rusting",
+                  "term": "Rusting",
+                  "definition": "Slow chemical reaction of iron with oxygen and water."
+                },
+                {
+                  "id": "combustion",
+                  "term": "Burning",
+                  "definition": "A chemical reaction with oxygen releasing heat and light."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "y5rv-q1",
+                  "kind": "classify_sort",
+                  "objectiveCode": "C5.1C",
+                  "prompt": "Sort each change into Reversible or Irreversible.",
+                  "hint": "Ask if a new substance was formed.",
+                  "workedSolution": "Melting chocolate and dissolving sugar are reversible; burning paper and vinegar + bicarbonate are irreversible.",
+                  "correctFeedback": "Great classification!",
+                  "buckets": [
+                    {
+                      "id": "rev",
+                      "label": "Reversible change"
+                    },
+                    {
+                      "id": "irrev",
+                      "label": "Irreversible change"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "choc",
+                      "label": "Melting chocolate at 45 °C"
+                    },
+                    {
+                      "id": "sugar",
+                      "label": "Dissolving sugar in water"
+                    },
+                    {
+                      "id": "paper",
+                      "label": "Burning paper to ash"
+                    },
+                    {
+                      "id": "vinegar",
+                      "label": "Vinegar + bicarbonate fizzing"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "choc",
+                      "bucketId": "rev"
+                    },
+                    {
+                      "itemId": "sugar",
+                      "bucketId": "rev"
+                    },
+                    {
+                      "itemId": "paper",
+                      "bucketId": "irrev"
+                    },
+                    {
+                      "itemId": "vinegar",
+                      "bucketId": "irrev"
+                    }
+                  ]
+                },
+                {
+                  "id": "y5rv-q2",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "C5.1C",
+                  "prompt": "In the Particle Model Lab, show salt dissolved in liquid water (dissolved = true, state = liquid).",
+                  "hint": "Click Liquid and toggle \"Dissolve solute\".",
+                  "workedSolution": "Dissolving spreads solute particles among liquid solvent particles.",
+                  "correctFeedback": "Reversible solution modelled!",
+                  "manipulativeId": "particle-model-lab",
+                  "expectedKey": "state",
+                  "expectedValue": "liquid",
+                  "secondExpectedKey": "dissolved",
+                  "secondExpectedValue": "true"
+                },
+                {
+                  "id": "y5rv-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "C5.1D",
+                  "prompt": "Why is rusting of an iron gate an irreversible change?",
+                  "hint": "Think about what rust is.",
+                  "workedSolution": "Iron reacts with oxygen and water to form a new substance (rust).",
+                  "correctFeedback": "Yes—rust is a brand-new substance!",
+                  "options": [
+                    {
+                      "id": "new-sub",
+                      "label": "Iron reacts to form a new substance called rust"
+                    },
+                    {
+                      "id": "paint",
+                      "label": "Because orange paint washes off",
+                      "feedback": "Rust is not paint; it is a chemical compound formed from iron."
+                    }
+                  ],
+                  "answerId": "new-sub"
+                },
+                {
+                  "id": "y5rv-q4",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "C5.1C",
+                  "prompt": "How could you reverse the dissolving of salt in water?",
+                  "hint": "Remove the water as vapour.",
+                  "workedSolution": "Evaporate the water so solid salt crystals remain.",
+                  "correctFeedback": "Correct—evaporation recovers the salt!",
+                  "options": [
+                    {
+                      "id": "evap",
+                      "label": "Evaporate the water"
+                    },
+                    {
+                      "id": "freeze-filter",
+                      "label": "Pour it through paper coffee filter",
+                      "feedback": "Dissolved salt passes straight through filter paper."
+                    }
+                  ],
+                  "answerId": "evap"
+                },
+                {
+                  "id": "y5rv-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "C5.1D",
+                  "prompt": "True or false: Baking bread dough into a loaf is a reversible physical change.",
+                  "hint": "Can you turn baked bread back into raw dough?",
+                  "workedSolution": "False. Baking causes irreversible chemical reactions.",
+                  "correctFeedback": "Correct—baking is irreversible!",
+                  "answer": false
+                },
+                {
+                  "id": "y5rv-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "C5.1D",
+                  "prompt": "Mixing vinegar and bicarbonate of soda releases bubbles of ____ dioxide gas.",
+                  "hint": "Common gas starting with c.",
+                  "workedSolution": "The reaction produces carbon dioxide gas.",
+                  "correctFeedback": "Yes, carbon dioxide!",
+                  "acceptedAnswers": [
+                    "carbon"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "y5rv-q1",
+            "y5rv-q2",
+            "y5rv-q3",
+            "y5rv-q4",
+            "y5rv-q5",
+            "y5rv-q6"
           ]
         }
       ]
@@ -342,7 +1907,9 @@
     {
       "id": "forces",
       "title": "Forces and motion",
-      "order": 2,
+      "order": 5,
+      "strand": "physics",
+      "canonicalTopicId": "forces-friction-resistance-upthrust",
       "lessons": [
         {
           "id": "y5-friction",
@@ -356,7 +1923,11 @@
           "gradeLevel": 5,
           "strand": "physics",
           "canonicalTopicId": "forces-friction-resistance-upthrust",
-          "objectiveCodes": ["P5.1B", "SE5.1", "SE5.2"],
+          "objectiveCodes": [
+            "P5.1B",
+            "SE5.1",
+            "SE5.2"
+          ],
           "objectives": [
             {
               "id": "explain-friction",
@@ -568,7 +2139,11 @@
                   "hint": "The column heading already tells you the unit. Enter just the number.",
                   "workedSolution": "Write 16. The measurement is 16 centimetres from the foot of the ramp to the front of the stopped block.",
                   "correctFeedback": "Yes, 16. The column heading shows that it means 16 centimetres.",
-                  "acceptedAnswers": ["16", "sixteen", "16 cm"],
+                  "acceptedAnswers": [
+                    "16",
+                    "sixteen",
+                    "16 cm"
+                  ],
                   "comparison": "case_insensitive_text"
                 },
                 {
@@ -678,7 +2253,12 @@
                       "label": "Place the block at the marked line"
                     }
                   ],
-                  "answerIds": ["place", "release", "stop", "measure"]
+                  "answerIds": [
+                    "place",
+                    "release",
+                    "stop",
+                    "measure"
+                  ]
                 }
               ]
             },
@@ -699,6 +2279,758 @@
             "read-distance",
             "test-roles",
             "test-sequence"
+          ]
+        },
+        {
+          "id": "y5-edexcel-forces-resistance-upthrust",
+          "title": "Gravity, air/water resistance, upthrust and balanced forces",
+          "order": 2,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Edexcel iPrimary Science (2018)",
+          "gradeLevel": 5,
+          "strand": "physics",
+          "canonicalTopicId": "forces-friction-resistance-upthrust",
+          "objectiveCodes": [
+            "P5.1A",
+            "P5.1B",
+            "P5.1C",
+            "P5.1D",
+            "SE5.3",
+            "SE5.4"
+          ],
+          "manipulativeIds": [
+            "force-arrow-canvas"
+          ],
+          "objectives": [
+            {
+              "id": "grav-weight",
+              "text": "Distinguish mass (kg/g) from weight (N) caused by gravity and measured with a newton-meter."
+            },
+            {
+              "id": "drag-upthrust",
+              "text": "Explain air resistance, water resistance, streamlining, and upthrust."
+            },
+            {
+              "id": "balanced",
+              "text": "Represent balanced and unbalanced forces with labelled arrows."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Mass is measured in grams (g) or kilograms (kg). Weight is a force measured in newtons (N) using a newton-meter (forcemeter)."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "Water pushes upward on immersed objects with upthrust. When upthrust balances weight, an object floats; if weight is greater than maximum upthrust, it sinks."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "A book resting on a desk still experiences downward gravity AND an equal upward support force—they are balanced, not absent!"
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Gravity, air/water resistance, upthrust and balanced forces",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Gravity, air/water resistance, upthrust and balanced forces",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Gravity, mass and weight",
+                    "caption": "Gravity is a non-contact pull toward Earth’s centre. Mass (kg) is how much matter an object has; weight (N) is the downward pull of gravity measured on a newton-meter.",
+                    "visualKind": "forces",
+                    "visualCaption": "Mass (kg) vs. Weight (N)"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Air and water resistance",
+                    "caption": "Air resistance slows falling parachutes (larger surface area = greater drag). Streamlined boats and fish cut through water with less water resistance.",
+                    "visualKind": "forces",
+                    "visualCaption": "Streamlining reduces water resistance",
+                    "checkpoint": {
+                      "prompt": "A boat floats steadily on a calm lake. Gravity pulls down with 4000 N. What is the upward upthrust?",
+                      "options": [
+                        {
+                          "id": "4000",
+                          "label": "4000 N upward (balanced forces)"
+                        },
+                        {
+                          "id": "0",
+                          "label": "0 N because the boat is not moving"
+                        }
+                      ],
+                      "answerId": "4000",
+                      "explanation": "A floating stationary boat has balanced vertical forces: upthrust (4000 N) equals gravity (4000 N)."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Balanced vs. unbalanced arrows",
+                    "caption": "Equal opposite arrows show balanced forces (no change in speed). Unequal arrows show unbalanced forces (speed or direction changes).",
+                    "visualKind": "forces",
+                    "visualCaption": "Balanced vs. unbalanced force arrows"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "Gravity is a non-contact pull toward Earth’s centre. Mass (kg) is how much matter an object has; weight (N) is the downward pull of gravity measured on a newton-meter."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Air resistance slows falling parachutes (larger surface area = greater drag). Streamlined boats and fish cut through water with less water resistance."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "Equal opposite arrows show balanced forces (no change in speed). Unequal arrows show unbalanced forces (speed or direction changes)."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "Gravity, upthrust, and drag forces",
+              "paragraphs": [
+                "Mass is measured in grams (g) or kilograms (kg). Weight is a force measured in newtons (N) using a newton-meter (forcemeter).",
+                "Air resistance and water resistance are friction-like drag forces opposing motion through air or water. Wider parachutes trap more air resistance; pointed streamlined shapes reduce water resistance."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Floating, sinking, and force diagrams",
+              "paragraphs": [
+                "Water pushes upward on immersed objects with upthrust. When upthrust balances weight, an object floats; if weight is greater than maximum upthrust, it sinks.",
+                "Arrow length shows force size and arrow head shows direction."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Resting objects still have forces acting",
+              "tone": "watch_out",
+              "text": "A book resting on a desk still experiences downward gravity AND an equal upward support force—they are balanced, not absent!"
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Spotting an anomalous parachute reading",
+              "prompt": "A 10 cm² parachute fell in 1.2 s; a 20 cm² parachute fell in 2.1 s, 2.0 s, and 0.6 s.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "Spot the anomaly",
+                  "explanation": "0.6 s does not match 2.1 s and 2.0 s—it was likely dropped low or mistimed."
+                },
+                {
+                  "id": "st2",
+                  "title": "Conclusion",
+                  "explanation": "Ignoring the anomaly, doubling area roughly doubled fall time due to greater air resistance."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "newton",
+                  "term": "Newton (N)",
+                  "definition": "The SI unit used to measure force and weight."
+                },
+                {
+                  "id": "upthrust",
+                  "term": "Upthrust",
+                  "definition": "Upward push of water (or air) on an object."
+                },
+                {
+                  "id": "streamlined",
+                  "term": "Streamlined",
+                  "definition": "Smooth pointed shape that reduces air or water resistance."
+                },
+                {
+                  "id": "balanced",
+                  "term": "Balanced forces",
+                  "definition": "Equal forces in opposite directions causing no change in motion."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "y5fo-q1",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "P5.1D",
+                  "prompt": "In the Force Arrow Canvas for the falling parachute, balance the forces by setting upward air-resistance to 10 N.",
+                  "hint": "Gravity down is 10 N; set air-resistance to 10 N.",
+                  "workedSolution": "10 N up and 10 N down gives 0 N net vertical force (balanced).",
+                  "correctFeedback": "Balanced forces achieved (10 N up = 10 N down)!",
+                  "manipulativeId": "force-arrow-canvas",
+                  "scenario": "falling-parachute",
+                  "expectedKey": "up:mag",
+                  "expectedValue": "10"
+                },
+                {
+                  "id": "y5fo-q2",
+                  "kind": "data_interpretation",
+                  "objectiveCode": "SE5.4",
+                  "prompt": "Spot the anomalous reading in the boat streamlining test and pick the valid conclusion.",
+                  "hint": "Look for a time (s) that breaks the pattern.",
+                  "workedSolution": "Pointed hull took ~1.4 s; Trial 3 (5.8 s) for rounded hull was anomalous (likely caught the tank edge).",
+                  "correctFeedback": "Anomalous result spotted and evidence evaluated!",
+                  "chartType": "bar",
+                  "title": "Time to travel 1 m across water tank (s)",
+                  "xLabel": "Hull shape",
+                  "yLabel": "Time",
+                  "unit": "s",
+                  "rows": [
+                    {
+                      "id": "p1",
+                      "label": "Pointed T1",
+                      "value": 1.4
+                    },
+                    {
+                      "id": "r1",
+                      "label": "Flat T1",
+                      "value": 3.1
+                    },
+                    {
+                      "id": "r2",
+                      "label": "Flat T2",
+                      "value": 3
+                    },
+                    {
+                      "id": "r3",
+                      "label": "Flat T3 (snagged)",
+                      "value": 5.8
+                    }
+                  ],
+                  "options": [
+                    {
+                      "id": "stream",
+                      "label": "Pointed streamlined hull moved faster due to less water resistance"
+                    },
+                    {
+                      "id": "flat-fast",
+                      "label": "Flat hulls slice water faster than pointed hulls",
+                      "feedback": "Flat hulls took ~3.0 s compared to 1.4 s for the pointed hull."
+                    }
+                  ],
+                  "answerId": "stream",
+                  "anomalyRowId": "r3"
+                },
+                {
+                  "id": "y5fo-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "P5.1A",
+                  "prompt": "Which instrument and unit measure the downward pull of gravity (weight) on a rock?",
+                  "hint": "Weight is a force, not mass.",
+                  "workedSolution": "A newton-meter measures weight in newtons (N).",
+                  "correctFeedback": "Yes—newton-meter in newtons (N)!",
+                  "options": [
+                    {
+                      "id": "nm",
+                      "label": "Newton-meter, in newtons (N)"
+                    },
+                    {
+                      "id": "ruler",
+                      "label": "Balance scale, in centimetres (cm)",
+                      "feedback": "Centimetres measure length, and grams/kilograms measure mass, not weight."
+                    }
+                  ],
+                  "answerId": "nm"
+                },
+                {
+                  "id": "y5fo-q4",
+                  "kind": "classify_sort",
+                  "objectiveCode": "P5.1B",
+                  "prompt": "Sort each force effect into Helpful Friction or Unwanted Friction.",
+                  "hint": "Think of grip vs. wear and heat.",
+                  "workedSolution": "Bike brakes & shoe tread are helpful; creaking door & worn tyres are unwanted.",
+                  "correctFeedback": "Good everyday force sorting!",
+                  "buckets": [
+                    {
+                      "id": "help",
+                      "label": "Helpful friction"
+                    },
+                    {
+                      "id": "unwant",
+                      "label": "Unwanted friction"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "id": "brakes",
+                      "label": "Bicycle brake pads stopping a wheel"
+                    },
+                    {
+                      "id": "tread",
+                      "label": "Shoe soles gripping wet pavement"
+                    },
+                    {
+                      "id": "hinge",
+                      "label": "Dry door hinge rubbing and wearing out"
+                    },
+                    {
+                      "id": "chain",
+                      "label": "Rusty bike chain wasting pedalling effort"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "itemId": "brakes",
+                      "bucketId": "help"
+                    },
+                    {
+                      "itemId": "tread",
+                      "bucketId": "help"
+                    },
+                    {
+                      "itemId": "hinge",
+                      "bucketId": "unwant"
+                    },
+                    {
+                      "itemId": "chain",
+                      "bucketId": "unwant"
+                    }
+                  ]
+                },
+                {
+                  "id": "y5fo-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "P5.1C",
+                  "prompt": "True or false: Increasing a parachute’s canopy area increases air resistance and slows its fall.",
+                  "hint": "Larger area collides with more air particles.",
+                  "workedSolution": "True. Larger surface area increases upward air resistance.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "y5fo-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "P5.1C",
+                  "prompt": "The upward force exerted by water that helps a ship float is called ____.",
+                  "hint": "Starts with u.",
+                  "workedSolution": "Upthrust supports floating objects in water.",
+                  "correctFeedback": "Yes, upthrust!",
+                  "acceptedAnswers": [
+                    "upthrust"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "y5fo-q1",
+            "y5fo-q2",
+            "y5fo-q3",
+            "y5fo-q4",
+            "y5fo-q5",
+            "y5fo-q6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earth-and-space",
+      "title": "Earth and space",
+      "order": 6,
+      "strand": "earth-and-space",
+      "canonicalTopicId": "earth-orbit-seasons-moon-phases",
+      "lessons": [
+        {
+          "id": "y5-edexcel-earth-and-space",
+          "title": "Earth, Sun, Moon and the Solar System",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Edexcel iPrimary Science (2018)",
+          "gradeLevel": 5,
+          "strand": "earth-and-space",
+          "canonicalTopicId": "earth-orbit-seasons-moon-phases",
+          "objectiveCodes": [
+            "P5.2A",
+            "P5.2B",
+            "P5.2C",
+            "P5.2D"
+          ],
+          "manipulativeIds": [
+            "earth-orbit-and-layers"
+          ],
+          "objectives": [
+            {
+              "id": "spheres",
+              "text": "Describe the spherical shapes and relative scales of the Sun, Earth, and Moon."
+            },
+            {
+              "id": "rot-orb",
+              "text": "Explain 24-hour rotation (day/night/shadows), ~365.25-day Solar System orbit, and ~28-day Moon phases."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "sections": [
+              {
+                "id": "sec-1",
+                "textBlockId": "read-main",
+                "startMs": 0,
+                "endMs": 5000,
+                "text": "Eight planets orbit the Sun: Mercury, Venus, Earth, Mars (rocky inner planets), Jupiter, Saturn (gas giants), Uranus, and Neptune (ice giants)."
+              },
+              {
+                "id": "sec-2",
+                "textBlockId": "read-deep",
+                "startMs": 5000,
+                "endMs": 10000,
+                "text": "The Moon does not make its own light—it reflects sunlight. Half of the Moon is always lit by the Sun, and as the Moon orbits Earth every ~28 days we see changing fractions of that lit half."
+              },
+              {
+                "id": "sec-3",
+                "textBlockId": "callout-key",
+                "startMs": 10000,
+                "endMs": 15000,
+                "text": "Lunar phases are NOT caused by Earth’s shadow—they happen because we view the Moon’s sunlit side from changing angles during its 28-day orbit."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "Watch: Earth, Sun, Moon and the Solar System",
+              "source": {
+                "kind": "storyboard",
+                "label": "Interactive storyboard for Earth, Sun, Moon and the Solar System",
+                "scenes": [
+                  {
+                    "id": "s1",
+                    "startMs": 0,
+                    "endMs": 5000,
+                    "title": "Spherical Sun, Earth, Moon",
+                    "caption": "The Sun, Earth, and Moon are approximately spherical. The Sun is vastly larger than Earth, and Earth is about four times wider than the Moon.",
+                    "visualKind": "earth",
+                    "visualCaption": "Sun >> Earth > Moon"
+                  },
+                  {
+                    "id": "s2",
+                    "startMs": 5000,
+                    "endMs": 10000,
+                    "title": "Rotation and orbit",
+                    "caption": "Earth spins on its axis once in 24 hours (causing day, night, and shadow changes) while orbiting the Sun in ~365.25 days.",
+                    "visualKind": "earth",
+                    "visualCaption": "24 h spin · 365.25 d orbit · 8 planets",
+                    "checkpoint": {
+                      "prompt": "Which list gives the four inner rocky planets in order from the Sun?",
+                      "options": [
+                        {
+                          "id": "mvem",
+                          "label": "Mercury, Venus, Earth, Mars"
+                        },
+                        {
+                          "id": "mevm",
+                          "label": "Mercury, Earth, Venus, Mars"
+                        }
+                      ],
+                      "answerId": "mvem",
+                      "explanation": "Moving outward from the Sun: Mercury, Venus, Earth, Mars, then Jupiter, Saturn, Uranus, Neptune."
+                    }
+                  },
+                  {
+                    "id": "s3",
+                    "startMs": 10000,
+                    "endMs": 15000,
+                    "title": "Lunar phases (~28 days)",
+                    "caption": "The Moon orbits Earth in about 28 days. We see different phases (new, crescent, quarter, gibbous, full) as different amounts of its sunlit half face Earth.",
+                    "visualKind": "earth",
+                    "visualCaption": "28-day lunar cycle"
+                  }
+                ]
+              },
+              "transcript": [
+                {
+                  "startMs": 0,
+                  "endMs": 5000,
+                  "text": "The Sun, Earth, and Moon are approximately spherical. The Sun is vastly larger than Earth, and Earth is about four times wider than the Moon."
+                },
+                {
+                  "startMs": 5000,
+                  "endMs": 10000,
+                  "text": "Earth spins on its axis once in 24 hours (causing day, night, and shadow changes) while orbiting the Sun in ~365.25 days."
+                },
+                {
+                  "startMs": 10000,
+                  "endMs": 15000,
+                  "text": "The Moon orbits Earth in about 28 days. We see different phases (new, crescent, quarter, gibbous, full) as different amounts of its sunlit half face Earth."
+                }
+              ]
+            },
+            {
+              "id": "read-main",
+              "kind": "text",
+              "title": "The Solar System and Earth’s motions",
+              "paragraphs": [
+                "Eight planets orbit the Sun: Mercury, Venus, Earth, Mars (rocky inner planets), Jupiter, Saturn (gas giants), Uranus, and Neptune (ice giants).",
+                "Earth spins once every 24 hours, making the Sun appear to cross the sky and changing shadow length and direction."
+              ]
+            },
+            {
+              "id": "read-deep",
+              "kind": "text",
+              "title": "Why the Moon appears to change shape",
+              "paragraphs": [
+                "The Moon does not make its own light—it reflects sunlight. Half of the Moon is always lit by the Sun, and as the Moon orbits Earth every ~28 days we see changing fractions of that lit half."
+              ]
+            },
+            {
+              "id": "callout-key",
+              "kind": "callout",
+              "title": "Shadows do not mean the Moon loses pieces",
+              "tone": "watch_out",
+              "text": "Lunar phases are NOT caused by Earth’s shadow—they happen because we view the Moon’s sunlit side from changing angles during its 28-day orbit."
+            },
+            {
+              "id": "worked-enquiry",
+              "kind": "worked_example",
+              "title": "Matching day, month, and year",
+              "prompt": "Connect Earth spin, Moon orbit, and Earth orbit to calendar times.",
+              "steps": [
+                {
+                  "id": "st1",
+                  "title": "24 hours = 1 day",
+                  "explanation": "Earth completes one spin on its axis."
+                },
+                {
+                  "id": "st2",
+                  "title": "~28 days & 365.25 days",
+                  "explanation": "Moon completes one orbit of Earth (~28 d); Earth completes one orbit of the Sun (1 year)."
+                }
+              ]
+            },
+            {
+              "id": "vocabulary",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "sphere",
+                  "term": "Spherical",
+                  "definition": "Shaped like a ball or 3D sphere."
+                },
+                {
+                  "id": "solar-system",
+                  "term": "Solar System",
+                  "definition": "The Sun and all planets, moons, and bodies orbiting it."
+                },
+                {
+                  "id": "lunar-phase",
+                  "term": "Lunar phase",
+                  "definition": "The changing lit shape of the Moon seen from Earth over ~28 days."
+                },
+                {
+                  "id": "axis",
+                  "term": "Axis",
+                  "definition": "Imaginary line through Earth’s poles around which it spins."
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "kind": "practice",
+              "title": "Practise and apply",
+              "questions": [
+                {
+                  "id": "y5sp-q1",
+                  "kind": "sequence_order",
+                  "objectiveCode": "P5.2C",
+                  "prompt": "Order the planets outward from the Sun (closest to farthest).",
+                  "hint": "Mercury is closest; Mars is fourth; Neptune is eighth.",
+                  "workedSolution": "Mercury -> Venus -> Earth -> Mars -> Jupiter -> Saturn -> Uranus -> Neptune.",
+                  "correctFeedback": "All planets in order from the Sun!",
+                  "items": [
+                    {
+                      "id": "mars",
+                      "label": "Mars"
+                    },
+                    {
+                      "id": "mercury",
+                      "label": "Mercury"
+                    },
+                    {
+                      "id": "jupiter",
+                      "label": "Jupiter"
+                    },
+                    {
+                      "id": "venus",
+                      "label": "Venus"
+                    },
+                    {
+                      "id": "earth",
+                      "label": "Earth"
+                    }
+                  ],
+                  "answerIds": [
+                    "mercury",
+                    "venus",
+                    "earth",
+                    "mars",
+                    "jupiter"
+                  ]
+                },
+                {
+                  "id": "y5sp-q2",
+                  "kind": "manipulative_task",
+                  "objectiveCode": "P5.2D",
+                  "prompt": "In Earth Orbit & Layers, set Moon cycle day to 14 to display the Full Moon phase.",
+                  "hint": "Switch to Orbit & Seasons and set Moon cycle day to 14.",
+                  "workedSolution": "Halfway through the 28-day cycle (day 14) gives a Full Moon.",
+                  "correctFeedback": "Day 14 = Full Moon!",
+                  "manipulativeId": "earth-orbit-and-layers",
+                  "scenario": "orbit",
+                  "expectedKey": "moonDay",
+                  "expectedValue": "14"
+                },
+                {
+                  "id": "y5sp-q3",
+                  "kind": "multiple_choice",
+                  "objectiveCode": "P5.2D",
+                  "prompt": "Why do we see a crescent Moon instead of a full Moon on day 4 of the lunar cycle?",
+                  "hint": "Think about how much of the Moon’s sunlit side faces Earth.",
+                  "workedSolution": "Only a thin slice of the Moon’s sunlit half faces Earth at that point in its orbit.",
+                  "correctFeedback": "Yes—our viewing angle of the sunlit half changes!",
+                  "options": [
+                    {
+                      "id": "angle",
+                      "label": "Only a thin edge of the Moon’s sunlit half faces Earth"
+                    },
+                    {
+                      "id": "clouds",
+                      "label": "Dark space clouds hide the rest of the Moon",
+                      "feedback": "The whole spherical Moon is still there; we only see the part lit by the Sun facing Earth."
+                    }
+                  ],
+                  "answerId": "angle"
+                },
+                {
+                  "id": "y5sp-q4",
+                  "kind": "matching",
+                  "objectiveCode": "P5.2B",
+                  "prompt": "Match each motion in space to the time it takes.",
+                  "hint": "Match day, lunar month, and year.",
+                  "workedSolution": "Earth spin = 24 hours; Moon orbit = ~28 days; Earth orbit = ~365.25 days.",
+                  "correctFeedback": "All space cycles matched!",
+                  "left": [
+                    {
+                      "id": "spin",
+                      "label": "One Earth spin on its axis"
+                    },
+                    {
+                      "id": "moon",
+                      "label": "One Moon orbit around Earth"
+                    },
+                    {
+                      "id": "earth",
+                      "label": "One Earth orbit around the Sun"
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "28d",
+                      "label": "About 28 days"
+                    },
+                    {
+                      "id": "365d",
+                      "label": "About 365.25 days"
+                    },
+                    {
+                      "id": "24h",
+                      "label": "24 hours"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "leftId": "spin",
+                      "rightId": "24h"
+                    },
+                    {
+                      "leftId": "moon",
+                      "rightId": "28d"
+                    },
+                    {
+                      "leftId": "earth",
+                      "rightId": "365d"
+                    }
+                  ]
+                },
+                {
+                  "id": "y5sp-q5",
+                  "kind": "true_false",
+                  "objectiveCode": "P5.2A",
+                  "prompt": "True or false: Ancient sailors and modern space photos show that the Sun, Earth, and Moon are approximately spherical.",
+                  "hint": "Think of ships disappearing hull-first over the horizon and Earth’s shadow in eclipses.",
+                  "workedSolution": "True. Gravity pulls large celestial bodies into spheres.",
+                  "correctFeedback": "Correct!",
+                  "answer": true
+                },
+                {
+                  "id": "y5sp-q6",
+                  "kind": "fill_blank",
+                  "objectiveCode": "P5.2C",
+                  "prompt": "Earth takes about ____ days (1 year) to orbit the Sun once.",
+                  "hint": "365 or 365.25.",
+                  "workedSolution": "Earth orbits the Sun in 365.25 days.",
+                  "correctFeedback": "Yes, ~365.25 days.",
+                  "acceptedAnswers": [
+                    "365",
+                    "365.25"
+                  ],
+                  "comparison": "case_insensitive_text"
+                }
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "y5sp-q1",
+            "y5sp-q2",
+            "y5sp-q3",
+            "y5sp-q4",
+            "y5sp-q5",
+            "y5sp-q6"
           ]
         }
       ]

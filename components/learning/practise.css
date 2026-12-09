@@ -72,3 +72,30 @@
   background: #edf5fa;
   border-radius: var(--ls-radius-control);
 }
+.ls-classify-row {
+  display: grid;
+  gap: var(--ls-space-2);
+  padding: var(--ls-space-3);
+  border: 1px solid var(--ls-border);
+  border-radius: var(--ls-radius-control);
+}
+.ls-science-svg {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--ls-radius-control);
+}
+.ls-science-controls {
+  display: grid;
+  gap: var(--ls-space-3);
+}
+.ls-data-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+.ls-data-table th,
+.ls-data-table td {
+  padding: var(--ls-space-2) var(--ls-space-3);
+  border: 1px solid var(--ls-border);
+  text-align: start;
+}

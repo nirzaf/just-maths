@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { StoryboardScene } from '@/lib/iprimary/schema';
 import { rewindTen, sectionAt, type VideoBlock } from '@/lib/iprimary/viewer';
 import { useLocalSpeech } from './local-speech';
@@ -332,13 +332,7 @@ function StoryboardSceneSvg({
             Earth
           </text>
           <circle cx="430" cy="52" r="9" fill="#cbd5e1" stroke="#475569" />
-          <text
-            x="456"
-            y="56"
-            fontSize="11"
-            fontWeight="700"
-            fill="#334155"
-          >
+          <text x="456" y="56" fontSize="11" fontWeight="700" fill="#334155">
             Moon
           </text>
         </g>
@@ -392,14 +386,7 @@ function StoryboardSceneSvg({
         </g>
       ) : kind.includes('sound') || kind.includes('wave') ? (
         <g transform="translate(70, 70)">
-          <rect
-            x="10"
-            y="30"
-            width="28"
-            height="80"
-            rx="6"
-            fill="#0284c7"
-          />
+          <rect x="10" y="30" width="28" height="80" rx="6" fill="#0284c7" />
           <path
             d="M 60 70 Q 95 20, 130 70 T 200 70 T 270 70 T 340 70 T 410 70 T 480 70"
             fill="none"
@@ -477,13 +464,7 @@ function StoryboardSceneSvg({
           >
             {scene.title}
           </text>
-          <text
-            x="280"
-            y="95"
-            textAnchor="middle"
-            fontSize="13"
-            fill="#475569"
-          >
+          <text x="280" y="95" textAnchor="middle" fontSize="13" fill="#475569">
             {scene.visualCaption ?? scene.visualKind}
           </text>
         </g>
@@ -497,7 +478,8 @@ function StoryboardSceneSvg({
         fill="#475569"
         fontFamily="system-ui, sans-serif"
       >
-        {scene.visualCaption ?? `${timeLabel(scene.startMs)} – ${timeLabel(scene.endMs)}`}
+        {scene.visualCaption ??
+          `${timeLabel(scene.startMs)} – ${timeLabel(scene.endMs)}`}
       </text>
     </svg>
   );
@@ -512,8 +494,10 @@ function StoryboardPlayer({
   resumeAt: number;
   onPosition: (seconds: number, exact?: boolean) => void;
 }) {
-  const scenes =
-    block.source.kind === 'storyboard' ? block.source.scenes : [];
+  const scenes = useMemo(
+    () => (block.source.kind === 'storyboard' ? block.source.scenes : []),
+    [block.source],
+  );
   const initialIndex = Math.max(
     0,
     scenes.findLastIndex((scene) => scene.startMs <= resumeAt * 1000),
@@ -608,7 +592,11 @@ function StoryboardPlayer({
       />
 
       {captionsVisible && (
-        <p className="ls-storyboard-caption" role="region" aria-label="Captions">
+        <p
+          className="ls-storyboard-caption"
+          role="region"
+          aria-label="Captions"
+        >
           {scene.caption}
         </p>
       )}
@@ -626,7 +614,9 @@ function StoryboardPlayer({
             {checkpoint.options.map((opt) => (
               <LearningButton
                 key={opt.id}
-                variant={selectedCheckpoint === opt.id ? 'primary' : 'secondary'}
+                variant={
+                  selectedCheckpoint === opt.id ? 'primary' : 'secondary'
+                }
                 aria-pressed={selectedCheckpoint === opt.id}
                 onClick={() =>
                   setCheckpointAnswers((prev) => ({
@@ -694,11 +684,7 @@ function StoryboardPlayer({
         >
           Captions
         </LearningButton>
-        <PlaybackSpeed
-          label="Lesson speed"
-          value={speed}
-          onChange={setSpeed}
-        />
+        <PlaybackSpeed label="Lesson speed" value={speed} onChange={setSpeed} />
       </div>
 
       <details>

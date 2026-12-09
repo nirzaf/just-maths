@@ -1,8 +1,5 @@
 import type { LearningCatalogue } from './catalogue';
-import {
-  buildLearningNavigation,
-  type LearningNavigation,
-} from './navigation';
+import { buildLearningNavigation, type LearningNavigation } from './navigation';
 
 export const PRACTICE_ORIGIN = 'https://practice.studytomy.com';
 export const LIBRARY_DESCRIPTION =

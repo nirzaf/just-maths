@@ -32,16 +32,18 @@ const STATUS_BADGES: Readonly<Record<MasteryStatus, string>> = {
   review: 'bg-rose-100 text-rose-900',
 };
 
-const STRAND_OPTIONS: readonly { value: ScienceStrand | 'all'; label: string }[] =
-  [
-    { value: 'all', label: 'All Strands' },
-    { value: 'biology', label: 'Biology' },
-    { value: 'chemistry', label: 'Chemistry' },
-    { value: 'physics', label: 'Physics' },
-    { value: 'earth-and-space', label: 'Earth & Space' },
-    { value: 'scientific-enquiry', label: 'Scientific Enquiry' },
-    { value: 'science-in-context', label: 'Science in Context' },
-  ];
+const STRAND_OPTIONS: readonly {
+  value: ScienceStrand | 'all';
+  label: string;
+}[] = [
+  { value: 'all', label: 'All Strands' },
+  { value: 'biology', label: 'Biology' },
+  { value: 'chemistry', label: 'Chemistry' },
+  { value: 'physics', label: 'Physics' },
+  { value: 'earth-and-space', label: 'Earth & Space' },
+  { value: 'scientific-enquiry', label: 'Scientific Enquiry' },
+  { value: 'science-in-context', label: 'Science in Context' },
+];
 
 export function ProgressDashboard() {
   const {
@@ -92,7 +94,8 @@ export function ProgressDashboard() {
         return false;
       if (subjectFilter === 'science' && record.subjectId === 'maths')
         return false;
-      if (strandFilter !== 'all' && record.strand !== strandFilter) return false;
+      if (strandFilter !== 'all' && record.strand !== strandFilter)
+        return false;
       return true;
     });
   }, [

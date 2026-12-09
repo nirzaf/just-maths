@@ -133,6 +133,14 @@ export function whole(min: number, max: number): Decoder<number> {
   };
 }
 
+export function finiteNumber(cursor: Cursor): number {
+  const value = cursor.value;
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return fail(cursor, 'expected a finite number');
+  }
+  return value;
+}
+
 export function list<T>(decode: Decoder<T>, min = 0, max = 256): Decoder<T[]> {
   return (cursor) => {
     if (
