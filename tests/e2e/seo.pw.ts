@@ -176,3 +176,30 @@ test('interactive navigation has descriptive links and clean single H1 in browse
     page.getByRole('navigation', { name: 'Lesson navigation' }),
   ).toBeVisible();
 });
+
+test('homepage search finds Science and Maths topics across boards cleanly', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const search = page.getByRole('searchbox', {
+    name: 'Search units or lessons',
+  });
+  await expect(search).toBeEnabled();
+  await search.fill('electricity');
+  await expect(
+    page.getByRole('heading', {
+      name: /Science & Learning Library Matches/i,
+    }),
+  ).toBeVisible();
+  const scienceMatch = page
+    .locator('a[href^="/learn/"]')
+    .filter({ hasText: /electricity|circuits/i })
+    .first();
+  await expect(scienceMatch).toBeVisible();
+
+  await page.getByRole('button', { name: 'Clear', exact: true }).click();
+  await expect(search).toHaveValue('');
+  await expect(
+    page.getByRole('link', { name: 'Whole numbers', exact: true }),
+  ).toBeVisible();
+});

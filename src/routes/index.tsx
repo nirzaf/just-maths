@@ -4,6 +4,7 @@ import { curriculumManifest } from '@/lib/curriculum/manifest';
 import { resolveLegacyHomeRedirect } from '@/lib/routes';
 import { itemListJsonLd } from '@/lib/seo/jsonld';
 import { seo } from '@/lib/seo/metadata';
+import { loadHomeTopics } from '@/src/server/home-topics.functions';
 
 const homeTitle = 'Year 5 Maths Learning Studio | Studytomy';
 const homeDescription =
@@ -33,6 +34,10 @@ export const Route = createFileRoute('/')({
       });
     }
   },
+  loader: async () => {
+    const libraryTopics = await loadHomeTopics();
+    return { libraryTopics };
+  },
   head: () =>
     seo({
       title: homeTitle,
@@ -49,5 +54,10 @@ export const Route = createFileRoute('/')({
         })),
       }),
     }),
-  component: ExploreLibrary,
+  component: HomeRoutePage,
 });
+
+function HomeRoutePage() {
+  const { libraryTopics } = Route.useLoaderData();
+  return <ExploreLibrary libraryTopics={libraryTopics} />;
+}
