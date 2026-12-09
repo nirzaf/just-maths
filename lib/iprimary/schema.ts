@@ -25,6 +25,40 @@ const keyed = <T extends { id: string }>(
   min = 0,
 ) => unique(decoder, (value) => value.id, min);
 
+export const CURRICULUM_BOARDS = [
+  'edexcel-iprimary',
+  'cambridge-primary',
+] as const;
+export type CurriculumBoard = (typeof CURRICULUM_BOARDS)[number];
+
+export const SCIENCE_STRANDS = [
+  'biology',
+  'chemistry',
+  'physics',
+  'earth-and-space',
+  'scientific-enquiry',
+  'science-in-context',
+] as const;
+export type ScienceStrand = (typeof SCIENCE_STRANDS)[number];
+
+export const boardDecoder = choice(...CURRICULUM_BOARDS);
+export const gradeLevelDecoder = choice(4, 5);
+export const strandDecoder = choice(...SCIENCE_STRANDS);
+
+export function objectiveCode(cursor: Cursor): string {
+  const value = cursor.value;
+  if (
+    typeof value !== 'string' ||
+    !/^[A-Za-z0-9][A-Za-z0-9._-]{1,31}$/.test(value.trim())
+  ) {
+    return fail(
+      cursor,
+      'expected a syllabus objective code (e.g. 4Bs.01, B4.1A, SE4.2)',
+    );
+  }
+  return value.trim();
+}
+
 const cueDecoder = decodeObject({ startMs: millis, endMs: millis, text: copy });
 function timedCues<T extends { startMs: number; endMs: number }>(
   decode: (cursor: Cursor) => T,
@@ -45,6 +79,30 @@ function timedCues<T extends { startMs: number; endMs: number }>(
   };
 }
 
+const option = decodeObject({
+  id,
+  label: short,
+  feedback: maybe(copy),
+});
+
+const storyboardCheckpoint = decodeObject({
+  prompt: copy,
+  options: keyed(option, 2),
+  answerId: id,
+  explanation: copy,
+});
+
+const storyboardScene = decodeObject({
+  id,
+  startMs: millis,
+  endMs: millis,
+  title: short,
+  caption: copy,
+  visualKind: short,
+  visualCaption: maybe(copy),
+  checkpoint: maybe(storyboardCheckpoint),
+});
+
 const videoSource = {
   recorded: decodeObject({
     kind: choice('recorded'),
@@ -54,6 +112,11 @@ const videoSource = {
     kind: choice('placeholder'),
     label: short,
     src: maybe(asset('mp4', 'webm')),
+  }),
+  storyboard: decodeObject({
+    kind: choice('storyboard'),
+    label: short,
+    scenes: timedCues(storyboardScene),
   }),
 };
 
@@ -79,8 +142,8 @@ const commonQuestion = {
   hint: copy,
   workedSolution: copy,
   correctFeedback: copy,
+  objectiveCode: maybe(objectiveCode),
 };
-const option = decodeObject({ id, label: short });
 const matchingPair = decodeObject({ leftId: id, rightId: id });
 
 const questionDecoders = {
@@ -167,7 +230,7 @@ export const blockDecoders = {
     ...heading,
     kind: choice('video'),
     source: tagged('kind', videoSource),
-    captionTrack: asset('vtt'),
+    captionTrack: maybe(asset('vtt')),
     transcript: timedCues(cueDecoder),
     poster: maybe(asset('jpg', 'png', 'webp')),
   }),
@@ -229,6 +292,13 @@ const lesson = decodeObject({
   assessmentVersion: version,
   mapping: choice('needs_review', 'verified'),
   curriculumRef: maybe(alignmentRef),
+  board: maybe(boardDecoder),
+  frameworkVersion: maybe(short),
+  gradeLevel: maybe(gradeLevelDecoder),
+  strand: maybe(strandDecoder),
+  objectiveCodes: maybe(unique(objectiveCode, (value) => value, 1)),
+  canonicalTopicId: maybe(id),
+  manipulativeIds: maybe(ids(1)),
   objectives: keyed(decodeObject({ id, text: short }), 1),
   narration: decodeObject({
     language: choice('en-GB'),
@@ -285,6 +355,56 @@ function validateLesson(cursor: Cursor) {
         `missing required "${kind}" block`,
       );
   }
+  for (const [bi, block] of value.blocks.entries()) {
+    if (block.kind !== 'video') continue;
+    const blockCursor = child(
+      child(cursor, 'blocks', value.blocks),
+      bi,
+      block,
+    );
+    if (block.source.kind !== 'storyboard' && !block.captionTrack) {
+      fail(
+        child(blockCursor, 'captionTrack', block.captionTrack),
+        'expected a same-origin /learning/ asset (vtt)',
+      );
+    }
+    if (block.source.kind === 'storyboard') {
+      const sceneIds = new Set<string>();
+      for (const [si, scene] of block.source.scenes.entries()) {
+        const sceneCursor = child(
+          child(
+            child(blockCursor, 'source', block.source),
+            'scenes',
+            block.source.scenes,
+          ),
+          si,
+          scene,
+        );
+        if (sceneIds.has(scene.id)) {
+          fail(
+            child(sceneCursor, 'id', scene.id),
+            `duplicate storyboard scene ID "${scene.id}"`,
+          );
+        }
+        sceneIds.add(scene.id);
+        if (
+          scene.checkpoint &&
+          !scene.checkpoint.options.some(
+            ({ id }) => id === scene.checkpoint?.answerId,
+          )
+        ) {
+          fail(
+            child(
+              child(sceneCursor, 'checkpoint', scene.checkpoint),
+              'answerId',
+              scene.checkpoint.answerId,
+            ),
+            'must reference a checkpoint option ID',
+          );
+        }
+      }
+    }
+  }
   const questions = new Set<string>();
   value.blocks.forEach((block, bi) => {
     if (block.kind !== 'practice') return;
@@ -324,6 +444,8 @@ const unit = decodeObject({
   id,
   title: short,
   order,
+  strand: maybe(strandDecoder),
+  canonicalTopicId: maybe(id),
   lessons: keyed(validateLesson),
 });
 
@@ -333,6 +455,9 @@ export const yearDecoder = decodeObject({
   id,
   title: short,
   order,
+  board: maybe(boardDecoder),
+  frameworkVersion: maybe(short),
+  gradeLevel: maybe(gradeLevelDecoder),
 });
 export const subjectDecoder = decodeObject({
   schemaVersion: choice(1),
@@ -341,6 +466,9 @@ export const subjectDecoder = decodeObject({
   yearId: id,
   title: short,
   order,
+  board: maybe(boardDecoder),
+  frameworkVersion: maybe(short),
+  gradeLevel: maybe(gradeLevelDecoder),
   accent: choice('prussian', 'cinnabar', 'orange', 'maize', 'bone', 'slate'),
   icon: choice('calculator', 'flask', 'book', 'computer', 'globe', 'sparkles'),
   status: choice('planned', 'available'),
@@ -357,3 +485,4 @@ export type Unit = ReturnType<typeof unit>;
 export type Lesson = ReturnType<typeof validateLesson>;
 export type LessonBlock = Lesson['blocks'][number];
 export type PracticeQuestion = ReturnType<typeof question>;
+export type StoryboardScene = ReturnType<typeof storyboardScene>;

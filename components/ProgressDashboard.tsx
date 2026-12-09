@@ -11,7 +11,18 @@ import {
 } from 'lucide-react';
 import { curriculumManifest } from '@/lib/curriculum/manifest';
 import type { MasteryStatus } from '@/lib/curriculum/types';
+import type { CurriculumBoard, ScienceStrand } from '@/lib/iprimary/schema';
+import { BOARD_LABELS } from '@/lib/iprimary/navigation';
+import {
+  exportUnifiedProgressJson,
+  getCanonicalTopicMastery,
+  importUnifiedProgressJson,
+} from '@/lib/progress/unified';
 import { useProgress } from '@/hooks/use-progress';
+import {
+  crossBoardMastery,
+  useCrossBoardMastery,
+} from './learning/use-progress';
 
 const STATUS_BADGES: Readonly<Record<MasteryStatus, string>> = {
   'not-started': 'bg-slate-100 text-slate-600',
@@ -21,20 +32,116 @@ const STATUS_BADGES: Readonly<Record<MasteryStatus, string>> = {
   review: 'bg-rose-100 text-rose-900',
 };
 
+const STRAND_OPTIONS: readonly { value: ScienceStrand | 'all'; label: string }[] =
+  [
+    { value: 'all', label: 'All Strands' },
+    { value: 'biology', label: 'Biology' },
+    { value: 'chemistry', label: 'Chemistry' },
+    { value: 'physics', label: 'Physics' },
+    { value: 'earth-and-space', label: 'Earth & Space' },
+    { value: 'scientific-enquiry', label: 'Scientific Enquiry' },
+    { value: 'science-in-context', label: 'Science in Context' },
+  ];
+
 export function ProgressDashboard() {
   const {
     hydrated,
     state: progressState,
     storageMode,
     notice,
-    exportJson,
     importJson,
     resetAll,
   } = useProgress();
+  const { ready: masteryReady, mastery } = useCrossBoardMastery();
+
+  const [boardFilter, setBoardFilter] = useState<CurriculumBoard | 'all'>(
+    'all',
+  );
+  const [gradeFilter, setGradeFilter] = useState<'all' | '4' | '5'>('all');
+  const [subjectFilter, setSubjectFilter] = useState<
+    'all' | 'maths' | 'science'
+  >('all');
+  const [strandFilter, setStrandFilter] = useState<ScienceStrand | 'all'>(
+    'all',
+  );
 
   const [importDraft, setImportDraft] = useState('');
   const [importStatus, setImportStatus] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+
+  const showMaths =
+    (subjectFilter === 'all' || subjectFilter === 'maths') &&
+    (gradeFilter === 'all' || gradeFilter === '5') &&
+    (boardFilter === 'all' || boardFilter === 'edexcel-iprimary') &&
+    strandFilter === 'all';
+
+  const showScience = subjectFilter === 'all' || subjectFilter === 'science';
+
+  const filteredScienceRecords = useMemo(() => {
+    if (!masteryReady) return [];
+    return Object.values(mastery.records).filter((record) => {
+      if (boardFilter !== 'all' && record.board !== boardFilter) return false;
+      if (
+        gradeFilter !== 'all' &&
+        record.gradeLevel !== undefined &&
+        String(record.gradeLevel) !== gradeFilter
+      ) {
+        return false;
+      }
+      if (subjectFilter === 'maths' && record.subjectId !== 'maths')
+        return false;
+      if (subjectFilter === 'science' && record.subjectId === 'maths')
+        return false;
+      if (strandFilter !== 'all' && record.strand !== strandFilter) return false;
+      return true;
+    });
+  }, [
+    masteryReady,
+    mastery.records,
+    boardFilter,
+    gradeFilter,
+    subjectFilter,
+    strandFilter,
+  ]);
+
+  const canonicalTopics = useMemo(() => {
+    const map = new Map<
+      string,
+      {
+        canonicalTopicId: string;
+        targetBoard: CurriculumBoard;
+        requiredObjectiveCodes: string[];
+      }
+    >();
+    for (const record of filteredScienceRecords) {
+      if (!record.canonicalTopicId) continue;
+      const existing = map.get(record.canonicalTopicId);
+      const targetBoard: CurriculumBoard =
+        boardFilter === 'all' ? record.board : boardFilter;
+      if (!existing) {
+        map.set(record.canonicalTopicId, {
+          canonicalTopicId: record.canonicalTopicId,
+          targetBoard,
+          requiredObjectiveCodes: [...record.objectiveCodes],
+        });
+      } else {
+        existing.requiredObjectiveCodes = Array.from(
+          new Set([
+            ...existing.requiredObjectiveCodes,
+            ...record.objectiveCodes,
+          ]),
+        );
+      }
+    }
+    return [...map.values()].map((item) =>
+      getCanonicalTopicMastery(
+        mastery,
+        item.canonicalTopicId,
+        item.targetBoard,
+        item.requiredObjectiveCodes,
+      ),
+    );
+  }, [filteredScienceRecords, mastery, boardFilter]);
 
   const objectiveRows = useMemo(() => {
     return curriculumManifest.lessons.flatMap((lesson) =>
@@ -73,18 +180,29 @@ export function ProgressDashboard() {
   }, [objectiveRows]);
 
   const handleDownloadBackup = () => {
-    const json = exportJson();
+    const json = exportUnifiedProgressJson(progressState, mastery);
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = 'just-maths-grade5-progress.json';
+    anchor.download = 'studytomy-progress-backup.json';
     anchor.click();
     URL.revokeObjectURL(url);
   };
 
+  const applyImport = (raw: string) => {
+    const res = importUnifiedProgressJson(raw);
+    if (res.ok) {
+      importJson(JSON.stringify(res.state));
+      if (res.crossBoardMastery) {
+        crossBoardMastery.replace(res.crossBoardMastery);
+      }
+    }
+    return res;
+  };
+
   const handleImportSubmit = () => {
-    const res = importJson(importDraft);
+    const res = applyImport(importDraft);
     if (res.ok) {
       setImportStatus('Progress restored cleanly from JSON.');
       setImportDraft('');
@@ -97,7 +215,7 @@ export function ProgressDashboard() {
     const file = e.target.files?.[0];
     if (!file) return;
     const text = await file.text();
-    const res = importJson(text);
+    const res = applyImport(text);
     setImportStatus(
       res.ok
         ? 'Progress file imported cleanly.'
@@ -113,11 +231,77 @@ export function ProgressDashboard() {
             Mastery & Progress Dashboard
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            This device stores your Year 5 Maths mastery. Lesson completion in
-            the Learning library is tracked separately.
+            Track Year 5 Maths mastery alongside Grade 4 & 5 multi-board Science
+            (Pearson Edexcel iPrimary & Cambridge Primary 0097).
           </p>
         </div>
       </div>
+
+      <section
+        aria-label="Filter progress by board, grade, subject, and strand"
+        className="rounded-2xl border border-slate-200 bg-white p-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700">
+          <span>Board</span>
+          <select
+            value={boardFilter}
+            onChange={(e) =>
+              setBoardFilter(e.currentTarget.value as CurriculumBoard | 'all')
+            }
+            className="min-h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900"
+          >
+            <option value="all">All Boards</option>
+            <option value="edexcel-iprimary">Pearson Edexcel iPrimary</option>
+            <option value="cambridge-primary">Cambridge Primary (0097)</option>
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700">
+          <span>Grade</span>
+          <select
+            value={gradeFilter}
+            onChange={(e) =>
+              setGradeFilter(e.currentTarget.value as 'all' | '4' | '5')
+            }
+            className="min-h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900"
+          >
+            <option value="all">All Grades (4 & 5)</option>
+            <option value="4">Grade 4 (Year 4 / Stage 4)</option>
+            <option value="5">Grade 5 (Year 5 / Stage 5)</option>
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700">
+          <span>Subject</span>
+          <select
+            value={subjectFilter}
+            onChange={(e) =>
+              setSubjectFilter(
+                e.currentTarget.value as 'all' | 'maths' | 'science',
+              )
+            }
+            className="min-h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900"
+          >
+            <option value="all">All Subjects</option>
+            <option value="maths">Maths</option>
+            <option value="science">Science</option>
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-xs font-semibold text-slate-700">
+          <span>Science Strand</span>
+          <select
+            value={strandFilter}
+            onChange={(e) =>
+              setStrandFilter(e.currentTarget.value as ScienceStrand | 'all')
+            }
+            className="min-h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900"
+          >
+            {STRAND_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </section>
 
       {(notice || storageMode !== 'persisted') && (
         <div
@@ -131,110 +315,209 @@ export function ProgressDashboard() {
         </div>
       )}
 
-      <section
-        className="rounded-2xl border border-slate-200 bg-white p-5"
-        aria-label="Maths mastery overview"
-      >
-        <h2 className="font-display text-2xl font-semibold text-slate-950">
-          Maths mastery
-        </h2>
-        <p className="mt-1 text-slate-600">
-          {counts.mastered} of {objectiveRows.length} objectives mastered
-        </p>
-        <progress
-          className="mt-3 h-3 w-full study-progress"
-          aria-label="Maths mastery"
-          value={counts.mastered}
-          max={objectiveRows.length}
-        />
-        <Link
-          to="/"
-          className="mt-2 inline-flex min-h-12 items-center text-brand-accent underline underline-offset-4"
+      {showScience && (
+        <section
+          className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3"
+          aria-label="Multi-board Science and cross-board concept mastery"
         >
-          Choose a Maths topic
-        </Link>
-      </section>
-
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-        {(
-          [
-            ['mastered', 'Mastered'],
-            ['practising', 'Practising'],
-            ['learning', 'Learning'],
-            ['review', 'Needs Review'],
-            ['not-started', 'Not Started'],
-          ] as const
-        ).map(([status, label]) => (
-          <div
-            key={status}
-            className="rounded-2xl border border-slate-200 bg-white p-4 space-y-1 shadow-xs"
-          >
-            <div className="text-xs font-medium text-slate-600">{label}</div>
-            <div className="text-2xl font-bold font-mono text-slate-950">
-              {counts[status]}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="font-display text-2xl font-semibold text-slate-950">
+                Multi-board Science mastery
+              </h2>
+              <p className="text-sm text-slate-600">
+                Completed lessons sync shared canonical concepts across Pearson
+                Edexcel iPrimary and Cambridge Primary (0097).
+              </p>
             </div>
+            <Link
+              to="/learn"
+              className="inline-flex min-h-11 items-center text-brand-accent underline underline-offset-4 text-sm font-semibold"
+            >
+              Open Learning library
+            </Link>
           </div>
-        ))}
-      </div>
+          {filteredScienceRecords.length === 0 ? (
+            <p className="text-sm text-slate-600">
+              No Science or Learning Library lessons started yet for this
+              filter.
+            </p>
+          ) : (
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {filteredScienceRecords.map((record) => (
+                <li
+                  key={record.lessonId}
+                  className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-1"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-bold text-slate-900">
+                      {record.lessonId}
+                    </span>
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">
+                      {record.state}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600">
+                    {BOARD_LABELS[record.board]}
+                    {record.gradeLevel ? ` · Grade ${record.gradeLevel}` : ''}
+                    {record.strand ? ` · ${record.strand}` : ''}
+                  </p>
+                  {record.objectiveCodes.length > 0 && (
+                    <p className="text-xs font-mono text-slate-700">
+                      Codes: {record.objectiveCodes.join(', ')}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+          {canonicalTopics.length > 0 && (
+            <div className="pt-2 border-t border-slate-200 space-y-2">
+              <h3 className="text-sm font-bold text-slate-900">
+                Cross-board canonical concepts
+              </h3>
+              <ul className="grid gap-2 sm:grid-cols-2">
+                {canonicalTopics.map((topic) => (
+                  <li
+                    key={topic.canonicalTopicId}
+                    className="rounded-xl border border-slate-200 p-3 text-xs space-y-1"
+                  >
+                    <div className="font-mono font-semibold text-slate-900">
+                      {topic.canonicalTopicId}
+                    </div>
+                    <div className="text-slate-600">
+                      {topic.sharedConceptMastered
+                        ? `Shared concept mastered (${topic.completedBoards.map((b) => BOARD_LABELS[b]).join(', ')})`
+                        : 'In progress'}
+                    </div>
+                    {topic.pendingObjectiveCodes.length > 0 && (
+                      <div className="text-amber-800">
+                        Pending board codes:{' '}
+                        {topic.pendingObjectiveCodes.join(', ')}
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      )}
 
-      <section
-        className="rounded-2xl border border-slate-200 bg-white p-5"
-        aria-labelledby="progress-by-topic"
-      >
-        <h2
-          id="progress-by-topic"
-          className="mb-3 font-display text-2xl font-semibold text-slate-950"
-        >
-          Progress by topic
-        </h2>
-        <div className="grid items-start gap-3 sm:grid-cols-2">
-          {curriculumManifest.strands.map((strand) => {
-            const units = curriculumManifest.units.filter(
-              (unit) => unit.strandId === strand.id,
-            );
-            const total = units.reduce(
-              (sum, unit) => sum + (unitProgress.get(unit.id)?.total ?? 0),
-              0,
-            );
-            const mastered = units.reduce(
-              (sum, unit) => sum + (unitProgress.get(unit.id)?.mastered ?? 0),
-              0,
-            );
-            return (
-              <details
-                key={strand.id}
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3"
+      {showMaths && (
+        <>
+          <section
+            className="rounded-2xl border border-slate-200 bg-white p-5"
+            aria-label="Maths mastery overview"
+          >
+            <h2 className="font-display text-2xl font-semibold text-slate-950">
+              Maths mastery
+            </h2>
+            <p className="mt-1 text-slate-600">
+              {counts.mastered} of {objectiveRows.length} objectives mastered
+            </p>
+            <progress
+              className="mt-3 h-3 w-full study-progress"
+              aria-label="Maths mastery"
+              value={counts.mastered}
+              max={objectiveRows.length}
+            />
+            <Link
+              to="/"
+              className="mt-2 inline-flex min-h-12 items-center text-brand-accent underline underline-offset-4"
+            >
+              Choose a Maths topic
+            </Link>
+          </section>
+
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            {(
+              [
+                ['mastered', 'Mastered'],
+                ['practising', 'Practising'],
+                ['learning', 'Learning'],
+                ['review', 'Needs Review'],
+                ['not-started', 'Not Started'],
+              ] as const
+            ).map(([status, label]) => (
+              <div
+                key={status}
+                className="rounded-2xl border border-slate-200 bg-white p-4 space-y-1 shadow-xs"
               >
-                <summary className="min-h-12 cursor-pointer py-3 text-slate-900">
-                  <span className="font-semibold">{strand.title}</span>
-                  <span className="block pl-4 text-sm text-slate-600">
-                    {mastered} of {total} mastered
-                  </span>
-                </summary>
-                <ul className="mb-2">
-                  {units.map((unit) => {
-                    const tally = unitProgress.get(unit.id);
-                    return (
-                      <li key={unit.id} className="border-t border-slate-200">
-                        <Link
-                          to="/unit/$unitId"
-                          params={{ unitId: unit.id }}
-                          className="flex min-h-12 flex-wrap items-center justify-between gap-x-2 py-2 text-brand-accent underline underline-offset-4"
-                        >
-                          <span>{unit.title}</span>
-                          <span className="text-sm text-slate-600">
-                            {tally?.mastered ?? 0} of {tally?.total ?? 0}
-                          </span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </details>
-            );
-          })}
-        </div>
-      </section>
+                <div className="text-xs font-medium text-slate-600">
+                  {label}
+                </div>
+                <div className="text-2xl font-bold font-mono text-slate-950">
+                  {counts[status]}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <section
+            className="rounded-2xl border border-slate-200 bg-white p-5"
+            aria-labelledby="progress-by-topic"
+          >
+            <h2
+              id="progress-by-topic"
+              className="mb-3 font-display text-2xl font-semibold text-slate-950"
+            >
+              Progress by topic
+            </h2>
+            <div className="grid items-start gap-3 sm:grid-cols-2">
+              {curriculumManifest.strands.map((strand) => {
+                const units = curriculumManifest.units.filter(
+                  (unit) => unit.strandId === strand.id,
+                );
+                const total = units.reduce(
+                  (sum, unit) => sum + (unitProgress.get(unit.id)?.total ?? 0),
+                  0,
+                );
+                const mastered = units.reduce(
+                  (sum, unit) =>
+                    sum + (unitProgress.get(unit.id)?.mastered ?? 0),
+                  0,
+                );
+                return (
+                  <details
+                    key={strand.id}
+                    className="rounded-xl border border-slate-200 bg-slate-50 px-3"
+                  >
+                    <summary className="min-h-12 cursor-pointer py-3 text-slate-900">
+                      <span className="font-semibold">{strand.title}</span>
+                      <span className="block pl-4 text-sm text-slate-600">
+                        {mastered} of {total} mastered
+                      </span>
+                    </summary>
+                    <ul className="mb-2">
+                      {units.map((unit) => {
+                        const tally = unitProgress.get(unit.id);
+                        return (
+                          <li
+                            key={unit.id}
+                            className="border-t border-slate-200"
+                          >
+                            <Link
+                              to="/unit/$unitId"
+                              params={{ unitId: unit.id }}
+                              className="flex min-h-12 flex-wrap items-center justify-between gap-x-2 py-2 text-brand-accent underline underline-offset-4"
+                            >
+                              <span>{unit.title}</span>
+                              <span className="text-sm text-slate-600">
+                                {tally?.mastered ?? 0} of {tally?.total ?? 0}
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </details>
+                );
+              })}
+            </div>
+          </section>
+        </>
+      )}
 
       <details className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-xs">
         <summary className="min-h-12 cursor-pointer py-2 text-base font-bold text-slate-950">
@@ -265,6 +548,7 @@ export function ProgressDashboard() {
                 type="button"
                 onClick={() => {
                   resetAll();
+                  crossBoardMastery.reset();
                   setConfirmReset(false);
                 }}
                 className="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer"
@@ -321,70 +605,73 @@ export function ProgressDashboard() {
         )}
       </details>
 
-      <details className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
-        <summary className="min-h-12 cursor-pointer px-5 py-4 font-semibold text-slate-950">
-          All {objectiveRows.length} learning objectives
-        </summary>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
-              <tr>
-                <th className="px-4 py-2.5 font-semibold">Objective</th>
-                <th className="px-4 py-2.5 font-semibold">Lesson</th>
-                <th className="px-4 py-2.5 font-semibold">Status</th>
-                <th className="px-4 py-2.5 font-semibold">Evidence</th>
-                <th className="px-4 py-2.5 font-semibold">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {objectiveRows.map(({ lesson, objectiveId, progress }) => {
-                const status: MasteryStatus = progress?.status ?? 'not-started';
-                return (
-                  <tr key={objectiveId} className="hover:bg-slate-50/70">
-                    <td className="px-4 py-2.5 font-mono font-semibold text-slate-900">
-                      {objectiveId}
-                    </td>
-                    <td className="px-4 py-2.5 text-slate-700">
-                      {lesson.id} · {lesson.title}
-                    </td>
-                    <td className="px-4 py-2.5">
-                      <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold capitalize ${STATUS_BADGES[status]}`}
-                      >
-                        {status === 'mastered' && (
-                          <CheckCircle2 className="w-3 h-3" />
-                        )}
-                        {status}
-                      </span>
-                    </td>
-                    <td className="px-4 py-2.5 font-mono text-slate-600">
-                      {progress
-                        ? `${progress.correct}/${progress.eligible}`
-                        : '0/0'}
-                    </td>
-                    <td className="px-4 py-2.5 space-x-2 whitespace-nowrap">
-                      <Link
-                        to="/lesson/$lessonId"
-                        params={{ lessonId: lesson.id }}
-                        className="text-sky-700 hover:underline font-medium"
-                      >
-                        Lesson
-                      </Link>
-                      <Link
-                        to="/practice/$lessonId"
-                        params={{ lessonId: lesson.id }}
-                        className="text-emerald-700 hover:underline font-medium"
-                      >
-                        Practice
-                      </Link>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </details>
+      {showMaths && (
+        <details className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <summary className="min-h-12 cursor-pointer px-5 py-4 font-semibold text-slate-950">
+            All {objectiveRows.length} learning objectives
+          </summary>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <tr>
+                  <th className="px-4 py-2.5 font-semibold">Objective</th>
+                  <th className="px-4 py-2.5 font-semibold">Lesson</th>
+                  <th className="px-4 py-2.5 font-semibold">Status</th>
+                  <th className="px-4 py-2.5 font-semibold">Evidence</th>
+                  <th className="px-4 py-2.5 font-semibold">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {objectiveRows.map(({ lesson, objectiveId, progress }) => {
+                  const status: MasteryStatus =
+                    progress?.status ?? 'not-started';
+                  return (
+                    <tr key={objectiveId} className="hover:bg-slate-50/70">
+                      <td className="px-4 py-2.5 font-mono font-semibold text-slate-900">
+                        {objectiveId}
+                      </td>
+                      <td className="px-4 py-2.5 text-slate-700">
+                        {lesson.id} · {lesson.title}
+                      </td>
+                      <td className="px-4 py-2.5">
+                        <span
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold capitalize ${STATUS_BADGES[status]}`}
+                        >
+                          {status === 'mastered' && (
+                            <CheckCircle2 className="w-3 h-3" />
+                          )}
+                          {status}
+                        </span>
+                      </td>
+                      <td className="px-4 py-2.5 font-mono text-slate-600">
+                        {progress
+                          ? `${progress.correct}/${progress.eligible}`
+                          : '0/0'}
+                      </td>
+                      <td className="px-4 py-2.5 space-x-2 whitespace-nowrap">
+                        <Link
+                          to="/lesson/$lessonId"
+                          params={{ lessonId: lesson.id }}
+                          className="text-sky-700 hover:underline font-medium"
+                        >
+                          Lesson
+                        </Link>
+                        <Link
+                          to="/practice/$lessonId"
+                          params={{ lessonId: lesson.id }}
+                          className="text-emerald-700 hover:underline font-medium"
+                        >
+                          Practice
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      )}
     </div>
   );
 }

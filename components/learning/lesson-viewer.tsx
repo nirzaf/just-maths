@@ -13,7 +13,11 @@ import {
 } from '@/lib/iprimary/local-progress';
 import { PractisePanel } from './practise';
 import { LearningProgress } from './primitives';
-import { learningProgress, useLessonProgress } from './use-progress';
+import {
+  crossBoardMastery,
+  learningProgress,
+  useLessonProgress,
+} from './use-progress';
 import './viewer.css';
 
 const modes = [
@@ -37,7 +41,14 @@ export function LessonViewer({
     contentVersion: data.contentVersion,
     assessmentVersion: data.assessmentVersion,
   };
-  const { ready, persistent, progress } = useLessonProgress(key, path, title);
+  const { ready, persistent, progress } = useLessonProgress(key, path, title, {
+    board: data.board,
+    gradeLevel: data.gradeLevel,
+    subjectId: data.subjectId,
+    strand: data.strand,
+    canonicalTopicId: data.canonicalTopicId,
+    objectiveCodes: data.objectiveCodes,
+  });
   const [selected, setMode] = useState<LessonMode>();
   const mode = selected ?? progress.mode;
   const [visited, setVisited] = useState<ReadonlySet<LessonMode>>(
@@ -397,11 +408,29 @@ export function LessonViewer({
           <PractisePanel
             blocks={data.practice}
             checks={progress.checks}
-            onResult={(question, outcome) =>
-              learningProgress.update(key, (value) =>
-                recordPractice(value, data.requiredChecks, question, outcome),
-              )
-            }
+            onResult={(question, outcome) => {
+              learningProgress.update(key, (value) => {
+                const next = recordPractice(
+                  value,
+                  data.requiredChecks,
+                  question,
+                  outcome,
+                );
+                if (data.board) {
+                  crossBoardMastery.record({
+                    lessonId: data.id,
+                    board: data.board,
+                    gradeLevel: data.gradeLevel,
+                    subjectId: data.subjectId,
+                    strand: data.strand,
+                    canonicalTopicId: data.canonicalTopicId,
+                    objectiveCodes: data.objectiveCodes,
+                    state: next.state,
+                  });
+                }
+                return next;
+              });
+            }}
           />
         </div>
       )}

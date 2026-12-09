@@ -1,4 +1,4 @@
-import type { Lesson } from './schema';
+import type { CurriculumBoard, Lesson, ScienceStrand } from './schema';
 
 type Block = Lesson['blocks'][number];
 export type ReadableBlock = Exclude<Block, { kind: 'video' | 'practice' }>;
@@ -6,11 +6,28 @@ export type PracticeBlock = Extract<Block, { kind: 'practice' }>;
 export type PracticeQuestion = PracticeBlock['questions'][number];
 export type VideoBlock = Extract<Block, { kind: 'video' }>;
 
-export function projectLessonViewer(lesson: Lesson) {
+export function projectLessonViewer(
+  lesson: Lesson,
+  context?: {
+    board?: CurriculumBoard;
+    frameworkVersion?: string;
+    gradeLevel?: 4 | 5;
+    subjectId?: string;
+    strand?: ScienceStrand;
+  },
+) {
   return {
     id: lesson.id,
     contentVersion: lesson.contentVersion,
     assessmentVersion: lesson.assessmentVersion,
+    board: lesson.board ?? context?.board,
+    frameworkVersion: lesson.frameworkVersion ?? context?.frameworkVersion,
+    gradeLevel: lesson.gradeLevel ?? context?.gradeLevel,
+    subjectId: context?.subjectId,
+    strand: lesson.strand ?? context?.strand,
+    objectiveCodes: lesson.objectiveCodes ?? [],
+    canonicalTopicId: lesson.canonicalTopicId,
+    manipulativeIds: lesson.manipulativeIds ?? [],
     requiredChecks: lesson.requiredChecks,
     practice: lesson.blocks.filter((block) => block.kind === 'practice'),
     videos: lesson.blocks.filter((block) => block.kind === 'video'),

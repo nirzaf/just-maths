@@ -251,7 +251,11 @@ export function createLocalLearningProgress(
       )
         return undefined;
       const parts = path.split('/');
-      if (parts.length !== 4 || !parts.every(isContentId)) return undefined;
+      if (
+        (parts.length !== 4 && parts.length !== 5) ||
+        !parts.every(isContentId)
+      )
+        return undefined;
       return { path, title };
     },
   };

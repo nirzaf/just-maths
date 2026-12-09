@@ -7,10 +7,22 @@ import {
 } from '@/components/learning/navigation';
 import { libraryHead } from '@/lib/iprimary/discovery';
 import { loadLearningNavigation } from '@/src/server/learning-navigation.functions';
+import { validateLearnSearch } from './learn.index';
 
 export const Route = createFileRoute('/learn/$')({
-  loader: async ({ params }) => {
-    const view = await loadLearningNavigation({ data: params._splat ?? '' });
+  validateSearch: validateLearnSearch,
+  loaderDeps: ({ search }) => ({
+    board: search.board,
+    grade: search.grade,
+  }),
+  loader: async ({ params, deps }) => {
+    const view = await loadLearningNavigation({
+      data: {
+        path: params._splat ?? '',
+        board: deps.board,
+        grade: deps.grade,
+      },
+    });
     if (!view) throw notFound();
     return view;
   },
@@ -22,5 +34,6 @@ export const Route = createFileRoute('/learn/$')({
 });
 
 function LearningRoutePage() {
-  return <LearningNavigationPage view={Route.useLoaderData()} />;
+  const search = Route.useSearch();
+  return <LearningNavigationPage view={Route.useLoaderData()} search={search} />;
 }

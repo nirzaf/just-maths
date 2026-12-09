@@ -1,7 +1,11 @@
 import {
+  CURRICULUM_BOARDS,
   parseContentDocument,
+  type CurriculumBoard,
   type Lesson,
+  type ScienceStrand,
   type Subject,
+  type Unit,
   type Year,
 } from './schema';
 import { ContentValidationError } from './validation';
@@ -12,15 +16,39 @@ export interface ContentInput {
 }
 
 export interface LessonAddress {
+  readonly board?: CurriculumBoard;
   readonly yearId: string;
   readonly subjectId: string;
   readonly unitId: string;
   readonly lessonId: string;
 }
 
+export interface CatalogLessonEntry {
+  readonly board: CurriculumBoard;
+  readonly frameworkVersion?: string;
+  readonly gradeLevel?: 4 | 5;
+  readonly yearId: string;
+  readonly subjectId: string;
+  readonly unitId: string;
+  readonly unitTitle: string;
+  readonly strand?: ScienceStrand;
+  readonly canonicalTopicId?: string;
+  readonly objectiveCodes: readonly string[];
+  readonly lesson: Lesson;
+}
+
 export interface LearningCatalogue {
+  readonly boards: readonly CurriculumBoard[];
   readonly years: readonly Year[];
-  subjectsForYear(yearId: string): readonly Subject[];
+  subjectsForYear(yearId: string, board?: CurriculumBoard): readonly Subject[];
+  subjectsForBoard(
+    board: CurriculumBoard,
+    gradeLevel?: 4 | 5,
+  ): readonly Subject[];
+  allLessons(): readonly CatalogLessonEntry[];
+  lessonsByCanonicalTopic(
+    canonicalTopicId: string,
+  ): readonly CatalogLessonEntry[];
   findLesson(address: LessonAddress): Lesson | undefined;
 }
 
@@ -55,6 +83,23 @@ export interface LearningProgress extends LessonProgressKey {
 export interface LearningProgressRepository {
   find(lessonId: string): Promise<LearningProgress | undefined>;
   save(progress: LearningProgress): Promise<void>;
+}
+
+export function inferGradeLevel(
+  explicit: 4 | 5 | undefined,
+  id: string,
+): 4 | 5 | undefined {
+  if (explicit === 4 || explicit === 5) return explicit;
+  if (/(?:^|-)4$/.test(id)) return 4;
+  if (/(?:^|-)5$/.test(id)) return 5;
+  return undefined;
+}
+
+export function resolveBoard(
+  subjectBoard: CurriculumBoard | undefined,
+  yearBoard: CurriculumBoard | undefined,
+): CurriculumBoard {
+  return subjectBoard ?? yearBoard ?? 'edexcel-iprimary';
 }
 
 export function makeCatalogue(
@@ -98,18 +143,26 @@ export function makeCatalogue(
 
   for (const { file, document: doc } of parsed) {
     if (doc.kind !== 'subject') continue;
-    if (!years.has(doc.yearId))
+    const parentYear = years.get(doc.yearId);
+    if (!parentYear)
       throw new ContentValidationError(
         file,
         '$.yearId',
         `unknown year ID "${doc.yearId}"`,
       );
     const siblings = subjects.get(doc.yearId) ?? [];
-    if (siblings.some(({ id }) => id === doc.id)) {
+    const docBoard = resolveBoard(doc.board, parentYear.board);
+    if (
+      siblings.some(
+        (sibling) =>
+          sibling.id === doc.id &&
+          resolveBoard(sibling.board, parentYear.board) === docBoard,
+      )
+    ) {
       throw new ContentValidationError(
         file,
         '$.id',
-        `duplicate subject ID "${doc.id}" for "${doc.yearId}"`,
+        `duplicate subject ID "${doc.id}" for "${doc.yearId}" (${docBoard})`,
       );
     }
     if (doc.status === 'available' && !doc.units.length) {
@@ -154,13 +207,84 @@ export function makeCatalogue(
       for (const unit of subject.units) unit.lessons.sort(byOrder);
     }
   }
+
+  const boardSet = new Set<CurriculumBoard>();
+  const lessonEntries: CatalogLessonEntry[] = [];
+  const canonicalIndex = new Map<string, CatalogLessonEntry[]>();
+
+  for (const year of sortedYears) {
+    const entries = subjects.get(year.id) ?? [];
+    for (const subject of entries) {
+      const board = resolveBoard(subject.board, year.board);
+      boardSet.add(board);
+      const gradeLevel = inferGradeLevel(
+        subject.gradeLevel ?? year.gradeLevel,
+        year.id,
+      );
+      const frameworkVersion =
+        subject.frameworkVersion ?? year.frameworkVersion;
+      if (subject.status !== 'available') continue;
+      for (const unit of subject.units as readonly Unit[]) {
+        for (const lesson of unit.lessons) {
+          const canonicalTopicId =
+            lesson.canonicalTopicId ?? unit.canonicalTopicId;
+          const entry: CatalogLessonEntry = {
+            board: lesson.board ?? board,
+            frameworkVersion: lesson.frameworkVersion ?? frameworkVersion,
+            gradeLevel: lesson.gradeLevel ?? gradeLevel,
+            yearId: year.id,
+            subjectId: subject.id,
+            unitId: unit.id,
+            unitTitle: unit.title,
+            strand: lesson.strand ?? unit.strand,
+            canonicalTopicId,
+            objectiveCodes: lesson.objectiveCodes ?? [],
+            lesson,
+          };
+          lessonEntries.push(entry);
+          if (canonicalTopicId) {
+            const list = canonicalIndex.get(canonicalTopicId) ?? [];
+            list.push(entry);
+            canonicalIndex.set(canonicalTopicId, list);
+          }
+        }
+      }
+    }
+  }
+
+  const boards = CURRICULUM_BOARDS.filter((b) => boardSet.has(b));
+  const subjectsForYear = (yearId: string, board?: CurriculumBoard) => {
+    const entries = subjects.get(yearId) ?? [];
+    if (!board) return entries;
+    const yearBoard = years.get(yearId)?.board;
+    return entries.filter((s) => resolveBoard(s.board, yearBoard) === board);
+  };
+
   return {
+    boards: boards.length ? boards : ['edexcel-iprimary'],
     years: sortedYears,
-    subjectsForYear: (yearId) => subjects.get(yearId) ?? [],
-    findLesson: ({ yearId, subjectId, unitId, lessonId }) =>
-      subjects
-        .get(yearId)
-        ?.find((s) => s.id === subjectId)
+    subjectsForYear,
+    subjectsForBoard(board, gradeLevel) {
+      const result: Subject[] = [];
+      for (const year of sortedYears) {
+        const yearGrade = inferGradeLevel(year.gradeLevel, year.id);
+        for (const subject of subjectsForYear(year.id, board)) {
+          const subjectGrade = inferGradeLevel(
+            subject.gradeLevel ?? yearGrade,
+            year.id,
+          );
+          if (gradeLevel !== undefined && subjectGrade !== gradeLevel) continue;
+          result.push(subject);
+        }
+      }
+      return result;
+    },
+    allLessons: () => lessonEntries,
+    lessonsByCanonicalTopic: (canonicalTopicId) =>
+      canonicalIndex.get(canonicalTopicId) ?? [],
+    findLesson: ({ board, yearId, subjectId, unitId, lessonId }) =>
+      subjectsForYear(yearId, board)
+        .find((s) => s.id === subjectId)
         ?.units.find((u) => u.id === unitId)
         ?.lessons.find((l) => l.id === lessonId),
   };

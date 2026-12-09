@@ -5,6 +5,9 @@
   "yearId": "year-4",
   "title": "Science",
   "order": 1,
+  "board": "edexcel-iprimary",
+  "frameworkVersion": "Edexcel iPrimary Science (2018)",
+  "gradeLevel": 4,
   "accent": "orange",
   "icon": "flask",
   "status": "available",
@@ -13,6 +16,8 @@
       "id": "states-of-matter",
       "title": "States of matter",
       "order": 1,
+      "strand": "chemistry",
+      "canonicalTopicId": "states-of-matter-water-changes",
       "lessons": [
         {
           "id": "y4-water-states",
@@ -21,6 +26,12 @@
           "contentVersion": 1,
           "assessmentVersion": 1,
           "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Edexcel iPrimary Science (2018)",
+          "gradeLevel": 4,
+          "strand": "chemistry",
+          "canonicalTopicId": "states-of-matter-water-changes",
+          "objectiveCodes": ["C4.1A", "C4.1B"],
           "objectives": [
             {
               "id": "identify-water-states",

@@ -5,6 +5,9 @@
   "yearId": "year-5",
   "title": "Science",
   "order": 1,
+  "board": "edexcel-iprimary",
+  "frameworkVersion": "Edexcel iPrimary Science (2018)",
+  "gradeLevel": 5,
   "accent": "orange",
   "icon": "flask",
   "status": "available",
@@ -13,6 +16,8 @@
       "id": "plant-adaptations",
       "title": "Plant adaptations",
       "order": 1,
+      "strand": "physics",
+      "canonicalTopicId": "forces-friction-resistance-upthrust",
       "lessons": [
         {
           "id": "y5-plant-adaptations",
@@ -346,6 +351,12 @@
           "contentVersion": 1,
           "assessmentVersion": 1,
           "mapping": "needs_review",
+          "board": "edexcel-iprimary",
+          "frameworkVersion": "Edexcel iPrimary Science (2018)",
+          "gradeLevel": 5,
+          "strand": "physics",
+          "canonicalTopicId": "forces-friction-resistance-upthrust",
+          "objectiveCodes": ["P5.1B", "SE5.1", "SE5.2"],
           "objectives": [
             {
               "id": "explain-friction",

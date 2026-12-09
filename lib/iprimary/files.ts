@@ -8,20 +8,45 @@ import {
 } from './catalogue';
 import { ContentValidationError } from './validation';
 
+async function collectJsonFiles(rootDir: string): Promise<string[]> {
+  let entries;
+  try {
+    entries = await readdir(rootDir, { withFileTypes: true });
+  } catch {
+    return [];
+  }
+  const files: string[] = [];
+  const sorted = [...entries].sort((a, b) =>
+    a.name.localeCompare(b.name, 'en-GB'),
+  );
+  for (const entry of sorted) {
+    const full = join(rootDir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...(await collectJsonFiles(full)));
+    } else if (entry.isFile() && entry.name.endsWith('.json')) {
+      files.push(full);
+    }
+  }
+  return files;
+}
+
 /** Filesystem adapter for validation/build tooling only. Keep out of browser imports. */
 export function fileLearningRepository(
   contentDir: string,
   publicDir: string,
+  extraContentDirs: readonly string[] = [],
 ): LearningContentRepository {
   return {
     async load() {
       const publicRoot = await realpath(publicDir);
-      const entries = (await readdir(contentDir, { withFileTypes: true }))
-        .filter((entry) => entry.isFile() && entry.name.endsWith('.json'))
-        .sort((a, b) => a.name.localeCompare(b.name, 'en-GB'));
+      const primaryFiles = await collectJsonFiles(contentDir);
+      const extraFiles: string[] = [];
+      for (const dir of extraContentDirs) {
+        extraFiles.push(...(await collectJsonFiles(dir)));
+      }
+      const files = [...primaryFiles, ...extraFiles];
       const docs: ContentInput[] = [];
-      for (const entry of entries) {
-        const file = join(contentDir, entry.name);
+      for (const file of files) {
         const raw = await readFile(file, 'utf8');
         try {
           docs.push({ file, value: JSON.parse(raw) });

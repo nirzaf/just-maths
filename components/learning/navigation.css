@@ -136,3 +136,59 @@
 .ls-library-objectives {
   max-inline-size: 75ch;
 }
+.ls-filter-bar {
+  display: grid;
+  gap: var(--ls-space-3);
+  padding: var(--ls-space-4);
+  border: 1px solid var(--ls-border);
+  border-radius: var(--ls-radius-card);
+  background: var(--ls-surface);
+}
+.ls-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ls-space-2);
+}
+.ls-filter-label {
+  font-weight: 700;
+  color: var(--ls-ink);
+  min-inline-size: 3.5rem;
+}
+.ls-filter-pill {
+  min-block-size: var(--ls-touch);
+  padding-inline: var(--ls-space-3);
+  border-radius: var(--ls-radius-control);
+  border: 1px solid var(--ls-control-border);
+  background: var(--ls-surface);
+  color: var(--ls-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ls-filter-pill[aria-pressed='true'] {
+  background: var(--ls-ink);
+  color: var(--ls-surface);
+  border-color: var(--ls-ink);
+}
+.ls-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ls-space-2);
+  margin-block-start: var(--ls-space-2);
+}
+.ls-meta-badge,
+.ls-meta-code {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--ls-border);
+  background: var(--studytomy-accent-soft, #fff0e8);
+  color: var(--ls-ink);
+}
+.ls-meta-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--ls-surface);
+}

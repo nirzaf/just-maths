@@ -64,7 +64,8 @@ test('each sample is discoverable and has all modes, matching captions and pract
     }
     const vtt = (await readFile(`public${video.captionTrack}`, 'utf8'))
       .trim()
-      .split(/\n\n/);
+      .split(/\r?\n\r?\n/)
+      .map((entry) => entry.replace(/\r\n/g, '\n'));
     assert.equal(vtt.shift(), 'WEBVTT');
     const stamp = (ms: number) => new Date(ms).toISOString().slice(11, 23);
     assert.deepEqual(

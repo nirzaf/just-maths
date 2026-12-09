@@ -45,10 +45,21 @@ export function asObject(cursor: Cursor): Record<string, unknown> {
   return value as Record<string, unknown>;
 }
 
+type DecodedObject<S extends Record<string, Decoder<unknown>>> = {
+  [K in keyof S as undefined extends ReturnType<S[K]> ? never : K]: ReturnType<
+    S[K]
+  >;
+} & {
+  [K in keyof S as undefined extends ReturnType<S[K]> ? K : never]?: Exclude<
+    ReturnType<S[K]>,
+    undefined
+  >;
+};
+
 export function decodeObject<const S extends Record<string, Decoder<unknown>>>(
   shape: S,
 ) {
-  return (cursor: Cursor): { [K in keyof S]: ReturnType<S[K]> } => {
+  return (cursor: Cursor): DecodedObject<S> => {
     const raw = asObject(cursor);
     for (const key of Object.keys(raw)) {
       if (!Object.hasOwn(shape, key))
@@ -62,7 +73,7 @@ export function decodeObject<const S extends Record<string, Decoder<unknown>>>(
           child(cursor, key, Object.hasOwn(raw, key) ? raw[key] : undefined),
         ),
       ]),
-    ) as { [K in keyof S]: ReturnType<S[K]> };
+    ) as DecodedObject<S>;
   };
 }
 

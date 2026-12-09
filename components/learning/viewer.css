@@ -95,3 +95,24 @@ video.ls-media {
 .ls-reading-block h3 {
   text-wrap: balance;
 }
+.ls-storyboard-svg {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--ls-radius-control);
+}
+.ls-storyboard-caption {
+  padding: var(--ls-space-3);
+  border-radius: var(--ls-radius-control);
+  background: var(--ls-surface);
+  border: 1px solid var(--ls-border);
+  font-weight: 500;
+}
+.ls-storyboard-checkpoint {
+  display: grid;
+  gap: var(--ls-space-3);
+  padding: var(--ls-space-4);
+  border-radius: var(--ls-radius-control);
+  border: 2px solid var(--ls-highlight);
+  background: var(--studytomy-accent-soft, #fff0e8);
+}

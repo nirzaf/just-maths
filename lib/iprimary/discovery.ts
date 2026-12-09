@@ -1,9 +1,12 @@
 import type { LearningCatalogue } from './catalogue';
-import type { LearningNavigation } from './navigation';
+import {
+  buildLearningNavigation,
+  type LearningNavigation,
+} from './navigation';
 
 export const PRACTICE_ORIGIN = 'https://practice.studytomy.com';
 export const LIBRARY_DESCRIPTION =
-  'Explore free Year 4 and Year 5 Maths and Science sample lessons, with video, read-aloud explanations and interactive practice.';
+  'Explore free Grade 4 and Grade 5 Maths and Science lessons aligned with Pearson Edexcel iPrimary and Cambridge Primary (0097), with interactive models and practice.';
 
 export const noIndex = { name: 'robots', content: 'noindex, follow' };
 
@@ -93,7 +96,12 @@ export function isPublicLibraryPath(
   catalogue: LearningCatalogue,
   path: string,
 ) {
-  return publicLibraryPaths(catalogue).has(path);
+  if (publicLibraryPaths(catalogue).has(path)) return true;
+  if (/^(edexcel-iprimary|cambridge-primary)\//.test(path)) {
+    const nav = buildLearningNavigation(catalogue, path);
+    return Boolean(nav && (nav.objectives?.length || nav.cards.length));
+  }
+  return false;
 }
 
 export function publicLibraryUrls(catalogue: LearningCatalogue): string[] {
