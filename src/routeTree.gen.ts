@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiTtsRouteImport } from './routes/api/tts'
 import { Route as AssessmentUnitIdRouteImport } from './routes/assessment/$unitId'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
@@ -34,6 +35,11 @@ const LearnRoute = LearnRouteImport.update({
 const ProgressRoute = ProgressRouteImport.update({
   id: '/progress',
   path: '/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiTtsRoute = ApiTtsRouteImport.update({
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/learn': typeof LearnRouteWithChildren
   '/progress': typeof ProgressRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/tts': typeof ApiTtsRoute
   '/assessment/$unitId': typeof AssessmentUnitIdRoute
   '/learn/$': typeof LearnSplatRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/progress': typeof ProgressRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/tts': typeof ApiTtsRoute
   '/assessment/$unitId': typeof AssessmentUnitIdRoute
   '/learn/$': typeof LearnSplatRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/learn': typeof LearnRouteWithChildren
   '/progress': typeof ProgressRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/tts': typeof ApiTtsRoute
   '/assessment/$unitId': typeof AssessmentUnitIdRoute
   '/learn/$': typeof LearnSplatRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
     | '/'
     | '/learn'
     | '/progress'
+    | '/sitemap.xml'
     | '/api/tts'
     | '/assessment/$unitId'
     | '/learn/$'
@@ -134,6 +144,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/progress'
+    | '/sitemap.xml'
     | '/api/tts'
     | '/assessment/$unitId'
     | '/learn/$'
@@ -147,6 +158,7 @@ export interface FileRouteTypes {
     | '/'
     | '/learn'
     | '/progress'
+    | '/sitemap.xml'
     | '/api/tts'
     | '/assessment/$unitId'
     | '/learn/$'
@@ -161,6 +173,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LearnRoute: typeof LearnRouteWithChildren
   ProgressRoute: typeof ProgressRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiTtsRoute: typeof ApiTtsRoute
   AssessmentUnitIdRoute: typeof AssessmentUnitIdRoute
   LessonLessonIdRoute: typeof LessonLessonIdRoute
@@ -190,6 +203,13 @@ declare module '@tanstack/react-router' {
       path: '/progress'
       fullPath: '/progress'
       preLoaderRoute: typeof ProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/tts': {
@@ -267,6 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LearnRoute: LearnRouteWithChildren,
   ProgressRoute: ProgressRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiTtsRoute: ApiTtsRoute,
   AssessmentUnitIdRoute: AssessmentUnitIdRoute,
   LessonLessonIdRoute: LessonLessonIdRoute,

@@ -1,3 +1,4 @@
+import { noIndex } from '@/lib/iprimary/discovery';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { AssessmentPlayer } from '@/components/AssessmentPlayer';
 import { createAssessmentSession, getAssessmentSpec } from '@/lib/assessment';
@@ -20,6 +21,7 @@ export const Route = createFileRoute('/assessment/$unitId')({
           ? `${loaderData.spec.title} | Studytomy`
           : 'Assessment | Studytomy',
       },
+      noIndex,
     ],
   }),
   component: AssessmentRoutePage,

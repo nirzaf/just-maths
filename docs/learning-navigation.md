@@ -27,3 +27,11 @@ Run the usual navigation checks with `bun run test:e2e -- --output=test-results/
 ```
 
 Do not commit the temporary subject or include it in a deployment. For actual content, use the catalogue authoring instructions in the README, including valid media references.
+
+## Public discovery
+
+The Practice Lab serves a catalogue-driven sitemap at `/sitemap.xml` and advertises it in `/robots.txt`. It lists canonical production URLs for the public learning library and its available years, subjects, units and lessons, not draft or planned subjects, personal progress, or assessments. Public route titles, descriptions and canonical links are rendered server-side, with no sign-in or client JavaScript required to discover them. Query parameters and alternate hosts do not change the declared production canonical.
+
+Personal progress and assessments use a noindex directive, which is not an access-control mechanism. Do not put paid lesson files under `public/`. Future private content must be authorised server-side on every serving host.
+
+Verify with `bun run test:e2e tests/e2e/public-discovery.pw.ts` and check the deployed sitemap, canonical markup, and robots response before submitting it in Search Console. This improves crawlability, not ranking guarantees.

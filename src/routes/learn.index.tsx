@@ -5,6 +5,7 @@ import {
   LearningNavLoading,
   LearningNavMissing,
 } from '@/components/learning/navigation';
+import { libraryHead } from '@/lib/iprimary/discovery';
 import { loadLearningNavigation } from '@/src/server/learning-navigation.functions';
 
 export const Route = createFileRoute('/learn/')({
@@ -13,7 +14,7 @@ export const Route = createFileRoute('/learn/')({
     if (!view) throw notFound();
     return view;
   },
-  head: () => ({ meta: [{ title: 'Learning library | Studytomy' }] }),
+  head: ({ loaderData }) => libraryHead(loaderData, loaderData?.indexable),
   pendingComponent: LearningNavLoading,
   notFoundComponent: LearningNavMissing,
   errorComponent: LearningNavError,
