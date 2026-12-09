@@ -10,13 +10,338 @@
   "status": "available",
   "units": [
     {
-      "id": "forces",
-      "title": "Forces and motion",
+      "id": "plant-adaptations",
+      "title": "Plant adaptations",
       "order": 1,
       "lessons": [
         {
+          "id": "y5-plant-adaptations",
+          "title": "How plants suit their habitats",
+          "order": 1,
+          "contentVersion": 1,
+          "assessmentVersion": 1,
+          "mapping": "needs_review",
+          "objectives": [
+            {
+              "id": "predict-a-habitat",
+              "text": "Use a plant feature to predict which habitat a plant might grow in."
+            },
+            {
+              "id": "compare-plant-features",
+              "text": "Explain how a desert cactus and a giant waterlily are suited to their different habitats."
+            }
+          ],
+          "narration": {
+            "language": "en-GB",
+            "recordedAudio": "/learning/y5-plant-adaptations/narration.m4a",
+            "sections": [
+              {
+                "id": "scene-1",
+                "textBlockId": "look-for-clues",
+                "startMs": 240,
+                "endMs": 11887,
+                "text": "A garden centre has a desert cactus in a pot and a giant waterlily in a pond. The labels have fallen off. What clues could you use? A habitat is where a living thing lives."
+              },
+              {
+                "id": "scene-2",
+                "textBlockId": "desert-cactus",
+                "startMs": 13157,
+                "endMs": 24433,
+                "text": "A desert can have long periods without rain. This cactus has a thick stem that stores water. The stored water helps it through dry spells. The cactus still needs water."
+              },
+              {
+                "id": "scene-3",
+                "textBlockId": "giant-waterlily",
+                "startMs": 25698,
+                "endMs": 36335,
+                "text": "Air can get trapped in spaces between the ribs under a giant Amazonian waterlily leaf. The air helps the leaf float. At the surface, the leaf can receive light."
+              },
+              {
+                "id": "scene-4",
+                "textBlockId": "three-point-recap",
+                "startMs": 37615,
+                "endMs": 53128,
+                "text": "Notice the feature first. Explain how it helps. Then predict the habitat. A feature is a clue, not proof. Habitats differ in light and water. A useful feature helps a plant cope with the conditions in its habitat."
+              }
+            ]
+          },
+          "blocks": [
+            {
+              "id": "watch",
+              "kind": "video",
+              "title": "How plants suit their habitats",
+              "source": {
+                "kind": "recorded",
+                "src": "/learning/y5-plant-adaptations/lesson.mp4"
+              },
+              "captionTrack": "/learning/y5-plant-adaptations/captions.vtt",
+              "poster": "/learning/y5-plant-adaptations/poster.webp",
+              "transcript": [
+                {
+                  "startMs": 240,
+                  "endMs": 11887,
+                  "text": "A garden centre has a desert cactus in a pot and a giant waterlily in a pond. The labels have fallen off. What clues could you use? A habitat is where a living thing lives."
+                },
+                {
+                  "startMs": 13157,
+                  "endMs": 24433,
+                  "text": "A desert can have long periods without rain. This cactus has a thick stem that stores water. The stored water helps it through dry spells. The cactus still needs water."
+                },
+                {
+                  "startMs": 25698,
+                  "endMs": 36335,
+                  "text": "Air can get trapped in spaces between the ribs under a giant Amazonian waterlily leaf. The air helps the leaf float. At the surface, the leaf can receive light."
+                },
+                {
+                  "startMs": 37615,
+                  "endMs": 53128,
+                  "text": "Notice the feature first. Explain how it helps. Then predict the habitat. A feature is a clue, not proof. Habitats differ in light and water. A useful feature helps a plant cope with the conditions in its habitat."
+                }
+              ]
+            },
+            {
+              "id": "look-for-clues",
+              "kind": "text",
+              "title": "A cactus beside a pond",
+              "paragraphs": [
+                "A garden centre has a cactus in a pot and a giant waterlily in a pond. If the labels fell off, what clues could help you put them back?",
+                "A habitat is where a living thing lives. Plants need water and light, but habitats differ. A desert often has long stretches without rain. A pond has plenty of water."
+              ]
+            },
+            {
+              "id": "use-the-clues",
+              "kind": "text",
+              "title": "Use three clues",
+              "paragraphs": [
+                "1. Notice a feature of the plant.",
+                "2. Explain how that feature helps in a certain condition.",
+                "3. Predict where the plant might grow. A single clue can support your prediction, but it does not prove it."
+              ]
+            },
+            {
+              "id": "desert-cactus",
+              "title": "Worked example: a desert cactus",
+              "kind": "worked_example",
+              "prompt": "How does a thick cactus stem help in a dry habitat?",
+              "steps": [
+                {
+                  "id": "condition",
+                  "title": "Notice the condition",
+                  "explanation": "A desert can have long periods without rain."
+                },
+                {
+                  "id": "feature",
+                  "title": "Find the feature",
+                  "explanation": "This desert cactus has a thick stem that holds water."
+                },
+                {
+                  "id": "benefit",
+                  "title": "Connect the two",
+                  "explanation": "Water stored in the stem helps the cactus through dry spells. The plant still needs to take in water when it is available."
+                }
+              ]
+            },
+            {
+              "id": "giant-waterlily",
+              "title": "Worked example: a giant waterlily",
+              "kind": "worked_example",
+              "prompt": "How do air spaces beneath a giant Amazonian waterlily leaf help it in water?",
+              "steps": [
+                {
+                  "id": "condition",
+                  "title": "Notice the condition",
+                  "explanation": "This waterlily grows in water. Its leaves can get light at the surface."
+                },
+                {
+                  "id": "feature",
+                  "title": "Find the feature",
+                  "explanation": "Look beneath its broad leaf. Spaces under the leaf, between its ribs, can trap air."
+                },
+                {
+                  "id": "benefit",
+                  "title": "Connect the two",
+                  "explanation": "The trapped air helps the leaf float. The floating leaf can receive light at the surface."
+                }
+              ]
+            },
+            {
+              "id": "not-a-choice",
+              "kind": "callout",
+              "title": "A plant does not choose its features",
+              "tone": "remember",
+              "text": "An adaptation is not something a plant decides to grow when it needs it. Plants with useful features can survive in certain conditions. Not all plants in water have floating leaves, and not all cacti grow in deserts."
+            },
+            {
+              "id": "terms",
+              "kind": "vocabulary",
+              "title": "Words to know",
+              "terms": [
+                {
+                  "id": "habitat",
+                  "term": "Habitat",
+                  "definition": "The place where a living thing lives."
+                },
+                {
+                  "id": "adaptation",
+                  "term": "Adaptation",
+                  "definition": "A feature that helps a living thing survive in its habitat."
+                },
+                {
+                  "id": "feature",
+                  "term": "Feature",
+                  "definition": "Something you can notice about a living thing or object."
+                },
+                {
+                  "id": "rib",
+                  "term": "Rib",
+                  "definition": "A thick part that helps support this giant waterlily leaf."
+                }
+              ]
+            },
+            {
+              "id": "check",
+              "kind": "practice",
+              "title": "Try it yourself",
+              "questions": [
+                {
+                  "id": "spot-habitat",
+                  "kind": "multiple_choice",
+                  "prompt": "Which of these is a habitat?",
+                  "hint": "Look for a place where a living thing can live.",
+                  "workedSolution": "A pond is a place where a plant such as a waterlily can live. A stem and a leaf are parts of a plant.",
+                  "correctFeedback": "Yes. A pond is a habitat because it is a place where living things live.",
+                  "options": [
+                    {
+                      "id": "pond",
+                      "label": "A pond"
+                    },
+                    {
+                      "id": "stem",
+                      "label": "A thick stem"
+                    },
+                    {
+                      "id": "leaf",
+                      "label": "A floating leaf"
+                    }
+                  ],
+                  "answerId": "pond"
+                },
+                {
+                  "id": "cactus-water",
+                  "kind": "true_false",
+                  "prompt": "A desert cactus can live without ever taking in water.",
+                  "hint": "What would happen if the water stored in its stem ran out?",
+                  "workedSolution": "False. A desert cactus still needs water. It stores some in its stem to use between rains.",
+                  "correctFeedback": "Right. Storing water helps the cactus through a dry spell, but it still needs water.",
+                  "answer": false
+                },
+                {
+                  "id": "storage-part",
+                  "kind": "fill_blank",
+                  "prompt": "Which plant part stores water in our desert cactus example?",
+                  "hint": "Look between the roots and the top of the cactus.",
+                  "workedSolution": "The thick stem holds water. The cactus can use that stored water between rains.",
+                  "correctFeedback": "Yes. The thick stem is the water store in this example.",
+                  "acceptedAnswers": [
+                    "stem",
+                    "the stem",
+                    "thick stem",
+                    "the thick stem"
+                  ],
+                  "comparison": "case_insensitive_text"
+                },
+                {
+                  "id": "match-features",
+                  "kind": "matching",
+                  "prompt": "Match each plant feature to the way it helps.",
+                  "hint": "One feature helps in a dry spell. The other helps a leaf stay at the surface of water.",
+                  "workedSolution": "The cactus stem stores water. Air spaces beneath the giant waterlily leaf help it float.",
+                  "correctFeedback": "That’s right. Each feature helps with a different condition.",
+                  "left": [
+                    {
+                      "id": "thick-stem",
+                      "label": "Thick cactus stem"
+                    },
+                    {
+                      "id": "air-spaces",
+                      "label": "Air spaces under a giant waterlily leaf"
+                    }
+                  ],
+                  "right": [
+                    {
+                      "id": "float",
+                      "label": "Help the leaf float"
+                    },
+                    {
+                      "id": "store",
+                      "label": "Hold water for dry spells"
+                    }
+                  ],
+                  "answer": [
+                    {
+                      "leftId": "thick-stem",
+                      "rightId": "store"
+                    },
+                    {
+                      "leftId": "air-spaces",
+                      "rightId": "float"
+                    }
+                  ]
+                },
+                {
+                  "id": "reason-from-clues",
+                  "kind": "ordering",
+                  "prompt": "Put the clues in order to make a reasoned prediction about where this plant grows.",
+                  "hint": "Start with what you can see. Save your prediction for last.",
+                  "workedSolution": "Notice the air spaces first. Explain how they help a leaf float. Then predict still water as a likely habitat. One clue makes a prediction, not a guarantee.",
+                  "correctFeedback": "Yes. You used a feature and its benefit to support your prediction.",
+                  "items": [
+                    {
+                      "id": "predict",
+                      "label": "Predict a pond or another area of still water"
+                    },
+                    {
+                      "id": "observe",
+                      "label": "Notice air spaces under the leaf"
+                    },
+                    {
+                      "id": "benefit",
+                      "label": "Explain that the air spaces help the leaf float"
+                    }
+                  ],
+                  "answerIds": ["observe", "benefit", "predict"]
+                }
+              ]
+            },
+            {
+              "id": "three-point-recap",
+              "kind": "text",
+              "title": "Three things to remember",
+              "paragraphs": [
+                "Habitats differ in conditions such as light and how much water is available.",
+                "A plant feature may help it survive in particular conditions.",
+                "Use a feature and its benefit as evidence when you predict a habitat."
+              ]
+            }
+          ],
+          "requiredChecks": [
+            "spot-habitat",
+            "cactus-water",
+            "storage-part",
+            "match-features",
+            "reason-from-clues"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forces",
+      "title": "Forces and motion",
+      "order": 2,
+      "lessons": [
+        {
           "id": "y5-friction",
-          "title": "Friction: test two surfaces",
+          "title": "Friction: test two surfaces (prior-learning recap)",
           "order": 1,
           "contentVersion": 1,
           "assessmentVersion": 1,

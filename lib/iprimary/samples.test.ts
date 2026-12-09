@@ -7,6 +7,7 @@ const samples = [
   ['year-4', 'maths', 'fractions', 'y4-compare-fractions'],
   ['year-4', 'science', 'states-of-matter', 'y4-water-states'],
   ['year-5', 'maths', 'angles', 'y5-measuring-angles'],
+  ['year-5', 'science', 'plant-adaptations', 'y5-plant-adaptations'],
   ['year-5', 'science', 'forces', 'y5-friction'],
 ] as const;
 
@@ -81,4 +82,40 @@ test('each sample is discoverable and has all modes, matching captions and pract
       })),
     );
   }
+});
+
+test('Year 5 Science leads with plant adaptations and preserves friction progress identifiers', async () => {
+  const catalogue = await fileLearningRepository(
+    'content/iprimary',
+    'public',
+  ).load();
+  const science = catalogue
+    .subjectsForYear('year-5')
+    .find((subject) => subject.id === 'science');
+  assert.deepEqual(
+    science?.units.map((unit) => unit.id),
+    ['plant-adaptations', 'forces'],
+  );
+  const recap = catalogue.findLesson({
+    yearId: 'year-5',
+    subjectId: 'science',
+    unitId: 'forces',
+    lessonId: 'y5-friction',
+  });
+  assert.ok(recap);
+  assert.ok(recap.title.includes('prior-learning recap'));
+  assert.equal(recap.contentVersion, 1);
+  assert.equal(recap.assessmentVersion, 1);
+  assert.deepEqual(recap.requiredChecks, [
+    'friction-direction',
+    'ramp-height',
+    'read-distance',
+    'test-roles',
+    'test-sequence',
+  ]);
+  const newLesson = science?.units[0].lessons[0];
+  assert.equal(
+    newLesson?.blocks.filter((block) => block.kind === 'worked_example').length,
+    2,
+  );
 });

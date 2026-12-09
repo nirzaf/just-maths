@@ -1,0 +1,33 @@
+{
+  "lessonId": "y5-plant-adaptations",
+  "scenes": [
+    {
+      "title": "Cactus or waterlily?",
+      "line": "Look for a feature that matches the habitat.",
+      "narration": "A garden centre has a desert cactus in a pot and a giant waterlily in a pond. The labels have fallen off. What clues could you use? A habitat is where a living thing lives.",
+      "textBlockId": "look-for-clues",
+      "artwork": "contrast.svg"
+    },
+    {
+      "title": "The desert cactus",
+      "line": "Its thick stem stores water.",
+      "narration": "A desert can have long periods without rain. This cactus has a thick stem that stores water. The stored water helps it through dry spells. The cactus still needs water.",
+      "textBlockId": "desert-cactus",
+      "artwork": "cactus.svg"
+    },
+    {
+      "title": "The giant waterlily",
+      "line": "Air spaces help its leaf float.",
+      "narration": "Air can get trapped in spaces between the ribs under a giant Amazonian waterlily leaf. The air helps the leaf float. At the surface, the leaf can receive light.",
+      "textBlockId": "giant-waterlily",
+      "artwork": "lily.svg"
+    },
+    {
+      "title": "Make a prediction",
+      "line": "Notice the feature. Explain the benefit. Predict the habitat.",
+      "narration": "Notice the feature first. Explain how it helps. Then predict the habitat. A feature is a clue, not proof. Habitats differ in light and water. A useful feature helps a plant cope with the conditions in its habitat.",
+      "textBlockId": "three-point-recap",
+      "artwork": "recap.svg"
+    }
+  ]
+}

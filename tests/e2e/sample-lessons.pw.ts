@@ -15,17 +15,23 @@ const samples = [
     title: 'Measure and draw acute angles',
   },
   {
+    route: '/learn/year-5/science/plant-adaptations/y5-plant-adaptations',
+    title: 'How plants suit their habitats',
+  },
+  {
     route: '/learn/year-5/science/forces/y5-friction',
-    title: 'Friction: test two surfaces',
+    title: 'Friction: test two surfaces (prior-learning recap)',
   },
 ];
+
+const sampleWidths = [320, 768, 1024, 1440, 390];
 
 for (const [index, sample] of samples.entries()) {
   test(`published sample data supports all four modes: ${sample.title}`, async ({
     page,
   }) => {
     await page.setViewportSize({
-      width: [320, 768, 1024, 1440][index],
+      width: sampleWidths[index],
       height: 960,
     });
     expect((await page.goto(sample.route))?.status()).toBe(200);
@@ -98,7 +104,7 @@ for (const [index, sample] of samples.entries()) {
     ).toHaveCount(5);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
-    ).toBeLessThanOrEqual([320, 768, 1024, 1440][index]);
+    ).toBeLessThanOrEqual(sampleWidths[index]);
     const scan = await new AxeBuilder({ page })
       .include('.ls-library')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -106,3 +112,62 @@ for (const [index, sample] of samples.entries()) {
     expect(scan.violations).toEqual([]);
   });
 }
+
+test('a learner can open the same friction recap with saved progress after visiting plant adaptations', async ({
+  page,
+}) => {
+  const key = 'studytomy.iprimary.progress.v1.lesson.y5-friction';
+  const previous = {
+    schemaVersion: 1,
+    lessonId: 'y5-friction',
+    contentVersion: 1,
+    assessmentVersion: 1,
+    state: 'in_progress',
+    mode: 'practise',
+    correctRequiredCheckIds: ['friction-direction'],
+    checks: { 'friction-direction': { wrong: 1, last: 'correct' } },
+    position: { videoMsByBlock: { watch: 6000 }, audioMs: 4000 },
+  };
+  await page.goto('/learn/year-5/science');
+  await expect(
+    page.locator('a[href="/learn/year-5/science/plant-adaptations"]'),
+  ).toBeVisible();
+  await page.evaluate(
+    ({ key, previous }) => localStorage.setItem(key, JSON.stringify(previous)),
+    { key, previous },
+  );
+  await page
+    .locator('a[href="/learn/year-5/science/plant-adaptations"]')
+    .click();
+  await page
+    .locator(
+      'a[href="/learn/year-5/science/plant-adaptations/y5-plant-adaptations"]',
+    )
+    .click();
+  await expect(
+    page.getByRole('heading', {
+      name: 'How plants suit their habitats',
+      level: 1,
+    }),
+  ).toBeVisible();
+  await page.goto('/learn/year-5/science/forces/y5-friction');
+  await expect(
+    page.getByRole('heading', {
+      name: 'Friction: test two surfaces (prior-learning recap)',
+      level: 1,
+    }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole('heading', {
+      name: 'Friction: test two surfaces (prior-learning recap)',
+      level: 1,
+    }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      (key) => JSON.parse(localStorage.getItem(key) ?? 'null'),
+      key,
+    ),
+  ).toEqual(previous);
+});
