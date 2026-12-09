@@ -1,10 +1,16 @@
-import { createFileRoute, Link, notFound } from '@tanstack/react-router';
+import {
+  createFileRoute,
+  Link,
+  notFound,
+  redirect,
+} from '@tanstack/react-router';
 import { PracticeLab } from '@/components/PracticeLab';
 import { isLessonId } from '@/lib/curriculum/manifest';
 import { createCurriculumRegistry } from '@/lib/curriculum/registry';
 import { ensureUnitGenerators } from '@/lib/practice/registry';
 import { createPracticeSession } from '@/lib/practice/session';
 import { parsePracticeSearch } from '@/lib/routes';
+import { seo } from '@/lib/seo/metadata';
 
 const registry = createCurriculumRegistry();
 
@@ -12,7 +18,21 @@ export const Route = createFileRoute('/practice/$lessonId')({
   validateSearch: (search: Record<string, unknown>) => ({
     ...(typeof search.mode === 'string' ? { mode: search.mode } : {}),
   }),
-  beforeLoad: ({ params }) => {
+  beforeLoad: ({ params, search }) => {
+    const upper = params.lessonId.toUpperCase();
+    if (params.lessonId !== upper && isLessonId(upper)) {
+      const searchRecord = search as Record<string, unknown>;
+      const mode =
+        typeof searchRecord.mode === 'string'
+          ? parsePracticeSearch(searchRecord).mode
+          : undefined;
+      throw redirect({
+        to: '/practice/$lessonId',
+        params: { lessonId: upper },
+        search: mode ? { mode } : {},
+        statusCode: 301,
+      });
+    }
     if (!isLessonId(params.lessonId)) {
       throw notFound();
     }
@@ -31,15 +51,23 @@ export const Route = createFileRoute('/practice/$lessonId')({
       return { lesson: null, summary, initialSession: undefined };
     }
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      {
-        title: loaderData?.summary
-          ? `Practice ${loaderData.summary.id}: ${loaderData.summary.title} | Studytomy`
-          : 'Practice Lab | Studytomy',
-      },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    if (!loaderData?.summary) {
+      return seo({
+        title: 'Practice Questions – Year 5 Maths | Studytomy',
+        description: 'Interactive Year 5 Maths practice lab on Studytomy.',
+        path: '/',
+        noindex: true,
+      });
+    }
+    const { summary } = loaderData;
+    return seo({
+      title: `${summary.title} Practice Questions – Year 5 Maths | Studytomy`,
+      description: `Interactive Year 5 Maths practice questions for ${summary.title}: ${summary.shortDescription}`,
+      path: `/practice/${summary.id}`,
+      noindex: true,
+    });
+  },
   component: PracticeIdRoutePage,
 });
 

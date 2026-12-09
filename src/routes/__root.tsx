@@ -12,21 +12,39 @@ import {
   Scripts,
 } from '@tanstack/react-router';
 
-const pageTitle = 'Studytomy | Learning Library and Practice';
+import { organizationJsonLd, websiteJsonLd } from '@/lib/seo/jsonld';
+import { SITE_ORIGIN } from '@/lib/seo/metadata';
+
+const pageTitle = 'Studytomy | Year 5 Maths & Primary Learning Library';
 const pageDescription =
-  'Explore Year 4 and Year 5 lessons, interactive Maths practice, and assessments.';
+  'Free primary Year 4 and Year 5 Science and Maths lessons, interactive practice, and assessments.';
 
 export const Route = createRootRoute({
   head: () => ({
-    links: [{ rel: 'icon', type: 'image/png', href: '/studytomy-logo.png' }],
+    links: [
+      { rel: 'icon', type: 'image/png', href: '/studytomy-logo.png' },
+      {
+        rel: 'alternate',
+        type: 'text/plain',
+        href: `${SITE_ORIGIN}/llms.txt`,
+        title: 'LLMs Index',
+      },
+    ],
+    scripts: [
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify(organizationJsonLd()),
+      },
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify(websiteJsonLd()),
+      },
+    ],
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { title: pageTitle },
       { name: 'description', content: pageDescription },
-      { property: 'og:title', content: pageTitle },
-      { property: 'og:description', content: pageDescription },
-      { property: 'og:type', content: 'website' },
     ],
   }),
   component: RootDocument,
@@ -61,6 +79,7 @@ function RootDocument() {
                   alt=""
                   width={40}
                   height={40}
+                  fetchPriority="high"
                   className="size-10 shrink-0 rounded-lg bg-white object-contain"
                 />
                 Studytomy
