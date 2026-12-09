@@ -5,11 +5,13 @@ import {
   redirect,
 } from '@tanstack/react-router';
 import { LessonStudio } from '@/components/LessonStudio';
-import { isLessonId } from '@/lib/curriculum/manifest';
+import { curriculumManifest, isLessonId } from '@/lib/curriculum/manifest';
 import { createCurriculumRegistry } from '@/lib/curriculum/registry';
 import { getSceneByNumber } from '@/lib/player/timeline';
 import { ensureUnitGenerators } from '@/lib/practice/registry';
 import { parseLessonSearch } from '@/lib/routes';
+import { breadcrumbJsonLd, learningResourceJsonLd } from '@/lib/seo/jsonld';
+import { seo } from '@/lib/seo/metadata';
 
 const registry = createCurriculumRegistry();
 
@@ -25,10 +27,28 @@ export const Route = createFileRoute('/lesson/$lessonId')({
     };
   },
   beforeLoad: ({ params, search }) => {
+    const rawSearch = search as Record<string, unknown>;
+    const parsed = parseLessonSearch(rawSearch);
+    const hasScene =
+      typeof rawSearch.scene === 'string' ||
+      typeof rawSearch.scene === 'number';
+    const hasView = typeof rawSearch.view === 'string';
+    const upper = params.lessonId.toUpperCase();
+    if (params.lessonId !== upper && isLessonId(upper)) {
+      throw redirect({
+        to: '/lesson/$lessonId',
+        params: { lessonId: upper },
+        search: {
+          ...(hasScene ? { scene: parsed.scene } : {}),
+          ...(hasView ? { view: parsed.view } : {}),
+          ...(parsed.autostart ? { autostart: 1 } : {}),
+        },
+        statusCode: 301,
+      });
+    }
     if (!isLessonId(params.lessonId)) {
       throw notFound();
     }
-    const parsed = parseLessonSearch(search);
     if (parsed.view === 'practice') {
       throw redirect({
         to: '/practice/$lessonId',
@@ -42,23 +62,64 @@ export const Route = createFileRoute('/lesson/$lessonId')({
       throw notFound();
     }
     const summary = registry.getLessonSummary(params.lessonId);
+    if (!summary) {
+      throw notFound();
+    }
+    const unit = curriculumManifest.units.find((u) => u.id === summary.unitId);
     try {
       const lesson = await registry.getLesson(params.lessonId);
       await ensureUnitGenerators(lesson.unitId);
-      return { lesson, summary };
+      return { lesson, summary, unit };
     } catch {
-      return { lesson: null, summary };
+      return { lesson: null, summary, unit };
     }
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      {
-        title: loaderData?.summary
-          ? `${loaderData.summary.id}: ${loaderData.summary.title} | Studytomy`
-          : 'Lesson | Studytomy',
-      },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    if (!loaderData?.summary) {
+      return seo({
+        title: 'Lesson – Year 5 Maths | Studytomy',
+        description: 'Explore Year 5 Maths lessons and practice on Studytomy.',
+        path: '/',
+        noindex: true,
+      });
+    }
+    const { lesson, summary, unit } = loaderData;
+    const description =
+      summary.shortDescription.length <= 155
+        ? summary.shortDescription
+        : `${summary.shortDescription.slice(0, 152)}...`;
+    const unitPath = unit ? `/unit/${unit.id}` : '/';
+    const unitName = unit ? `${unit.id}: ${unit.title}` : 'Year 5 Maths';
+    const teaches = lesson
+      ? lesson.objectives.map((objective) => objective.text)
+      : [summary.shortDescription];
+
+    return seo({
+      title: `${summary.title} – Year 5 Maths Lesson | Studytomy`,
+      description,
+      path: `/lesson/${summary.id}`,
+      jsonLd: [
+        breadcrumbJsonLd([
+          { name: 'Year 5 Maths', path: '/' },
+          { name: unitName, path: unitPath },
+          {
+            name: `${summary.id}: ${summary.title}`,
+            path: `/lesson/${summary.id}`,
+          },
+        ]),
+        learningResourceJsonLd({
+          title: summary.title,
+          description,
+          path: `/lesson/${summary.id}`,
+          educationalLevel: 'Year 5 (Grade 5) Primary Maths',
+          teaches,
+          learningResourceType: 'Lesson',
+          partOfName: unitName,
+          partOfPath: unitPath,
+        }),
+      ],
+    });
+  },
   component: LessonIdRoutePage,
 });
 

@@ -1,17 +1,20 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { librarySitemap } from '@/lib/iprimary/discovery';
+import { buildSiteSitemap } from '@/lib/seo/sitemap';
 import { learningRepository } from '@/src/server/learning-catalogue.server';
 
 export const Route = createFileRoute('/sitemap.xml')({
   server: {
     handlers: {
-      GET: async () =>
-        new Response(librarySitemap(await learningRepository.load()), {
+      GET: async () => {
+        const catalogue = await learningRepository.load();
+        return new Response(buildSiteSitemap(catalogue), {
+          status: 200,
           headers: {
             'Content-Type': 'application/xml; charset=utf-8',
-            'Cache-Control': 'public, max-age=300',
+            'Cache-Control': 'public, max-age=3600',
           },
-        }),
+        });
+      },
     },
   },
 });

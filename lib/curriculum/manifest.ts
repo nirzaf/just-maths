@@ -883,8 +883,9 @@ const lessonRecords = [
   {
     id: 'L35',
     unitId: 'U11',
-    title: 'Angles: the migrated reference lesson',
-    shortDescription: 'Angles: the migrated reference lesson',
+    title: 'Angles',
+    shortDescription:
+      'Identify, compare, measure, and draw acute, right, obtuse, and reflex angles in degrees.',
     prerequisiteLessonIds: ['L01', 'L09', 'L34'],
     instructionalMs: 390000,
     practiceMinutes: 10,

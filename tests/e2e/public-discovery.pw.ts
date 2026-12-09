@@ -23,16 +23,28 @@ test('public search discovery works without running client JavaScript', async ({
   expect(urls).toContain(origin + '/learn/year-5/science/forces/y5-friction');
   expect(new Set(urls).size).toBe(urls.length);
 
+  let sawMathsUrl = false;
+  let sawLibraryUrl = false;
   for (const url of urls) {
     expect(new URL(url).origin).toBe(origin);
     const path = new URL(url).pathname;
-    expect(path).toMatch(/^\/learn(?:\/|$)/);
+    if (/^\/(?:unit|lesson)\//.test(path) || path === '/') {
+      sawMathsUrl = true;
+    } else if (/^\/learn(?:\/|$)/.test(path)) {
+      sawLibraryUrl = true;
+    } else {
+      throw new Error(`Unexpected sitemap path: ${path}`);
+    }
+    expect(path).not.toMatch(/^\/(?:progress|practice|assessment|api)(?:\/|$)/);
     const page = await request.get(path);
     expect(page.status()).toBe(200);
     const html = await page.text();
     expect(html).toContain('rel="canonical" href="' + url + '"');
     expect(html).not.toContain('content="noindex, follow"');
+    expect(html).not.toContain('content="noindex, nofollow"');
   }
+  expect(sawMathsUrl).toBe(true);
+  expect(sawLibraryUrl).toBe(true);
   const lesson = await request.get(sample + '?ref=sample');
   const html = await lesson.text();
   expect(html).toMatch(/<h1[^>]*>How water changes state<\/h1>/);
@@ -44,13 +56,16 @@ test('public search discovery works without running client JavaScript', async ({
 test('progress and formal checks are not search landing pages', async ({
   request,
 }) => {
-  for (const path of ['/progress', '/assessment/diagnostic']) {
-    const response = await request.get(path);
-    expect(response.ok()).toBe(true);
-    expect(await response.text()).toContain(
-      'name="robots" content="noindex, follow"',
-    );
-  }
+  const diagResponse = await request.get('/assessment/diagnostic');
+  expect(diagResponse.ok()).toBe(true);
+  expect(await diagResponse.text()).toContain(
+    'name="robots" content="noindex, follow"',
+  );
+  const progressResponse = await request.get('/progress');
+  expect(progressResponse.ok()).toBe(true);
+  expect(await progressResponse.text()).toContain(
+    'name="robots" content="noindex, nofollow"',
+  );
   expect((await request.get('/learn/year-4/science/not-a-unit')).status()).toBe(
     404,
   );

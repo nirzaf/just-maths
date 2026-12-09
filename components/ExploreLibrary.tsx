@@ -96,11 +96,12 @@ export function ExploreLibrary() {
               {curriculumManifest.lessons.length} Lessons
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-950 font-display tracking-tight">
-              Grade 5 Mathematics Learning Studio
+              Year 5 Maths Learning Studio
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Choose a unit, watch a lesson or try a model. You can start with
-              any topic.
+              Explore all 16 Year 5 (Grade 5) units across 8 core Maths strands.
+              Choose a unit, watch a step-by-step lesson, or practise with
+              interactive models.
             </p>
           </div>
 
@@ -267,15 +268,18 @@ export function ExploreLibrary() {
                       {unit.title}
                     </Link>
                     <p className="mt-0.5 text-sm text-slate-600">
-                      {unitLessons.length} lessons · {mastered} of{' '}
-                      {unitObjectives.length} objectives mastered
+                      {hydrated
+                        ? `${unitLessons.length} lessons · ${mastered} of ${unitObjectives.length} objectives mastered`
+                        : `${unitLessons.length} lessons · ${unitObjectives.length} objectives`}
                     </p>
-                    <progress
-                      className="study-progress mt-2 w-full"
-                      aria-label={`${unit.title} mastery`}
-                      value={mastered}
-                      max={unitObjectives.length}
-                    />
+                    {hydrated && (
+                      <progress
+                        className="study-progress mt-2 w-full"
+                        aria-label={`${unit.title} mastery`}
+                        value={mastered}
+                        max={unitObjectives.length}
+                      />
+                    )}
                   </div>
 
                   <ul className="space-y-1.5 border-t border-slate-100 pt-3">
@@ -329,6 +333,7 @@ export function ExploreLibrary() {
                   <Link
                     to="/assessment/$unitId"
                     params={{ unitId: unit.id }}
+                    aria-label={`Take Unit Check assessment for ${unit.title}`}
                     className="text-slate-600 hover:text-slate-950 font-medium inline-flex min-h-12 items-center gap-1"
                   >
                     <ClipboardCheck className="w-3.5 h-3.5" />
@@ -337,6 +342,7 @@ export function ExploreLibrary() {
                   <Link
                     to="/unit/$unitId"
                     params={{ unitId: unit.id }}
+                    aria-label={`Open Unit ${unit.id}: ${unit.title}`}
                     className="inline-flex min-h-12 items-center gap-1 font-semibold text-sky-700 hover:underline"
                   >
                     Open Unit

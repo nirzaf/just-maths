@@ -1,4 +1,9 @@
-import { createFileRoute, Link, redirect } from '@tanstack/react-router';
+import {
+  createFileRoute,
+  Link,
+  notFound,
+  redirect,
+} from '@tanstack/react-router';
 import { LessonStudio } from '@/components/LessonStudio';
 import { TopicPracticeLab } from '@/components/TopicPracticeLab';
 import { VideoLessonPlayer } from '@/components/VideoLessonPlayer';
@@ -11,6 +16,7 @@ import {
   resolveLegacySlug,
 } from '@/lib/routes';
 import type { LessonDefinition, LessonId } from '@/lib/curriculum/types';
+import { seo } from '@/lib/seo/metadata';
 
 function resolveLessonId(slug: string): LessonId | null {
   if (isLessonId(slug)) return slug;
@@ -32,7 +38,16 @@ export const Route = createFileRoute('/lessons/$slug')({
   }),
   beforeLoad: ({ params, search }) => {
     const lessonId = resolveLegacySlug(params.slug);
-    if (!lessonId) return;
+    if (!lessonId) {
+      if (!isLessonId(params.slug.toUpperCase())) {
+        throw notFound();
+      }
+      throw redirect({
+        to: '/lesson/$lessonId',
+        params: { lessonId: params.slug.toUpperCase() },
+        statusCode: 301,
+      });
+    }
 
     const searchRecord = search as Record<string, unknown>;
     const parsed = parseLessonSearch(searchRecord);
@@ -78,15 +93,16 @@ export const Route = createFileRoute('/lessons/$slug')({
     const summary = lessonId ? getLessonSummary(lessonId) : null;
     const legacy = LESSON_CATALOG.find((entry) => entry.slug === params.slug);
     const title = summary?.title ?? legacy?.title;
-    return {
-      meta: [
-        {
-          title: title
-            ? `${title} | Grade 5 Edexcel Maths | Studytomy Portal`
-            : 'Lesson not found | Grade 5 Edexcel Maths | Studytomy Portal',
-        },
-      ],
-    };
+    return seo({
+      title: title
+        ? `${title} – Year 5 Maths | Studytomy`
+        : 'Lesson Not Found | Studytomy',
+      description:
+        summary?.shortDescription ??
+        'Browse Year 5 Maths lessons and practice on Studytomy.',
+      path: `/lessons/${params.slug}`,
+      noindex: true,
+    });
   },
   component: LessonRoutePage,
 });

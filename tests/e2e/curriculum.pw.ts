@@ -10,7 +10,7 @@ test.describe('Grade 5 Curriculum end-to-end journeys', () => {
     await page.goto('/');
     await expect(
       page.getByRole('heading', {
-        name: /Grade 5 Mathematics Learning Studio/i,
+        name: /Year 5 Maths Learning Studio/i,
       }),
     ).toBeVisible();
 

@@ -1,6 +1,13 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import { ExploreLibrary } from '@/components/ExploreLibrary';
+import { curriculumManifest } from '@/lib/curriculum/manifest';
 import { resolveLegacyHomeRedirect } from '@/lib/routes';
+import { itemListJsonLd } from '@/lib/seo/jsonld';
+import { seo } from '@/lib/seo/metadata';
+
+const homeTitle = 'Year 5 Maths Learning Studio | Studytomy';
+const homeDescription =
+  'Explore 16 Year 5 Maths units, 48 interactive lessons, and practice across 8 primary strands on Studytomy.';
 
 export const Route = createFileRoute('/')({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -26,5 +33,21 @@ export const Route = createFileRoute('/')({
       });
     }
   },
+  head: () =>
+    seo({
+      title: homeTitle,
+      description: homeDescription,
+      path: '/',
+      jsonLd: itemListJsonLd({
+        idSuffix: 'units',
+        name: 'Year 5 Maths Units',
+        description: homeDescription,
+        path: '/',
+        items: curriculumManifest.units.map((unit) => ({
+          name: `${unit.id}: ${unit.title}`,
+          path: `/unit/${unit.id}`,
+        })),
+      }),
+    }),
   component: ExploreLibrary,
 });

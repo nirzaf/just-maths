@@ -135,6 +135,7 @@ export function UnitOverview({ unit }: { unit: Unit }) {
                 <Link
                   to="/practice/$lessonId"
                   params={{ lessonId: lesson.id }}
+                  aria-label={`Practice ${lesson.id}: ${lesson.title}`}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-sm font-semibold"
                 >
                   <FlaskConical className="w-4 h-4" />
@@ -146,6 +147,81 @@ export function UnitOverview({ unit }: { unit: Unit }) {
           );
         })}
       </div>
+
+      {(() => {
+        const unitIndex = curriculumManifest.units.findIndex(
+          (entry) => entry.id === unit.id,
+        );
+        const previousUnit =
+          unitIndex > 0 ? curriculumManifest.units[unitIndex - 1] : undefined;
+        const nextUnit =
+          unitIndex >= 0 && unitIndex < curriculumManifest.units.length - 1
+            ? curriculumManifest.units[unitIndex + 1]
+            : undefined;
+        const strandUnits = strand
+          ? curriculumManifest.units.filter(
+              (entry) => entry.strandId === strand.id && entry.id !== unit.id,
+            )
+          : [];
+        return (
+          <nav
+            aria-label="Unit navigation"
+            className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              {previousUnit ? (
+                <Link
+                  to="/unit/$unitId"
+                  params={{ unitId: previousUnit.id }}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:underline"
+                >
+                  <span>&larr;</span>
+                  <span>
+                    Previous Unit: {previousUnit.id} {previousUnit.title}
+                  </span>
+                </Link>
+              ) : (
+                <Link
+                  to="/"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:underline"
+                >
+                  <span>&larr;</span>
+                  <span>All Year 5 Maths Units</span>
+                </Link>
+              )}
+              {nextUnit && (
+                <Link
+                  to="/unit/$unitId"
+                  params={{ unitId: nextUnit.id }}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:underline"
+                >
+                  <span>
+                    Next Unit: {nextUnit.id} {nextUnit.title}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              )}
+            </div>
+            {strandUnits.length > 0 && strand && (
+              <div className="border-t border-slate-100 pt-3 flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                <span className="font-semibold text-slate-800">
+                  More in {strand.title}:
+                </span>
+                {strandUnits.map((peer) => (
+                  <Link
+                    key={peer.id}
+                    to="/unit/$unitId"
+                    params={{ unitId: peer.id }}
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-700 hover:border-sky-300 hover:text-sky-800"
+                  >
+                    {peer.id}: {peer.title}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </nav>
+        );
+      })()}
     </div>
   );
 }

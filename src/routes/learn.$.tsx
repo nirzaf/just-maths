@@ -5,7 +5,7 @@ import {
   LearningNavLoading,
   LearningNavMissing,
 } from '@/components/learning/navigation';
-import { libraryHead } from '@/lib/iprimary/discovery';
+import { learningRouteHead } from '@/lib/seo/learn-head';
 import { loadLearningNavigation } from '@/src/server/learning-navigation.functions';
 import { validateLearnSearch } from './learn.index';
 
@@ -26,7 +26,8 @@ export const Route = createFileRoute('/learn/$')({
     if (!view) throw notFound();
     return view;
   },
-  head: ({ loaderData }) => libraryHead(loaderData, loaderData?.indexable),
+  head: ({ loaderData, params }) =>
+    learningRouteHead(loaderData, params._splat ?? ''),
   pendingComponent: LearningNavLoading,
   notFoundComponent: LearningNavMissing,
   errorComponent: LearningNavError,

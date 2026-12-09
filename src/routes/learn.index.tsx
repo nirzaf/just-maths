@@ -5,7 +5,7 @@ import {
   LearningNavLoading,
   LearningNavMissing,
 } from '@/components/learning/navigation';
-import { libraryHead } from '@/lib/iprimary/discovery';
+import { learningRouteHead } from '@/lib/seo/learn-head';
 import type { BoardFilter, GradeFilter } from '@/lib/iprimary/navigation';
 import { loadLearningNavigation } from '@/src/server/learning-navigation.functions';
 
@@ -51,7 +51,7 @@ export const Route = createFileRoute('/learn/')({
     if (!view) throw notFound();
     return view;
   },
-  head: ({ loaderData }) => libraryHead(loaderData, loaderData?.indexable),
+  head: ({ loaderData }) => learningRouteHead(loaderData, ''),
   pendingComponent: LearningNavLoading,
   notFoundComponent: LearningNavMissing,
   errorComponent: LearningNavError,
